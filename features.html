@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Features – RenGL</title>
-  <meta name="description" content="Everything in RenGL: a drawn-from-scratch UI toolkit, layouts, styling and themes, animation, a 2D game framework, audio and video, optional 3D and app plumbing.">
+  <meta name="description" content="Everything in RenGL: a drawn-from-scratch UI toolkit, layouts, styling and themes, animation, a 2D game framework, audio and video, optional 3D, app plumbing and packaging.">
   <meta name="theme-color" content="#0b0a16">
   <meta property="og:title" content="RenGL features">
-  <meta property="og:description" content="A UI toolkit, layouts, styling, animation, a 2D game framework, audio and video, optional 3D and the plumbing around them.">
+  <meta property="og:description" content="A UI toolkit, layouts, styling, animation, a 2D game framework, audio and video, optional 3D, the plumbing around them and packaging.">
   <meta property="og:image" content="assets/img/hero-poster.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +38,7 @@
         <a href="#media">Audio &amp; video</a>
         <a href="#3d">3D</a>
         <a href="#app">App plumbing</a>
+        <a href="#packaging">Packaging</a>
       </div>
     </nav>
 
@@ -312,12 +313,10 @@
             <li><strong>Config &amp; paths:</strong> readable config files with nested sections, and an environment that puts shipped files and per-user data in the right place.</li>
             <li><strong>Input:</strong> polled keys and mouse, locked cursor for games, and rebindable named actions.</li>
             <li><strong>Modules:</strong> depend on what you use. A window and UI is <code>rengl-core</code>; audio, video, Vulkan, 3D, charts, tile maps and the rest are separate artifacts, or take them all with <code>RenGL</code>.</li>
-            <li><strong>Packaging:</strong> turn a project into a native launcher with its own Java runtime, or a <code>setup.exe</code> or <code>.deb</code> installer, for Windows, Linux and macOS from one computer. No <code>jpackage</code> needed.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#app">See the code</a>
             <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/reference/README.md" target="_blank" rel="noopener">Reference docs ↗</a>
-            <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging ↗</a>
             <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/modules.md" target="_blank" rel="noopener">Modules ↗</a>
           </div>
         </div>
@@ -327,6 +326,45 @@
             <div class="chipset">
               <code>Engine</code><code>Window</code><code>WindowOptions</code><code>FileDialog</code><code>Scheduler</code><code>Loader</code><code>Download</code><code>Config</code><code>AppEnvironment</code><code>InputContext</code>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Packaging -->
+      <section class="feature reveal" id="packaging">
+        <div>
+          <div class="feature-top"><span class="ico">⬇</span><span class="feature-num">10</span></div>
+          <h2>Packaging</h2>
+          <p class="intro">Your players do not have Java, so an app carries its own. The RenGL packager turns your jars into something a player can run or install, with no <code>jpackage</code>, WiX or NSIS.</p>
+          <ul class="ticks">
+            <li><strong>App-images:</strong> a folder (or a <code>.app</code>) with a native launcher, a private Java runtime trimmed to the modules your jars use, and your jars. Zip it and it runs anywhere with no install.</li>
+            <li><strong>Installers:</strong> a <code>setup.exe</code> on Windows with an install-folder page, desktop and Start menu shortcuts and an uninstaller, and a <code>.deb</code> on Linux with an application-menu entry. The setup installs per user, so it needs no administrator rights, and it also runs silently for scripts.</li>
+            <li><strong>Every platform from one computer:</strong> Windows x64, Linux x64 and arm64, macOS x64 and arm64, built on whichever machine you have. <code>jpackage</code> can only build for the platform it runs on.</li>
+            <li><strong>One settings file:</strong> run <code>package-app.ps1 -Init</code> once and it reads your <code>pom.xml</code> and writes <code>rengl-package.properties</code> with the name, main class, version, platforms, icons and extra files. Then <code>package.cmd</code> builds.</li>
+            <li><strong>Same paths everywhere:</strong> an installed app finds its assets and its per-user data through <code>AppEnvironment</code> exactly as it does from the IDE.</li>
+            <li><strong>Or use <code>jpackage</code>:</strong> for a <code>.msi</code>, <code>.dmg</code>, <code>.pkg</code> or <code>.rpm</code>, or file-type registration on Windows and Linux. The guide has the commands, plus macOS signing and notarizing.</li>
+          </ul>
+          <div class="feature-links">
+            <a class="btn btn-primary btn-small" href="code.html#packaging">See the code</a>
+            <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging guide ↗</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="keys">
+            <h3>You get</h3>
+            <div class="chipset">
+              <code>MyApp-1.0.0-windows-x64-setup.exe</code><code>MyApp-1.0.0-windows-x64.zip</code><code>MyApp-1.0.0-linux-x64.deb</code><code>MyApp-1.0.0-linux-x64.tar.gz</code><code>MyApp-1.0.0-macos-arm64.tar.gz</code>
+            </div>
+          </div>
+          <div class="keys">
+            <h3>The pieces</h3>
+            <div class="chipset">
+              <code>rengl-packager</code><code>package-app.ps1</code><code>rengl-package.properties</code><code>package.cmd</code><code>AppEnvironment</code>
+            </div>
+          </div>
+          <div class="keys">
+            <h3>Good to know</h3>
+            <p>Built and started on Windows 11, with the setup run both through its wizard and silently. The macOS arm64 image was run on a Mac. The <code>.deb</code> has not been installed, and the Linux images and the macOS x64 image have not been launched. Nothing is signed yet, so a downloaded setup triggers SmartScreen, and macOS asks you to right-click and choose Open.</p>
           </div>
         </div>
       </section>

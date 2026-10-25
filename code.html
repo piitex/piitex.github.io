@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Code – RenGL</title>
-  <meta name="description" content="Detailed Java examples for every RenGL feature: forms, layouts, styling, animation, 2D games, audio and video, 3D, physics and app plumbing.">
+  <meta name="description" content="Detailed Java examples for every RenGL feature: forms, layouts, styling, animation, 2D games, audio and video, 3D, physics, app plumbing and packaging.">
   <meta name="theme-color" content="#0b0a16">
   <meta property="og:title" content="RenGL code examples">
   <meta property="og:description" content="Copy-ready Java for every RenGL feature, in the same order as the Features page.">
@@ -39,6 +39,7 @@
         <a href="#media">Audio &amp; video</a>
         <a href="#3d">3D</a>
         <a href="#app">App plumbing</a>
+        <a href="#packaging">Packaging</a>
       </div>
     </nav>
 
@@ -1227,9 +1228,38 @@ controls.resetBindings("jump");                          // back to the defaults
 String label = Binding.key(GLFW_KEY_Z).getDisplayName(); // what the key prints on their own keyboard layout</code></pre>
           </div>
         </div>
+      </section>
+
+      <!-- 10 Packaging -->
+      <section class="doc-section" id="packaging">
+        <div class="doc-head reveal">
+          <div class="feature-top"><span class="ico">⬇</span><span class="feature-num">10 · PACKAGING</span></div>
+          <h2>Ship it, with its own Java.</h2>
+          <p>Your players do not have Java, so an app carries its own. The RenGL packager turns a Maven project into a folder with a native launcher, a private Java runtime and your jars, or into a <code>setup.exe</code> or <code>.deb</code>. It builds all five platforms from one computer. It needs JDK 25, a Maven project that depends on <code>me.piitex.engine:RenGL</code>, and the RenGL source folder.</p>
+          <div class="doc-links">
+            <a href="features.html#packaging">Feature details</a>
+            <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging guide ↗</a>
+            <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/app-environment.md" target="_blank" rel="noopener">AppEnvironment ↗</a>
+          </div>
+        </div>
         <div class="example">
-          <h3>Ship it: app-images and installers</h3>
-          <p class="ex-desc">Your players do not have Java, so an app carries its own. The RenGL packager makes a folder with a native launcher, a private Java runtime and your jars, and builds Windows, Linux and macOS images from one computer. Run <code>package-app.ps1 -Init</code> once in your project to write this settings file, then build with the <code>package.cmd</code> it creates.</p>
+          <h3>Once: install the engine and its packager</h3>
+          <p class="ex-desc">The first command builds the engine and the packager into your local Maven repository. The second adds the Linux, macOS and Windows natives that the images for your other platforms need. Repeat both when you update the engine.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>PowerShell, in the RenGL folder</span><button class="copy" type="button" data-copy="#pkg_install">Copy</button></div>
+<pre><code id="pkg_install">cd C:\Path\To\RenGL
+.\mvnw.cmd install -DskipTests
+powershell -ExecutionPolicy Bypass -File rengl-packager\install-natives.ps1</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Once per project: write its settings</h3>
+          <p class="ex-desc">Run the RenGL folder's <code>package-app.ps1</code> with <code>-Init</code> in your project's folder. It looks at your <code>pom.xml</code> and sources and writes <code>rengl-package.properties</code>, whose values are guesses to check, and a <code>package.cmd</code> launcher with the path to the RenGL folder filled in. A misspelled setting is an error, not silently skipped.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>PowerShell, in your project</span><button class="copy" type="button" data-copy="#pkg_init">Copy</button></div>
+<pre><code id="pkg_init">cd C:\Path\To\MyApp
+powershell -ExecutionPolicy Bypass -File C:\Path\To\RenGL\rengl-packager\package-app.ps1 -Init</code></pre>
+          </div>
           <div class="code reveal">
             <div class="code-bar"><span>rengl-package.properties</span><button class="copy" type="button" data-copy="#app_package">Copy</button></div>
 <pre><code id="app_package">name=MyApp
@@ -1238,13 +1268,42 @@ version=1.0.0
 platform=windows-x64,linux-x64,macos-arm64
 installer=true
 # installer=true gives a setup.exe on Windows and a .deb on Linux.
-# Without it you get a .zip or .tar.gz that runs where it is unpacked.</code></pre>
+# Without it you get a .zip or .tar.gz that runs where it is unpacked.
+# Also: icon, vendor, description, identifier, addModules, content (a folder
+# of files to ship beside the jars, such as assets), output and mainJar.</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Build</h3>
+          <p class="ex-desc"><code>package.cmd</code> builds your project with Maven, collects the jars and natives, and runs the packager. Anything on the command line wins over the file for that run. The first build of another platform downloads that platform's Java modules once into <code>~/.rengl/jdks</code>. Keep the project's path short, because Windows fails on paths over about 260 characters.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>PowerShell, in your project</span><button class="copy" type="button" data-copy="#pkg_build">Copy</button></div>
+<pre><code id="pkg_build">.\package.cmd
+.\package.cmd -Installer
+.\package.cmd -Platform all
+.\package.cmd -Platform linux-x64,macos-arm64
+
+# The results land in dist\app-images:
+#   MyApp-1.0.0-windows-x64.zip       unzip and run MyApp.exe
+#   MyApp-1.0.0-linux-x64.tar.gz      extract and run bin/MyApp
+#   MyApp-1.0.0-macos-arm64.tar.gz    extract and open MyApp.app
+# With installer=true the .zip becomes MyApp-1.0.0-windows-x64-setup.exe
+# and each Linux .tar.gz becomes a .deb. macOS keeps its .tar.gz.</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Silent installs</h3>
+          <p class="ex-desc">The Windows setup asks for an install folder and offers desktop and Start menu shortcuts. For scripts and package managers it also runs without a window. It installs for the current user, by default into <code>%LOCALAPPDATA%\Programs\MyApp</code>, and the uninstaller removes exactly the files the installer wrote. On Linux, <code>sudo apt install ./MyApp-1.0.0-linux-x64.deb</code> puts the app in <code>/opt/MyApp</code> and adds an application-menu entry.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>PowerShell</span><button class="copy" type="button" data-copy="#pkg_silent">Copy</button></div>
+<pre><code id="pkg_silent">.\MyApp-1.0.0-windows-x64-setup.exe /S /DIR=C:\Tools\MyApp /DESKTOP=0 /STARTMENU=1 /LAUNCH
+C:\Tools\MyApp\uninstall.exe /S</code></pre>
           </div>
         </div>
       </section>
 
       <div class="verified reveal">
-        <strong>About these examples.</strong> Each snippet was compiled against the engine's source in October 2026. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
+        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source in October 2026. The packaging commands and settings come from the engine's packaging guide. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
       </div>
     </div>
 
