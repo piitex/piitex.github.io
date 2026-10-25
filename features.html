@@ -53,6 +53,7 @@
             <li><strong>Text:</strong> single-line fields, multi-line areas, a rich text editor and Markdown-formatted text, with offline spell checking.</li>
             <li><strong>Choices:</strong> buttons with icons, checkboxes, radio buttons, toggle switches, dropdowns, sliders, spinners, color pickers and date/time pickers.</li>
             <li><strong>Data:</strong> sortable, resizable tables, trees, tabs, scroll areas, context menus and tooltips.</li>
+            <li><strong>Charts:</strong> line, bar, pie and donut charts drawn by the engine. Live data eases into place, pointing shows a tooltip, and a legend entry hides its series.</li>
             <li><strong>Dialogs:</strong> modal containers that block what is under them, and popups that paint over everything.</li>
             <li><strong>Icons:</strong> the Feather icon set is bundled, drawn in the label's color.</li>
           </ul>
@@ -69,7 +70,7 @@
           <div class="keys">
             <h3>Key classes</h3>
             <div class="chipset">
-              <code>ButtonOverlay</code><code>TextFieldOverlay</code><code>TextAreaOverlay</code><code>RichTextAreaOverlay</code><code>DropdownOverlay</code><code>SliderOverlay</code><code>ToggleSwitchOverlay</code><code>CheckBoxOverlay</code><code>ColorPickerOverlay</code><code>DateTimePickerOverlay</code><code>TableView</code><code>TreeView</code><code>ModalContainer</code>
+              <code>ButtonOverlay</code><code>TextFieldOverlay</code><code>TextAreaOverlay</code><code>RichTextAreaOverlay</code><code>DropdownOverlay</code><code>SliderOverlay</code><code>ToggleSwitchOverlay</code><code>CheckBoxOverlay</code><code>ColorPickerOverlay</code><code>DateTimePickerOverlay</code><code>TableView</code><code>TreeView</code><code>LineChartOverlay</code><code>BarChartOverlay</code><code>PieChartOverlay</code><code>ModalContainer</code>
             </div>
           </div>
         </div>
@@ -236,7 +237,7 @@
             <li><strong>Sounds &amp; music:</strong> short sounds are decoded once and overlap freely. Music streams from disk and crossfades between tracks.</li>
             <li><strong>Mixing:</strong> channels, volume, pitch, pan and fades, plus pitch variation and play limits so a gunshot never sounds mechanical.</li>
             <li><strong>3D sound:</strong> distance falloff, Doppler, cones, occlusion and reverb presets. It works in 2D games too.</li>
-            <li><strong>Video:</strong> streamed from disk, so a huge file costs no more memory than a short one. H.264 and HEVC play on macOS through the system decoder; Motion JPEG with PCM sound plays on every platform.</li>
+            <li><strong>Video:</strong> streamed from disk, so a huge file costs no more memory than a short one. H.264 and HEVC play on macOS and Windows through the system decoder; Motion JPEG with PCM sound plays on every platform.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#media">See the code</a>
@@ -253,7 +254,7 @@
           </div>
           <div class="keys">
             <h3>Good to know</h3>
-            <p>On Windows and Linux there is no system video decoder yet, so ship Motion JPEG or uncompressed AVI/MP4 files there. The docs include the FFmpeg command to convert.</p>
+            <p>Linux has no system video decoder yet, so ship Motion JPEG or uncompressed AVI/MP4 files there. On Windows, HEVC needs Microsoft's free HEVC Video Extensions, and the decoder is new and lightly tested. The docs include the FFmpeg command to convert.</p>
           </div>
         </div>
       </section>
@@ -265,8 +266,11 @@
           <h2>3D <span class="badge">Optional</span></h2>
           <p class="intro">The UI stays 2D. The 3D layer renders into a picture that the UI draws like an image, so 3D can sit in a panel or behind the whole window. Programs that don't use it never pay for it.</p>
           <ul class="ticks">
-            <li><strong>Materials &amp; light:</strong> classic and physically based materials, up to eight lights, and shadows from sun, spot and point lights, with cascades for big scenes.</li>
+            <li><strong>Materials &amp; light:</strong> classic and physically based materials, up to 64 lights in a frame, and shadows from up to eight of them: sun, spot and point lights, with cascades for big scenes.</li>
+            <li><strong>Blinking lights:</strong> status LEDs, pulses, flickering tubes and dying neon signs, with the lamp and the bulb in it kept in step. A light that is off costs nothing.</li>
             <li><strong>Skies:</strong> gradients, cube maps, panoramas and HDR skies that light and reflect in the scene, plus tone mapping, bloom and fog.</li>
+            <li><strong>Finishing:</strong> ambient occlusion, saturation and contrast, shadow and highlight tints, chromatic aberration and a vignette.</li>
+            <li><strong>Screens in the world:</strong> put any UI container, buttons and text fields included, on a surface in the scene, and let the player aim at it and click.</li>
             <li><strong>Models:</strong> glTF, GLB, OBJ, FBX and Collada, with skeletal animation and morph targets.</li>
             <li><strong>Physics:</strong> rigid bodies, joints, a character controller and raycasts, in plain Java.</li>
             <li><strong>Scale:</strong> instancing draws thousands of copies of a mesh in one call, and custom GLSL shaders run on both backends.</li>
@@ -284,12 +288,12 @@
           <div class="keys">
             <h3>Key classes</h3>
             <div class="chipset">
-              <code>Scene3D</code><code>Viewport3D</code><code>Background3D</code><code>Node3D</code><code>Material</code><code>Light</code><code>Skybox</code><code>Model</code><code>AnimationPlayer</code><code>PhysicsWorld</code><code>RigidBody</code><code>OrbitControls</code>
+              <code>Scene3D</code><code>Viewport3D</code><code>Background3D</code><code>Node3D</code><code>Material</code><code>Light</code><code>LightAnimation</code><code>LightPattern</code><code>UiScreen</code><code>Skybox</code><code>Model</code><code>AnimationPlayer</code><code>PhysicsWorld</code><code>RigidBody</code><code>OrbitControls</code>
             </div>
           </div>
           <div class="keys">
             <h3>Good to know</h3>
-            <p>3D needs OpenGL or Vulkan, so on macOS a 3D program asks for Vulkan. It has been tested on macOS and Windows; Linux is untested.</p>
+            <p>3D needs OpenGL or Vulkan, so on macOS a 3D program asks for Vulkan. Both APIs have been run on macOS (Apple silicon) and on Windows 11 with an NVIDIA RTX 4090; Linux, AMD and Intel GPUs are untested.</p>
           </div>
         </div>
       </section>
@@ -301,16 +305,20 @@
           <h2>App plumbing</h2>
           <p class="intro">The unglamorous parts that every real app needs, already done.</p>
           <ul class="ticks">
-            <li><strong>Windows:</strong> several windows on one engine; fullscreen, borderless and always-on-top, all changeable on a running window. Even the graphics API can be switched live.</li>
+            <li><strong>Windows:</strong> several windows on one engine; fullscreen, borderless and always-on-top, all changeable on a running window. Even the graphics API can be switched live. A window that has lost focus redraws at a capped rate to save power.</li>
             <li><strong>Files:</strong> the operating system's own open, save and choose-folder dialogs, and files dropped onto the window.</li>
             <li><strong>Background work:</strong> timers, async tasks whose results arrive on the render thread, and a loader with progress for loading screens.</li>
             <li><strong>Downloads:</strong> resumable, checksum-verified HTTP downloads over several connections, with ready-made progress displays.</li>
             <li><strong>Config &amp; paths:</strong> readable config files with nested sections, and an environment that puts shipped files and per-user data in the right place.</li>
             <li><strong>Input:</strong> polled keys and mouse, locked cursor for games, and rebindable named actions.</li>
+            <li><strong>Modules:</strong> depend on what you use. A window and UI is <code>rengl-core</code>; audio, video, Vulkan, 3D, charts, tile maps and the rest are separate artifacts, or take them all with <code>RenGL</code>.</li>
+            <li><strong>Packaging:</strong> turn a project into a native launcher with its own Java runtime, or a <code>setup.exe</code> or <code>.deb</code> installer, for Windows, Linux and macOS from one computer. No <code>jpackage</code> needed.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#app">See the code</a>
             <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/reference/README.md" target="_blank" rel="noopener">Reference docs ↗</a>
+            <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging ↗</a>
+            <a class="btn btn-ghost btn-small" href="https://github.com/piitex/RenGL/blob/main/docs/modules.md" target="_blank" rel="noopener">Modules ↗</a>
           </div>
         </div>
         <div class="side">

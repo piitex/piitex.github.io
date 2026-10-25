@@ -3,7 +3,7 @@
 A small static site for RenGL and the products built with it. Five pages, no build step, no dependencies.
 
 ```
-index.html      home: hero, showcase tabs, links to the other pages, get started
+index.html      home: hero, showcase tabs, links to the other pages, modules, get started, license
 features.html   the nine feature areas
 editor.html     the RenGL Editor: what it does, screenshots, how to run it
 code.html       detailed Java examples, in the same order as the features

@@ -83,7 +83,7 @@
           </div>
           <div id="panel-3d" role="tabpanel" aria-labelledby="tab-3d" class="panel" hidden>
             <h3>Optional 3D</h3>
-            <p>Physically based materials, image-based sky lighting, shadows, fog and dynamic lights on Vulkan or OpenGL, shown inside the same UI. Programs that don't use it never pay for it.</p>
+            <p>Physically based materials, image-based sky lighting, shadows, fog and up to 64 dynamic lights, some of them blinking, plus bloom, ambient occlusion and a colour grade, on Vulkan or OpenGL, shown inside the same UI. Programs that don't use it never pay for it.</p>
           </div>
         </div>
       </div>
@@ -124,7 +124,7 @@
         <a class="explore-card reveal" href="features.html">
           <p class="eyebrow">Features</p>
           <h3>What's in the box</h3>
-          <p>A UI toolkit, layouts, styling, animation, a 2D game framework, audio and video, optional 3D and the plumbing around them.</p>
+          <p>A UI toolkit with charts, layouts, styling, animation, a 2D game framework, audio and video, optional 3D and the plumbing around them.</p>
           <div class="icons-row" aria-hidden="true">
             <span class="ico">▤</span><span class="ico">⊞</span><span class="ico">◐</span><span class="ico">⤢</span><span class="ico">✦</span><span class="ico">◈</span><span class="ico">♪</span><span class="ico">⬡</span><span class="ico">⚙</span>
           </div>
@@ -152,6 +152,36 @@ save.fadeIn(0.3f);</code></pre>
       </div>
     </section>
 
+    <!-- MODULES -->
+    <section class="section wrap" id="modules">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Modules</p>
+          <h2>Take only what you use.</h2>
+          <p class="sub">RenGL is split into Maven modules, so a program never carries libraries it doesn't use. One dependency, <code>RenGL</code>, still pulls in all of them.</p>
+          <ul class="ticks">
+            <li><strong>A tool or app:</strong> <code>rengl-core</code> is the window, the UI toolkit, input and the 2D game framework.</li>
+            <li><strong>Add what you need:</strong> audio, video, Vulkan, 3D, spell checking, tile maps, entities, charts, downloads and UI files are separate artifacts.</li>
+            <li><strong>Ship it:</strong> the RenGL packager builds a launcher with its own Java runtime, or a <code>setup.exe</code> or <code>.deb</code>, for all three platforms from one computer.</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-ghost" href="https://github.com/piitex/RenGL/blob/main/docs/modules.md" target="_blank" rel="noopener">Which modules? ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging ↗</a>
+          </div>
+        </div>
+        <div class="reveal"><div class="cmd"><code id="cmd-modules">&lt;dependency&gt;
+    &lt;groupId&gt;me.piitex.engine&lt;/groupId&gt;
+    &lt;artifactId&gt;rengl-core&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;me.piitex.engine&lt;/groupId&gt;
+    &lt;artifactId&gt;rengl-audio&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code><button class="copy" type="button" data-copy="#cmd-modules">Copy</button></div></div>
+      </div>
+    </section>
+
     <!-- GET STARTED -->
     <section class="section wrap" id="start">
       <div class="section-head reveal">
@@ -175,14 +205,18 @@ cd RenGL
         <li class="reveal">
           <span class="num">3</span>
           <h3>Run a demo</h3>
-          <p>Run <code>Demo</code>, <code>FireworksDemo</code> or <code>Studio3DDemo</code>. On macOS add the JVM flags below.</p>
+          <p>The demos are in the <code>rengl-examples</code> module; run <code>Demo</code>, <code>FireworksDemo</code> or <code>Studio3DDemo</code> with that folder as the working directory. On macOS add the JVM flags below.</p>
           <div class="cmd"><code id="cmd2">-XstartOnFirstThread --enable-native-access=ALL-UNNAMED</code><button class="copy" type="button" data-copy="#cmd2">Copy</button></div>
         </li>
       </ol>
 
       <div class="notice reveal">
-        <strong>Status:</strong> RenGL is actively developed and not on Maven Central yet. The API can still change. Development happens mostly on macOS, so Windows and Linux are less tested.
+        <strong>Status:</strong> RenGL is actively developed and not on Maven Central yet. The API can still change. Development happens mostly on macOS. Windows has been run on both OpenGL and Vulkan, and Linux is untested.
         <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/known-limitations.md" target="_blank" rel="noopener">Known limitations ↗</a>
+      </div>
+      <div class="notice reveal">
+        <strong>License:</strong> source-available. Free for non-commercial use, and for commercial games and apps whose source code is public. A closed-source commercial product needs a Commercial License. RenGL itself is not for sale.
+        <a href="https://github.com/piitex/RenGL/blob/main/LICENSE" target="_blank" rel="noopener">Read the license ↗</a>
       </div>
     </section>
 

@@ -184,6 +184,35 @@ tabs.onTabSelected(tab -&gt; System.out.println("Now showing " + tab.getTitle())
 root.addElement(tabs);</code></pre>
           </div>
         </div>
+        <div class="example">
+          <h3>Charts, including live ones</h3>
+          <p class="ex-desc">Line, bar, pie and donut charts are drawn by the engine from plain numbers. Pointing shows a tooltip, clicking a legend entry hides that series, and the theme's colors are used. A live chart is updated by changing its data and nothing else: the line eases to the new values. Charts live in the <code>rengl-charts</code> module.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Dashboard.java</span><button class="copy" type="button" data-copy="#ui_charts">Copy</button></div>
+<pre><code id="ui_charts" class="language-java">BarChartOverlay sales = new BarChartOverlay(520, 320);          // width, height
+sales.setTitle("Sales by region");
+sales.setCategories("North", "South", "East", "West");
+sales.addSeries("2025", 42, 31, 55, 28);
+sales.addSeries("2026", 51, 36, 49, 40);
+sales.onPointClick(hit -&gt; System.out.println(hit.seriesName() + " in " + hit.categoryLabel() + ": " + hit.value()));
+root.addElement(sales);
+
+PieChartOverlay share = new PieChartOverlay(320, 320);
+share.setSlices(List.of("Web", "App", "API"), 52, 31, 17);
+share.setHoleRatio(0.6f);                                       // a donut, with the total in the middle
+root.addElement(share);
+
+// A live chart: change the data and nothing else. The line eases to the new values.
+LineChartOverlay load = new LineChartOverlay(840, 240);
+load.setSmooth(true);
+ChartSeries cpu = load.addSeries("CPU");
+Scheduler.every(0.25f, () -&gt; {
+    cpu.add(readCpu());                                         // your own reading
+    if (cpu.size() &gt; 40) cpu.removeFirst(1);                    // the oldest value leaves
+});
+root.addElement(load);</code></pre>
+          </div>
+        </div>
       </section>
 
       <!-- 02 Layouts -->
@@ -801,7 +830,7 @@ horn.occlusion(blocked ? 0.8f : 0f); // muffle it when a wall is in the way</cod
         </div>
         <div class="example">
           <h3>Video in the UI</h3>
-          <p class="ex-desc">A <code>VideoOverlay</code> streams from disk, so a file of tens of gigabytes opens instantly. H.264 and HEVC in MP4 or MOV play on macOS through the system decoder. On Windows and Linux, use Motion JPEG with PCM sound in AVI, MP4 or MOV; the docs list an FFmpeg command to convert.</p>
+          <p class="ex-desc">A <code>VideoOverlay</code> streams from disk, so a file of tens of gigabytes opens instantly. H.264 and HEVC in MP4 or MOV play on macOS and Windows through the system decoder (on Windows, HEVC needs Microsoft's HEVC Video Extensions). On Linux, use Motion JPEG with PCM sound in AVI, MP4 or MOV; the docs list an FFmpeg command to convert.</p>
           <div class="code reveal">
             <div class="code-bar"><span>Intro.java</span><button class="copy" type="button" data-copy="#media_video">Copy</button></div>
 <pre><code id="media_video" class="language-java">VideoOverlay intro = new VideoOverlay("assets/intro.avi", 1280, 720); // fitted into 1280x720
@@ -900,6 +929,34 @@ scene.setFog(new Color(0.75f, 0.6f, 0.8f, 1f), 0.02f);</code></pre>
           </div>
         </div>
         <div class="example">
+          <h3>Blinking lights and a finished look</h3>
+          <p class="ex-desc">A <code>LightAnimation</code> applies a <code>LightPattern</code> to lights and glowing materials, so a lamp and the bulb in it stay in step. A light at zero costs nothing and casts no shadow, so a blinking light is not counted while it is off. Occlusion, a colour grade and lens effects are each off until you set them.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Blinking.java</span><button class="copy" type="button" data-copy="#threed_blink">Copy</button></div>
+<pre><code id="threed_blink" class="language-java">// A red lamp and the bulb in it, blinking together once a second.
+Light lamp = Light.point(new Vec3(2, 3, 0), Color.RED, 6f, 8f);      // intensity 6, reach 8
+scene.lights().add(lamp);
+Material bulb = new Material(Color.BLACK).setEmissive(Color.RED, 4f);
+Node3D bulbNode = new Node3D("bulb", Mesh.sphere(0.15f, 16, 8), bulb);
+bulbNode.setPosition(2, 3, 0);
+scene.add(bulbNode);
+
+// Set the intensity and the glow first: they are the animation's full strength.
+scene.animate(LightAnimation.of(LightPattern.blink(1f)).light(lamp).glow(bulb));
+// Others: pulse(2f), flicker(12f, 0.6f, 7L), faulty(6f, 3L), sequence(0.25f, 1, 0, 1, 0, 0, 0)
+
+// Finish the picture: grounded corners, a teal and magenta grade, a touch of lens.
+scene.setAmbientOcclusion(0.8f);
+scene.setAmbientOcclusionRadius(0.5f);
+scene.setSaturation(1.2f);
+scene.setContrast(1.15f);
+scene.setShadowTint(new Color(0.55f, 0.85f, 1f, 1f));
+scene.setHighlightTint(new Color(1f, 0.7f, 0.9f, 1f));
+scene.setChromaticAberration(0.003f);
+scene.setVignette(0.4f);</code></pre>
+          </div>
+        </div>
+        <div class="example">
           <h3>Models and skeletal animation</h3>
           <p class="ex-desc">Loading reads files but never touches the GPU, so it is safe on a worker thread. The result callback runs on the render thread, where the scene can be changed.</p>
           <div class="code reveal">
@@ -962,6 +1019,45 @@ view.setInputListener(new Viewport3D.InputListener() {
         scene.add(ball);
         world.add(new RigidBody(ball).addShape(new SphereShape(0.3f)).setMass(5f)
                 .setVelocity(ray.direction().normalized().mul(25f)));
+    }
+});</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>A working screen in the world</h3>
+          <p class="ex-desc">A <code>UiScreen</code> draws any container, buttons and text included, onto a surface in the scene. The player hovers and clicks it by aiming at the surface, and the same hit testing as a window decides what was pressed. It costs a CPU draw and a texture upload per refresh, so a screen that rarely changes should refresh only after a click.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Terminal.java</span><button class="copy" type="button" data-copy="#threed_screen">Copy</button></div>
+<pre><code id="threed_screen" class="language-java">// Any container can be the screen: buttons, text, lists, animated backgrounds.
+Container ui = new Container(320, 200);
+ui.getStyling().setBackgroundColor(new Color(0.02f, 0.05f, 0.09f, 1f));
+ButtonOverlay open = new ButtonOverlay("Open the door", 200, 40);
+open.setX(60);
+open.setY(80);
+open.onMouseClick(e -&gt; unlockDoor());
+ui.addElement(open);
+
+UiScreen screen = new UiScreen(ui, 2f);                              // a 640 x 400 texture
+Material glass = new Material(Color.BLACK).setEmissiveTexture(screen.texture()).setEmissive(Color.WHITE, 2f);
+Node3D terminal = new Node3D("terminal", Mesh.cube(1.2f), glass);
+scene.add(terminal);
+
+scene.setUpdateHandler((s, delta) -&gt; screen.refresh(delta));         // draw it as it looks now
+
+view.setInputListener(new Viewport3D.InputListener() {
+    @Override
+    public void pointerMoved(double x, double y) {
+        screen.pointAt(scene.pick(x, y, view.getWidth(), view.getHeight()), terminal);   // hover
+    }
+
+    @Override
+    public void pointerExited() {
+        screen.pointAway();
+    }
+
+    @Override
+    public void clicked(double x, double y) {
+        screen.click(scene.pick(x, y, view.getWidth(), view.getHeight()), terminal);     // press
     }
 });</code></pre>
           </div>
@@ -1108,6 +1204,7 @@ window.getWindowOptions().setTitle("My App - Level 2");
 window.getWindowOptions().setAlwaysOnTop(true);
 window.getWindowOptions().setFullscreen(true);
 window.getWindowOptions().setRenderer(RenderAPI.VULKAN); // reopens the window on another graphics API
+window.getWindowOptions().setBackgroundFPS(15);          // redraw less while no window has focus (default 30)
 
 // A borderless splash that becomes the main window, all in one OS window.
 window.setStyle(WindowStyle.STANDARD);
@@ -1128,6 +1225,20 @@ controls.setBindings("jump", Binding.key(GLFW_KEY_W));
 controls.resetBindings("jump");                          // back to the defaults
 
 String label = Binding.key(GLFW_KEY_Z).getDisplayName(); // what the key prints on their own keyboard layout</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Ship it: app-images and installers</h3>
+          <p class="ex-desc">Your players do not have Java, so an app carries its own. The RenGL packager makes a folder with a native launcher, a private Java runtime and your jars, and builds Windows, Linux and macOS images from one computer. Run <code>package-app.ps1 -Init</code> once in your project to write this settings file, then build with the <code>package.cmd</code> it creates.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>rengl-package.properties</span><button class="copy" type="button" data-copy="#app_package">Copy</button></div>
+<pre><code id="app_package">name=MyApp
+mainClass=com.example.Main
+version=1.0.0
+platform=windows-x64,linux-x64,macos-arm64
+installer=true
+# installer=true gives a setup.exe on Windows and a .deb on Linux.
+# Without it you get a .zip or .tar.gz that runs where it is unpacked.</code></pre>
           </div>
         </div>
       </section>
