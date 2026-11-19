@@ -24,7 +24,7 @@
     <header class="wrap page-head reveal">
       <p class="eyebrow">Features</p>
       <h1>Everything you need to ship a <span class="grad">polished</span> app.</h1>
-      <p class="lead">Widgets are drawn by RenGL itself, so you control how every pixel looks. Nine areas, one toolkit. Each one links to runnable code on the <a href="code.html" class="grad">Code page</a>.</p>
+      <p class="lead">Widgets are drawn by RenGL itself, so you control how every pixel looks. Ten areas, one toolkit. Each one links to runnable code on the <a href="code.html" class="grad">Code page</a>.</p>
     </header>
 
     <nav class="chipnav" aria-label="Jump to a feature">
@@ -51,11 +51,13 @@
           <h2>UI toolkit</h2>
           <p class="intro">Every widget is drawn by RenGL, so an app looks the same on macOS, Windows and Linux, and nothing is held back by a native control.</p>
           <ul class="ticks">
-            <li><strong>Text:</strong> single-line fields, multi-line areas, a rich text editor and Markdown-formatted text, with offline spell checking.</li>
-            <li><strong>Choices:</strong> buttons with icons, checkboxes, radio buttons, toggle switches, dropdowns, sliders, spinners, color pickers and date/time pickers.</li>
-            <li><strong>Data:</strong> sortable, resizable tables, trees, tabs, scroll areas, context menus and tooltips.</li>
-            <li><strong>Charts:</strong> line, bar, pie and donut charts drawn by the engine. Live data eases into place, pointing shows a tooltip, and a legend entry hides its series.</li>
-            <li><strong>Dialogs:</strong> modal containers that block what is under them, and popups that paint over everything.</li>
+            <li><strong>Text:</strong> single-line fields, multi-line areas, a rich text editor and Markdown-formatted text, with offline spell checking. Text in any script, and the system input method for Chinese, Japanese and Korean.</li>
+            <li><strong>Choices:</strong> buttons with icons, checkboxes, radio buttons, toggle switches, dropdowns, combo boxes, sliders, range sliders, spinners, color pickers and date/time pickers.</li>
+            <li><strong>Data:</strong> sortable, resizable tables with check boxes and cells you edit in place, trees, list boxes, accordions, tabs, scroll areas, context menus and tooltips.</li>
+            <li><strong>Charts:</strong> line, bar, scatter, bubble, pie and donut charts drawn by the engine, with log and time axes. Live data eases into place, pointing shows a tooltip, and a legend entry hides its series.</li>
+            <li><strong>Game widgets:</strong> knobs, gauges, a virtual joystick, a minimap, hotkey capture, an inventory grid, a developer console and a radial menu.</li>
+            <li><strong>Dialogs &amp; messages:</strong> modal containers that block what is under them, message boxes, toasts, tool bars and status bars, and popups that paint over everything.</li>
+            <li><strong>Keyboard &amp; accessibility:</strong> buttons, check boxes, sliders and links are Tab stops with a focus ring, and every element has an accessible role and name. With <code>rengl-accessibility</code> the window speaks as focus moves, and on Windows NVDA, JAWS and Narrator read it through UI Automation. <span class="badge">Next release</span></li>
             <li><strong>Icons:</strong> the Feather icon set is bundled, drawn in the label's color.</li>
           </ul>
           <div class="feature-links">
@@ -71,7 +73,7 @@
           <div class="keys">
             <h3>Key classes</h3>
             <div class="chipset">
-              <code>ButtonOverlay</code><code>TextFieldOverlay</code><code>TextAreaOverlay</code><code>RichTextAreaOverlay</code><code>DropdownOverlay</code><code>SliderOverlay</code><code>ToggleSwitchOverlay</code><code>CheckBoxOverlay</code><code>ColorPickerOverlay</code><code>DateTimePickerOverlay</code><code>TableView</code><code>TreeView</code><code>LineChartOverlay</code><code>BarChartOverlay</code><code>PieChartOverlay</code><code>ModalContainer</code>
+              <code>ButtonOverlay</code><code>TextFieldOverlay</code><code>TextAreaOverlay</code><code>RichTextAreaOverlay</code><code>DropdownOverlay</code><code>SliderOverlay</code><code>ToggleSwitchOverlay</code><code>CheckBoxOverlay</code><code>ColorPickerOverlay</code><code>DateTimePickerOverlay</code><code>TableView</code><code>TreeView</code><code>ListBox</code><code>ComboBoxOverlay</code><code>LineChartOverlay</code><code>BarChartOverlay</code><code>ScatterChartOverlay</code><code>PieChartOverlay</code><code>KnobOverlay</code><code>GaugeOverlay</code><code>ToastManager</code><code>ModalContainer</code><code>Accessibility</code>
             </div>
           </div>
         </div>
@@ -203,10 +205,10 @@
           <ul class="ticks">
             <li><strong>Scenes:</strong> menus, levels, pause screens and popups on a stack, with logic at a fixed tick rate and smooth drawing in between.</li>
             <li><strong>Entities:</strong> build levels as data. Entities with components are saved to and loaded from JSON.</li>
-            <li><strong>Graphics:</strong> a camera with follow, dead zone, bounds and shake; sprites, atlases, frame animation, Tiled maps, and a batch that draws thousands of sprites per call.</li>
+            <li><strong>Graphics:</strong> a camera with follow, dead zone, bounds and shake; sprites, atlases, frame animation, Tiled maps in orthogonal, isometric, staggered and hexagonal layouts, and a batch that draws thousands of sprites per call.</li>
             <li><strong>Particles &amp; shaders:</strong> pooled particle systems, plus SkSL shaders and post effects.</li>
             <li><strong>Toolbox:</strong> geometry and raycasts, spatial grids, an event bus, object pools and seeded random numbers.</li>
-            <li><strong>Input:</strong> named actions that players can rebind.</li>
+            <li><strong>Input:</strong> named actions that players can rebind, on keyboard, mouse and gamepad. Xbox, PlayStation and Switch Pro pads need no setup, and a stick or trigger gives smooth analog movement.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#game">See the code</a>
@@ -221,7 +223,7 @@
           <div class="keys">
             <h3>Key classes</h3>
             <div class="chipset">
-              <code>Scene</code><code>SceneManager</code><code>GameTime</code><code>EntityScene</code><code>Camera</code><code>Sprite</code><code>SpriteBatch</code><code>TextureAtlas</code><code>ParticleSystem</code><code>TileMap</code><code>InputContext</code>
+              <code>Scene</code><code>SceneManager</code><code>GameTime</code><code>EntityScene</code><code>Camera</code><code>Sprite</code><code>SpriteBatch</code><code>TextureAtlas</code><code>ParticleSystem</code><code>TileMap</code><code>InputContext</code><code>Gamepad</code>
             </div>
           </div>
         </div>
@@ -238,7 +240,7 @@
             <li><strong>Sounds &amp; music:</strong> short sounds are decoded once and overlap freely. Music streams from disk and crossfades between tracks.</li>
             <li><strong>Mixing:</strong> channels, volume, pitch, pan and fades, plus pitch variation and play limits so a gunshot never sounds mechanical.</li>
             <li><strong>3D sound:</strong> distance falloff, Doppler, cones, occlusion and reverb presets. It works in 2D games too.</li>
-            <li><strong>Video:</strong> streamed from disk, so a huge file costs no more memory than a short one. H.264 and HEVC play on macOS and Windows through the system decoder; Motion JPEG with PCM sound plays on every platform.</li>
+            <li><strong>Video:</strong> streamed from disk, so a huge file costs no more memory than a short one. H.264, HEVC and AAC play through the system decoder: AVFoundation on macOS, Media Foundation on Windows and GStreamer on Linux. Motion JPEG with PCM sound plays on every platform.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#media">See the code</a>
@@ -255,7 +257,7 @@
           </div>
           <div class="keys">
             <h3>Good to know</h3>
-            <p>Linux has no system video decoder yet, so ship Motion JPEG or uncompressed AVI/MP4 files there. On Windows, HEVC needs Microsoft's free HEVC Video Extensions, and the decoder is new and lightly tested. The docs include the FFmpeg command to convert.</p>
+            <p>The Linux decoder was written from GStreamer's headers and has not been confirmed on real H.264 files, so test it, or ship Motion JPEG there. On Windows, HEVC needs Microsoft's free HEVC Video Extensions, and the decoder is new and lightly tested. The docs include the FFmpeg command to convert.</p>
           </div>
         </div>
       </section>
@@ -267,13 +269,17 @@
           <h2>3D <span class="badge">Optional</span></h2>
           <p class="intro">The UI stays 2D. The 3D layer renders into a picture that the UI draws like an image, so 3D can sit in a panel or behind the whole window. Programs that don't use it never pay for it.</p>
           <ul class="ticks">
-            <li><strong>Materials &amp; light:</strong> classic and physically based materials, up to 64 lights in a frame, and shadows from up to eight of them: sun, spot and point lights, with cascades for big scenes.</li>
+            <li><strong>Materials &amp; light:</strong> classic and physically based materials, with height maps drawn by parallax occlusion mapping. Sun, spot (with shaped cones) and point lights, with shadows and cascades for big scenes.</li>
+            <li><strong>Many lights:</strong> a clustered grid shades about 2000 lights without shadows, on top of the 64 that every pixel tests, and up to eight lights cast shadows. Surfaces can glow onto their surroundings, and occlusion culling skips what is hidden.</li>
             <li><strong>Blinking lights:</strong> status LEDs, pulses, flickering tubes and dying neon signs, with the lamp and the bulb in it kept in step. A light that is off costs nothing.</li>
+            <li><strong>Ray tracing:</strong> exact shadows, reflections, ambient occlusion, one-bounce global illumination and full path tracing, each a single call. Hardware on Vulkan GPUs with ray queries (NVIDIA RTX, AMD RDNA 2 and later, Intel Arc), shader code on any other Vulkan 1.2 GPU, a Mac included. DLSS Ray Reconstruction denoises the paths on RTX cards.</li>
+            <li><strong>Upscaling &amp; frame generation:</strong> draw at a fraction of the size and enlarge it. A built-in temporal upscaler works on every GPU. AMD FSR 3, NVIDIA DLSS and Apple MetalFX, and DLSS and FSR frame generation, come from the optional <code>rengl-upscale</code> module, which carries no vendor code.</li>
+            <li><strong>Levels of detail:</strong> simpler meshes are generated or read from the model, chosen by how many pixels of error they would cause, with dithered fades and a picture card for the far distance. <span class="badge">Next release</span></li>
             <li><strong>Skies:</strong> gradients, cube maps, panoramas and HDR skies that light and reflect in the scene, plus tone mapping, bloom and fog.</li>
             <li><strong>Finishing:</strong> ambient occlusion, saturation and contrast, shadow and highlight tints, chromatic aberration and a vignette.</li>
             <li><strong>Screens in the world:</strong> put any UI container, buttons and text fields included, on a surface in the scene, and let the player aim at it and click.</li>
             <li><strong>Models:</strong> glTF, GLB, OBJ, FBX and Collada, with skeletal animation and morph targets.</li>
-            <li><strong>Physics:</strong> rigid bodies, joints, a character controller and raycasts, in plain Java.</li>
+            <li><strong>Physics:</strong> rigid bodies, colliders from boxes to concave meshes, stacking, continuous collision for fast bodies, joints, a character controller and raycasts, in plain Java. Or step the same world with NVIDIA PhysX 5 from <code>rengl-physx</code>.</li>
             <li><strong>Scale:</strong> instancing draws thousands of copies of a mesh in one call, and custom GLSL shaders run on both backends.</li>
           </ul>
           <div class="feature-links">
@@ -289,12 +295,12 @@
           <div class="keys">
             <h3>Key classes</h3>
             <div class="chipset">
-              <code>Scene3D</code><code>Viewport3D</code><code>Background3D</code><code>Node3D</code><code>Material</code><code>Light</code><code>LightAnimation</code><code>LightPattern</code><code>UiScreen</code><code>Skybox</code><code>Model</code><code>AnimationPlayer</code><code>PhysicsWorld</code><code>RigidBody</code><code>OrbitControls</code>
+              <code>Scene3D</code><code>Viewport3D</code><code>Background3D</code><code>Node3D</code><code>Material</code><code>Light</code><code>LightAnimation</code><code>LightPattern</code><code>UiScreen</code><code>Skybox</code><code>Model</code><code>AnimationPlayer</code><code>PhysicsWorld</code><code>RigidBody</code><code>OrbitControls</code><code>Upscalers</code><code>DlssProvider</code><code>FsrProvider</code><code>MetalFxProvider</code><code>PhysX</code><code>LodSettings</code>
             </div>
           </div>
           <div class="keys">
             <h3>Good to know</h3>
-            <p>3D needs OpenGL or Vulkan, so on macOS a 3D program asks for Vulkan. Both APIs have been run on macOS (Apple silicon) and on Windows 11 with an NVIDIA RTX 4090; Linux, AMD and Intel GPUs are untested.</p>
+            <p>3D needs OpenGL or Vulkan, so on macOS a 3D program asks for Vulkan (through MoltenVK). The demos have been run on macOS (Apple silicon), on Windows 11 with an NVIDIA RTX 4090 and on Linux. FSR 3, DLSS, both frame generations and Ray Reconstruction have run only on that RTX 4090. MetalFX was written without a Mac to try it on, ray tracing has only been checked on NVIDIA, FSR 4 has never run on an AMD GPU, and Intel XeSS is not supported. FSR and DLSS need the vendors' libraries, which you download yourself.</p>
           </div>
         </div>
       </section>
@@ -307,12 +313,14 @@
           <p class="intro">The unglamorous parts that every real app needs, already done.</p>
           <ul class="ticks">
             <li><strong>Windows:</strong> several windows on one engine; fullscreen, borderless and always-on-top, all changeable on a running window. Even the graphics API can be switched live. A window that has lost focus redraws at a capped rate to save power.</li>
-            <li><strong>Files:</strong> the operating system's own open, save and choose-folder dialogs, and files dropped onto the window.</li>
+            <li><strong>Files:</strong> the operating system's own open, save and choose-folder dialogs, files dropped onto the window, and on Windows files dragged back out of it.</li>
+            <li><strong>Web views:</strong> a page inside your UI, for a login portal or an embedded browser: WebView2 on Windows, or an installed Chrome, Edge, Chromium or Brave elsewhere, with typing, the mouse and input methods passed through.</li>
+            <li><strong>Splash screen:</strong> an animated RenGL splash plays over the first window, with sound if audio is present. Turn it off or replace it with your own, and warm-ups load pipelines and upscalers behind it.</li>
             <li><strong>Background work:</strong> timers, async tasks whose results arrive on the render thread, and a loader with progress for loading screens.</li>
             <li><strong>Downloads:</strong> resumable, checksum-verified HTTP downloads over several connections, with ready-made progress displays.</li>
             <li><strong>Config &amp; paths:</strong> readable config files with nested sections, and an environment that puts shipped files and per-user data in the right place.</li>
             <li><strong>Input:</strong> polled keys and mouse, locked cursor for games, and rebindable named actions.</li>
-            <li><strong>Modules:</strong> depend on what you use. A window and UI is <code>rengl-core</code>; audio, video, Vulkan, 3D, charts, tile maps and the rest are separate artifacts, or take them all with <code>RenGL</code>.</li>
+            <li><strong>Modules:</strong> depend on what you use, from Maven Central. A window and UI is <code>rengl-core</code>; audio, video, web views, Vulkan, 3D, charts, tile maps and the rest are separate artifacts, or take them all with <code>RenGL</code>.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#app">See the code</a>
@@ -324,7 +332,7 @@
           <div class="keys">
             <h3>Key classes</h3>
             <div class="chipset">
-              <code>Engine</code><code>Window</code><code>WindowOptions</code><code>FileDialog</code><code>Scheduler</code><code>Loader</code><code>Download</code><code>Config</code><code>AppEnvironment</code><code>InputContext</code>
+              <code>Engine</code><code>Window</code><code>WindowOptions</code><code>FileDialog</code><code>Scheduler</code><code>Loader</code><code>Download</code><code>Config</code><code>AppEnvironment</code><code>InputContext</code><code>WebViewOverlay</code><code>Splash</code>
             </div>
           </div>
         </div>
@@ -338,11 +346,12 @@
           <p class="intro">Your players do not have Java, so an app carries its own. The RenGL packager turns your jars into something a player can run or install, with no <code>jpackage</code>, WiX or NSIS.</p>
           <ul class="ticks">
             <li><strong>App-images:</strong> a folder (or a <code>.app</code>) with a native launcher, a private Java runtime trimmed to the modules your jars use, and your jars. Zip it and it runs anywhere with no install.</li>
-            <li><strong>Installers:</strong> a <code>setup.exe</code> on Windows with an install-folder page, desktop and Start menu shortcuts and an uninstaller, and a <code>.deb</code> on Linux with an application-menu entry. The setup installs per user, so it needs no administrator rights, and it also runs silently for scripts.</li>
+            <li><strong>Installers:</strong> a <code>setup.exe</code> on Windows with an install-folder page, desktop and Start menu shortcuts and an uninstaller, and a <code>.deb</code> and an <code>.rpm</code> on Linux with an application-menu entry. The setup installs per user by default, so it needs no administrator rights, offers an install-for-all-users choice, and also runs silently for scripts.</li>
             <li><strong>Every platform from one computer:</strong> Windows x64, Linux x64 and arm64, macOS x64 and arm64, built on whichever machine you have. <code>jpackage</code> can only build for the platform it runs on.</li>
             <li><strong>One settings file:</strong> run <code>package-app.ps1 -Init</code> once and it reads your <code>pom.xml</code> and writes <code>rengl-package.properties</code> with the name, main class, version, platforms, icons and extra files. Then <code>package.cmd</code> builds.</li>
+            <li><strong>Opening files:</strong> register the file types your app opens, so the Windows setup adds it to Explorer's Open with list and macOS lists it in Finder. Add your own right-click entries in Explorer too.</li>
             <li><strong>Same paths everywhere:</strong> an installed app finds its assets and its per-user data through <code>AppEnvironment</code> exactly as it does from the IDE.</li>
-            <li><strong>Or use <code>jpackage</code>:</strong> for a <code>.msi</code>, <code>.dmg</code>, <code>.pkg</code> or <code>.rpm</code>, or file-type registration on Windows and Linux. The guide has the commands, plus macOS signing and notarizing.</li>
+            <li><strong>Or use <code>jpackage</code>:</strong> for a <code>.msi</code>, <code>.dmg</code> or <code>.pkg</code>, or file-type registration on Linux. The guide has the commands, plus macOS signing and notarizing.</li>
           </ul>
           <div class="feature-links">
             <a class="btn btn-primary btn-small" href="code.html#packaging">See the code</a>
@@ -353,7 +362,7 @@
           <div class="keys">
             <h3>You get</h3>
             <div class="chipset">
-              <code>MyApp-1.0.0-windows-x64-setup.exe</code><code>MyApp-1.0.0-windows-x64.zip</code><code>MyApp-1.0.0-linux-x64.deb</code><code>MyApp-1.0.0-linux-x64.tar.gz</code><code>MyApp-1.0.0-macos-arm64.tar.gz</code>
+              <code>MyApp-1.0.0-windows-x64-setup.exe</code><code>MyApp-1.0.0-windows-x64.zip</code><code>MyApp-1.0.0-linux-x64.deb</code><code>MyApp-1.0.0-linux-x64.rpm</code><code>MyApp-1.0.0-linux-x64.tar.gz</code><code>MyApp-1.0.0-macos-arm64.tar.gz</code>
             </div>
           </div>
           <div class="keys">
@@ -364,7 +373,7 @@
           </div>
           <div class="keys">
             <h3>Good to know</h3>
-            <p>Built and started on Windows 11, with the setup run both through its wizard and silently. The macOS arm64 image was run on a Mac. The <code>.deb</code> has not been installed, and the Linux images and the macOS x64 image have not been launched. Nothing is signed yet, so a downloaded setup triggers SmartScreen, and macOS asks you to right-click and choose Open.</p>
+            <p>Built and started on Windows 11, with the setup run both through its wizard and silently. The macOS arm64 image was run on a Mac. The <code>.deb</code> and <code>.rpm</code> have not been installed, the all-users setup was run only as far as its administrator prompt, and the Linux images and the macOS x64 image have not been launched. Nothing is signed yet, so a downloaded setup triggers SmartScreen, and macOS asks you to right-click and choose Open.</p>
           </div>
         </div>
       </section>

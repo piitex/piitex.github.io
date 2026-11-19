@@ -89,6 +89,23 @@ public class Hello {
 }</code></pre>
           </div>
         </div>
+        <div class="example">
+          <h3>Add RenGL to a Maven project</h3>
+          <p class="ex-desc">RenGL is on Maven Central under <code>io.github.piitex</code>. Take the all-in-one <code>RenGL</code> artifact or only the modules you use, and add the <code>rengl-natives-&lt;platform&gt;</code> artifact for each platform you run on: <code>windows</code>, <code>linux</code> or <code>macos</code>, each with an <code>-arm64</code> variant. The <a href="https://github.com/piitex/RenGL/blob/main/docs/getting-started.md#setting-up-a-maven-project" target="_blank" rel="noopener" style="color:var(--cyan)">getting started guide</a> has a full <code>pom.xml</code> with one profile per platform. The <code>rengl-upscale</code> and <code>rengl-physx</code> modules are not part of <code>RenGL</code>; add them yourself if you want them.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>pom.xml</span><button class="copy" type="button" data-copy="#hello_pom">Copy</button></div>
+<pre><code id="hello_pom">&lt;dependency&gt;
+    &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+    &lt;artifactId&gt;RenGL&lt;/artifactId&gt;
+    &lt;version&gt;0.1.1&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+    &lt;artifactId&gt;rengl-natives-windows&lt;/artifactId&gt;
+    &lt;version&gt;0.1.1&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+          </div>
+        </div>
         <p class="ex-desc" style="margin-top:18px;max-width:780px">Run it with <code>-XstartOnFirstThread --enable-native-access=ALL-UNNAMED</code> on macOS. <code>Engine.start</code> doesn't return until the window closes, so build the whole UI first and react to things inside callbacks.</p>
       </section>
 
@@ -212,6 +229,41 @@ Scheduler.every(0.25f, () -&gt; {
     if (cpu.size() &gt; 40) cpu.removeFirst(1);                    // the oldest value leaves
 });
 root.addElement(load);</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Lists, dials and toasts</h3>
+          <p class="ex-desc">A <code>ListBox</code> draws only the rows on screen, so thousands cost no more than a few. <code>KnobOverlay</code> is a dial the user drags, and <code>GaugeOverlay</code> a read-out the game sets, with colored zones. <code>ToastManager</code> shows a short message in a corner of the window and removes it for you, from any thread.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Widgets.java</span><button class="copy" type="button" data-copy="#ui_widgets">Copy</button></div>
+<pre><code id="ui_widgets" class="language-java">ListBox&lt;Save&gt; saves = new ListBox&lt;&gt;(240, 300);
+saves.setLabelProvider(Save::name);
+saves.setItems(allSaves);
+saves.onSelect(save -&gt; preview(save));
+saves.onActivate(save -&gt; load(save));        // double-click, or Enter
+root.addElement(saves);
+
+KnobOverlay volume = new KnobOverlay(64, 0, 100);   // diameter, min, max
+volume.setValue(70);
+volume.setDefaultValue(70);                          // a double-click goes back to 70
+volume.setLabelFormatter(v -&gt; Math.round(v) + "%");
+volume.onValueChange(v -&gt; System.out.println("volume " + v / 100));
+root.addElement(volume);
+
+GaugeOverlay speed = new GaugeOverlay(160, 0, 240);
+speed.setTitle("km/h");
+speed.setStyle(GaugeOverlay.Style.NEEDLE);
+speed.addZone(0, 160, Color.GREEN);
+speed.addZone(160, 200, Color.YELLOW);
+speed.addZone(200, 240, Color.RED);
+speed.setValue(120);                                 // set it every frame if you like
+root.addElement(speed);
+
+ToastManager toasts = ToastManager.of(window);
+toasts.success("Game saved");
+toasts.show(new ToastManager.Toast("Item removed")
+        .setDuration(6f)
+        .setAction("Undo", () -&gt; restore(item)));</code></pre>
           </div>
         </div>
       </section>
@@ -831,7 +883,7 @@ horn.occlusion(blocked ? 0.8f : 0f); // muffle it when a wall is in the way</cod
         </div>
         <div class="example">
           <h3>Video in the UI</h3>
-          <p class="ex-desc">A <code>VideoOverlay</code> streams from disk, so a file of tens of gigabytes opens instantly. H.264 and HEVC in MP4 or MOV play on macOS and Windows through the system decoder (on Windows, HEVC needs Microsoft's HEVC Video Extensions). On Linux, use Motion JPEG with PCM sound in AVI, MP4 or MOV; the docs list an FFmpeg command to convert.</p>
+          <p class="ex-desc">A <code>VideoOverlay</code> streams from disk, so a file of tens of gigabytes opens instantly. H.264 and HEVC in MP4 or MOV play through the system decoder on macOS and Windows (on Windows, HEVC needs Microsoft's HEVC Video Extensions) and through GStreamer on Linux, which has not been confirmed on real files yet. Anywhere, Motion JPEG with PCM sound in AVI, MP4 or MOV plays with no decoder; the docs list an FFmpeg command to convert.</p>
           <div class="code reveal">
             <div class="code-bar"><span>Intro.java</span><button class="copy" type="button" data-copy="#media_video">Copy</button></div>
 <pre><code id="media_video" class="language-java">VideoOverlay intro = new VideoOverlay("assets/intro.avi", 1280, 720); // fitted into 1280x720
@@ -1063,6 +1115,38 @@ view.setInputListener(new Viewport3D.InputListener() {
 });</code></pre>
           </div>
         </div>
+        <div class="example">
+          <h3>Upscaling and ray tracing</h3>
+          <p class="ex-desc">Draw a fraction of the pixels and let an upscaler rebuild the rest; <code>Upscalers.builtIn()</code> needs no library and works on every GPU. <code>DlssProvider</code>, <code>FsrProvider</code> and <code>MetalFxProvider</code> come from the <code>rengl-upscale</code> module, and DLSS and FSR find the vendors' libraries at run time, which you download yourself. Ray tracing needs Vulkan; a GPU with ray queries traces in hardware and any other Vulkan 1.2 GPU traces in shader code. A scene that asks for something the GPU cannot do keeps what it had, so the calls are safe to leave on.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Tracing.java</span><button class="copy" type="button" data-copy="#threed_trace">Copy</button></div>
+<pre><code id="threed_trace" class="language-java">scene.setRenderScale(0.5f);                 // draw a quarter of the pixels...
+scene.setUpscaler(new DlssProvider());      // ...and let DLSS rebuild the rest
+// scene.setUpscaler(Upscalers.builtIn());  // works on every GPU, no library needed
+
+scene.setRayTracedShadows(true);            // exact shadows at any distance
+scene.setRayTracedReflections(true);        // a polished floor shows the room around it
+scene.setPathTracing(true);                 // light that bounces around the room
+scene.setPathTracingBounces(4);
+scene.setRayReconstruction(true);           // DLSS cleans up the noise</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Levels of detail and PhysX</h3>
+          <p class="ex-desc">Levels of detail are generated for a mesh and picked for every node each frame, by how many pixels of error a simpler level would cause (<em>next release</em>). The physics world can be stepped by NVIDIA PhysX 5 instead of the built-in solver: add <code>rengl-physx</code> and the <code>physx-jni</code> natives for each platform, and the bodies, joints and characters you already wrote keep working.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Detail.java</span><button class="copy" type="button" data-copy="#threed_lod">Copy</button></div>
+<pre><code id="threed_lod" class="language-java">tree.generateLods();                        // simpler levels, made with meshoptimizer
+tree.setImpostor(true);                     // and a picture card for the far distance
+scene.setLodPixelError(2);                  // 1 by default; 2 to 4 draws far fewer triangles
+
+// The same physics world, stepped by NVIDIA PhysX 5.
+if (PhysX.isAvailable()) PhysX.install();   // once, at startup
+PhysicsWorld world = new PhysicsWorld();
+scene.setPhysics(world);
+world.add(new RigidBody(crate).addShape(new BoxShape(0.5f, 0.5f, 0.5f)));</code></pre>
+          </div>
+        </div>
       </section>
 
       <!-- 09 App -->
@@ -1228,6 +1312,50 @@ controls.resetBindings("jump");                          // back to the defaults
 String label = Binding.key(GLFW_KEY_Z).getDisplayName(); // what the key prints on their own keyboard layout</code></pre>
           </div>
         </div>
+        <div class="example">
+          <h3>Gamepads</h3>
+          <p class="ex-desc">A controller is another way to trigger the same actions a key does, so most games add bindings and never poll a pad. Xbox, PlayStation and Switch Pro pads work with no setup. A stick binding counts as pressed past a press point, but <code>getAxis</code> follows the stick smoothly from 0 to 1.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Gamepad.java</span><button class="copy" type="button" data-copy="#app_pad">Copy</button></div>
+<pre><code id="app_pad" class="language-java">InputContext controls = new InputContext("gameplay")
+        .bind("jump", Binding.key(GLFW_KEY_SPACE), Binding.gamepad(Gamepad.Button.A))
+        .bind("move_left", Binding.key(GLFW_KEY_A), Binding.gamepadAxis(Gamepad.Axis.LEFT_X, false))
+        .bind("move_right", Binding.key(GLFW_KEY_D), Binding.gamepadAxis(Gamepad.Axis.LEFT_X, true));
+scene.addInputContext(controls);
+
+// In Scene.fixedUpdate:
+float velocityX = controls.getAxis("move_left", "move_right") * speed;   // -1 to 1 on a stick, -1, 0 or 1 on keys
+if (controls.isJustPressed("jump")) jump();</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Speech and screen readers</h3>
+          <p class="ex-desc">Buttons, check boxes, sliders and links are Tab stops, and every element can name itself. With the <code>rengl-accessibility</code> module the window speaks each control as Tab lands on it, through SAPI on Windows, <code>say</code> on macOS and <code>spd-say</code> or <code>espeak-ng</code> on Linux. On Windows, NVDA, JAWS and Narrator also read the window through UI Automation; there is no screen reader connection on macOS or Linux yet. This is on <code>main</code> and arrives in the next release.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Speech.java</span><button class="copy" type="button" data-copy="#app_access">Copy</button></div>
+<pre><code id="app_access" class="language-java">SpeechHost speech = Accessibility.enable(window);   // Tab now reads each control aloud
+speech.setEnabled(true);                            // usually behind a setting
+window.announce("Level complete");
+
+ButtonOverlay play = new ButtonOverlay("Play", 160, 40);
+play.setAccessibleName("Start the game");           // what a screen reader says
+root.addElement(play);</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>A web page, and the splash screen</h3>
+          <p class="ex-desc">A <code>WebViewOverlay</code> shows a page inside its bounds, for a login portal or an embedded browser. It uses WebView2 on Windows and an installed Chrome, Edge, Chromium or Brave elsewhere. Every application opens with an animated RenGL splash; switch it off or give it your own. <code>setCentered</code> opens the window in the middle of the primary monitor (next release).</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>WebAndSplash.java</span><button class="copy" type="button" data-copy="#app_web">Copy</button></div>
+<pre><code id="app_web" class="language-java">WebViewOverlay web = new WebViewOverlay("https://example.com", 900, 600);
+root.addElement(web);
+
+WindowOptions options = new WindowOptions("My App")
+        .setDimensions(1280, 720)
+        .setCentered(true)                  // open in the middle of the primary monitor
+        .setSplashEnabled(false);           // skip the RenGL splash screen</code></pre>
+          </div>
+        </div>
       </section>
 
       <!-- 10 Packaging -->
@@ -1235,7 +1363,7 @@ String label = Binding.key(GLFW_KEY_Z).getDisplayName(); // what the key prints 
         <div class="doc-head reveal">
           <div class="feature-top"><span class="ico">⬇</span><span class="feature-num">10 · PACKAGING</span></div>
           <h2>Ship it, with its own Java.</h2>
-          <p>Your players do not have Java, so an app carries its own. The RenGL packager turns a Maven project into a folder with a native launcher, a private Java runtime and your jars, or into a <code>setup.exe</code> or <code>.deb</code>. It builds all five platforms from one computer. It needs JDK 25, a Maven project that depends on <code>me.piitex.engine:RenGL</code>, and the RenGL source folder.</p>
+          <p>Your players do not have Java, so an app carries its own. The RenGL packager turns a Maven project into a folder with a native launcher, a private Java runtime and your jars, or into a <code>setup.exe</code>, a <code>.deb</code> or an <code>.rpm</code>. It builds all five platforms from one computer. It needs JDK 25, a Maven project that depends on <code>io.github.piitex:RenGL</code>, and the RenGL source folder.</p>
           <div class="doc-links">
             <a href="features.html#packaging">Feature details</a>
             <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging guide ↗</a>
@@ -1267,10 +1395,11 @@ mainClass=com.example.Main
 version=1.0.0
 platform=windows-x64,linux-x64,macos-arm64
 installer=true
-# installer=true gives a setup.exe on Windows and a .deb on Linux.
+# installer=true gives a setup.exe on Windows, and a .deb and an .rpm on Linux.
 # Without it you get a .zip or .tar.gz that runs where it is unpacked.
 # Also: icon, vendor, description, identifier, addModules, content (a folder
-# of files to ship beside the jars, such as assets), output and mainJar.</code></pre>
+# of files to ship beside the jars, such as assets), fileAssociation, shellVerb
+# (an Explorer right-click entry), documentTypes (macOS), output and mainJar.</code></pre>
           </div>
         </div>
         <div class="example">
@@ -1288,12 +1417,12 @@ installer=true
 #   MyApp-1.0.0-linux-x64.tar.gz      extract and run bin/MyApp
 #   MyApp-1.0.0-macos-arm64.tar.gz    extract and open MyApp.app
 # With installer=true the .zip becomes MyApp-1.0.0-windows-x64-setup.exe
-# and each Linux .tar.gz becomes a .deb. macOS keeps its .tar.gz.</code></pre>
+# and each Linux .tar.gz becomes a .deb and an .rpm. macOS keeps its .tar.gz.</code></pre>
           </div>
         </div>
         <div class="example">
           <h3>Silent installs</h3>
-          <p class="ex-desc">The Windows setup asks for an install folder and offers desktop and Start menu shortcuts. For scripts and package managers it also runs without a window. It installs for the current user, by default into <code>%LOCALAPPDATA%\Programs\MyApp</code>, and the uninstaller removes exactly the files the installer wrote. On Linux, <code>sudo apt install ./MyApp-1.0.0-linux-x64.deb</code> puts the app in <code>/opt/MyApp</code> and adds an application-menu entry.</p>
+          <p class="ex-desc">The Windows setup asks for an install folder and offers desktop and Start menu shortcuts. For scripts and package managers it also runs without a window. It installs for the current user by default, into <code>%LOCALAPPDATA%\Programs\MyApp</code>, and the uninstaller removes exactly the files the installer wrote. An <em>install for all users</em> choice (<code>/ALLUSERS=1</code> when silent) installs into <code>%ProgramFiles%</code> instead and asks for administrator rights. On Linux, <code>sudo apt install ./MyApp-1.0.0-linux-x64.deb</code> or <code>sudo dnf install ./MyApp-1.0.0-linux-x64.rpm</code> puts the app in <code>/opt/MyApp</code> and adds an application-menu entry.</p>
           <div class="code reveal">
             <div class="code-bar"><span>PowerShell</span><button class="copy" type="button" data-copy="#pkg_silent">Copy</button></div>
 <pre><code id="pkg_silent">.\MyApp-1.0.0-windows-x64-setup.exe /S /DIR=C:\Tools\MyApp /DESKTOP=0 /STARTMENU=1 /LAUNCH
@@ -1303,7 +1432,7 @@ C:\Tools\MyApp\uninstall.exe /S</code></pre>
       </section>
 
       <div class="verified reveal">
-        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source in October 2026. The packaging commands and settings come from the engine's packaging guide. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
+        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source, the examples added for ray tracing, upscaling, PhysX, levels of detail, widgets, gamepads, accessibility, web views and the splash in November 2026 against the current <code>main</code>. Items marked <em>next release</em> are not in the 0.1.1 jars on Maven Central. The packaging commands and settings come from the engine's packaging guide. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
       </div>
     </div>
 

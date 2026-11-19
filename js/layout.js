@@ -17,6 +17,8 @@
   var FOOTER_LINKS = [
     ['GitHub', GITHUB],
     ['Documentation', GITHUB + '/tree/main/docs'],
+    ['Maven Central', 'https://central.sonatype.com/artifact/io.github.piitex/RenGL'],
+    ['License', GITHUB + '/blob/main/LICENSE'],
     ['Report an issue', GITHUB + '/issues']
   ];
 

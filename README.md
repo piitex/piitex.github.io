@@ -3,7 +3,7 @@
 A small static site for RenGL and the products built with it. Five pages, no build step, no dependencies.
 
 ```
-index.html      home: hero, showcase tabs, links to the other pages, modules, get started, license
+index.html      home: hero, what's new, showcase tabs, links to the other pages, modules, get started, license
 features.html   the ten feature areas
 editor.html     the RenGL Editor: what it does, screenshots, how to run it
 code.html       detailed Java examples, in the same order as the features
@@ -40,7 +40,9 @@ then visit http://localhost:8080.
 - **Colors:** change the `--purple`, `--pink`, `--cyan` variables at the top of `css/style.css`.
 
 The Java examples on `code.html` were compiled against the engine's source when the page was written. If the engine's
-API changes, re-check them against its documentation.
+API changes, re-check them against its documentation. Features that are on the engine's `main` branch but not in the
+latest Maven Central release are marked "Next release" on the pages; remove the marks once that release is out, and
+update the `0.1.1` version numbers on `index.html` and `code.html`.
 
 ## Publishing
 
