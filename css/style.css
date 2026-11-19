@@ -155,6 +155,8 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2)
 .product h3 { font-size: 1.6rem; margin: 14px 0 10px; }
 .product p { color: var(--muted); font-size: 0.98rem; margin-bottom: 22px; }
 .product .link, .product .soon { margin-top: auto; font-weight: 600; font-size: 0.95rem; }
+.product .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.product .links .link { margin-top: 0; }
 .product .link { color: var(--cyan); }
 .product .link:hover { text-decoration: underline; }
 .product .soon { color: var(--muted); font-weight: 500; font-style: italic; }
