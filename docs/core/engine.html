@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.Engine is the entry point that turns Window objects into real, running windows. public void start(Window window); // opens the first…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec" open><summary>Core</summary><ul><li><a href="index.html">Overview</a></li><li><a href="engine.html" aria-current="page">Engine</a></li><li><a href="window.html">Window</a></li><li><a href="element.html">Element</a></li><li><a href="overlay.html">Overlay</a></li><li><a href="snapshots.html">Snapshots</a></li><li><a href="rendering-apis.html">Rendering APIs</a></li><li><a href="scheduler.html">Scheduler</a></li><li><a href="loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Core</a><i aria-hidden="true">›</i><span>Engine</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-start-does">What start does</a></li><li class="l2"><a href="#the-splash-screen">The splash screen</a></li><li class="l3"><a href="#the-splashs-sound">The splash&#x27;s sound</a></li><li class="l3"><a href="#loading-under-the-splash">Loading under the splash</a></li><li class="l3"><a href="#your-own-splash">Your own splash</a></li><li class="l3"><a href="#several-splashes-in-a-row">Several splashes in a row</a></li><li class="l2"><a href="#files-the-os-asks-the-app-to-open">Files the OS asks the app to open</a></li><li class="l2"><a href="#the-systems-light-or-dark-setting">The system&#x27;s light or dark setting</a></li><li class="l2"><a href="#what-the-render-thread-does-every-frame">What the render thread does every frame</a></li><li class="l2"><a href="#resizing">Resizing</a></li><li class="l2"><a href="#several-windows">Several windows</a></li></ul></details>
+      <article class="prose">
+<h1 id="engine">Engine</h1>
+<p><code>me.piitex.engine.Engine</code> is the entry point that turns <a href="window.html"><code>Window</code></a> objects into real, running windows.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">public void start(Window window);  // opens the first window and runs until it closes
+public void open(Window window);   // opens another window, from any thread
+public List&lt;Window&gt; getWindows();  // the windows open now
+public void setPacingWindow(Window window); // the window whose vsync and max FPS pace the loop (null: the first)
+public static Engine getRunning(); // the running engine, or null</code></pre></div>
+<h2 id="what-start-does">What <code>start</code> does</h2>
+<ol>
+<li>Creates the GLFW window at the size and title from the window's <a href="window.html#windowoptions"><code>WindowOptions</code></a>.
+The window is created <strong>hidden</strong>.</li>
+<li>Attaches the clipboard and the mouse-cursor bridges to the window.</li>
+<li>Creates the graphics context:
+<ul>
+<li><strong>macOS:</strong> a Metal layer on the window's view.</li>
+<li><strong>Windows/Linux:</strong> an OpenGL 3.3 core context.</li>
+<li><strong>Any platform, if the window asks for <a href="rendering-apis.html"><code>RenderAPI.VULKAN</code></a>:</strong> a
+Vulkan instance, GPU and swapchain. If that can't be had, the platform default is used and a warning says why.</li>
+</ul>
+</li>
+<li>Starts the <strong>render thread</strong> (see <a href="../architecture.html#two-threads">Architecture</a>).</li>
+<li>Loops on the main thread, delivering GLFW events and servicing the clipboard and cursor, until the
+window is closed.</li>
+<li>Shows the window once the first frame has been drawn, so you never see a blank or garbage frame.</li>
+<li>Plays the <a href="#the-splash-screen">RenGL splash screen</a> over the first window before your application appears.</li>
+</ol>
+<p><strong><code>start</code> blocks</strong> until the user closes the window. Build the window's UI before calling it; other windows can be
+<a href="#several-windows">opened</a> at any time.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">Window window = new Window(new WindowOptions(&quot;My App&quot;).setDimensions(1280, 720));
+// ... add containers and elements ...
+new Engine().start(window);
+// Nothing after this line runs until the window is closed.</code></pre></div>
+<h2 id="the-splash-screen">The splash screen</h2>
+<p>Unless you choose otherwise, an application opens with the RenGL splash: an animated mark (two hexagons that draw
+themselves around an R), the RenGL wordmark with a light sweeping across it, and the tagline, over a slowly drifting
+star field. It plays for about two and a half seconds on the first window, then fades out over your application. It is
+drawn with the engine's own renderer, so it looks the same on OpenGL, Vulkan and Metal.</p>
+<p>While a splash holds the application, its containers and scenes are not updated or drawn, <code>onUpdate</code> hooks
+do not fire, and clicks and keys are dropped. Your first frame is the first one after the splash lets go, so scenes
+start from their beginning and nothing plays out unseen. Time-based work that does not belong to a window, such as
+the <a href="scheduler.html">scheduler</a>, keeps running meanwhile. Other windows opened with <code>open</code> get no splash.</p>
+<p>The splash is on by default. Two <a href="window.html#windowoptions"><code>WindowOptions</code></a> settings change it, and the engine reads them
+once, when <code>start</code> opens the window:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">new WindowOptions(&quot;My App&quot;).setSplashEnabled(false);       // no splash: your first frame is the window&#x27;s first frame
+new WindowOptions(&quot;My App&quot;).setSplash(new MySplash());     // your own splash instead of RenGL&#x27;s
+new WindowOptions(&quot;My App&quot;).setSplash(null);               // back to the RenGL splash</code></pre></div>
+<p>A test that starts a real window should switch the splash off, or it waits the extra two and a half seconds for the
+application to appear.</p>
+<h3 id="the-splashs-sound">The splash's sound</h3>
+<p>With the <a href="../audio/index.html">audio module</a> (<code>rengl-audio</code>) on the classpath, the RenGL splash also has a sound: a soft
+chord under the introduction, a rising breath that follows the spark round the hexagon with a pluck at each corner, a low
+thump and a bell chord as the hexagon closes, high chimes as the light crosses the wordmark, and a whoosh as the splash
+fades. Each sound starts on the frame the picture reaches its moment, so a slow first frame cannot put them out of step;
+one that is not ready in time is skipped rather than played late. Without the audio module the splash is silent.</p>
+<p>The sounds are made in code (no sound files ship with the engine), on a thread of their own, which also opens the audio
+device, so the first sound your application plays does not pay for opening it. They play on the <code>UI</code> channel, so the
+master volume, the <code>UI</code> volume and mute all apply; set those before <code>Engine.start</code> and the splash follows them. To keep
+the splash but drop its sound:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">new WindowOptions(&quot;My App&quot;).setSplashSoundEnabled(false);</code></pre></div>
+<h3 id="loading-under-the-splash">Loading under the splash</h3>
+<p>Some work is slow the first time it is needed: building a 3D scene's pipelines, creating a DLSS or FSR upscaler (which
+loads the vendor's library), compiling shaders. It normally happens in the application's first frame, which stalls
+right after the splash ends. A <code>WarmUp</code> moves it under the splash instead:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Viewport3D viewport = new Viewport3D(1280, 720);
+viewport.setContent(sceneContent);                       // a Scene3D with its upscaler and ray tracing already set
+WindowOptions options = new WindowOptions(&quot;My App&quot;)
+        .addWarmUp(viewport.warmUp())                    // the 3D layer&#x27;s own, for a viewport
+        .addWarmUp(WarmUp.of(&quot;Save games&quot;, window -&gt; index.rebuild())); // or any work of your own</code></pre></div>
+<p>The engine draws the splash first, then runs the warm-ups one after another on the render thread, one <code>step</code> per
+frame. The application stays held until the last is done, so the splash lasts as long as the loading does (and never less
+than its usual two and a half seconds). The RenGL splash shows it: its backdrop keeps moving, the bar stops short of full,
+and the footer says <code>LOADING 3D SCENE</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">public interface WarmUp {
+    String getName();                                     // shown by the splash
+    default void prepare();                               // work that needs no graphics, on a worker thread, from the start
+    boolean step(Window window, Renderer renderer);       // one slice of the work on the render thread; true when finished
+    default void onApplicationStarted(Window window);     // let go of what only the warm-up kept alive
+    static WarmUp of(String name, Consumer&lt;Window&gt; work); // all of the work in one call
+    static WarmUp inBackground(String name, Runnable work); // all of the work on the worker thread
+}</code></pre></div>
+<h4 id="keeping-the-splash-moving">Keeping the splash moving</h4>
+<p>The splash is drawn by the same thread that does the render-thread work, so a slow step stops it. Everything below
+shortens, moves or places that stop:</p>
+<ul>
+<li><strong>Background work first.</strong> <code>prepare()</code> (and <code>WarmUp.inBackground</code>) runs on a worker thread as soon as <code>start</code> is called,
+before the window even opens, so it overlaps with the time the graphics API takes to start. Anything that needs no
+graphics context belongs there; the Audio device is the usual one: <code>WarmUp.inBackground(&quot;Audio&quot;, Audio::isAvailable)</code>
+opens it before the first sound, instead of in a frame. A warm-up's steps wait for its <code>prepare</code>, and the splash goes on
+meanwhile.</li>
+<li><strong>The steps wait for the introduction.</strong> They start only after the splash has been on screen for <code>setWarmUpDelay</code>
+(2 seconds by default), so a stall lands on a settled picture and not in the middle of the animation. <code>0</code> starts them at
+once, which is faster and makes the introduction stutter.</li>
+<li><strong>Small slices.</strong> Slices that are quick share a frame (up to 8 ms of steps), so many small warm-ups do not take a frame
+each; one that is slow ends the frame's work. <code>Viewport3D.warmUp()</code> makes the device, the content and the first frame in
+separate steps.</li>
+<li><strong>The application's first frames happen behind the splash.</strong> See <a href="#the-hand-over">the hand-over</a>.</li>
+<li><strong>The part that cannot be split.</strong> A call into a driver or a vendor's library that takes seconds, such as DLSS creating
+its feature the first time it runs (about 3 seconds for Ray Reconstruction on an RTX 4090), stops the splash for as long
+as it takes. It runs once, after the introduction, and the application then finds it done.</li>
+</ul>
+<p>Start the program with <code>-Drengl.trace.frames=true</code> to see where the long frames of the start-up go: it logs every frame
+over 40 ms (<code>-Drengl.trace.frames.ms=N</code> changes that) with the time of each part, such as <code>warm-up 'Main menu scene'=3233ms</code>,
+and notes when the hand-over starts and ends.</p>
+<ul>
+<li><strong>Failure.</strong> A warm-up that throws is logged and dropped, and the rest still run; the application starts as it would have
+without it. <code>setWarmUpTimeLimit</code> (30 seconds by default) abandons the warm-up that is running and those after it, with a
+warning, so one that never finishes cannot hold the application back for good.</li>
+<li><strong>Only with a splash.</strong> Warm-ups run only while the first window has a splash. With <code>setSplashEnabled(false)</code> they are
+skipped and the work happens when the application needs it, as before.</li>
+<li><strong><code>Viewport3D.warmUp()</code></strong> makes the window's 3D device, initialises the viewport's content and draws it a frame or more
+into the viewport's own target (the picture is not shown). That builds the content's pipelines and acceleration
+structures and makes its upscaler. It keeps drawing while the content <code>needsFrames()</code>, so a <code>Scene3D.preload</code> finishes
+under the splash too. Set the content before the engine starts.</li>
+<li><strong>A hidden viewport that keeps a scene alive.</strong> If the application shows the scene in a different view than the one that
+was warmed (a <code>Background3D</code>, say), the warm-up's viewport is the scene's only user until that view has drawn. Closing
+it earlier (a timer, say) frees the scene's pipelines and its upscaler, and the application builds them again in its
+first frame. Close it in <code>onApplicationStarted</code>, which is called when the application has drawn its first frames.</li>
+<li><strong>What it cannot cover.</strong> The Vulkan device itself, and with it starting Streamline for DLSS, is made before any
+renderer exists, while the window is still hidden, so no splash can be drawn over it.</li>
+<li><strong>Your own splash</strong> reads <code>window.getLoading()</code> (<code>isDone()</code>, <code>getProgress()</code> and <code>getCurrent()</code>, the name of the work
+running) to wait for the warm-ups and to show them. A splash that finishes while they are still running leaves the
+window cleared to its colour (black without a splash) until they are done.</li>
+</ul>
+<h4 id="the-hand-over">The hand-over</h4>
+<p>The application's first frames are its longest: it lays itself out, compiles the shaders its widgets use and uploads its
+images. If they came when the splash let go, they would land in the middle of its fade and freeze it. So the engine runs
+them first, with the splash still drawn over the application, standing still: until three frames in a row are quick (or
+three seconds have passed), the splash's <code>update</code> and the application's <code>onUpdate</code> hooks and scenes get a delta of one
+millisecond, and input is still dropped. Then time runs again, the splash fades and the warm-ups are told
+<code>onApplicationStarted</code>. The splash needs to do nothing for this; it should only stay (nearly) opaque until it stops
+holding the application.</p>
+<h3 id="your-own-splash">Your own splash</h3>
+<p>Implement <code>me.piitex.engine.Splash</code> and pass an instance to <code>setSplash</code>. The engine calls it on the render thread, every
+frame while it is active:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onStart(Window)</code></td>
+<td>Optional. Called once before the first frame; <code>window.getRenderer()</code> says which graphics API draws it, and <code>window.getLoading()</code> how far the <a href="#loading-under-the-splash">warm-ups</a> have got</td>
+</tr>
+<tr>
+<td><code>update(float delta)</code></td>
+<td>Advances the splash by the seconds since the last frame</td>
+</tr>
+<tr>
+<td><code>isFinished()</code></td>
+<td>Checked after <code>update</code>. When true the splash is disposed and never called again</td>
+</tr>
+<tr>
+<td><code>isHoldingApp()</code></td>
+<td>While true the application is held (see above) and the window is cleared to <code>getClearColor()</code></td>
+</tr>
+<tr>
+<td><code>render(Renderer, int width, int height)</code></td>
+<td>Draws the splash on top of everything, in logical pixels with the origin at the top left. Match every <code>pushAlpha</code>, <code>pushScale</code> and <code>pushClip</code> with its pop</td>
+</tr>
+<tr>
+<td><code>getClearColor()</code></td>
+<td>Optional. What the window is cleared to while the application is held; black by default</td>
+</tr>
+<tr>
+<td><code>dispose()</code></td>
+<td>Optional. Frees images and fonts. Also called if the window closes before the splash finishes</td>
+</tr>
+</tbody>
+</table></div>
+<p>A splash that stops holding the application but is not finished yet is drawn over the running application, which is how
+a fade-out works. One that holds until a background load finishes just returns <code>!loaded</code> from <code>isHoldingApp</code>. An
+instance plays once, so give each window its own. A splash that throws is logged and dropped, and the application
+carries on.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">class LoadingSplash implements Splash {
+    private final AtomicBoolean loaded = new AtomicBoolean();
+    private float fade; // seconds since loading finished
+
+    LoadingSplash() {
+        Scheduler.async(() -&gt; { loadEverything(); loaded.set(true); });
+    }
+
+    public void update(float delta)   { if (loaded.get()) fade += delta; }
+    public boolean isHoldingApp()     { return !loaded.get(); }
+    public boolean isFinished()       { return fade &gt;= 0.3f; }
+
+    public void render(Renderer renderer, int width, int height) {
+        renderer.pushAlpha(1f - Math.min(fade / 0.3f, 1f));
+        renderer.drawQuad(0, 0, width, height, Color.BLACK, 0);
+        renderer.drawText(&quot;Loading...&quot;, width / 2f, height / 2f, Font.sized(24f), Color.WHITE, TextAlign.CENTER);
+        renderer.popAlpha();
+    }
+}</code></pre></div>
+<p><code>Splash</code> has no setting for how long it lasts; the splash decides, by when <code>isHoldingApp</code> and <code>isFinished</code> turn true.</p>
+<h3 id="several-splashes-in-a-row">Several splashes in a row</h3>
+<p>A publisher or a framework may need its own splash before yours, or before RenGL's. <code>Splash.sequence</code> plays splashes one
+after another as a single splash. <code>new RenGLSplash()</code> is public, so list it where you want it:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">new WindowOptions(&quot;My App&quot;).setSplash(Splash.sequence(
+        new PublisherSplash(),   // each plays in turn
+        new FrameworkSplash(),
+        new RenGLSplash()));     // RenGL&#x27;s is part of the sequence only if it is listed</code></pre></div>
+<ul>
+<li>Each splash gets its own <code>onStart</code>, runs until its <code>isFinished</code>, and is disposed after.</li>
+<li><strong>One dissolves into the next.</strong> A splash that stops holding the application is fading out, so the next one starts at that
+moment and plays under the fade, with the fading one drawn on top. The window never goes blank between them. A splash
+that holds the application until it is finished is followed by the next one when it ends. Only one fades at a time.</li>
+<li>The application is held through every splash but the last, so it never shows between two. The last one decides for
+itself, so it can fade out over the application.</li>
+<li>The window is cleared to the <code>getClearColor()</code> of the splash that is playing.</li>
+<li>A splash that throws is logged and skipped, and the rest still play.</li>
+<li>If the window closes early, the playing splash and those that never played are disposed.</li>
+<li>An instance plays once, so list each only once. A sequence is itself a <code>Splash</code>, so it can sit inside another.</li>
+</ul>
+<h2 id="files-the-os-asks-the-app-to-open">Files the OS asks the app to open</h2>
+<p>Double-clicking a <code>.zip</code> that is associated with your app, &quot;Open With&quot;, or dropping a file on its Dock icon asks the
+running (or starting) app to open it. Windows and Linux start the program with the paths as <code>main(String[])</code>
+arguments. macOS passes no arguments: it sends an Apple event. One hook covers both:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">public static void main(String[] args) {
+    Engine.onOpenFiles(paths -&gt; archive.open(paths.getFirst())); // render thread
+    Engine.openFilesFromArguments(args);                         // Windows and Linux; harmless on macOS
+    new Engine().start(window);
+}</code></pre></div>
+<p><code>onOpenFiles</code> and <code>openFilesFromArguments</code> are static, so they work before the engine exists. A request that arrives
+before the listener is set (the OS can ask while the window is still opening) is kept and delivered on the first frame
+after it is set. <code>openFilesFromArguments</code> keeps only the arguments that name an existing file or folder, so options
+such as <code>--verbose</code> are ignored. On macOS the engine adds the receiving method to GLFW's application delegate before GLFW
+starts, because Finder's event for a double-clicked file arrives while the app is starting. It ignores the
+launch command's own words (<code>java -jar app.jar</code> reports <code>app.jar</code> as a file to open). Registering the file type with the
+OS is part of <a href="../reference/packaging.html">packaging</a>.</p>
+<h2 id="the-systems-light-or-dark-setting">The system's light or dark setting</h2>
+<p><code>Engine.getSystemAppearance()</code> says whether the OS is set to light or dark (<code>SystemAppearance.Mode.LIGHT</code> or <code>DARK</code>), so
+the app can start in the look the user chose. <code>Engine.onSystemAppearanceChange(listener)</code> is called on the render thread
+when the user switches the setting while the app runs; it is not called for the appearance the app starts under.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">boolean dark = Engine.getSystemAppearance() == SystemAppearance.Mode.DARK;
+ThemeManager.setCurrent(dark ? new DarkTheme() : new LightTheme());
+Engine.onSystemAppearanceChange(mode -&gt;
+        ThemeManager.setCurrent(mode == SystemAppearance.Mode.DARK ? new DarkTheme() : new LightTheme()));</code></pre></div>
+<p>It is read with <code>defaults read -g AppleInterfaceStyle</code> on macOS, the <code>AppsUseLightTheme</code> registry value on Windows and
+<code>gsettings</code> on Linux (GNOME's <code>color-scheme</code>, else a GTK theme with &quot;dark&quot; in its name); a setting that cannot be read
+is <code>LIGHT</code>. There is no change notification the three share, so a listener makes a background thread read it every two
+seconds. Without a listener <code>getSystemAppearance()</code> runs the command each call (tens of milliseconds): call it once.
+Only the macOS command was run; the Windows and Linux readings are checked against sample output.</p>
+<h2 id="what-the-render-thread-does-every-frame">What the render thread does every frame</h2>
+<p>In order: apply a pending resize, process input, advance an animated window background, run
+<a href="scheduler.html"><code>Scheduler</code></a> tasks and queued menu and file-dialog callbacks, run the <a href="../game/scenes.html">scenes'</a>
+fixed steps and updates on the <a href="../game/game-time.html">game clock</a>, call <code>update(delta)</code>
+on every enabled top-level container, update tooltips, clear and draw the window background, draw every
+enabled top-level container, draw the tooltip, and present. See <a href="../architecture.html#one-frame">Architecture</a>
+for the full list.</p>
+<h2 id="resizing">Resizing</h2>
+<p>When the user resizes the OS window, the engine recreates its drawing surface and keeps drawing. The
+window's contents are <strong>not</strong> re-laid-out automatically. A <a href="../containers/resizable-container.html"><code>ResizableContainer</code></a>
+follows the window on its own; for anything else, resize it yourself from
+<a href="window.html#resize-event"><code>window.onResize</code></a>. <a href="window.html#windowoptions"><code>WindowOptions</code></a>' <code>getWidth()</code>/<code>getHeight()</code>
+always hold the current size.</p>
+<h2 id="several-windows">Several windows</h2>
+<p>One engine can drive any number of windows. The first is the one given to <code>start</code>; open more with
+<code>engine.open(window)</code> or <code>window.open()</code>, from any thread, before or after <code>start</code>. Each window has its own
+containers, <a href="../game/scenes.html">scenes</a>, input, focus, popups and tooltips.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">Window game = new Window(new WindowOptions(&quot;Game&quot;).setDimensions(960, 540));
+game.getSceneManager().set(EntityScene.load(&quot;scenes/level1.json&quot;));
+game.onClose(() -&gt; System.out.println(&quot;game window closed&quot;));
+game.open(); // opens on the next pass of the main loop and shows once its first frame is drawn</code></pre></div>
+<ul>
+<li><strong>Closing.</strong> Closing a window (its close button or <code>window.close()</code>) closes only it, and its <code>onClose</code> runs.
+Closing the first window closes every other window too and ends the engine; <code>start</code> then returns.</li>
+<li><strong>Reopening.</strong> A closed window can be opened again with <code>open()</code>. Its containers and scenes are where they were
+left.</li>
+<li><strong>Changing the graphics API.</strong> <code>WindowOptions.setRenderer</code> on an open window makes the engine close and reopen its OS
+window on the new API, the first window included. <code>onClose</code> does not run and <code>start</code> does not return. See
+<a href="window.html#switching-the-renderer">Switching the renderer</a>.</li>
+<li><strong>One render thread.</strong> Every window is updated and drawn on the same render thread, one after another each frame,
+so a slow window slows the others.</li>
+<li><strong>One game clock.</strong> <a href="../game/game-time.html">Game time</a> is shared: pausing it or changing its time scale affects the
+scenes of every window.</li>
+<li><strong>Frame rate.</strong> One window paces the loop with its vsync and max-FPS settings: the first, unless
+<code>engine.setPacingWindow(window)</code> picks another. Only that window waits for the display; the others present as
+soon as they are drawn, at its rate, since several windows each waiting would slow or unsettle the frame rate.
+Their own vsync and max-FPS settings are ignored until they pace. An editor makes the game window it opens on
+Play the pacing window, so the game runs at its own settings; when that window closes, the first paces again.</li>
+<li><strong>Per-window helpers.</strong> <a href="../input/input-and-focus.html#reading-the-mouse-directly"><code>MouseTracker</code></a> answers for the window
+being processed, and cursor changes go to the window they come from.</li>
+</ul>
+<p>Create a single <code>Engine</code> per process; <code>start</code> refuses to run a second one. <code>me.piitex.examples.demo.MultiWindowDemo</code>
+opens game windows from a button.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Core</a><a class="next" href="window.html"><small>Next →</small>Window</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/core/engine.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#what-start-does">What start does</a></li><li class="l2"><a href="#the-splash-screen">The splash screen</a></li><li class="l3"><a href="#the-splashs-sound">The splash&#x27;s sound</a></li><li class="l3"><a href="#loading-under-the-splash">Loading under the splash</a></li><li class="l3"><a href="#your-own-splash">Your own splash</a></li><li class="l3"><a href="#several-splashes-in-a-row">Several splashes in a row</a></li><li class="l2"><a href="#files-the-os-asks-the-app-to-open">Files the OS asks the app to open</a></li><li class="l2"><a href="#the-systems-light-or-dark-setting">The system&#x27;s light or dark setting</a></li><li class="l2"><a href="#what-the-render-thread-does-every-frame">What the render thread does every frame</a></li><li class="l2"><a href="#resizing">Resizing</a></li><li class="l2"><a href="#several-windows">Several windows</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

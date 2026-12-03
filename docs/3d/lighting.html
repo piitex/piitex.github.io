@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lighting – RenGL docs</title>
+  <meta name="description" content="What lights a Scene3D: its lights, the ambient light, shadows, and the skybox behind everything. Lighting is the same for classic and physically based…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html" aria-current="page">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Lighting</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#how-lights-add-up">How lights add up</a></li><li class="l2"><a href="#spot-lights">Spot lights</a></li><li class="l3"><a href="#shaping-the-cone">Shaping the cone</a></li><li class="l2"><a href="#blinking-lights">Blinking lights</a></li><li class="l2"><a href="#many-lights">Many lights</a></li><li class="l2"><a href="#glowing-surfaces">Glowing surfaces</a></li><li class="l2"><a href="#shadows">Shadows</a></li><li class="l3"><a href="#presets">Presets</a></li><li class="l3"><a href="#which-lights-get-shadows">Which lights get shadows</a></li><li class="l3"><a href="#cascades">Cascades</a></li><li class="l3"><a href="#how-it-works-so-you-know-what-to-expect">How it works, so you know what to expect</a></li><li class="l3"><a href="#custom-filters-and-falloffs">Custom filters and falloffs</a></li><li class="l2"><a href="#tone-mapping-and-exposure">Tone mapping and exposure</a></li><li class="l2"><a href="#bloom">Bloom</a></li><li class="l2"><a href="#ambient-occlusion-colour-grade-and-lens-effects">Ambient occlusion, colour grade and lens effects</a></li><li class="l2"><a href="#fog">Fog</a></li><li class="l2"><a href="#skybox">Skybox</a></li><li class="l3"><a href="#light-from-the-sky">Light from the sky</a></li><li class="l3"><a href="#hdr-skies">HDR skies</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="lighting">Lighting</h1>
+<p>What lights a <a href="scenes.html"><code>Scene3D</code></a>: its <a href="scenes.html#light">lights</a>, the ambient light, shadows, and the skybox behind
+everything. Lighting is the same for classic and <a href="scenes.html#material">physically based</a> materials; they differ in how a
+surface answers the light, not in what the light is.</p>
+<h2 id="how-lights-add-up">How lights add up</h2>
+<p>A scene shades up to 64 lights at once (<code>Scene3D.MAX_LIGHTS</code>), and about two thousand more when it sorts them into a grid (see
+<a href="#many-lights">Many lights</a>). Each is <strong>directional</strong> (the sun: parallel rays from one direction, no position), a
+<strong>point</strong> light (a bulb: a position, fading to nothing at its range) or a <strong>spot</strong> light (a point light that only shines
+inside a cone, like a torch or a hearth opening onto a room). The surface receives the <strong>ambient</strong>
+light from every side, plus each light's share by the angle between the surface and the light, and a highlight.</p>
+<ul>
+<li>A light's <code>intensity</code> is &quot;how bright a white surface facing it comes out&quot;: a white light of <code>1</code> lights a white surface
+facing it to full white, and <code>0.9</code> (the default sun) a little under that. Several lights add.</li>
+<li>Colours are the screen colours you pick everywhere else; the scene converts them to linear light to add them up and
+back to show them, so two half-bright lights make a surface look as bright as one full one should.</li>
+<li>Nothing is clamped or tone-mapped: a surface lit by more than <code>1</code> in total simply shows white.</li>
+<li><code>scene.setAmbient(color, intensity)</code> is the light nothing blocks. It is what keeps the dark side of an object from being
+black. A <a href="#skybox">skybox</a> is only a picture unless you turn on <a href="#light-from-the-sky">light from the sky</a>; then it
+lights the scene in place of the flat ambient light.</li>
+<li>Without light from the sky, metals reflect the lights, not their surroundings: a fully metallic material under only
+ambient light looks dark, and shows its colour in the highlights of the lights. With it, they reflect the sky.</li>
+</ul>
+<h2 id="spot-lights">Spot lights</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Light torch = Light.spot(new Vec3(0, 6, 0), new Vec3(0, -1, 0),        // position, the way the cone points
+        new Color(1f, 0.8f, 0.5f, 1f), 3f, 20f,                        // colour, intensity, range
+        15f, 30f);                                                     // inner and outer half-angle, in degrees
+scene.lights().add(torch);</code></pre></div>
+<p>Inside the <strong>inner</strong> angle the light is at full strength; it fades smoothly to nothing at the <strong>outer</strong> angle (at most
+85 degrees) and fades with distance to nothing at <code>range</code>, like a point light. <code>setDirection</code>, <code>setCone(inner, outer)</code>,
+<code>setVector</code> (the position), <code>setRange</code> and the rest can be changed every frame.</p>
+<h3 id="shaping-the-cone">Shaping the cone</h3>
+<p>A cone is round, and the light fades in a straight ramp between the two angles, until you change either:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">torch.setEdgeCurve(2.5f);                  // a tight bright middle with a long dim skirt
+sign.setConeShape(0.3f, 1f, 20f);          // 0.3 as tall as wide, a rectangle, turned 20 degrees</code></pre></div>
+<ul>
+<li><strong>Edge curve</strong> (<code>setEdgeCurve</code>, 0.1 to 8, default 1) bends the ramp. Above 1 the light drops away quickly from the
+inner angle, leaving a bright core and a dim skirt out to the outer angle. Below 1 it holds its strength until close
+to the outer angle and then falls, which gives a hard edge without making the cone narrower.</li>
+<li><strong>Cone shape</strong> (<code>setConeShape(aspect, squareness, rollDegrees)</code>) keeps the angles as the width of the cone and sets
+the rest. <code>aspect</code> is the height over the width (0.05 to 20): 1 is round, 0.2 a wide slit, 3 a tall beam.
+<code>squareness</code> goes from 0 for an oval to 1 for a rectangle, like a window or a projector, with a rounded rectangle
+between. <code>rollDegrees</code> turns a shaped cone around the way it points, anticlockwise as seen from behind the light; with
+no roll the width lies across the horizon (along +X for a light pointing along -Z, and along +Z for one pointing
+straight down). A round cone looks the same turned.</li>
+</ul>
+<p><code>light.coneFactor(directionFromLight)</code> gives the strength the shaders work out for a direction, from 0 outside the cone to 1
+inside the inner angle, for tests and tools. A cone that casts shadows uses a square view, so a tall cone spreads the
+shadow map over its height and its shadows are a little coarser; the light outside the shape is gone either way.</p>
+<h2 id="blinking-lights">Blinking lights</h2>
+<p>A <code>LightAnimation</code> makes lights and glowing surfaces blink, pulse or flicker. A <code>LightPattern</code> says how bright they
+are at each moment, from <code>0</code> (off) to <code>1</code> (full strength), and the animation applies it to the lights and materials it
+was given, so a lamp and the bulb you see in it stay in step:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">Light lamp = Light.point(new Vec3(2, 3, 0), Color.RED, 6f, 8f);
+scene.lights().add(lamp);
+Material bulb = new Material(Color.BLACK).setEmissive(Color.RED, 4f);
+lampNode.setMaterial(bulb);
+
+scene.animate(LightAnimation.of(LightPattern.blink(1f)).light(lamp).glow(bulb));</code></pre></div>
+<p>Whatever strength the light or the material has when you add it is its <strong>full strength</strong>; the animation scales it
+between nothing and that. So set the intensity and the emissive first, and add them before the animation runs. A
+material with no emissive glow is left alone, and so is everything the animation was not given.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LightPattern.steady()</code></td>
+<td>Always full</td>
+</tr>
+<tr>
+<td><code>blink(period)</code></td>
+<td>On for half the period and off for half, starting on: a status LED</td>
+</tr>
+<tr>
+<td><code>blink(onSeconds, offSeconds)</code></td>
+<td>The same with unequal times: a quick flash and a long wait</td>
+</tr>
+<tr>
+<td><code>pulse(period)</code></td>
+<td>Rises smoothly to full and back, starting off: something breathing</td>
+</tr>
+<tr>
+<td><code>flicker(rate, depth, seed)</code></td>
+<td><code>rate</code> times a second picks a new brightness between <code>1 - depth</code> and 1: a tube on a bad supply</td>
+</tr>
+<tr>
+<td><code>faulty(period, seed)</code></td>
+<td>Steady, with a burst of fast stutters in about one slot of <code>period</code> seconds in three: a dying neon sign</td>
+</tr>
+<tr>
+<td><code>sequence(step, levels...)</code></td>
+<td>Steps through the levels, <code>step</code> seconds each, and loops: <code>sequence(0.25f, 1, 0, 1, 0, 0, 0)</code> is two flashes and a pause</td>
+</tr>
+</tbody>
+</table></div>
+<p>A pattern is a function of time, so your own is a lambda: <code>LightPattern heartbeat = time -&gt; ...</code> returning 0 to 1. The
+random-looking ones are worked out from the time and the seed, so the same moment always gives the same brightness;
+give lights different seeds so they do not flicker together.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>light(Light)</code> / <code>glow(Material)</code></td>
+<td>Add a light's intensity, or a material's emissive glow. One animation can drive several of each</td>
+</tr>
+<tr>
+<td><code>setMinimum(share)</code></td>
+<td>The lowest brightness as a share of full: <code>0.1</code> leaves a dim LED instead of a dark one</td>
+</tr>
+<tr>
+<td><code>setSpeed(factor)</code></td>
+<td><code>2</code> runs the pattern twice as fast</td>
+</tr>
+<tr>
+<td><code>setTime(seconds)</code></td>
+<td>Where in the pattern it starts; give each animation a different one to put them out of step</td>
+</tr>
+<tr>
+<td><code>setPlaying(boolean)</code></td>
+<td>Pause and resume. A paused animation leaves the lights where they are</td>
+</tr>
+<tr>
+<td><code>getLevel()</code></td>
+<td>The brightness right now, from the minimum up to 1, to drive a sound or a sprite</td>
+</tr>
+</tbody>
+</table></div>
+<p>Things to know:</p>
+<ul>
+<li><strong>Added to a scene</strong> with <code>scene.animate(animation)</code> it advances once per frame, before the update handler, and a
+viewport that only draws when something changes keeps drawing while an animation plays. <code>scene.stopAnimating</code>
+removes it. Without a scene, call <code>animation.update(delta)</code> yourself each frame.</li>
+<li><strong>A light at <code>0</code> costs nothing</strong>: a dark light takes no room in the <a href="#gotchas">64</a>, so a blinking light is not
+counted while it is off.</li>
+<li><strong>A light at <code>0</code> casts no shadow</strong> either: the scene skips its shadow views while it is off. How blinking a
+shadow-casting light affects frame time has not been measured.</li>
+<li><strong>Scene files hold the simple patterns.</strong> A light in a <a href="scene-files.html">scene file</a> can have a <code>pattern</code> of blink, pulse,
+flicker or faulty, with a glow node, and <code>Scene3DFile.load</code> makes the animation. A custom sequence or lambda is code
+only: build it after loading, and do not also change those lights by hand.</li>
+<li><strong>Emissive glow is not light</strong> unless you ask for it. The bulb shines on screen but does not light the wall; that is the
+lamp's job, which is why the animation drives both, or you can give the material a <a href="#glowing-surfaces">glow</a> and have it
+make the light itself. Glow does feed <a href="#bloom">bloom</a>, so a bright blinking bulb blooms.</li>
+</ul>
+<h2 id="many-lights">Many lights</h2>
+<p>Every pixel tests every light by default, which is the cheapest way to shade a handful. A built-up scene, such as the rooms of
+an office or a street at night, has hundreds of lamps, each lighting a small patch. For that the scene can sort its point and
+spot lights into a <strong>grid</strong> in front of the camera (16 by 9 tiles of the picture and 24 slices of depth), so a pixel tests only
+the lights whose reach includes its cell. <code>me.piitex.examples.demo.LightsDemo</code> has a slider for the number of lights, a button
+for the mode and the grid's count of lights beside the frame rate, in a night city with glowing lamps and
+<a href="scenes.html#occlusion-culling">occlusion culling</a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">scene.setLightMode(Scene3D.LightMode.AUTO);       // the default
+scene.setLightMode(Scene3D.LightMode.CLUSTERED);  // always use the grid
+scene.setLightMode(Scene3D.LightMode.DIRECT);     // never: up to 64 lights, every pixel tests all of them</code></pre></div>
+<ul>
+<li><strong><code>AUTO</code> switches by itself</strong> when a scene has more than 64 lights (counting <a href="#glowing-surfaces">glowing surfaces</a>); below
+that it behaves exactly as before. The picture is the same either way: a test draws a scene both ways on Vulkan and OpenGL
+and compares the pixels.</li>
+<li><strong>With the grid, up to 2000 lights without shadows</strong> (<code>Scene3D.MAX_CLUSTERED_LIGHTS</code>) are shaded, on top of the 64 that every
+pixel tests. Directional lights and lights that <a href="#shadows">cast shadows</a> are never put in the grid, because their shadow maps
+are looked up by place; they stay in the 64.</li>
+<li><strong>A light only counts when it reaches into the view.</strong> A light switched off (intensity <code>0</code>) or wholly outside the camera's
+view takes no room. If there are more than 2000 in view, the ones nearest the camera are kept and a warning is logged once.</li>
+<li><strong>A cell holds up to 255 lights.</strong> In a cell crowded with more than that, the extra ones add no light there (a warning is
+logged once). Make ranges small instead of making everything overlap.</li>
+<li><strong>It costs a little per frame</strong>: the grid is rebuilt on the CPU and three small textures are written, about the cost of
+sorting the lights once. <code>scene.getStats().clusteredLights()</code> says how many lights went through it in the last frame, <code>0</code>
+when the scene shaded them directly.</li>
+<li>A scene with only a few lights is faster without it, which is why <code>AUTO</code> leaves it off.</li>
+<li>If the grid's shader does not compile on a GPU (reported once), the scene falls back to shading directly, and the usual
+limit of 64 applies again.</li>
+</ul>
+<h2 id="glowing-surfaces">Glowing surfaces</h2>
+<p>A material that gives off light with <code>setEmissive</code> shines on screen but, on its own, does not light the wall beside it (the
+<a href="#blinking-lights">blinking lights</a> section pairs a lamp with a bulb for that). <code>setGlow</code> makes the surface light its
+surroundings itself:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Material panel = new Material(Color.WHITE).setEmissive(Color.WHITE, 2f).setGlow(8f);   // lights up to 8 units away
+Material neon = new Material(Color.BLACK).setEmissive(Color.RED, 4f).setGlow(5f, 0.5f); // half as strong</code></pre></div>
+<ul>
+<li>Each node with the material adds <strong>one point light</strong> for the frame, at the middle of its mesh, in the emissive colour. A node
+with <a href="instancing.html">instances</a> adds one for <strong>each copy</strong>, so a ceiling of panels is one node. It follows the node, and the
+emissive colour: a <a href="#blinking-lights"><code>LightAnimation</code></a> that blinks the material blinks the light with it.</li>
+<li>The light is as bright as the surface looks (<code>strength</code> is a multiple of that, 1 by default), so a bright panel with a big
+range is a strong light. It fades like any other (<code>WINDOWED_INVERSE_SQUARE</code>) and reaches 0 at <code>range</code>.</li>
+<li>It lights like a point light at the middle of the mesh: it does not know the shape of the panel, and lights both sides of a
+flat one. It <strong>casts no shadow</strong>.</li>
+<li>A scene makes at most 1024 such lights a frame (<code>Scene3D.MAX_GLOW_LIGHTS</code>); surfaces past that still glow on screen but light
+nothing. They go through the <a href="#many-lights">grid</a> once the scene has more than 64 lights. <code>scene.getStats().glowLights()</code> says
+how many were made.</li>
+<li>In a <a href="scene-files.html">scene file</a> they are the material's <code>glowRange</code> and <code>glowStrength</code>.</li>
+</ul>
+<h2 id="shadows">Shadows</h2>
+<p>Any light can cast shadows: the sun, a spot light or a point light, and several at once. Give a light a quality preset
+and nodes cast and receive shadows by default:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">Light sun  = Light.directional(new Vec3(-0.5f, -1f, -0.35f), Color.WHITE, 1.1f)
+        .setShadows(Shadows.of(ShadowQuality.HIGH).cascades(3).distance(80f));   // sharp near, far-reaching
+Light fire = Light.point(new Vec3(2, 1, 0), new Color(1f, 0.6f, 0.3f, 1f), 3f, 12f)
+        .setShadows(ShadowQuality.MEDIUM);                                       // a bulb that shadows all round
+Light lamp = Light.spot(new Vec3(0, 5, 0), new Vec3(0, -1, 0), Color.WHITE, 3f, 20f, 20f, 35f)
+        .setShadows(Shadows.of(ShadowQuality.LOW).bias(1.5f).softness(2f));      // a preset with changes
+scene.lights().clear();
+scene.lights().add(sun);
+scene.lights().add(fire);
+scene.lights().add(lamp);
+
+lampNode.setCastShadow(false);      // a node (a Node3D) that throws no shadow</code></pre></div>
+<p><code>light.setCastShadow(true)</code> still works and means &quot;use the scene's settings&quot; (see below). A light without <code>setShadows</code>
+or <code>setCastShadow(true)</code> casts none.</p>
+<h3 id="presets">Presets</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>ShadowQuality</code></th>
+<th>Picture size</th>
+<th>Edge</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOW</code></td>
+<td>512</td>
+<td>3x3 blur</td>
+<td>small or distant lights</td>
+</tr>
+<tr>
+<td><code>MEDIUM</code></td>
+<td>1024</td>
+<td>3x3 blur</td>
+<td>most lights, and point lights</td>
+</tr>
+<tr>
+<td><code>HIGH</code></td>
+<td>2048</td>
+<td>3x3 blur</td>
+<td>a sun or a main spot light</td>
+</tr>
+<tr>
+<td><code>ULTRA</code></td>
+<td>4096</td>
+<td>5x5 blur</td>
+<td>one hero light; a single picture is 64 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Shadows.of(preset)</code> starts from a preset, and these overrides change one thing each (every method returns a changed copy):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>Shadows</code> method</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size(int)</code></td>
+<td>the preset's</td>
+<td>Width and height of one shadow picture in pixels, <code>256</code> to <code>8192</code></td>
+</tr>
+<tr>
+<td><code>bias(float)</code></td>
+<td>the scene's (<code>1</code>)</td>
+<td>Scales the offset that stops a surface shadowing itself. Raise it if a lit surface shows stripes; lower it if shadows float away from what casts them</td>
+</tr>
+<tr>
+<td><code>softness(float)</code></td>
+<td>the scene's (<code>1</code>)</td>
+<td>How wide the soft edge is, as a multiple of the default: <code>0.25</code> to <code>4</code>. Above about <code>2</code> the filter pattern starts to show unless the picture is large</td>
+</tr>
+<tr>
+<td><code>distance(float)</code></td>
+<td>the scene's (<code>60</code>)</td>
+<td>Directional lights: how far from the camera the shadows reach, in scene units, and never past the camera's far plane</td>
+</tr>
+<tr>
+<td><code>cascades(int)</code></td>
+<td><code>1</code></td>
+<td>Directional lights: split the view into <code>1</code> to <code>4</code> pictures, see <a href="#cascades">Cascades</a></td>
+</tr>
+<tr>
+<td><code>filter(ShadowFilter)</code></td>
+<td>the preset's</td>
+<td>How the edge is worked out, see <a href="#custom-filters-and-falloffs">Custom filters and falloffs</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A value you don't set comes from the scene, so these still work as the defaults for every light:
+<code>Scene3D.setShadowMapSize(int)</code> (<code>2048</code>, what a light with <code>setCastShadow(true)</code> gets; point lights get <code>1024</code>),
+<code>setShadowDistance(float)</code>, <code>setShadowBias(float)</code> and <code>setShadowSoftness(float)</code>. The nodes have their own switches:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Node3D.setCastShadow(boolean)</code></td>
+<td><code>true</code></td>
+<td>Whether the node's mesh throws a shadow</td>
+</tr>
+<tr>
+<td><code>Node3D.setReceiveShadow(boolean)</code></td>
+<td><code>true</code></td>
+<td>Whether shadows fall on it. Turn it off for something that should stay evenly lit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="which-lights-get-shadows">Which lights get shadows</h3>
+<p>Every light of a scene can cast shadows: up to <strong>8</strong> (<code>Scene3D.MAX_SHADOW_LIGHTS</code>, the same as the most lights a scene uses).
+Directional lights come first, then the point and spot lights nearest the camera. A point or spot light whose reach is
+wholly outside the camera's view is skipped for that frame. Each light is a pass over the casters, so eight of them cost
+about eight times one; keep the shadows of the lights that matter and leave <code>setCastShadow</code> off on the rest.</p>
+<p>All shadow pictures live in one shared <strong>atlas</strong> texture, and a light gets a tile of it per view: a directional light one
+tile per cascade, a spot light one, and a point light six (one per side of a cube around it). The atlas is only as large
+as the lights need, up to <code>Scene3D.setShadowAtlasSize(int)</code> (<code>4096</code>, range <code>1024</code> to <code>8192</code>). If the tiles don't fit in
+that, the biggest are drawn at half size until they do, and the scene logs a warning once. <code>Scene3D.getStats()</code> reports
+<code>shadowViews()</code> and the atlas's width and height, so you can see what your lights cost.</p>
+<h3 id="cascades">Cascades</h3>
+<p>A sun lights the whole view, but one shadow picture spread over 80 units is blurry up close. Split the view into
+cascades and each part gets its own picture: a near one that is small and sharp, and farther ones that reach out.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">sun.setShadows(Shadows.of(ShadowQuality.MEDIUM).cascades(3).distance(80f));</code></pre></div>
+<ul>
+<li>The split is between even and logarithmic (near cascades are small), and each cascade's picture snaps to its own pixels, so
+shadows don't crawl as the camera moves.</li>
+<li>Each cascade draws the shadow casters again, so 3 cascades cost about 3 times the shadow drawing. Casters that don't touch
+a cascade's area are skipped.</li>
+<li>Past <code>distance</code> there are no shadows. One cascade is the same as the single picture earlier versions drew.</li>
+</ul>
+<h3 id="how-it-works-so-you-know-what-to-expect">How it works, so you know what to expect</h3>
+<ul>
+<li>Each frame the scene first draws the world's depth as each light sees it into its tiles, then the main picture looks each
+surface up in them.</li>
+<li>Edges are softened over a few pixels of the tile. A bigger picture, a shorter distance or more cascades makes them
+crisper, and <code>softness</code> widens or narrows the edge. The width is the same everywhere: a shadow does not get softer the
+farther it falls from what casts it (no variable-width soft shadows).</li>
+<li>A node outside the camera's view still casts its shadow into it: <a href="scenes.html#frustum-culling">frustum culling</a> only
+skips drawing it.</li>
+<li><a href="animation.html">Skinned</a> and <a href="instancing.html">instanced</a> meshes cast shadows in their current pose. A cut-out material
+(<code>setAlphaCutoff</code>) casts a shadow with its holes. A <strong>blended</strong> (see-through) material casts none.</li>
+<li>A directional light's shadow can only fall on surfaces inside the part of the view it covers. The sun itself has no
+position, so a tall object far from the camera still shadows what is near it.</li>
+<li>A spot light's picture is a view down its cone, so the cone's width is spread over the picture: a narrow cone gives
+sharper shadows than a wide one, and a cone near 85 degrees is coarse.</li>
+<li>A point light's six pictures each cover a little more than a quarter-turn square, so there is no gap between sides. Its
+shadows reach as far as its <code>range</code>. They cost six tiles, so give a point light <code>MEDIUM</code> or <code>LOW</code> unless it is the star
+of the scene.</li>
+<li>Ambient light and light from the sky cast no shadows.</li>
+<li>Shadows work in every viewport and on both OpenGL and Vulkan.</li>
+</ul>
+<h3 id="custom-filters-and-falloffs">Custom filters and falloffs</h3>
+<p>Two pieces of the lighting are swappable: how a shadow's edge is filtered, and how a light fades with distance. Each is a
+small GLSL function <strong>body</strong> you write; the scene's shader is built to hold exactly the ones its lights use, so an unused
+one costs nothing, and the first frame that uses a new one compiles a program (a short stall).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">// A shadow edge from five lookups in a cross. In scope: uv, depth, texel, softness, and shadowLit(tap, depth).
+ShadowFilter cross = ShadowFilter.custom(&quot;cross&quot;, &quot;&quot;&quot;
+        float s = shadowLit(uv, depth);
+        s += shadowLit(uv + vec2(texel.x, 0.0) * softness, depth);
+        s += shadowLit(uv - vec2(texel.x, 0.0) * softness, depth);
+        s += shadowLit(uv + vec2(0.0, texel.y) * softness, depth);
+        s += shadowLit(uv - vec2(0.0, texel.y) * softness, depth);
+        return s * 0.2;
+        &quot;&quot;&quot;);
+lamp.setShadows(Shadows.of(ShadowQuality.MEDIUM).filter(cross));
+
+// A smooth fade; in scope: dist (distance from the light) and range.
+LightFalloff smooth = LightFalloff.custom(&quot;smooth&quot;, &quot;float t = clamp(1.0 - dist / range, 0.0, 1.0); return t * t * (3.0 - 2.0 * t);&quot;);
+torch.setFalloff(smooth);
+torch.setFalloff(LightFalloff.LINEAR);      // or a built-in one</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Built-in</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ShadowFilter.HARD</code></td>
+<td>One lookup per pixel: crisp, blocky edges, the cheapest</td>
+</tr>
+<tr>
+<td><code>ShadowFilter.PCF</code></td>
+<td>A bilinear-weighted 3x3 blur: the default</td>
+</tr>
+<tr>
+<td><code>ShadowFilter.SOFT</code></td>
+<td>A wider 5x5 blur</td>
+</tr>
+<tr>
+<td><code>LightFalloff.WINDOWED_INVERSE_SQUARE</code></td>
+<td>Fades smoothly to nothing at the range: the default</td>
+</tr>
+<tr>
+<td><code>LightFalloff.LINEAR</code></td>
+<td>A straight line from full strength to nothing at the range</td>
+</tr>
+<tr>
+<td><code>LightFalloff.NONE</code></td>
+<td>Never fades and ignores the range; for a light very far away</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A filter's function returns how much light reaches the point, from <code>0</code> (shadow) to <code>1</code> (lit). Look the map up with
+<code>shadowLit(tap, depth)</code> only: it keeps the lookup inside the light's own tile so an edge never reads a neighbour's.</li>
+<li>The name is letters and digits and only labels the piece. Two custom pieces with the same GLSL are one.</li>
+<li>A body that doesn't compile is reported once in the log, and the lights that use it fall back to the built-in filter
+or falloff, so a typo costs you the look and not the frame.</li>
+<li>A directional light doesn't fade, so a falloff on it does nothing.</li>
+</ul>
+<h2 id="tone-mapping-and-exposure">Tone mapping and exposure</h2>
+<p>Lights add up: three lamps on one wall, a strong sun, a bright glow can light a surface to more than white, and a screen
+can only show white. Without help the sum is cut off, and bright areas become flat patches with no detail in them.
+<code>scene.setToneMapping(...)</code> bends the bright end of the range instead, and <code>scene.setExposure(...)</code> scales the light first:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">scene.setToneMapping(ToneMapping.ACES);   // NONE (the default), REINHARD, or ACES
+scene.setExposure(1.3f);                  // 2 is one stop brighter, 0.5 one darker</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mapping</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NONE</code></td>
+<td>Colours are cut off at white: what a scene did before there were tone mappers. Nothing changes until you set one</td>
+</tr>
+<tr>
+<td><code>REINHARD</code></td>
+<td><code>c / (1 + c)</code>: soft, never reaches white, a little flat in the middle tones</td>
+</tr>
+<tr>
+<td><code>ACES</code></td>
+<td>A fit of the film curve: more contrast, deeper shadows, highlights that roll off gently. Darkens the middle tones a little, so raise the exposure to 1.2 or 1.5 if the scene gets dim</td>
+</tr>
+</tbody>
+</table></div>
+<p>It applies to everything lit, fog included, and not to the skybox, which is drawn as its picture is. Exposure works with
+<code>NONE</code> too, as a plain brightness. In a <a href="scene-files.html">scene file</a> they are the world's <code>toneMapping</code> and <code>exposure</code>.</p>
+<h2 id="bloom">Bloom</h2>
+<p>Bloom makes the brightest parts of the picture glow, the way a camera lens does: a halo round a lamp, a glint on metal,
+the sun in a window.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">scene.setToneMapping(ToneMapping.ACES);
+scene.setBloom(0.6f);            // strength, 0 (off, the default) to about 1
+scene.setBloomThreshold(0.8f);   // how bright, as a share of white, a pixel must be to glow
+scene.setBloomRadius(1f);        // how far the glow spreads</code></pre></div>
+<p>The scene is drawn in linear light into a 16-bit floating point target, so the threshold is judged before tone mapping and
+a lamp eight times brighter than white glows more than one at white. The tone mapper and gamma are applied once, at the
+end, to the picture and its glow together (gradient and cube skies included). Give a material an
+<a href="scenes.html#material">emissive</a> colour above 1 and it glows without any light on it.</p>
+<ul>
+<li><strong>Cost:</strong> the scene draws into a target of its own and through a few full-screen passes at half and quarter size: a few
+percent of the frame and a few textures. The target is multisampled like the viewport, so edges stay smooth.</li>
+<li><strong>The radius is a share of the picture's height</strong>, so the glow looks the same on a high-density display as on a plain
+one, and in a small viewport as a full-screen one.</li>
+<li>A radius above about 3 shows the blur's taps as faint copies of the light.</li>
+<li>In a <a href="scene-files.html">scene file</a> they are the world's <code>bloom</code>, <code>bloomThreshold</code> and <code>bloomRadius</code>.</li>
+</ul>
+<h2 id="ambient-occlusion-colour-grade-and-lens-effects">Ambient occlusion, colour grade and lens effects</h2>
+<p>These finish the picture the way bloom does, in the same pass, and each is off by default. Together they are most of the
+difference between a flat render and a moody one: grounded corners, teal shadows and magenta highlights, a little lens
+fringing, dark edges.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">scene.setAmbientOcclusion(1f);            // 0 (off) to about 2: how dark creases and corners get
+scene.setAmbientOcclusionRadius(0.5f);    // world units: how far one surface can darken another
+
+scene.setSaturation(1.2f);                // 1 is as drawn, 0 is black and white
+scene.setContrast(1.15f);                 // 1 is as drawn
+scene.setShadowTint(new Color(0.55f, 0.85f, 1f, 1f));      // multiplies the dark parts; white changes nothing
+scene.setHighlightTint(new Color(1f, 0.7f, 0.9f, 1f));     // multiplies the bright parts
+
+scene.setChromaticAberration(0.003f);     // red and blue pulled apart toward the edges, as a share of the width
+scene.setVignette(0.4f);                  // darker corners</code></pre></div>
+<ul>
+<li><strong>Occlusion is screen-space.</strong> It draws the solid objects a second time from the camera, stores their depth, and
+darkens each point by how much of the space above it is filled by other surfaces. That needs no setup, but it only
+knows what is on screen: it can't see behind an object, and a thin object in front of a far wall can leave a faint halo.
+Transparent surfaces and lines are not part of it.</li>
+<li><strong>It darkens everything</strong>, direct light too, because it is applied to the finished picture. A strength of 0.5 to 1 reads
+as grounding; higher looks like a dirty lens. Set the radius to the size of the detail: 0.2 for the gaps between props,
+1 for walls and furniture. A radius smaller than a few pixels at the distance you look from does nothing.</li>
+<li><strong>The grade is applied after tone mapping</strong>, to the picture as it will be seen. The tints multiply, so white is
+&quot;no tint&quot;; the shadow tint fades into the highlight tint with brightness. Only the colours' red, green and blue count.</li>
+<li><strong>The colour fringe</strong> is zero in the middle and grows toward the edges; 0.003 is subtle, 0.01 is loud.</li>
+<li><strong>Cost:</strong> any of these turns on the offscreen path bloom uses (a 16-bit target, resolved before the last pass). Occlusion
+adds the depth pass over the solid objects and three small passes at half size. The rest is a few more texture reads in
+the last pass.</li>
+<li>In a <a href="scene-files.html">scene file</a> they are the world's <code>ambientOcclusion</code>, <code>ambientOcclusionRadius</code>, <code>saturation</code>,
+<code>contrast</code>, <code>shadowTint</code>, <code>highlightTint</code>, <code>chromaticAberration</code> and <code>vignette</code>.</li>
+</ul>
+<h2 id="fog">Fog</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">scene.setFog(new Color(0.75f, 0.6f, 0.8f, 1f), 0.02f);          // colour, density
+scene.setFog(new Color(0.75f, 0.6f, 0.8f, 1f), 0.03f, 0.25f);   // thicker low down, like mist</code></pre></div>
+<p>Distant things fade into the fog colour: the strength is <code>1 - exp(-(distance * density)^2)</code>, so nothing close up and
+thick far away. A density of <code>0.02</code> hazes things 40 units away; <code>0</code> (the default) is no fog. The third argument is how
+fast the fog thins with height (0 is the same everywhere). Match the fog colour to the sky at the horizon so the world
+melts into it: fog is not applied to the <a href="#skybox">skybox</a>. Additive surfaces fade out in fog instead of turning the fog's
+colour.</p>
+<h2 id="skybox">Skybox</h2>
+<p>A skybox is the sky behind everything: it turns with the camera but never moves with it, so it looks infinitely far away.
+It is drawn instead of the scene's plain background colour.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">scene.setSkybox(Skybox.gradient(
+        new Color(0.2f, 0.4f, 0.9f, 1f),       // straight up
+        new Color(0.85f, 0.9f, 0.95f, 1f),     // at the horizon
+        new Color(0.25f, 0.22f, 0.2f, 1f)));   // straight down
+
+scene.setSkybox(Skybox.cube(right, left, top, bottom, front, back));   // six TextureData
+scene.setSkybox(Skybox.equirect(TextureData.load(Path.of(&quot;sky.png&quot;))));
+scene.setSkybox(Skybox.equirectHdr(HdrTextureData.load(Path.of(&quot;sky.hdr&quot;))));   // light with no upper limit
+scene.setSkybox(null);                                                  // back to the plain colour</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Made with</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradient</td>
+<td><code>Skybox.gradient(top, horizon, bottom)</code></td>
+<td>Three colours blended by the height of the view direction. No pictures, no memory</td>
+</tr>
+<tr>
+<td>Cube map</td>
+<td><code>Skybox.cube(+X, -X, +Y, -Y, +Z, -Z)</code></td>
+<td>Six square pictures of the same size, the faces of a cube around the camera, in the order of the usual <em>right, left, top, bottom, front, back</em> skybox files. Mipmapped</td>
+</tr>
+<tr>
+<td>Panorama</td>
+<td><code>Skybox.equirect(TextureData)</code></td>
+<td>One wide picture, the middle row at the horizon and the top row straight up, usually twice as wide as high. The centre of the picture is the direction the camera looks along <code>-Z</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>| HDR panorama | <code>Skybox.equirectHdr(HdrTextureData)</code> | The same panorama made of light with no upper limit: a Radiance <code>.hdr</code> file, as HDRI photographs of real skies come. The sun in it is really bright. Held as 16-bit floats, so it takes twice the memory of an 8-bit picture of the same size |</p>
+<p><code>Skybox.setBrightness(float)</code> scales the sky (<code>1</code> as drawn). One skybox can be set on any number of scenes. The pictures
+are uploaded when first drawn and freed some time after the scene stops using them, like any texture.</p>
+<h3 id="light-from-the-sky">Light from the sky</h3>
+<p>By default the sky is only a picture. Turn on environment lighting and it becomes a light, the way the real sky is:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">scene.setSkybox(Skybox.equirect(TextureData.load(Path.of(&quot;sky.png&quot;))));
+scene.setEnvironmentLighting(1f);   // 1 is the sky as drawn, 0 (the default) is off
+scene.setAmbient(Color.WHITE, 0f);  // no longer used where the sky lights the scene, but harmless</code></pre></div>
+<ul>
+<li><strong>Diffuse:</strong> each surface is lit softly by the colour of the sky it faces: blue from above on a clear day, warm from a
+sunset side. The sky is reduced to nine spherical-harmonic coefficients per colour once, on the CPU, when the sky is
+first used, so it costs a handful of multiplications per pixel.</li>
+<li><strong>Reflections:</strong> <a href="scenes.html#material">physically based</a> materials reflect the sky, blurred by their roughness. A polished
+metal sphere shows the sky around it; a rough one shows an average of it. The blur comes from the sky's mipmaps, and the
+strength of the reflection from a fit to the usual split-sum integral, so it is a good approximation and not a
+filtered environment map. Classic materials get the diffuse part only.</li>
+<li><strong>It replaces the flat ambient light</strong> wherever it is on. Your <a href="scenes.html#light">lights</a> still add their own light on
+top, and only they cast shadows: the sky lights every surface from every side whether or not something shades it.</li>
+<li>Works with every kind of skybox. The gradient is evaluated directly; a cube map or panorama is read from its
+mipmaps.</li>
+<li>The skybox pictures of the other kinds are ordinary 8-bit images, so a bright sun in one adds no more light than white
+does. Put the sun in as a directional light, or use an <a href="#hdr-skies">HDR panorama</a>.</li>
+<li>It is a <strong>per-scene</strong> setting and costs one more texture binding in the shader programs of the scenes that use it.</li>
+</ul>
+<h3 id="hdr-skies">HDR skies</h3>
+<p>An 8-bit sky can't hold a sun: white is as bright as it gets. A <code>.hdr</code> panorama can, so with it the sun lights the scene
+and shines in glossy surfaces by itself:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">scene.setSkybox(Skybox.equirectHdr(HdrTextureData.load(Path.of(&quot;sky.hdr&quot;))));
+scene.setEnvironmentLighting(1f);
+scene.setToneMapping(ToneMapping.ACES);   // brings the sun into range without whitening everything else
+scene.setExposure(0.8f);</code></pre></div>
+<ul>
+<li>Without a <a href="#tone-mapping-and-exposure">tone mapper</a> the sky is cut off at white, as an 8-bit one is, so use one.</li>
+<li>The sun still doesn't cast shadows: add a directional light pointing the same way for that. To find which way, note that
+the middle of the panorama looks along -Z, a quarter of the way across (u = 0.75) along +X, and the edges along +Z; the
+top row is straight up. A real 1k photograph, checked on both Vulkan and OpenGL, puts its sun where this says.
+<code>HdrTextureData.sunDirection()</code> finds the brightest spot for you, so
+<code>Light.directional(sky.sunDirection().negate(), color, intensity)</code> lines the light up with the sun in the picture (a
+directional light's direction is the way it travels). <code>HdrSkyDemo</code> does exactly this.</li>
+<li>Only the Radiance <code>.hdr</code> format (RGBE) loads, flat or run-length coded; OpenEXR doesn't.</li>
+<li>In a <a href="scene-files.html">scene file</a>, choose a panorama whose path ends in <code>.hdr</code>.</li>
+<li>Needs a GPU that can sample 16-bit float textures, which every OpenGL 3.3 and Vulkan device can.</li>
+</ul>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>The sky doesn't light the scene</strong> unless you call <a href="#light-from-the-sky"><code>setEnvironmentLighting</code></a>. Otherwise set the
+ambient light and the lights to match it.</li>
+<li><strong>At most 64 lights are tested at every pixel, and about two thousand more through the <a href="#many-lights">grid</a>.</strong> Past 64
+the grid takes the point and spot lights without shadows. With <code>setLightMode(DIRECT)</code> a scene with more still draws: each
+frame the directional lights are kept and then the point and spot lights whose reach is in the camera's view, nearest
+first, and the rest are left out (a warning is logged once). A light switched off (intensity <code>0</code>) takes no room when that choice has to be made, so
+blinking lights can be switched off instead of removed. Every pixel is tested against every light, with a cheap
+distance check that skips the full shading of lights that do not reach it, so lights with small ranges cost far less
+than lights with large ones: give each lamp the smallest <code>range</code> that looks right.
+Only up to 8 lights cast shadows, whichever of the 64 they are.</li>
+<li><strong>Shadows cost a pass per view:</strong> a point light is six, a directional light one per cascade. Check
+<code>scene.getStats().shadowViews()</code> if a shadow is missing or the frame is slow.</li>
+<li><strong>Shadow memory adds up:</strong> the shadow atlas is one per scene and device, shared by its viewports, and a 4096 square is
+64 MB of GPU memory. A point light is six tiles and each cascade one, so <code>ULTRA</code> on several lights fills it at once and
+the biggest tiles are halved. <code>HIGH</code> is sharp enough for most scenes.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="scene-files.html"><small>← Previous</small>Scene files</a><a class="next" href="models.html"><small>Next →</small>Models</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/lighting.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#how-lights-add-up">How lights add up</a></li><li class="l2"><a href="#spot-lights">Spot lights</a></li><li class="l3"><a href="#shaping-the-cone">Shaping the cone</a></li><li class="l2"><a href="#blinking-lights">Blinking lights</a></li><li class="l2"><a href="#many-lights">Many lights</a></li><li class="l2"><a href="#glowing-surfaces">Glowing surfaces</a></li><li class="l2"><a href="#shadows">Shadows</a></li><li class="l3"><a href="#presets">Presets</a></li><li class="l3"><a href="#which-lights-get-shadows">Which lights get shadows</a></li><li class="l3"><a href="#cascades">Cascades</a></li><li class="l3"><a href="#how-it-works-so-you-know-what-to-expect">How it works, so you know what to expect</a></li><li class="l3"><a href="#custom-filters-and-falloffs">Custom filters and falloffs</a></li><li class="l2"><a href="#tone-mapping-and-exposure">Tone mapping and exposure</a></li><li class="l2"><a href="#bloom">Bloom</a></li><li class="l2"><a href="#ambient-occlusion-colour-grade-and-lens-effects">Ambient occlusion, colour grade and lens effects</a></li><li class="l2"><a href="#fog">Fog</a></li><li class="l2"><a href="#skybox">Skybox</a></li><li class="l3"><a href="#light-from-the-sky">Light from the sky</a></li><li class="l3"><a href="#hdr-skies">HDR skies</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

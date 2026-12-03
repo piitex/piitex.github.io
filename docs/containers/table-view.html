@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TableView – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.containers.TableView&lt;T&gt; shows items in rows and columns under a header that stays at the top: an archive&#x27;s listing (Name, Size,…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec" open><summary>Containers</summary><ul><li><a href="index.html">Overview</a></li><li><a href="container.html">Container</a></li><li><a href="scroll-container.html">ScrollContainer</a></li><li><a href="resizable-container.html">ResizableContainer</a></li><li><a href="modal-container.html">ModalContainer</a></li><li><a href="reorderable-grid.html">ReorderableGrid</a></li><li><a href="tree-view.html">TreeView</a></li><li><a href="table-view.html" aria-current="page">TableView</a></li><li><a href="list-box.html">ListBox</a></li><li><a href="accordion-container.html">AccordionContainer</a></li><li><a href="toast-manager.html">ToastManager</a></li><li><a href="message-box.html">MessageBox</a></li><li><a href="tool-bar.html">ToolBar</a></li><li><a href="status-bar.html">StatusBar</a></li><li><a href="console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="split-container.html">SplitContainer</a></li><li><a href="tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Containers</a><i aria-hidden="true">›</i><span>TableView</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#columns">Columns</a></li><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#sorting">Sorting</a></li><li class="l2"><a href="#selection">Selection</a></li><li class="l2"><a href="#check-boxes">Check boxes</a></li><li class="l2"><a href="#editing-cells">Editing cells</a></li><li class="l2"><a href="#controls-in-cells">Controls in cells</a></li><li class="l2"><a href="#tree-tables">Tree tables</a></li><li class="l3"><a href="#dragging-rows">Dragging rows</a></li><li class="l2"><a href="#keys-and-context-menu">Keys and context menu</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="tableview">TableView</h1>
+<p><code>me.piitex.engine.ui.containers.TableView&lt;T&gt;</code> shows items in rows and columns under a header that stays at the top: an
+archive's listing (Name, Size, Packed, Modified), a file browser's details view, a list of results. The user clicks a
+header to sort by it, drags the edge between two headers to resize a column, and selects one row or several.</p>
+<p>It is a <a href="scroll-container.html"><code>ScrollContainer</code></a>, so the wheel and the scrollbars work the same way. When the columns
+are wider than the table it scrolls sideways, and the header scrolls with the cells.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TableView&lt;Entry&gt; table = new TableView&lt;&gt;(600, 400); // width, height
+table.setPosition(8, 40);
+table.addColumn(&quot;Name&quot;, Entry::name).setWidth(260);
+table.addColumn(&quot;Size&quot;, e -&gt; formatSize(e.size()))
+        .setAlignment(TextAlign.RIGHT)
+        .setComparator(Comparator.comparingLong(Entry::size)); // &quot;1.5 MB&quot; does not sort as text
+table.addColumn(&quot;Modified&quot;, e -&gt; DATE.format(e.modified()))
+        .setComparator(Comparator.comparing(Entry::modified));
+table.setItems(entries);
+table.onActivate(entry -&gt; open(entry));
+panel.addElement(table);</code></pre></div>
+<p><code>me.piitex.examples.demo.TableDemo</code> is a runnable file browser: it sorts, resizes, selects several rows, opens a row with
+the OS, shows it in Finder, and lists whatever folder is <a href="../core/window.html#files-dropped-on-the-window">dropped on the window</a>.
+<code>me.piitex.examples.demo.TableEditDemo</code> is an order sheet: a check box for each row (and one in the header for all of them),
+cells that are typed into in place with <code>setEditable</code>, a price edited as a number but shown as money with <code>setEditText</code>,
+and buttons that act on the ticked rows.
+<code>me.piitex.examples.demo.TableWidgetsDemo</code> is a mixer of 200 tracks with a slider, a combo box, a switch, a meter and a
+button in every row, through <a href="#controls-in-cells">controls in cells</a>.
+<code>me.piitex.examples.demo.TreeTableDemo</code> is a <a href="#tree-tables">tree table</a>: a scene outline with columns at every depth.</p>
+<h2 id="columns">Columns</h2>
+<p><code>addColumn(title, text)</code> adds a column on the right and returns it, so it can be set up where it is added. <code>text</code> gives
+a row's text in that column; null is shown as empty. It is read every frame for the rows on screen, so a change that does
+not move rows needs no <code>refresh()</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>Column</code> method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setWidth(float)</code></td>
+<td>The width in points, at least the minimum. Default 120</td>
+</tr>
+<tr>
+<td><code>setMinWidth(float)</code></td>
+<td>The narrowest the user can make it. Default 40</td>
+</tr>
+<tr>
+<td><code>setAlignment(TextAlign)</code></td>
+<td><code>LEFT</code> (default), <code>RIGHT</code> for numbers, or <code>CENTER</code>. The header follows</td>
+</tr>
+<tr>
+<td><code>setComparator(Comparator&lt;T&gt;)</code></td>
+<td>How a click on the header orders the rows. See <a href="#sorting">Sorting</a></td>
+</tr>
+<tr>
+<td><code>setSortable(boolean)</code></td>
+<td>Whether a header click sorts by it. On by default</td>
+</tr>
+<tr>
+<td><code>setResizable(boolean)</code></td>
+<td>Whether the user can drag its right edge. On by default</td>
+</tr>
+<tr>
+<td><code>setEllipsized(boolean)</code></td>
+<td>Text too long for the cell ends with <code>…</code> (header titles too). On by default; off cuts it at the cell's edge</td>
+</tr>
+<tr>
+<td><code>setEllipsisInMiddle(boolean)</code></td>
+<td>Put the <code>…</code> in the middle so the end stays, such as a file name's extension. Off by default</td>
+</tr>
+<tr>
+<td><code>setIconProvider(item -&gt; IconAsset)</code></td>
+<td>An icon before the text, such as <code>Feather.FOLDER</code>, or null for none on that row</td>
+</tr>
+<tr>
+<td><code>setIconColorProvider(item -&gt; Color)</code></td>
+<td>The color of that icon, so a folder can be the accent; null, or null for a row, is the text color</td>
+</tr>
+<tr>
+<td><code>setEditable((item, text) -&gt; ...)</code></td>
+<td>Lets the user <a href="#editing-cells">edit the cells</a> of this column in place. Null, the default, is read-only</td>
+</tr>
+<tr>
+<td><code>setEditText(item -&gt; String)</code></td>
+<td>What the field starts with, when that is not the text the cell shows</td>
+</tr>
+<tr>
+<td><code>setCellWidget(() -&gt; control, (control, item) -&gt; ...)</code></td>
+<td>Shows a live <a href="#controls-in-cells">control in each cell</a> instead of the text. Null goes back to the text</td>
+</tr>
+<tr>
+<td><code>setCellWidgetFill(width, height)</code></td>
+<td>Whether those controls stretch to the cell's width and height. Width only by default</td>
+</tr>
+<tr>
+<td><code>setCellWidgetTabStops(boolean)</code></td>
+<td>Whether Tab visits each of those controls. Off by default</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>getColumns()</code> lists them left to right, and <code>removeColumn(column)</code> removes one. After the user has resized a column,
+<code>column.getWidth()</code> has the new width, to save it. The <strong>last column stretches</strong> to fill the table when the columns
+add up to less than its width.</p>
+<h2 id="the-model">The model</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setItems(collection)</code></td>
+<td>The rows. The collection is kept, not copied, and the table sorts a copy of it, so it is never reordered. <strong>Scrolls back to the top</strong>, as when a folder is opened</td>
+</tr>
+<tr>
+<td><code>refresh()</code></td>
+<td>Reads the collection again, applying the sort. Call it after adding, removing or moving items in it. <strong>Keeps the scroll position</strong> (clamped if the table got shorter)</td>
+</tr>
+<tr>
+<td><code>getItems()</code></td>
+<td>The items in the order shown now, top to bottom</td>
+</tr>
+<tr>
+<td><code>setDimmed(item -&gt; boolean)</code></td>
+<td>Rows drawn in the dim text color, such as hidden files</td>
+</tr>
+</tbody>
+</table></div>
+<p>A live list therefore stays current with a <code>refresh()</code> after each change. Items are told apart by <code>equals</code>: the selection is kept that way across <code>refresh()</code> and sorts.</p>
+<h2 id="sorting">Sorting</h2>
+<p>A click on a header sorts by that column, ascending. Another click on the same header reverses it. An arrow in the
+header shows the sorted column and its direction. Rows that compare equal keep their order.</p>
+<p>A column with no comparator compares its <strong>text</strong>, ignoring case and counting a run of digits as the number it spells,
+so <code>file2</code> comes before <code>file10</code>. Give a column that shows sizes or dates a comparator on the real value.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">table.sortBy(nameColumn, true);   // silent: no onSort
+table.clearSort();                // back to the order setItems was given
+table.onSort((column, ascending) -&gt; prefs.saveSort(column.getTitle(), ascending)); // the user clicked a header</code></pre></div>
+<p>To keep some rows on top whatever the direction, such as folders before files, use a <strong>sort group</strong>. The rows it
+matches stay above the others, each group sorted on its own, also when the column is sorted descending (a comparator
+cannot do this, because the table reverses it for descending):</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">table.setSortGroup(entry -&gt; entry.isDirectory());   // null removes the grouping</code></pre></div>
+<p>Without a sort the groups still apply, and each keeps the order <code>setItems</code> gave. <code>getSortColumn()</code> and
+<code>isSortAscending()</code> read the state.</p>
+<h2 id="selection">Selection</h2>
+<p>One row is selected at a time unless multi-select is on. A click selects a row, and a click below the last row clears
+the selection. The arrow keys, Home, End, Page Up and Page Down move it, and Enter or a double-click opens the row.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">table.setMultiSelect(true);
+table.onSelectionChange(items -&gt; status.setText(items.size() + &quot; selected&quot;));
+table.onSelect(item -&gt; preview.show(item));         // the lead row changed; null when cleared
+table.onActivate(item -&gt; open(item));               // a double-click, or Enter on the lead row
+List&lt;Entry&gt; chosen = table.getSelectedItems();      // top to bottom</code></pre></div>
+<p>With multi-select, the keys work like they do in <a href="tree-view.html#selecting-several-rows"><code>TreeView</code></a>: Cmd-click (Ctrl-click
+off macOS) adds or removes a row, Shift-click selects a range from the last clicked row, Shift with the arrow keys extends
+it, and Cmd/Ctrl+A selects every row. <code>getSelected()</code> is the lead row, which the arrow keys move on from.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getSelected()</code>, <code>getSelectedItems()</code>, <code>isSelected(item)</code></td>
+<td>What is selected</td>
+</tr>
+<tr>
+<td><code>setSelected(item)</code></td>
+<td>Selects only that row and scrolls to it; null or an item not in the table clears it</td>
+</tr>
+<tr>
+<td><code>setSelectedItems(items)</code></td>
+<td>Selects exactly these; items not in the table are skipped</td>
+</tr>
+<tr>
+<td><code>selectAll()</code>, <code>clearSelection()</code></td>
+<td>Every row, or none</td>
+</tr>
+</tbody>
+</table></div>
+<p>The setters are silent: <code>onSelect</code> and <code>onSelectionChange</code> fire only for the user's own changes. A <code>refresh()</code> that finds
+a selected item gone drops it quietly.</p>
+<h2 id="check-boxes">Check boxes</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">table.setCheckBoxes(true);
+table.onCheck((entry, on) -&gt; updateTotal());
+List&lt;Entry&gt; toExtract = table.getCheckedItems();   // top to bottom</code></pre></div>
+<p>A column of boxes before the others, with one in the header, chooses rows apart from selecting them (the files to extract, the
+rows to delete). A click on a row's box, or Space on the lead row, ticks it; <strong>ticking never changes the selection</strong>. The
+header's box ticks every row, or clears them all when every row is ticked, and shows a dash while some are. The boxes are 30
+points wide and push the other columns right.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setCheckBoxes(boolean)</code></td>
+<td>Shows or hides the boxes. Off by default</td>
+</tr>
+<tr>
+<td><code>isChecked(item)</code>, <code>getCheckedItems()</code></td>
+<td>What is ticked; the list is top to bottom</td>
+</tr>
+<tr>
+<td><code>setChecked(item, on)</code></td>
+<td>Ticks or clears one. An item not in the table is ignored</td>
+</tr>
+<tr>
+<td><code>setCheckedItems(items)</code>, <code>checkAll()</code>, <code>clearChecked()</code></td>
+<td>Tick exactly these, every row, or none</td>
+</tr>
+<tr>
+<td><code>onCheck((item, on) -&gt; ...)</code></td>
+<td>The user ticked or cleared a box. The header's box fires it for each row it changes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ticks are kept by the items' <code>equals</code>, like the selection, and survive a sort. The setters are silent. A <code>refresh()</code> forgets the
+ticks of items that are gone, and <code>setItems</code> starts with none ticked unless the same items come back.</p>
+<h2 id="editing-cells">Editing cells</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">table.addColumn(&quot;Name&quot;, Item::name).setEditable((item, text) -&gt; item.rename(text));
+table.addColumn(&quot;Qty&quot;, i -&gt; i.qty() + &quot; pcs&quot;)
+        .setAlignment(TextAlign.RIGHT)
+        .setEditText(i -&gt; String.valueOf(i.qty()))              // type 12, not &quot;12 pcs&quot;
+        .setEditable((item, text) -&gt; item.setQty(Integer.parseInt(text.trim())));</code></pre></div>
+<p>A <strong>double-click</strong> on a cell of an editable column, or <strong>F2</strong> on the selected row (its first editable column), puts a text field
+over the cell with its text selected, in the cell's alignment. <strong>Enter</strong>, or a click anywhere else, ends the edit and calls the
+column's listener with the row's item and the new text, if the text changed; <strong>Escape</strong> cancels. Double-clicking a cell that is
+not editable still opens the row through <code>onActivate</code>, and Enter on the row still does.</p>
+<p>The table does <strong>not change the model</strong>: the listener does, and the cell shows the new text from the next frame. Call
+<code>refresh()</code> too when the column sorts, so the row moves. Text that cannot be used (a quantity that is not a number) is the
+listener's to refuse: ignore it, and the cell keeps what it showed.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>startEdit(item, column)</code></td>
+<td>Starts an edit, such as from a context menu. Does nothing unless the column is editable and the item is in the table. Ends an edit already open, keeping its text</td>
+</tr>
+<tr>
+<td><code>isEditing()</code>, <code>getEditingItem()</code></td>
+<td>Whether a cell is being edited, and which row</td>
+</tr>
+<tr>
+<td><code>commitEdit()</code>, <code>cancelEdit()</code></td>
+<td>End the edit as Enter or Escape would</td>
+</tr>
+</tbody>
+</table></div>
+<p>The field follows its row through a sort, and an edit ends without reporting when its row goes away (<code>refresh()</code> without it),
+when <code>setItems</code> brings new rows, when its column is removed or when the check boxes are switched on or off.</p>
+<h2 id="controls-in-cells">Controls in cells</h2>
+<p>Any element can sit in a cell: a slider, a combo box, a switch, a button, a progress bar, or a container holding several.
+It gets the pointer and the keyboard like it would anywhere else.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">table.setRowHeight(34);  // room for the controls
+table.addColumn(&quot;Volume&quot;, t -&gt; String.valueOf(t.volume()))
+        .setComparator(Comparator.comparingDouble(Track::volume))
+        .setCellWidget(() -&gt; new SliderOverlay(180, 0, 100), (slider, track) -&gt; {
+            slider.setValue(track.volume());
+            slider.onValueChange(track::setVolume);
+        });
+table.addColumn(&quot;&quot;, t -&gt; &quot;&quot;).setSortable(false).setCellWidgetFill(false, false)
+        .setCellWidget(() -&gt; new ButtonOverlay(&quot;Solo&quot;, 64, 24), (button, track) -&gt; button.onMouseClick(_ -&gt; solo(track)));</code></pre></div>
+<p>The first function makes a control, and the second <strong>binds</strong> it to a row's item. Only the rows on screen have controls, so
+a table of ten thousand rows makes about as many as fit. As it scrolls, the controls of rows that left are handed to rows that
+arrived, and bound again with the new item. So <code>bind</code> must set <strong>everything</strong> that depends on the item, including the listeners,
+which it replaces. It is also called again for every row on screen after <code>refresh()</code>. A sort moves each control with its
+item without binding it again.</p>
+<ul>
+<li><strong>Pressing a control selects its row</strong> (in a multi-selection, a row already selected stays as it is). The control takes the
+press, so a double-click on it does not call <code>onActivate</code>.</li>
+<li>A control the user is <strong>holding down or typing in keeps its item</strong> even when its row scrolls away or <code>refresh()</code> runs. It is
+bound again once they let go. If its item leaves the table, it is taken out and the table gets the keyboard back.</li>
+<li>The table stays <strong>one Tab stop</strong>: cell controls are out of the Tab order unless <code>setCellWidgetTabStops(true)</code>. <strong>F2</strong>, or
+<strong>Enter</strong> when there is no <code>onActivate</code> handler, moves the keyboard into the selected row's first control, and <strong>Escape</strong>
+gives it back to the table. <code>focusCellWidget(item)</code> does the same from code.</li>
+<li>A control <strong>fills the cell's width</strong> less the padding and keeps its own height, centered; <code>setCellWidgetFill(false, false)</code>
+keeps its own width too, placed where the column's alignment puts text. A control taller than the row is cut off, so raise
+<code>setRowHeight</code>.</li>
+<li>The column's text function is still what sorting and screen readers use. Give it the value the control shows, or a
+comparator, or turn sorting off for the column.</li>
+<li><code>getCellWidget(item, column)</code> is the control showing a cell now, or null when that row is off screen. Use it to update
+something every frame, like a level meter, without binding again.</li>
+</ul>
+<h2 id="tree-tables">Tree tables</h2>
+<p><code>me.piitex.engine.ui.containers.TreeTableView&lt;T&gt;</code> is a <code>TableView</code> whose rows form a tree, like JavaFX's
+<code>TreeTableView</code>: a scene outline with a triangle count and a visibility switch per entity, or a project's files with
+their size and date. Each row is indented under its parent in the tree column, with an arrow to open or close it, and the
+other columns line up across every level.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">TreeTableView&lt;Entity&gt; tree = new TreeTableView&lt;&gt;(600, 400, Entity::children); // children: empty or null for a leaf
+tree.addColumn(&quot;Name&quot;, Entity::name).setWidth(260);                           // the first column is the tree column
+tree.addColumn(&quot;Triangles&quot;, e -&gt; String.valueOf(e.triangles())).setAlignment(TextAlign.RIGHT)
+        .setComparator(Comparator.comparingInt(Entity::triangles));
+tree.addColumn(&quot;Visible&quot;, e -&gt; &quot;&quot;).setCellWidgetFill(false, false)
+        .setCellWidget(() -&gt; new ToggleSwitchOverlay(40, 22), (toggle, e) -&gt; {
+            toggle.setOn(e.visible());
+            toggle.onToggle(e::setVisible);
+        });
+tree.setRoots(scene.roots());
+tree.expand(scene.roots().getFirst());</code></pre></div>
+<p>Everything on this page works in a tree table: sorting, resizing, selection, check boxes, editing in place and controls in
+cells (a control in the tree column is indented with its row). What is different:</p>
+<ul>
+<li>Like <a href="tree-view.html"><code>TreeView</code></a>, it does not hold the items. It asks the <code>children</code> function what is under each one,
+only for the open part of the tree, and <code>refresh()</code> reads it again. <code>setRoots</code> is the same as <code>setItems</code>.</li>
+<li><code>getItems()</code> is the rows shown now: the roots and everything inside open items.</li>
+<li>A sort orders <strong>each level on its own</strong>, and children stay under their parent. A sort group applies within each level.</li>
+<li>The user opens or closes an item by clicking its arrow (which does not select), double-clicking its row, or with <strong>Left</strong>
+and <strong>Right</strong>: Right opens a closed item and then moves to its first child, and Left closes an open item and then moves
+to its parent. <code>setToggleOnDoubleClick(false)</code> keeps a double-click for <code>onActivate</code> only. A double-click on an editable
+cell edits it, as in a table.</li>
+<li><code>expand</code>, <code>collapse</code>, <code>setExpanded</code>, <code>isExpanded</code>, <code>expandAll</code>, <code>collapseAll</code> and <code>reveal(item)</code> (opens the items above
+it and scrolls to it) do it from code. <code>setSelected</code> reveals the item first. Open items are kept by <code>equals</code>, also while
+their parent is closed.</li>
+<li>Closing the item above the selected row selects the closed item instead, reported through <code>onSelect</code> when the user did it.</li>
+<li>Ticks inside closed items are kept, and <code>getCheckedItems()</code> lists them after the ticked rows shown. The header's box
+ticks and counts only the rows shown.</li>
+<li><code>depthOf(item)</code> and <code>parentOf(item)</code> describe a row shown now. <code>setTreeColumn(column)</code> moves the arrows to another
+column, and <code>setIndent</code> sets the step per level (default 16).</li>
+</ul>
+<h3 id="dragging-rows">Dragging rows</h3>
+<p><code>setDragEnabled(true)</code> lets the user drag rows to reorder them or move them under another item. The table does not
+change the model: it reports the move through <code>onDrop</code>, with the same <code>TreeView.Drop</code> a <a href="tree-view.html#dragging-rows"><code>TreeView</code></a>
+gives, and you make it and call <code>refresh()</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">tree.setDragEnabled(true);
+tree.setCanDrop((item, parent) -&gt; parent == null || parent.isGroup()); // parent is null for the top level
+tree.onDrop(drop -&gt; {
+    for (Entity e : drop.items()) scene.move(e, drop.parent(), drop.index());
+    tree.refresh();
+});</code></pre></div>
+<ul>
+<li>The top quarter of a row puts the rows before it, the bottom quarter after it, and the middle inside it, at the end.
+Just under an open item's row is its first child. Below the last row is the end of the top level. A line shows where
+they would go and at what depth, or a frame marks the row they would go into.</li>
+<li><code>drop.index()</code> is the gap among the new parent's children <strong>as the <code>children</code> function lists them</strong>, counting the
+moved item if it is already there. When you remove the item before inserting it in the same list, take one off the
+index if it was above the gap.</li>
+<li>Holding the rows over a closed item opens it after a moment, and the table scrolls when the pointer is near its top or
+bottom edge. <strong>Escape</strong> drops the drag. A short move is a click.</li>
+<li>With multi-select, pressing one of several selected rows drags them all (<code>drop.items()</code>, top to bottom, leaving out any
+inside another selected row); released without dragging, it selects just that row.</li>
+<li>The table refuses dropping an item into itself or its own children, and a drop that would not move anything.</li>
+<li>While a column sorts the rows, each level keeps the sort's order, so a drag can move rows to another parent but not
+reorder them among the same siblings.</li>
+</ul>
+<p><code>me.piitex.examples.demo.TreeTableDemo</code> is a scene outline of nested buildings, floors and props with a triangle count,
+a visibility switch and an opacity slider in every row, check boxes, names edited in place, and rows you can drag.</p>
+<h2 id="keys-and-context-menu">Keys and context menu</h2>
+<p><code>onKey((key, mods) -&gt; ...)</code> gets every key first, for keys the table has no use for (Delete, say); return true to use
+it up. Clicking the table gives it the keyboard, and so does Tab.</p>
+<p>A right-click on a row selects it before the <a href="../input/menus.html#context-menus">context menu</a> opens, unless the row is
+already part of a multi-selection, which then stays, so the menu can act on <code>getSelectedItems()</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">table.setContextMenu(new PopupMenu(
+        new MenuItem(&quot;Open&quot;, () -&gt; Browser.open(table.getSelected().path())),
+        new MenuItem(&quot;Show in Finder&quot;, () -&gt; Browser.reveal(table.getSelected().path()))));</code></pre></div>
+<h2 id="look">Look</h2>
+<p>The table follows the <a href="../styling/theming.html">theme</a> as soon as it is made, like a container that
+<a href="container.html">uses the theme</a>: the container background and border, the theme's text color for the rows and the header,
+its placeholder color for dimmed rows, and the theme's <a href="../styling/theming.html#the-accent">accent tint</a> for selected rows. The selection is drawn fainter while
+the table does not have the keyboard.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">table.setRowHeight(22f);       // default 24
+table.setHeaderHeight(30f);    // default 28
+table.setFontSize(14f);        // default 15
+table.setIconSize(16f);        // default 14
+table.setStriped(true);        // every other row slightly darker
+table.setRowCornerRadius(4f);  // rounds the selected and hovered rows
+table.setTextColor(Color.WHITE); table.setDimTextColor(Color.GRAY); table.setSelectionColor(...); // pin against the theme
+table.setHeaderTextColor(table.getDimTextColor()); // quieter column titles; null follows the theme again
+table.dispose();               // frees the font</code></pre></div>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><code>onMouseClick</code> on the table is safe to use: the table's own right-click row selection runs first, then your handler.</li>
+<li>Text that does not fit its cell ends with an ellipsis. Resize the column, give it a wider default, or turn <code>setEllipsisInMiddle</code> on to keep a file extension.</li>
+<li>Rows cannot be dragged or reordered by the user. For a hierarchy with columns use a <a href="#tree-tables">tree table</a>; to drag
+items to new parents use <a href="tree-view.html"><code>TreeView</code></a>.</li>
+<li>Cell editing is a text field, and Tab does not move on to the next cell. For a drop-down, a spinner or a switch, put that
+control in the cell with <a href="#controls-in-cells"><code>setCellWidget</code></a>. A check box column is the table-wide
+<a href="#check-boxes">boxes</a>, not one per column.</li>
+<li>A double-click on an editable cell edits it instead of calling <code>onActivate</code>.</li>
+<li>One <code>equals</code> per item: two entries that are equal are one selection. Use records or types with identity or a unique
+key.</li>
+<li>The boxes are one column for the whole table. For a tree of items, see <code>TreeView</code>'s <a href="tree-view.html#check-boxes">check boxes</a>,
+which can tick everything under a folder.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="tree-view.html"><small>← Previous</small>TreeView</a><a class="next" href="list-box.html"><small>Next →</small>ListBox</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/containers/table-view.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#columns">Columns</a></li><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#sorting">Sorting</a></li><li class="l2"><a href="#selection">Selection</a></li><li class="l2"><a href="#check-boxes">Check boxes</a></li><li class="l2"><a href="#editing-cells">Editing cells</a></li><li class="l2"><a href="#controls-in-cells">Controls in cells</a></li><li class="l2"><a href="#tree-tables">Tree tables</a></li><li class="l3"><a href="#dragging-rows">Dragging rows</a></li><li class="l2"><a href="#keys-and-context-menu">Keys and context menu</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spell checking – RenGL docs</title>
+  <meta name="description" content="RichTextAreaOverlay can underline misspelled words and offer corrections, entirely offline. There is no HTTP API, no account, and nothing leaves the…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec" open><summary>Text editing</summary><ul><li><a href="index.html">Overview</a></li><li><a href="text-editing-options.html">TextEditingOptions</a></li><li><a href="spell-checking.html" aria-current="page">Spell checking</a></li><li><a href="international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Text editing</a><i aria-hidden="true">›</i><span>Spell checking</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l3"><a href="#the-pipeline">The pipeline</a></li><li class="l2"><a href="#what-the-hunspell-checker-checks">What the Hunspell checker checks</a></li><li class="l2"><a href="#user-dictionary">User dictionary</a></li><li class="l2"><a href="#other-languages">Other languages</a></li><li class="l2"><a href="#writing-your-own-checker">Writing your own checker</a></li><li class="l3"><a href="#example-a-repeated-word-grammar-checker">Example: a repeated-word (grammar) checker</a></li><li class="l3"><a href="#combining-checkers">Combining checkers</a></li><li class="l3"><a href="#real-grammar-checking">Real grammar checking</a></li><li class="l2"><a href="#turning-it-off">Turning it off</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="spell-checking">Spell checking</h1>
+<p><a href="../overlays/rich-text-area-overlay.html"><code>RichTextAreaOverlay</code></a> can underline misspelled words and offer
+corrections, <strong>entirely offline</strong>. There is no HTTP API, no account, and nothing leaves the machine. The
+dictionary is bundled inside the <code>rengl-spellcheck</code> <a href="../modules.html">module</a>, so add that dependency to use it. Programs
+that don't check spelling never carry the dictionary or Lucene.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">RichTextAreaOverlay area = new RichTextAreaOverlay(20, 20, 400, 200);
+area.setChecker(HunspellChecker.english());
+root.addElement(area);</code></pre></div>
+<p>Type a misspelled word (for example <code>yuo</code>), pause for about half a second, and it gets a red squiggle. Right-click it to
+see corrections.</p>
+<h2 id="how-it-works">How it works</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Where</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextChecker</code></td>
+<td><code>me.piitex.engine.ui.text</code></td>
+<td>The interface: text in, list of issues out</td>
+</tr>
+<tr>
+<td><code>TextIssue</code></td>
+<td>same</td>
+<td>One problem: <code>start</code>, <code>end</code>, <code>kind</code>, <code>message</code></td>
+</tr>
+<tr>
+<td><code>HunspellChecker</code></td>
+<td>same</td>
+<td>The bundled offline spell checker</td>
+</tr>
+<tr>
+<td><a href="../overlays/rich-text-area-overlay.html"><code>RichTextAreaOverlay</code></a></td>
+<td><code>overlays</code></td>
+<td>Debounces, runs the checker off-thread, draws underlines, shows suggestions</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bundled checker uses <strong>Lucene's pure-Java Hunspell engine</strong> (<code>lucene-analysis-common</code>) and the standard
+Hunspell <code>en_US</code> dictionary (derived from SCOWL, its license is bundled next to it at
+<code>src/main/resources/dictionaries/en_US-LICENSE.txt</code>). There are no native libraries to ship.</p>
+<h3 id="the-pipeline">The pipeline</h3>
+<ol>
+<li>You edit the text.</li>
+<li>After <strong>400 ms</strong> with no further edits (<code>RichTextAreaOverlay.CHECK_DEBOUNCE_MS</code>), the text is handed to
+the checker on a single shared background thread (<code>rengl-text-checker</code>). The UI never waits for it. A checker
+that <a href="#writing-your-own-checker">works word by word</a> (the bundled one does) gets only the words that changed,
+widened to whole words; the underlines everywhere else are kept and moved to follow the text. Any other checker
+gets the whole text.</li>
+<li>When it finishes, the result is stored together with the exact text it was computed for.</li>
+<li>Each frame, the overlay draws an underline only where the word under it still matches what was checked. After
+an edit shifts things around, the affected underlines disappear until the next check completes rather than
+landing on the wrong word.</li>
+<li><strong>Right-click</strong> a flagged word to open a popup with up to 6 suggestions. The suggestions are computed at that
+moment. Choosing one replaces the word and puts the caret after it. Below them are <strong>Add to dictionary</strong>, when the
+checker can learn words (the bundled one can), and <strong>Ignore</strong>, which leaves that word alone in this box.</li>
+</ol>
+<p>Underline colors: <strong>red</strong> for <code>Kind.SPELLING</code>, <strong>blue</strong> for <code>Kind.GRAMMAR</code>, changed with <code>setSpellingColor</code> and
+<code>setGrammarColor</code> on the overlay. The popup of corrections shows the issue's <code>message</code> above them when it has one.</p>
+<h2 id="what-the-hunspell-checker-checks">What the Hunspell checker checks</h2>
+<p>A &quot;word&quot; is a run of Unicode letters, with apostrophes allowed inside (<code>don't</code>, <code>it's</code>). Curly apostrophes are
+normalized to straight ones before lookup.</p>
+<p>It <strong>skips</strong> things that are not prose words:</p>
+<ul>
+<li>Words in <strong>ALL CAPS</strong> longer than one letter (<code>NASA</code>, <code>HTTP</code>).</li>
+<li>Anything in a whitespace-delimited chunk containing a <strong>digit</strong> (<code>abc123</code>, <code>3rd</code>), a <strong>URL</strong> (<code>://</code>,
+<code>www.</code>), or an <strong>e-mail</strong> address (<code>@</code>).</li>
+<li>Words on your <strong>user dictionary</strong> (see below).</li>
+</ul>
+<p>Other notes:</p>
+<ul>
+<li>Hyphenated words are checked as separate words (<code>well-known</code> is <code>well</code> and <code>known</code>).</li>
+<li>Capitalization follows Hunspell's own rules for the dictionary in use.</li>
+<li>Only spelling is checked. It does not find grammar or word-choice errors.</li>
+</ul>
+<h2 id="user-dictionary">User dictionary</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">HunspellChecker checker = HunspellChecker.english();
+checker.addWord(&quot;RenGL&quot;); // case-insensitive
+checker.addWord(&quot;Skiko&quot;);
+area.setChecker(checker);</code></pre></div>
+<p>Words added this way last until the program ends. To keep them between runs, give the checker a file:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">HunspellChecker checker = HunspellChecker.english().useDictionaryFile(Path.of(&quot;user-dictionary.txt&quot;));</code></pre></div>
+<p>The words already in the file (one per line) are loaded now, and every word added afterwards, by <code>addWord</code> or by the
+popup's &quot;Add to dictionary&quot;, is appended to it. The file is created with the first word. A file that cannot be written
+is logged and the word still holds for this run. <code>getWords()</code> lists the dictionary and <code>removeWord(word)</code> takes a word
+back out, of the file too.</p>
+<p>The popup's &quot;Add to dictionary&quot; row does this for you and takes the underline off at once. When you call <code>addWord</code> from
+your own code, new words take effect at the <strong>next check</strong>, which only happens when the text changes. To recheck
+immediately, hand the same checker back to the overlay. That clears the current underlines and schedules a fresh check:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">checker.addWord(&quot;Skiko&quot;);
+area.setChecker(checker); // underlines briefly clear, then reappear minus &quot;Skiko&quot;</code></pre></div>
+<p>&quot;Ignore&quot; is per box and not saved: <code>area.ignoreWord(&quot;Skiko&quot;)</code> does the same from code, and <code>area.clearIgnoredWords()</code>
+flags them again from the next check.</p>
+<h2 id="other-languages">Other languages</h2>
+<p><code>HunspellChecker.fromStreams(aff, dic)</code> accepts any pair of Hunspell dictionary files, the <code>.aff</code> (affix rules) and
+<code>.dic</code> (word list) that LibreOffice, Firefox and most Linux distributions ship.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">try (InputStream aff = Files.newInputStream(Path.of(&quot;dictionaries/fr.aff&quot;));
+     InputStream dic = Files.newInputStream(Path.of(&quot;dictionaries/fr.dic&quot;))) {
+    area.setChecker(HunspellChecker.fromStreams(aff, dic));
+}</code></pre></div>
+<p>To <strong>bundle</strong> another language in your own jar, put the two files on the classpath and read them with
+<code>getResourceAsStream</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">try (InputStream aff = MyApp.class.getResourceAsStream(&quot;/dictionaries/de_DE.aff&quot;);
+     InputStream dic = MyApp.class.getResourceAsStream(&quot;/dictionaries/de_DE.dic&quot;)) {
+    area.setChecker(HunspellChecker.fromStreams(aff, dic));
+}</code></pre></div>
+<ul>
+<li>Both streams are fully read while constructing the checker, so a <code>try</code>-with-resources is correct.</li>
+<li><code>fromStreams</code> throws <code>IOException</code> for unreadable or malformed dictionaries.</li>
+<li>One checker is one language. A <a href="../overlays/rich-text-area-overlay.html"><code>RichTextAreaOverlay</code></a> has one checker at a time. Swapping languages is another
+<code>setChecker</code> call.</li>
+<li>Check the license of every dictionary you ship. Dictionaries are usually under permissive open-source licenses
+but each has its own terms.</li>
+</ul>
+<h2 id="writing-your-own-checker">Writing your own checker</h2>
+<p><code>TextChecker</code> is a small interface:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">public interface TextChecker {
+    List&lt;TextIssue&gt; check(String text); // whole text in, issues out
+
+    default List&lt;String&gt; suggest(String text, TextIssue issue) { // optional; empty by default
+        return List.of();
+    }
+
+    default boolean checksFragments() { return false; } // true: check() may get just the edited words
+    default boolean canAddWords() { return false; }     // true: the popup offers &quot;Add to dictionary&quot;
+    default void addWord(String word) { }               // what that row calls
+}
+
+public record TextIssue(int start, int end, Kind kind, String message) {
+    public enum Kind { SPELLING, GRAMMAR }
+}</code></pre></div>
+<p>Rules for implementations:</p>
+<ul>
+<li><code>check</code> is called with the <strong>whole text</strong>, on a <strong>background thread</strong>, unless <code>checksFragments()</code> returns true. It
+may be slow, but it must be safe to call off the render thread.</li>
+<li>Return true from <code>checksFragments()</code> only if each issue depends on nothing but the words around it (a spell
+checker). After an edit <code>check</code> then gets just the edited words, widened to whole whitespace-separated words, and
+the issues are shifted back into place. A grammar checker that reads whole sentences leaves it false.</li>
+<li><strong>One thread is shared by every overlay in the process.</strong> A very slow checker delays checks for all of them.</li>
+<li><code>[start, end)</code> are indexes into the text string (like <code>String.substring</code>). Issues may be returned in any order.</li>
+<li>Never return <code>null</code>. Return an empty list for &quot;no issues&quot;.</li>
+<li>An unchecked exception from <code>check</code> is caught and treated as &quot;no issues&quot;, so a broken checker cannot crash the
+UI. It will not tell you it failed either, so log inside your own <code>try</code>.</li>
+<li><code>suggest</code> is called on the <strong>render thread</strong>, when the user right-clicks. Keep it fast. It may run at the same time
+as <code>check</code> on the background thread, so synchronize any shared state (<code>HunspellChecker</code> does).</li>
+<li><code>TextIssue.message()</code> is shown above the corrections in the popup.</li>
+<li>Override <code>canAddWords()</code> and <code>addWord</code> if your checker can learn words, and the popup offers &quot;Add to dictionary&quot;.</li>
+</ul>
+<h3 id="example-a-repeated-word-grammar-checker">Example: a repeated-word (grammar) checker</h3>
+<p>This flags &quot;the the&quot; style repeats with the blue grammar underline. It underlines the second occurrence.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">public class RepeatedWordChecker implements TextChecker {
+    private static final Pattern REPEAT = Pattern.compile(&quot;\\b(\\w+)\\s+\\1\\b&quot;, Pattern.CASE_INSENSITIVE);
+
+    @Override
+    public List&lt;TextIssue&gt; check(String text) {
+        List&lt;TextIssue&gt; issues = new ArrayList&lt;&gt;();
+        Matcher m = REPEAT.matcher(text);
+        while (m.find()) {
+            int secondStart = m.end() - m.group(1).length();
+            issues.add(new TextIssue(secondStart, m.end(), TextIssue.Kind.GRAMMAR, &quot;Repeated word&quot;));
+        }
+        return issues;
+    }
+    // No suggest() override: the default returns no suggestions, so right-click shows &quot;No suggestions&quot;.
+}</code></pre></div>
+<h3 id="combining-checkers">Combining checkers</h3>
+<p>The overlay holds a single checker. To get spelling <strong>and</strong> grammar, combine them in a wrapper:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">public class CompositeChecker implements TextChecker {
+    private final List&lt;TextChecker&gt; checkers;
+
+    public CompositeChecker(TextChecker... checkers) {
+        this.checkers = List.of(checkers);
+    }
+
+    @Override
+    public List&lt;TextIssue&gt; check(String text) {
+        List&lt;TextIssue&gt; all = new ArrayList&lt;&gt;();
+        for (TextChecker checker : checkers) {
+            all.addAll(checker.check(text));
+        }
+        return all;
+    }
+
+    @Override
+    public List&lt;String&gt; suggest(String text, TextIssue issue) {
+        for (TextChecker checker : checkers) {
+            List&lt;String&gt; suggestions = checker.suggest(text, issue);
+            if (!suggestions.isEmpty()) return suggestions;
+        }
+        return List.of();
+    }
+}</code></pre></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">area.setChecker(new CompositeChecker(HunspellChecker.english(), new RepeatedWordChecker()));</code></pre></div>
+<h3 id="real-grammar-checking">Real grammar checking</h3>
+<p>The engine ships no grammar engine. Full rule-based grammar checking is what
+<a href="https://languagetool.org" target="_blank" rel="noopener" class="ext">LanguageTool</a> does (open source, and it works offline when embedded as a library). It
+is a large dependency (tens of megabytes plus its own dictionaries), which is why it is not bundled. A
+<code>TextChecker</code> adapter around it looks like this. It is a sketch and is not compiled against a specific
+LanguageTool version, so verify the calls against the version you add:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">public class LanguageToolChecker implements TextChecker {
+    private final JLanguageTool tool = new JLanguageTool(new AmericanEnglish());
+
+    @Override
+    public List&lt;TextIssue&gt; check(String text) {
+        try {
+            List&lt;TextIssue&gt; issues = new ArrayList&lt;&gt;();
+            for (RuleMatch match : tool.check(text)) {
+                boolean spelling = match.getRule().isDictionaryBasedSpellingRule();
+                issues.add(new TextIssue(match.getFromPos(), match.getToPos(),
+                        spelling ? TextIssue.Kind.SPELLING : TextIssue.Kind.GRAMMAR, match.getMessage()));
+            }
+            return issues;
+        } catch (IOException e) {
+            return List.of();
+        }
+    }
+
+    @Override
+    public List&lt;String&gt; suggest(String text, TextIssue issue) {
+        try {
+            for (RuleMatch match : tool.check(text)) {
+                if (match.getFromPos() == issue.start() &amp;&amp; match.getToPos() == issue.end()) {
+                    return match.getSuggestedReplacements();
+                }
+            }
+        } catch (IOException ignored) {
+        }
+        return List.of();
+    }
+}</code></pre></div>
+<p><code>JLanguageTool</code> is not guaranteed to be thread-safe either. Guard it with a lock if <code>check</code> and <code>suggest</code> can overlap.</p>
+<h2 id="turning-it-off">Turning it off</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">area.setChecker(null);</code></pre></div>
+<p>All underlines vanish and no further checks are scheduled.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RichTextAreaOverlay.setChecker(TextChecker)</code> / <code>getChecker()</code></td>
+<td>Enable, replace, or disable (<code>null</code>) checking</td>
+</tr>
+<tr>
+<td><code>RichTextAreaOverlay.CHECK_DEBOUNCE_MS</code></td>
+<td><code>400</code></td>
+</tr>
+<tr>
+<td><code>HunspellChecker.english()</code></td>
+<td>The bundled en_US checker. Throws <code>IOException</code> if the resources are missing</td>
+</tr>
+<tr>
+<td><code>HunspellChecker.fromStreams(aff, dic)</code></td>
+<td>Any Hunspell dictionary pair</td>
+</tr>
+<tr>
+<td><code>HunspellChecker.addWord(String)</code> / <code>removeWord(String)</code> / <code>getWords()</code></td>
+<td>The user dictionary</td>
+</tr>
+<tr>
+<td><code>HunspellChecker.useDictionaryFile(Path)</code></td>
+<td>Load the user dictionary from a file and keep it there</td>
+</tr>
+<tr>
+<td><code>RichTextAreaOverlay.ignoreWord(String)</code> / <code>clearIgnoredWords()</code></td>
+<td>Leave a word alone in one box</td>
+</tr>
+<tr>
+<td><code>TextChecker.check(String)</code> / <code>suggest(String, TextIssue)</code></td>
+<td>The interface to implement</td>
+</tr>
+<tr>
+<td><code>TextIssue(start, end, kind, message)</code></td>
+<td>An issue; <code>Kind</code> is <code>SPELLING</code> or <code>GRAMMAR</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="text-editing-options.html"><small>← Previous</small>TextEditingOptions</a><a class="next" href="international-text.html"><small>Next →</small>International text and input methods</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/text/spell-checking.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l3"><a href="#the-pipeline">The pipeline</a></li><li class="l2"><a href="#what-the-hunspell-checker-checks">What the Hunspell checker checks</a></li><li class="l2"><a href="#user-dictionary">User dictionary</a></li><li class="l2"><a href="#other-languages">Other languages</a></li><li class="l2"><a href="#writing-your-own-checker">Writing your own checker</a></li><li class="l3"><a href="#example-a-repeated-word-grammar-checker">Example: a repeated-word (grammar) checker</a></li><li class="l3"><a href="#combining-checkers">Combining checkers</a></li><li class="l3"><a href="#real-grammar-checking">Real grammar checking</a></li><li class="l2"><a href="#turning-it-off">Turning it off</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The pointer in the world – RenGL docs</title>
+  <meta name="description" content="The interface handles the mouse over its own elements. For the world a scene draws (units on a map, nodes in a graph, buildings in a city), a Scene has…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec" open><summary>Game</summary><ul><li><a href="index.html">Overview</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="pointer.html" aria-current="page">The pointer in the world</a></li><li><a href="entities.html">Entities and scene files</a></li><li><a href="game-time.html">Game time</a></li><li><a href="transitions.html">Scene transitions</a></li><li><a href="geometry.html">Geometry and raycasts</a></li><li><a href="spatial-grid.html">Spatial grid</a></li><li><a href="random.html">Random numbers</a></li><li><a href="events.html">Events</a></li><li><a href="pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Game</a><i aria-hidden="true">›</i><span>The pointer in the world</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-interface-comes-first">The interface comes first</a></li><li class="l2"><a href="#the-interface-in-the-world">The interface in the world</a></li><li class="l2"><a href="#the-scenes-camera">The scene&#x27;s camera</a></li><li class="l2"><a href="#pointer-hooks">Pointer hooks</a></li><li class="l2"><a href="#the-pick-layer">The pick layer</a></li><li class="l2"><a href="#entities">Entities</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="the-pointer-in-the-world">The pointer in the world</h1>
+<p>The interface handles the mouse over its own elements. For the world a scene draws (units on a map, nodes in a
+graph, buildings in a city), a <code>Scene</code> has its own pointer hooks and a <strong>pick layer</strong> that does the hit testing, so a
+game doesn't convert coordinates, test shapes and track press, drag and release by hand.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">public class Board extends Scene {
+    private final List&lt;Node&gt; nodes = new ArrayList&lt;&gt;();
+
+    public Board() {
+        setCamera(new Camera());                     // the viewport follows the window from now on
+    }
+
+    @Override
+    protected void onEnter() {
+        for (Node node : nodes) {
+            float[] grab = new float[2];
+            getPickLayer().add(Pickable.of(node::bounds)   // asked each time, so it follows the node
+                    .setCursor(CursorMode.POINTER)
+                    .onClick(e -&gt; select(node))
+                    .onPress(e -&gt; { grab[0] = node.x - e.x(); grab[1] = node.y - e.y(); })
+                    .onDrag(e -&gt; node.moveTo(e.x() + grab[0], e.y() + grab[1])));
+        }
+    }
+
+    // A press that no pickable took, on empty ground: drag the view.
+    @Override
+    protected boolean onPointerPress(PointerEvent e) {
+        return e.isLeft();
+    }
+
+    @Override
+    protected void onPointerDrag(PointerEvent e) {
+        getCamera().pan(e.deltaX(), e.deltaY());
+    }
+
+    @Override
+    protected boolean onPointerScroll(PointerEvent e) {
+        getCamera().zoomAt(e.screenX(), e.screenY(), e.scrollY() &gt; 0 ? 1.1f : 1 / 1.1f, 0.25f, 4f);
+        return true;
+    }
+
+    @Override
+    protected void render(Renderer renderer, float alpha) {
+        getCamera().begin(renderer);
+        for (Node node : nodes) node.draw(renderer);
+        getCamera().end(renderer);
+    }
+}</code></pre></div>
+<p>A runnable example is <code>me.piitex.examples.demo.NodeBoardDemo</code>: nodes to select and drag, ports to wire one node to
+another, empty ground to pan, the wheel to zoom, a button over the board that never reaches it, and a settings card in
+the world that pans and zooms with the board.</p>
+<h2 id="the-interface-comes-first">The interface comes first</h2>
+<p>Only what the interface leaves reaches the world. A press on a button, a slider, a text field, a draggable panel or
+anything else that uses the mouse never gets to a scene, and while the pointer is over such an element it is not over
+the world: pickables lose their hover and the scene gets <code>onPointerExit</code>. A label, an image or the empty part of a
+panel is not in the way; the world can be clicked through them, as with <a href="../input/game-input.html#what-reaches-the-game">game input</a>.
+A popup or modal keeps the pointer from the world while it is open.</p>
+<h2 id="the-interface-in-the-world">The interface in the world</h2>
+<p>Elements can live in the world too: a panel beside a building, a nameplate over a unit, a card on a board.
+<code>getWorldContainer()</code> is a container whose children are placed in world units and drawn through the scene's camera, so
+they pan and zoom with the world, and they keep working under the mouse at any zoom:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">Container card = new Container(-330, 100, 250, 190);   // world units
+card.useTheme();
+card.setDraggable(true);                                 // drag its empty part to move it through the world
+card.addElements(new TextFieldOverlay(14, 38, 222, 28), slider, recipes, reset);
+getWorldContainer().addElement(card);</code></pre></div>
+<ul>
+<li>Buttons click, sliders and scrollbars follow the pointer, a draggable container moves by the world distance the
+pointer moved, text fields take the keyboard, and the wheel scrolls a scroll container, all where the camera draws
+them.</li>
+<li>Their positions are world points: <code>getAbsoluteX()</code>, the positions a drag or a click hands them, and
+<code>getPointerX()</code>/<code>getPointerY()</code>, the pointer in the element's own space.</li>
+<li>A dropdown's list, a context menu, a color or date picker open in the world beside the element, at the world's
+zoom, above everything else in the window. They are kept inside the part of the world in view, and close when the
+element goes out of view.</li>
+<li>A draggable container in the world isn't kept inside the window as one on the window is; <code>setDragBounds</code> still
+confines it.</li>
+<li>Elements in it are the interface, as above: over a button or a field the pointer is not over the world, and the
+plain part of a panel lets presses through to it. The world container sits behind the scene's other elements, which
+stay on the window over it, and it is drawn after <code>render</code>, so over what the scene draws itself.</li>
+<li>Text stays sharp at any zoom. Images are scaled like any other drawing.</li>
+<li>Tooltips show at their usual size by the pointer, and screen readers and the system's text input get the window
+bounds of where an element is drawn.</li>
+</ul>
+<p><code>WorldContainer</code> is the class; one can't go inside another.</p>
+<h2 id="the-scenes-camera">The scene's camera</h2>
+<p><code>setCamera(camera)</code> hands the scene the camera its world is drawn through. Then:</p>
+<ul>
+<li>the camera's viewport is kept on the whole window: set as the scene enters, before <code>onEnter</code>, and on every resize,
+before <code>onResize</code>. <code>setCameraFollowsWindow(false)</code> leaves the viewport to you, for a view in part of the window;</li>
+<li>every <code>PointerEvent</code> the scene gets has the world point under the pointer in <code>x()</code> and <code>y()</code>;</li>
+<li><code>toWorld(x, y)</code> and <code>toScreen(x, y)</code> convert between window and world points.</li>
+</ul>
+<p>The scene still draws through the camera itself, between <code>begin</code> and <code>end</code> in <code>render</code>. Without a camera, world
+points are window points. An <a href="entities.html"><code>EntityScene</code></a> always has one.</p>
+<h2 id="pointer-hooks">Pointer hooks</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onPointerPress(e)</code></td>
+<td>A button pressed over the scene that no element and no pickable took. Return <code>true</code> to take it: the scene then holds the pointer until every button is released</td>
+</tr>
+<tr>
+<td><code>onPointerDrag(e)</code></td>
+<td>A move while the scene holds the pointer, wherever the pointer goes, even over the interface or out of the window</td>
+</tr>
+<tr>
+<td><code>onPointerRelease(e)</code></td>
+<td>A button released while the scene holds the pointer. Delivered even if the scene was paused meanwhile, so a drag never sticks</td>
+</tr>
+<tr>
+<td><code>onPointerMove(e)</code></td>
+<td>A move over the scene with nothing holding the pointer. Return <code>true</code> if the pointer is over something of the scene's, to keep the hover from the scenes below</td>
+</tr>
+<tr>
+<td><code>onPointerExit()</code></td>
+<td>The pointer stopped being over the scene: it went over the interface, out of the window, or another scene took it</td>
+</tr>
+<tr>
+<td><code>onPointerScroll(e)</code></td>
+<td>A wheel turn nothing in the interface scrolled. Return <code>true</code> to take it</td>
+</tr>
+</tbody>
+</table></div>
+<p>A press goes to the scenes top first, until one takes it, like a key to <code>onKey</code>. Only scenes that are visible,
+running and past their <a href="scenes.html#popup-scenes">input delay</a> get the pointer, so the game under a pause menu gets
+nothing, while a HUD scene that doesn't pause the game below lets presses on its empty ground through to it. A press
+no scene takes, and a wheel turn no scene takes, go on to the polled <a href="../input/game-input.html"><code>Input</code></a> as before; one a
+scene takes does not, so <code>isMouseJustPressed</code> doesn't fire for a click on a unit.</p>
+<p>A <code>PointerEvent</code> carries:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x()</code>, <code>y()</code></td>
+<td>The world point under the pointer, through the scene's camera</td>
+</tr>
+<tr>
+<td><code>screenX()</code>, <code>screenY()</code></td>
+<td>The pointer in window points</td>
+</tr>
+<tr>
+<td><code>deltaX()</code>, <code>deltaY()</code></td>
+<td>How far the pointer moved since the last move, in window points. Pass them to <code>Camera.pan</code> to drag the view</td>
+</tr>
+<tr>
+<td><code>button()</code></td>
+<td>The button pressed or released (<code>GLFW_MOUSE_BUTTON_*</code>), or -1 for a move or a wheel turn. <code>isLeft()</code>, <code>isRight()</code>, <code>isMiddle()</code></td>
+</tr>
+<tr>
+<td><code>buttons()</code>, <code>isDown(button)</code></td>
+<td>The buttons held</td>
+</tr>
+<tr>
+<td><code>mods()</code></td>
+<td>The modifier keys held (<code>GLFW_MOD_*</code>)</td>
+</tr>
+<tr>
+<td><code>scrollX()</code>, <code>scrollY()</code></td>
+<td>The wheel offsets of a wheel turn</td>
+</tr>
+</tbody>
+</table></div>
+<p>The deltas are in window points on purpose: when a drag pans the camera, the world point under the pointer hardly
+moves, so a delta in world units would be close to zero.</p>
+<h2 id="the-pick-layer">The pick layer</h2>
+<p><code>getPickLayer()</code> holds the scene's <code>Pickable</code>s. Each covers an area of the world:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Made with</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pickable.of(shape)</code></td>
+<td>A fixed <code>Rect</code>, <code>Circle</code> or <code>Polygon</code>. <code>setShape</code> replaces it</td>
+</tr>
+<tr>
+<td><code>Pickable.of(() -&gt; shape)</code></td>
+<td>Whatever shape the supplier returns when tested, so it follows a moving object</td>
+</tr>
+<tr>
+<td><code>new Pickable((x, y) -&gt; ...)</code></td>
+<td>Any area, such as a curved wire between two nodes</td>
+</tr>
+</tbody>
+</table></div>
+<p>and says what happens with callbacks, each given the <code>PointerEvent</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Callback</th>
+<th>Called when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onPress</code></td>
+<td>A button it takes is pressed over it</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td>It is pressed and released without moving past the drag threshold, with the pointer still over it</td>
+</tr>
+<tr>
+<td><code>onDragStart</code></td>
+<td>The pointer moved past the drag threshold with the button held. <code>getPickLayer().getPressX()</code>/<code>getPressY()</code> has where the press was</td>
+</tr>
+<tr>
+<td><code>onDrag</code></td>
+<td>Every move of the drag, starting with the one that crossed the threshold</td>
+</tr>
+<tr>
+<td><code>onDragEnd</code></td>
+<td>The button is released after a drag. No click follows a drag</td>
+</tr>
+<tr>
+<td><code>onRelease</code></td>
+<td>The button is released, after a click or a drag</td>
+</tr>
+<tr>
+<td><code>onHoverEnter</code>, <code>onHoverExit</code></td>
+<td>The pointer comes over it, or leaves it, as the topmost pickable there</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rules:</p>
+<ul>
+<li><strong>Topmost wins.</strong> Where pickables overlap, the highest <code>setZ</code> gets the press and the hover, and among equal z the one
+added last. Give a node's ports a higher z than the node, and a press on a port goes to the port.</li>
+<li><strong>Presses fall through what doesn't use them.</strong> A press goes to the topmost pickable that takes the button (only the
+left one unless <code>setButtons</code> says otherwise) and has a press, click, release or drag callback. A pickable with only
+hover callbacks lets presses through. If no pickable takes it, the press goes to <code>onPointerPress</code>.</li>
+<li><strong>The pressed pickable keeps the pointer</strong> until that button is released, wherever the pointer goes.</li>
+<li><strong>Click or drag</strong> is told apart by <code>setDragThreshold</code>, 4 window points by default, the same as the interface's.</li>
+<li><strong>Hover</strong> is the topmost enabled pickable under the pointer, updated on every move, during drags too. To find a drop
+target under a dragged pickable, ask <code>pick(e.x(), e.y(), p -&gt; p != dragged)</code>.</li>
+<li><strong>Cursor.</strong> <code>setCursor</code> on a pickable shows that cursor while it is hovered or pressed; <code>Scene.setPointerCursor</code> sets
+one for the rest of the scene's world. Elements of the interface show their own.</li>
+</ul>
+<p><code>pick(x, y)</code> and <code>pickAll(x, y)</code> answer &quot;what is here?&quot; without the pointer, and <code>setEnabled(false)</code> turns a pickable,
+or the whole layer, off. Pickables are tested one by one, topmost first, which is quick for hundreds; with thousands,
+keep them in a <a href="spatial-grid.html"><code>SpatialGrid</code></a> and add only the ones near the view.</p>
+<p>Callbacks may add and remove pickables. A pickable removed while pressed or hovered hears nothing more.</p>
+<h2 id="entities">Entities</h2>
+<p>An <a href="entities.html"><code>EntityScene</code></a> draws through its camera, so its hooks and pick layer are in the same world units as
+its entities. <code>entityAt(x, y)</code> is the last-drawn active entity whose <a href="entities.html"><code>Bounded</code></a> components (sprites,
+colliders) cover a world point. For hover, click and drag, give an entity a pickable that follows its bounds:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">SpriteRenderer sprite = crate.getComponent(SpriteRenderer.class);
+scene.getPickLayer().add(Pickable.of(sprite::getBounds).onClick(e -&gt; open(crate)));</code></pre></div>
+<p>Bounds are upright rectangles, so a turned sprite is picked a little outside its corners.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li>Every hook and callback runs on the render thread, during input handling, before the frame's updates.</li>
+<li>An exception thrown by a hook is logged, and input carries on.</li>
+<li>A scene removed from the stack while it holds the pointer lets go of it; its pick layer forgets the press and the
+hover without calling anyone.</li>
+<li>The scene's own container still gets the mouse as before: elements in it are the interface, and its empty part is
+the world.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="scenes.html"><small>← Previous</small>Scenes</a><a class="next" href="entities.html"><small>Next →</small>Entities and scene files</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/game/pointer.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-interface-comes-first">The interface comes first</a></li><li class="l2"><a href="#the-interface-in-the-world">The interface in the world</a></li><li class="l2"><a href="#the-scenes-camera">The scene&#x27;s camera</a></li><li class="l2"><a href="#pointer-hooks">Pointer hooks</a></li><li class="l2"><a href="#the-pick-layer">The pick layer</a></li><li class="l2"><a href="#entities">Entities</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

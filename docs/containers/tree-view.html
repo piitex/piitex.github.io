@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TreeView – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.containers.TreeView&lt;T&gt; shows items in a tree, one row each, indented under their parent with an arrow to open and close them: an…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec" open><summary>Containers</summary><ul><li><a href="index.html">Overview</a></li><li><a href="container.html">Container</a></li><li><a href="scroll-container.html">ScrollContainer</a></li><li><a href="resizable-container.html">ResizableContainer</a></li><li><a href="modal-container.html">ModalContainer</a></li><li><a href="reorderable-grid.html">ReorderableGrid</a></li><li><a href="tree-view.html" aria-current="page">TreeView</a></li><li><a href="table-view.html">TableView</a></li><li><a href="list-box.html">ListBox</a></li><li><a href="accordion-container.html">AccordionContainer</a></li><li><a href="toast-manager.html">ToastManager</a></li><li><a href="message-box.html">MessageBox</a></li><li><a href="tool-bar.html">ToolBar</a></li><li><a href="status-bar.html">StatusBar</a></li><li><a href="console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="split-container.html">SplitContainer</a></li><li><a href="tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Containers</a><i aria-hidden="true">›</i><span>TreeView</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#opening-and-closing">Opening and closing</a></li><li class="l2"><a href="#selection">Selection</a></li><li class="l2"><a href="#selecting-several-rows">Selecting several rows</a></li><li class="l2"><a href="#check-boxes">Check boxes</a></li><li class="l2"><a href="#renaming-in-place">Renaming in place</a></li><li class="l2"><a href="#dragging-rows">Dragging rows</a></li><li class="l2"><a href="#dragging-rows-out-of-the-window">Dragging rows out of the window</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#context-menu">Context menu</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></details>
+      <article class="prose">
+<h1 id="treeview">TreeView</h1>
+<p><code>me.piitex.engine.ui.containers.TreeView&lt;T&gt;</code> shows items in a tree, one row each, indented under their parent with
+an arrow to open and close them: an editor's hierarchy panel, or a file browser. The user selects rows (one, or
+several), ticks check boxes, opens rows, renames them in place and drags them to new places.</p>
+<p>It is a <a href="scroll-container.html"><code>ScrollContainer</code></a>, so the wheel and the scrollbar work the same way.</p>
+<p>For a tree with columns (a size, a date, a switch per row) use a <a href="table-view.html#tree-tables"><code>TreeTableView</code></a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TreeView&lt;Entity&gt; tree = new TreeView&lt;&gt;(260, 500, Entity::getChildren); // width, height, what is under an item
+tree.setPosition(8, 40);
+tree.setLabelProvider(Entity::getName);
+tree.setRoots(scene.getEntities());
+tree.onSelect(entity -&gt; inspector.show(entity));
+panel.addElement(tree);</code></pre></div>
+<p><code>me.piitex.examples.demo.TreeDemo</code> is a runnable hierarchy panel over the <a href="../game/entities.html">entity demo</a>'s scene.</p>
+<h2 id="the-model">The model</h2>
+<p>The tree does not keep the items. It asks the function given to the constructor what is under each item, starting
+from the roots, and draws the rows itself, so a tree of thousands of items costs no more than the rows on screen.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRoots(collection)</code></td>
+<td>The top-level items. The collection is kept, not copied, so a live list such as <code>scene.getEntities()</code> stays current</td>
+</tr>
+<tr>
+<td><code>refresh()</code></td>
+<td>Reads the model again. Call it after adding, removing, moving or renaming items</td>
+</tr>
+<tr>
+<td><code>setLabelProvider(item -&gt; text)</code></td>
+<td>The row's text. <code>String.valueOf</code> by default</td>
+</tr>
+<tr>
+<td><code>setDimmed(item -&gt; boolean)</code></td>
+<td>Items drawn in the dim text color, such as inactive entities</td>
+</tr>
+<tr>
+<td><code>setIconProvider(item -&gt; IconAsset)</code></td>
+<td>An icon before each name, such as <code>Feather.FOLDER</code>, or null for none on that item</td>
+</tr>
+<tr>
+<td><code>setIconColorProvider(item -&gt; Color)</code></td>
+<td>The icon's color. The text color when unset or null</td>
+</tr>
+<tr>
+<td><code>setParentProvider(item -&gt; parent)</code></td>
+<td>How to find an item's parent, for <code>reveal</code>. Without it, <code>reveal</code> searches from the roots</td>
+</tr>
+<tr>
+<td><code>getVisibleItems()</code></td>
+<td>The items in the rows shown now, top to bottom</td>
+</tr>
+</tbody>
+</table></div>
+<p>The children function may return null or an empty collection for an item with no children. Such an item has no
+arrow.</p>
+<p>Items are told apart by <code>equals</code>: the open items and the selection are remembered that way across <code>refresh()</code>. An
+<code>Entity</code> uses identity, and a <code>Path</code> its value, so a file tree keeps its open folders when it lists the disk again.</p>
+<h2 id="opening-and-closing">Opening and closing</h2>
+<p>The arrow opens and closes a row, and so do Left and Right on the keyboard.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">tree.expand(item); tree.collapse(item); tree.setExpanded(item, true);
+boolean open = tree.isExpanded(item);
+tree.expandAll(); // every item that has children
+tree.collapseAll(); // only the roots show
+tree.reveal(item); // opens every item above it and scrolls to it; false if it is not in the tree</code></pre></div>
+<p>Closing an item that has the selection inside it selects the item itself.</p>
+<h2 id="selection">Selection</h2>
+<p>One row is selected at a time unless <a href="#selecting-several-rows">multi-select</a> is on. The user selects with a click, a
+right-click, or the arrow keys, and clicking below the last row clears the selection.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">tree.onSelect(item -&gt; ...); // the user changed it; null when cleared
+tree.setSelected(item); // silent; opens the items above it and scrolls to it. null clears it
+Entity selected = tree.getSelected();
+tree.onActivate(item -&gt; ...); // a double-click, or Enter on the selected row</code></pre></div>
+<p>A double-click on an item with children also opens or closes it, before <code>onActivate</code> fires. Turn that off with
+<code>tree.setToggleOnDoubleClick(false)</code>, such as when a double-click renames.</p>
+<p><code>onSelect</code> fires only for the user's own changes. (With multi-select it fires when the <em>lead</em> row changes; see below.) <code>setSelected</code> and <code>refresh()</code> do not fire it; if a refresh finds
+the selected item gone (removed, or inside a closed item), the selection is cleared quietly.</p>
+<h2 id="selecting-several-rows">Selecting several rows</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">tree.setMultiSelect(true);
+tree.onSelectionChange(items -&gt; status.setText(items.size() + &quot; selected&quot;)); // every selected item, top to bottom
+List&lt;Path&gt; chosen = tree.getSelectedItems();</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>User action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click</td>
+<td>Selects that row only</td>
+</tr>
+<tr>
+<td>Cmd-click (Ctrl-click off macOS)</td>
+<td>Adds the row to the selection, or removes it if it was selected</td>
+</tr>
+<tr>
+<td>Shift-click</td>
+<td>Selects every row from the last clicked one (the <em>anchor</em>) to this one, replacing the rest</td>
+</tr>
+<tr>
+<td>Shift + Cmd/Ctrl-click</td>
+<td>The same range, added to what is selected</td>
+</tr>
+<tr>
+<td>Shift + Up, Down, Home, End, Page Up, Page Down</td>
+<td>Extends the range from the anchor</td>
+</tr>
+<tr>
+<td>Cmd/Ctrl + A</td>
+<td>Selects every row shown</td>
+</tr>
+<tr>
+<td>Right-click</td>
+<td>A row that is in the selection keeps it, so a context menu acts on all of them; any other row becomes the only selection</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>getSelected()</code> is the <strong>lead</strong>: the row clicked or moved to last, which the arrow keys move on from.
+<code>onSelect</code> fires when the lead changes, and <code>onSelectionChange</code> when any row joins or leaves the selection. Neither
+fires for the setters below or for <code>refresh()</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getSelectedItems()</code></td>
+<td>Every selected item, in the order the rows are shown; empty if none</td>
+</tr>
+<tr>
+<td><code>isSelected(item)</code></td>
+<td>Whether one is in the selection</td>
+</tr>
+<tr>
+<td><code>setSelectedItems(items)</code></td>
+<td>Selects exactly these, opening the items above them; items not in the tree are skipped</td>
+</tr>
+<tr>
+<td><code>selectAll()</code></td>
+<td>Every row shown (not the ones inside closed items)</td>
+</tr>
+<tr>
+<td><code>clearSelection()</code></td>
+<td>Nothing selected</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pressing a row that is one of several keeps them all selected until the button is released, so they can be
+dragged together: if a dragged row is in the selection, <code>onDrop</code> gets the pressed row as <code>drop.item()</code> and every row
+going along as <code>drop.items()</code>. Releasing without dragging selects only that row. Closing an item that has selected rows inside
+it removes them from the selection and selects the closed item. <code>refresh()</code> forgets selected items that are gone.</p>
+<h2 id="check-boxes">Check boxes</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">tree.setCheckBoxes(true);
+tree.setCascadeChecks(true);              // ticking a folder ticks everything under it
+tree.onCheck((item, on) -&gt; updateTotal());
+List&lt;Path&gt; toExtract = tree.getCheckedItems();</code></pre></div>
+<p>A box before each row's icon and name chooses items apart from selecting them: a click on the box, or Space on the
+lead row, ticks it, and checking never changes the selection. Checked items are remembered by <code>equals</code> and include
+ones inside closed items.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setCheckBoxes(boolean)</code></td>
+<td>Shows or hides the boxes. Off by default</td>
+</tr>
+<tr>
+<td><code>setCascadeChecks(boolean)</code></td>
+<td>Ticking or clearing an item with children does the same to everything under it. Off by default</td>
+</tr>
+<tr>
+<td><code>isChecked(item)</code>, <code>getCheckedItems()</code></td>
+<td>What is checked, in the order it was checked</td>
+</tr>
+<tr>
+<td><code>setChecked(item, on)</code></td>
+<td>Ticks or clears one (and what is under it, with cascade). Does not fire <code>onCheck</code></td>
+</tr>
+<tr>
+<td><code>clearChecked()</code></td>
+<td>Clears every box</td>
+</tr>
+<tr>
+<td><code>onCheck((item, on) -&gt; ...)</code></td>
+<td>The user ticked or cleared a box. An item ticked only because a parent was is not reported on its own</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no half-ticked state: a folder shows ticked only if it was ticked itself, so a folder whose children were
+ticked one by one shows empty. Items are not forgotten when removed from the model; call <code>clearChecked()</code> when you load
+something new into the tree.</p>
+<h2 id="renaming-in-place">Renaming in place</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">tree.setToggleOnDoubleClick(false); // so double-clicking a parent only renames it
+tree.onActivate(tree::startRename); // double-click renames
+tree.onRename((entity, name) -&gt; {
+    entity.setName(name);
+    tree.refresh();
+});</code></pre></div>
+<p><code>startRename(item)</code> puts a text field over the item's name with the name selected. Enter or a click elsewhere
+finishes it, and Escape cancels. <code>onRename</code> fires only if the name changed. <code>isRenaming()</code> says whether a rename is
+in progress.</p>
+<h2 id="dragging-rows">Dragging rows</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">tree.setDragEnabled(true);
+tree.onDrop(drop -&gt; {
+    if (drop.parent() == null) scene.add(drop.item(), drop.index());
+    else drop.parent().addChild(drop.item(), drop.index());
+    tree.refresh();
+});
+tree.setCanDrop((item, newParent) -&gt; newParent == null || !isLocked(newParent)); // optional</code></pre></div>
+<p>Where a row lands depends on where the pointer is over the row under it:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pointer over</th>
+<th>The row goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The top quarter of a row</td>
+<td>Just before it, beside it</td>
+</tr>
+<tr>
+<td>The bottom quarter</td>
+<td>Just after it, or first inside it if it is open</td>
+</tr>
+<tr>
+<td>The middle</td>
+<td>Inside it, at the end</td>
+</tr>
+<tr>
+<td>Below the last row</td>
+<td>At the end of the top level</td>
+</tr>
+<tr>
+<td>Above the first row</td>
+<td>At the start of the top level</td>
+</tr>
+</tbody>
+</table></div>
+<p>A line shows a place between rows, and a box shows the row it would go into. Holding a dragged row near the top or
+bottom edge scrolls the tree.</p>
+<p>The dragged row's icon and name follow the pointer, so you can see what you hold, with a count such as <code>+2</code> when
+several go along. The rows being dragged fade where they are until the button is let go.</p>
+<p>A <code>Drop</code> is <code>(item, parent, index, items)</code>, with a null parent for the top level. <code>index</code> is the gap the row was
+dropped into, counted among the parent's children as they are now, the dragged item included if it is already there.
+That is how <code>Entity.addChild(child, index)</code> and <code>EntityScene.add(entity, index)</code> count, so the index can be passed
+straight to them for one item. <code>items</code> is every row that goes, top to bottom: with multi-select, pressing one of
+several selected rows takes them all, leaving out a row that is inside another selected one, since it goes with that
+one. It is just <code>item</code> otherwise. For several, remove them all from the model first, drop the <code>index</code> by one for each
+that was in the parent before the gap, and put them in at that place in order.</p>
+<p>The tree never drops an item into itself or its own children, nor into any row that is being carried. <code>setCanDrop</code>
+is asked about each carried row, and one refusal refuses the drop. A single row dropped where it is already reports
+nothing. The tree never changes the model either: the listener makes the move and calls <code>refresh()</code>.</p>
+<h2 id="dragging-rows-out-of-the-window">Dragging rows out of the window</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">tree.setFileDragSource(items -&gt; () -&gt; {
+    Path folder = Files.createTempDirectory(&quot;zip-drag&quot;);
+    tempFolders.add(folder);                       // delete these when the application exits
+    for (Entry entry : items) archive.extractTo(entry, folder);
+    return items.stream().map(entry -&gt; folder.resolve(entry.name())).toList();
+});</code></pre></div>
+<p>With a source set, a row (or the selected rows) that is dragged past the edge of the window turns into the operating
+system's own drag. It can be dropped on an Explorer window or the desktop, which copy the files. Until the pointer
+leaves the window the drag is whatever it was: rows moving inside the tree if <code>setDragEnabled(true)</code>, nothing
+otherwise. When it leaves, the tree's own drag ends without a drop, and <code>onDrop</code> is not called.</p>
+<p>The function you pass is called when the pointer leaves, with the items being dragged, top to bottom. It returns a
+<code>FileDrag.Source</code>, or null to refuse. The source is the part that does the work, and it runs <strong>only when the user lets
+go</strong> over something that takes files. A drag that is cancelled with Escape or dropped on nothing never extracts
+anything. That matters for an archive: a large folder is extracted once, at the drop, not on every drag.</p>
+<p>The source runs on the engine's main thread, inside Explorer's request, so it must not touch the UI, and Explorer
+waits while it works. Extracting a very large folder can make Explorer look stuck for a moment. The paths it returns
+must exist and <strong>stay</strong>: Explorer may still be copying after the drag has ended, so delete the temporary folder when
+the application exits, not when the source returns. The files are copied, never moved.</p>
+<p>Windows only for now. See <a href="../core/window.html#dragging-files-to-and-from-the-window">dragging files</a>, which also
+covers dropping files <em>onto</em> the tree.</p>
+<h2 id="keyboard">Keyboard</h2>
+<p>Clicking the tree gives it the keyboard, and so does Tab.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up / Down</td>
+<td>Select the row above or below</td>
+</tr>
+<tr>
+<td>Home / End, Page Up / Page Down</td>
+<td>Jump to the first or last row, or by a page</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>Open the selected row, or step into its first child if it is open</td>
+</tr>
+<tr>
+<td>Left</td>
+<td>Close the selected row, or step out to its parent if it is closed</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td><code>onActivate</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>onKey</code> gets every key first, for keys the tree has no use for:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">tree.onKey((key, mods) -&gt; {
+    if (key == GLFW_KEY_DELETE &amp;&amp; tree.getSelected() != null) {
+        tree.getSelected().destroy();
+        tree.refresh();
+        return true; // used
+    }
+    if (key == GLFW_KEY_F2 &amp;&amp; tree.getSelected() != null) {
+        tree.startRename(tree.getSelected());
+        return true;
+    }
+    return false;
+});</code></pre></div>
+<h2 id="context-menu">Context menu</h2>
+<p>A right-click selects the row under the pointer (or clears the selection below the last row) before the
+<a href="../input/menus.html#context-menus">context menu</a> opens, so the menu acts on <code>getSelected()</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">PopupMenu menu = new PopupMenu(new MenuItem(&quot;Rename&quot;, () -&gt; tree.startRename(tree.getSelected())));
+menu.onOpen(m -&gt; m.getItems().getFirst().setEnabled(tree.getSelected() != null));
+tree.setContextMenu(menu);</code></pre></div>
+<h2 id="look">Look</h2>
+<p>The tree follows the <a href="../styling/theming.html">theme</a> as soon as it is made, like a container that
+<a href="container.html">uses the theme</a>: the container background and border, the theme's text color for the rows, its
+placeholder color for dimmed items, and the theme's <a href="../styling/theming.html#the-accent">accent tint</a> for the selected row. The selection is drawn fainter
+while the tree does not have the keyboard.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">tree.setRowHeight(22f); // default 24
+tree.setIndent(14f); // per level; the arrow takes the same width. Default 16
+tree.setFontSize(14f); // default 15
+tree.setIconSize(16f); // default 14
+tree.setEllipsize(false); // a row&#x27;s text too long for the tree ends with … by default; off lets the edge cut it
+tree.setRowCornerRadius(4f); // rounds the selected and hovered rows. Default 0
+tree.setTextColor(Color.WHITE); tree.setDimTextColor(Color.GRAY); tree.setSelectionColor(...); // pin against the theme; any paint
+tree.dispose(); // frees the font</code></pre></div>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A row's text that reaches the tree's right edge ends with an ellipsis (<code>setEllipsize(false)</code> cuts it instead); the tree does not scroll sideways.</li>
+<li>Multi-select is off by default, so a tree that reads <code>getSelected()</code> behaves as before. A context menu that acts on
+<code>getSelected()</code> should read <code>getSelectedItems()</code> once multi-select is on.</li>
+<li>Checked items outlive the model; see <a href="#check-boxes">Check boxes</a>.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="reorderable-grid.html"><small>← Previous</small>ReorderableGrid</a><a class="next" href="table-view.html"><small>Next →</small>TableView</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/containers/tree-view.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#opening-and-closing">Opening and closing</a></li><li class="l2"><a href="#selection">Selection</a></li><li class="l2"><a href="#selecting-several-rows">Selecting several rows</a></li><li class="l2"><a href="#check-boxes">Check boxes</a></li><li class="l2"><a href="#renaming-in-place">Renaming in place</a></li><li class="l2"><a href="#dragging-rows">Dragging rows</a></li><li class="l2"><a href="#dragging-rows-out-of-the-window">Dragging rows out of the window</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#context-menu">Context menu</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

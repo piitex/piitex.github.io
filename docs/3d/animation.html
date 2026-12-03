@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation and skinning – RenGL docs</title>
+  <meta name="description" content="Three things make a model move: animation clips, which change the position, rotation, scale and blend-shape weights of nodes over time, skins, which bend…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html" aria-current="page">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Animation</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#playing-a-models-animations">Playing a model&#x27;s animations</a></li><li class="l2"><a href="#skins">Skins</a></li><li class="l2"><a href="#sharing-a-skeleton-and-animations">Sharing a skeleton and animations</a></li><li class="l2"><a href="#morph-targets">Morph targets</a></li><li class="l2"><a href="#your-own-clips">Your own clips</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></details>
+      <article class="prose">
+<h1 id="animation-and-skinning">Animation and skinning</h1>
+<p>Three things make a model move: <strong>animation clips</strong>, which change the position, rotation, scale and blend-shape weights
+of nodes over time, <strong>skins</strong>, which bend a mesh to follow a skeleton of nodes, and <strong>morph targets</strong>, which blend a
+mesh between shapes (a smile, a blink). glTF files bring all three; you can also make your own.</p>
+<h2 id="playing-a-models-animations">Playing a model's animations</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Model model = Model.load(Path.of(&quot;assets/soldier.glb&quot;));
+scene.add(model.root());
+
+AnimationPlayer player = model.player();
+scene.animate(player);                 // advances once per frame, before the update handler
+player.play(&quot;Idle&quot;);
+
+// later, from a key press or the update handler:
+player.play(&quot;Run&quot;, 0.3f);              // fade from the current pose to Run over 0.3 seconds</code></pre></div>
+<p><code>model.animations()</code> lists the clips (<code>name()</code>, <code>duration()</code>, <code>channels()</code>). A <a href="viewport-3d.html"><code>Viewport3D</code></a> draws every
+frame by default, which an animation needs; in a <a href="viewport-3d.html#drawing-only-when-needed">non-continuous</a> one the
+animation only advances when the viewport draws.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>AnimationPlayer</code> method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>play(String name)</code> / <code>play(String name, float fadeSeconds)</code></td>
+<td>Starts a clip from its beginning. With a fade, the old pose blends into the new one. Throws <code>IllegalArgumentException</code> for an unknown name, listing the ones there are</td>
+</tr>
+<tr>
+<td><code>play(AnimationClip, float fadeSeconds)</code></td>
+<td>The same for a clip object</td>
+</tr>
+<tr>
+<td><code>stop()</code></td>
+<td>Stops and leaves the nodes in their current pose</td>
+</tr>
+<tr>
+<td><code>setPlaying(boolean)</code> / <code>isPlaying()</code></td>
+<td>Pause and resume. A clip that is not looped stops by itself at its end</td>
+</tr>
+<tr>
+<td><code>setLoop(boolean)</code></td>
+<td>Start again at the end (the default) or stop on the last pose</td>
+</tr>
+<tr>
+<td><code>setSpeed(float)</code></td>
+<td><code>1</code> is the recorded speed, <code>2</code> double, negative backwards</td>
+</tr>
+<tr>
+<td><code>setTime(float)</code> / <code>getTime()</code></td>
+<td>Jump to a time in the current clip, and pose the nodes there</td>
+</tr>
+<tr>
+<td><code>getCurrent()</code> / <code>clip(String)</code> / <code>clips()</code></td>
+<td>The playing clip, a clip by name, all of them</td>
+</tr>
+<tr>
+<td><code>update(float delta)</code></td>
+<td>Advances it yourself. A player registered with <code>scene.animate</code> is advanced for you</td>
+</tr>
+</tbody>
+</table></div>
+<p>A player moves the nodes of <strong>the model it came from</strong>, so use <code>model.root()</code> itself. A <a href="scenes.html#node3d"><code>copy()</code></a> of a
+model is a separate set of nodes: to animate copies, or any other character with the same skeleton, make a player for each
+with <a href="#sharing-a-skeleton-and-animations"><code>retarget</code></a>.</p>
+<h2 id="skins">Skins</h2>
+<p>A <strong>skinned mesh</strong> has, for each vertex, up to four joints and a weight for each, saying how much that joint's movement
+the vertex follows. The joints are ordinary nodes, usually a skeleton. When the skeleton's nodes move (by an animation, or
+by your code), the mesh bends. A model file with bones sets all this up; to make it by hand:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">Mesh tube = new Mesh(positions, null, uvs, indices);
+tube.setSkinning(
+        new int[]{0,0,0,0,  0,1,0,0,  1,0,0,0},       // four joint numbers per vertex
+        new float[]{1,0,0,0, .5f,.5f,0,0, 1,0,0,0});  // four weights per vertex, adding up to 1
+
+Node3D shoulder = new Node3D(&quot;shoulder&quot;);
+Node3D elbow = new Node3D(&quot;elbow&quot;);
+elbow.setPosition(0, 1, 0);
+shoulder.add(elbow);
+scene.add(shoulder);
+
+Skin skin = new Skin(List.of(shoulder, elbow),
+        List.of(Mat4.identity(), Mat4.translation(new Vec3(0, -1, 0))));   // each joint&#x27;s inverse bind matrix
+Node3D arm = new Node3D(&quot;arm&quot;, tube, new Material(Color.ORANGE));
+arm.setSkin(skin);
+scene.add(arm);
+
+elbow.setRotation(Quat.fromAxisAngle(new Vec3(0, 0, 1), 0.8f));            // the arm bends</code></pre></div>
+<ul>
+<li>The <strong>inverse bind matrix</strong> of a joint takes a vertex from the mesh's space into the joint's space <em>in the pose the mesh
+was modelled in</em>; for a joint that sat at <code>p</code> in the bind pose it is a translation by <code>-p</code> (plus the rotation inverse, if
+it was rotated).</li>
+<li>A mesh drawn with a skin <strong>ignores its own node's transform</strong>: the joints place it, as in glTF. Move the skeleton
+instead, or give the skeleton a parent node and move that.</li>
+<li><code>Skin.MAX_JOINTS</code> (512) is the most joints in one skin; a model with a bigger skin is drawn without skinning, with a log
+line.</li>
+<li>A vertex follows at most four joints. Files with more are reduced to the four strongest, which is what nearly every
+engine does.</li>
+<li>Skinned meshes cast <a href="lighting.html#shadows">shadows</a> in their pose, and are <a href="scenes.html#picking">picked</a> in their pose.</li>
+<li><code>Node3D.copy()</code> of a skinned model makes a copy that follows its own copied skeleton.</li>
+</ul>
+<h2 id="sharing-a-skeleton-and-animations">Sharing a skeleton and animations</h2>
+<p>Parts loaded from their own files (hair, clothes) bring their own copy of the skeleton, and a clip points straight at the
+nodes of the skeleton it came from. Three tools tie them together by <strong>bone name</strong>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">// 1. Bind a part to the body&#x27;s skeleton
+Model hair = Model.load(Path.of(&quot;assets/hair_long.glb&quot;));
+hair.root().bindSkeleton(body.root().find(&quot;Armature&quot;));   // every skinned mesh in it now follows the body&#x27;s bones
+scene.add(hair.root());
+
+// 2. Drive more than one character from one animation library
+AnimationPlayer library = body.player();
+for (Node3D npc : crowd) {                                // crowd: copies made with body.root().copy()
+    AnimationPlayer player = library.retarget(npc.find(&quot;Armature&quot;));
+    scene.animate(player);
+    player.play(&quot;Walk&quot;);
+}
+
+// 3. Keep proportion sliders through every animation
+BoneOffsets proportions = new BoneOffsets(body.root().find(&quot;Armature&quot;));   // right after loading
+player.setBoneOffsets(proportions);
+proportions.scale(&quot;head&quot;, 1.15f);
+proportions.position(&quot;shin_l&quot;, new Vec3(0, 0.05f, 0));</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Node3D.bindSkeleton(Node3D skeletonRoot)</code></td>
+<td>Rebinds every skin in the node and its descendants to the same-named bones under <code>skeletonRoot</code>. Parts that shared a skin keep sharing one</td>
+</tr>
+<tr>
+<td><code>Skin.rebind(Node3D skeletonRoot)</code></td>
+<td>The same for one skin: a new <code>Skin</code> with the joints swapped and the inverse bind matrices kept. Throws <code>IllegalArgumentException</code> naming the bones the skeleton lacks</td>
+</tr>
+<tr>
+<td><code>AnimationClip.retarget(Node3D skeletonRoot)</code></td>
+<td>A clip whose channels move the same-named nodes under <code>skeletonRoot</code></td>
+</tr>
+<tr>
+<td><code>AnimationPlayer.retarget(Node3D skeletonRoot)</code></td>
+<td>A new player with every clip retargeted. Speed and loop are not copied</td>
+</tr>
+<tr>
+<td><code>AnimationPlayer.setBoneOffsets(BoneOffsets)</code></td>
+<td>Applies the offsets after every pose; <code>null</code> removes them</td>
+</tr>
+<tr>
+<td><code>BoneOffsets.scale(bone, Vec3 / float)</code></td>
+<td>Multiplies the bone's scale after the animation, so the bones under it scale too</td>
+</tr>
+<tr>
+<td><code>BoneOffsets.position(bone, Vec3)</code></td>
+<td>Adds to the bone's position, relative to its parent: moving a bone away from its parent lengthens the limb</td>
+</tr>
+<tr>
+<td><code>BoneOffsets.clear(bone)</code> / <code>clear()</code> / <code>getScale(bone)</code> / <code>getPosition(bone)</code></td>
+<td>Remove and read offsets</td>
+</tr>
+<tr>
+<td><code>BoneOffsets.apply()</code></td>
+<td>Poses the adjusted bones at rest plus the offsets, for a skeleton no clip moves</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Names must match.</strong> The hair and the body have to be modelled on the same skeleton in the same pose. A bone name that
+appears twice resolves to the first one found, as with <code>find</code>, so pass the armature node and not a node that also holds
+the part's own copy of the skeleton.</li>
+<li>A <strong>retargeted clip leaves out channels</strong> for nodes the other skeleton lacks (a prop, a bone it doesn't have), and throws
+only when none match. The keyframes are <strong>shared</strong>, not copied, so a hundred players cost a hundred small channel lists,
+not a hundred copies of the animation.</li>
+<li><strong>Offsets are applied on top of the pose</strong>, which is reset to the skeleton's rest position and scale first, so they don't
+compound frame after frame and a bone the clip doesn't animate keeps its rest value. <code>BoneOffsets</code> notes the rest values
+when it is made, so make it before anything moves the skeleton. Moving a slider while the animation is paused shows at
+once. Rotation isn't touched, and a bone with offsets shouldn't also be moved by your own code, since the next pose
+overwrites it.</li>
+<li>Each player has its own <code>BoneOffsets</code>, so crowd members can have different proportions.</li>
+</ul>
+<h2 id="morph-targets">Morph targets</h2>
+<p>A mesh can carry blend shapes: for each shape, how far every vertex moves when it is fully on. A node mixes them with
+<strong>weights</strong>, one per shape, usually 0 to 1:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Model face = Model.load(Path.of(&quot;assets/face.glb&quot;));
+Node3D head = face.root().find(&quot;head&quot;);
+head.setMorphWeights(0f, 0.8f, 0f);   // shape 1 at 80%
+head.setMorphWeight(2, 0.5f);         // just shape 2
+float[] now = head.getMorphWeights();</code></pre></div>
+<p>A glTF file's targets load by themselves (<code>mesh.morphTargets()</code> lists them with the names the file gives), and the file's
+animations that move the weights play like any other clip. The weights belong to the <strong>node</strong>, so two nodes with the same
+mesh can show different expressions, and a model with a mesh in several parts (one per material) blends all of them
+together. To make your own:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Mesh plane = Mesh.plane(2, 2);
+float[] lift = new float[4 * 3];                     // x, y, z per vertex, as many vertices as the mesh
+for (int v = 0; v &lt; 4; v++) lift[v * 3 + 1] = 1f;    // every vertex up by 1
+plane.setMorphTargets(List.of(new Mesh.MorphTarget(&quot;lift&quot;, lift, null)), null);   // offsets, optional normal changes
+node.setMorphWeight(0, 0.5f);                        // half way up</code></pre></div>
+<ul>
+<li>The blending happens on the GPU, in the vertex shader. The mesh's shapes are uploaded once, as a texture of offsets
+(kept while the mesh is drawn), and every frame only the weights go up, so any number of nodes can share a mesh and
+animate their weights for the price of a few floats each. A mesh whose weights are all zero costs nothing extra.</li>
+<li>That works for up to 16 shapes with a non-zero weight at a time (a face rig has dozens of shapes but rarely more than a
+handful switched on) and for meshes up to about two million shape-vertices (vertices times shapes; 64 MB of texture).
+A node past either limit is blended on the CPU instead, into a copy of the mesh's vertices that is refilled only when its
+weights change: the same picture, but a cost per vertex when the weights change every frame. The shapes' offsets are
+stored in half precision on the GPU, which is plenty for a smile and not for a shape that moves a vertex by thousands of
+units.</li>
+<li>Morphing runs before <a href="#skins">skinning</a>, so a face can smile while the head turns. This holds on the GPU, in a shadow,
+when picking, and in the culling bound, which counts the farthest each shape can push a vertex.</li>
+<li>A target may also change the normals; when it doesn't, the normals stay as authored.</li>
+<li>The mesh's <code>bounds()</code> grow to hold the shapes at full weight, which keeps <a href="scenes.html#frustum-culling">culling</a> and
+<a href="scenes.html#picking">picking</a> from clipping a morphed mesh. Picking uses the blended shape.</li>
+<li><code>Node3D.copy()</code> gives the copy its own weights, and keeps parts that shared them sharing.</li>
+</ul>
+<h2 id="your-own-clips">Your own clips</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">AnimationClip spin = new AnimationClip(&quot;spin&quot;, 2f, List.of(
+        new AnimationClip.Channel(node, AnimationClip.Path.ROTATION,
+                new float[]{0f, 1f, 2f},                         // key times in seconds
+                new float[]{0,0,0,1,  0,1,0,0,  0,0,0,-1},        // x, y, z, w of a rotation per key
+                AnimationClip.Interpolation.LINEAR)));
+AnimationPlayer player = new AnimationPlayer(List.of(spin));
+scene.animate(player);
+player.play(&quot;spin&quot;);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AnimationClip(name, duration, channels)</code></td>
+<td>A named movement of some length</td>
+</tr>
+<tr>
+<td><code>AnimationClip.Channel(target, path, times, values, interpolation)</code></td>
+<td>One property of one node: <code>TRANSLATION</code> (3 numbers a key), <code>ROTATION</code> (4, a unit quaternion), <code>SCALE</code> (3) or <code>WEIGHTS</code> (the node's <a href="#morph-targets">morph weights</a>: one number per shape, the same count at every key)</td>
+</tr>
+<tr>
+<td><code>Interpolation.LINEAR</code></td>
+<td>Blends between keys (rotations by <code>slerp</code>, the short way round)</td>
+</tr>
+<tr>
+<td><code>Interpolation.STEP</code></td>
+<td>Holds each key until the next</td>
+</tr>
+<tr>
+<td><code>Interpolation.CUBICSPLINE</code></td>
+<td>A cubic Hermite curve between keys, from the in and out slopes at each key. Built with the channel constructor that takes the tangents</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Clips from files keep their glTF interpolation: <code>STEP</code> and <code>CUBICSPLINE</code> tracks are read from the file's own JSON,
+because Assimp turns both into plain blends.</li>
+<li><strong>Morph targets</strong> are blended on the GPU for up to 16 shapes switched on at a time; past that (or past about two million
+shape-vertices) the node falls back to blending on the CPU, which costs per vertex for every shape with a non-zero weight.</li>
+<li>An animation changes the <strong>local transforms</strong> of the nodes it targets; a node animated by a clip and moved by your code
+in the same frame takes whichever came last.</li>
+<li>Skinning is done on the GPU for drawing and shadows, and on the CPU for <a href="scenes.html#picking">picking</a>.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="models.html"><small>← Previous</small>Models</a><a class="next" href="physics.html"><small>Next →</small>Physics</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/animation.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#playing-a-models-animations">Playing a model&#x27;s animations</a></li><li class="l2"><a href="#skins">Skins</a></li><li class="l2"><a href="#sharing-a-skeleton-and-animations">Sharing a skeleton and animations</a></li><li class="l2"><a href="#morph-targets">Morph targets</a></li><li class="l2"><a href="#your-own-clips">Your own clips</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

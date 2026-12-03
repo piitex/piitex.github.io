@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TextAreaOverlay – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.overlays.TextAreaOverlay is a multi-line editable text box: the sibling of TextFieldOverlay, sharing its selection, clipboard…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec" open><summary>Overlays</summary><ul><li><a href="index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="text-overlay.html">TextOverlay</a></li><li><a href="text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="text-field-overlay.html">TextFieldOverlay</a></li><li><a href="text-area-overlay.html" aria-current="page">TextAreaOverlay</a></li><li><a href="rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="button-overlay.html">ButtonOverlay</a></li><li><a href="link-overlay.html">LinkOverlay</a></li><li><a href="checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="dropdown-overlay.html">DropdownOverlay</a></li><li><a href="slider-overlay.html">SliderOverlay</a></li><li><a href="range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="spinner-overlay.html">SpinnerOverlay</a></li><li><a href="toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="separator-overlay.html">SeparatorOverlay</a></li><li><a href="spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="knob-overlay.html">KnobOverlay</a></li><li><a href="gauge-overlay.html">GaugeOverlay</a></li><li><a href="joystick-overlay.html">JoystickOverlay</a></li><li><a href="minimap-overlay.html">MinimapOverlay</a></li><li><a href="hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="image-overlay.html">ImageOverlay</a></li><li><a href="icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Overlays</a><i aria-hidden="true">›</i><span>TextAreaOverlay</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#text">Text</a></li><li class="l2"><a href="#callbacks">Callbacks</a></li><li class="l2"><a href="#keyboard-and-mouse">Keyboard and mouse</a></li><li class="l2"><a href="#layout">Layout</a></li><li class="l2"><a href="#scrolling">Scrolling</a></li><li class="l2"><a href="#selection-and-inspection">Selection and inspection</a></li><li class="l2"><a href="#appearance">Appearance</a></li><li class="l2"><a href="#as-a-code-editor">As a code editor</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l3"><a href="#a-read-only-viewer">A read-only viewer</a></li><li class="l3"><a href="#a-chat-input-that-sends-on-ctrlcmdenter">A chat input that sends on Ctrl/Cmd+Enter</a></li><li class="l2"><a href="#cleanup">Cleanup</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="textareaoverlay">TextAreaOverlay</h1>
+<p><code>me.piitex.engine.ui.overlays.TextAreaOverlay</code> is a <strong>multi-line editable text box</strong>: the sibling of
+<a href="text-field-overlay.html"><code>TextFieldOverlay</code></a>, sharing its selection, clipboard shortcuts and
+<a href="../text/text-editing-options.html"><code>TextEditingOptions</code></a>. What is different is entirely about having more than one
+line: <strong>word wrap</strong>, <strong>vertical scrolling</strong> with a built-in scrollbar, <strong>Up/Down</strong> navigation, and <strong>Enter
+inserts a newline</strong>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TextAreaOverlay notes = new TextAreaOverlay(20, 20, 320, 180);
+notes.setPlaceholder(&quot;Notes...&quot;);
+notes.onTextChanged(text -&gt; System.out.println(text.length() + &quot; characters&quot;));
+root.addElement(notes);</code></pre></div>
+<p>You do <strong>not</strong> need to wrap it in a <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>. Scrolling is built in.</p>
+<p>For syntax coloring and spell checking, use the subclass
+<a href="rich-text-area-overlay.html"><code>RichTextAreaOverlay</code></a>.</p>
+<h2 id="constructors">Constructors</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constructor</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextAreaOverlay(double width, double height)</code></td>
+<td>At <code>0, 0</code>, 16pt, default font</td>
+</tr>
+<tr>
+<td><code>TextAreaOverlay(double x, double y, double width, double height)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TextAreaOverlay(x, y, width, height, float fontSize, Paint textColor)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TextAreaOverlay(x, y, width, height, File fontFile, float fontSize, Paint textColor)</code></td>
+<td>Custom font</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>textColor</code> argument is a themed baseline. Use <code>setTextColor(...)</code> to pin a color.</p>
+<h2 id="text">Text</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">area.setText(&quot;Line one\nLine two&quot;); // newlines are real line breaks; cursor moves to the end; no callback
+String s = area.getText();
+area.setMaxLength(500); // codepoints; -1 (default) = unlimited</code></pre></div>
+<p>Pasted newlines are preserved (CRLF and CR are normalized to <code>\n</code>).</p>
+<h2 id="callbacks">Callbacks</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onTextChanged(Consumer&lt;String&gt;)</code></td>
+<td>On each user edit with the new text</td>
+</tr>
+<tr>
+<td><code>onSubmit(Consumer&lt;String&gt;)</code></td>
+<td>On <strong>Ctrl/Cmd + Enter</strong> (plain Enter inserts a newline)</td>
+</tr>
+<tr>
+<td><code>onFocusChanged(Consumer&lt;Boolean&gt;)</code></td>
+<td>On focus gain/loss</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="keyboard-and-mouse">Keyboard and mouse</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typing</td>
+<td>Inserts characters</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Inserts a newline</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + Enter</td>
+<td>Fires <code>onSubmit</code></td>
+</tr>
+<tr>
+<td>Backspace / Delete</td>
+<td>Deletes selection or one character</td>
+</tr>
+<tr>
+<td>Left / Right</td>
+<td>Moves the caret by one character</td>
+</tr>
+<tr>
+<td>Up / Down</td>
+<td>Moves one visual line, trying to keep the same horizontal position</td>
+</tr>
+<tr>
+<td>Home / End</td>
+<td>Start / end of the <strong>visual line</strong></td>
+</tr>
+<tr>
+<td>Tab / Shift+Tab</td>
+<td>Indent / outdent, only with an <a href="#as-a-code-editor">indent size</a>; otherwise Tab moves focus</td>
+</tr>
+<tr>
+<td><strong>Shift</strong> + movement</td>
+<td>Extends the selection</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>A / C / X / V</strong></td>
+<td>Select all / copy / cut / paste</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>Z</strong></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>Shift+Z</strong> or <strong>Y</strong></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td>Click</td>
+<td>Places the caret</td>
+</tr>
+<tr>
+<td>Click and drag</td>
+<td>Selects a range</td>
+</tr>
+<tr>
+<td>Double-click</td>
+<td>Selects the word (or run of whitespace)</td>
+</tr>
+<tr>
+<td><strong>Triple-click</strong></td>
+<td>Selects <strong>all</strong> the text</td>
+</tr>
+<tr>
+<td>Mouse wheel / trackpad</td>
+<td>Scrolls vertically. At the top or bottom (or when the text fits), the wheel passes on to the enclosing <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a></td>
+</tr>
+<tr>
+<td>Drag the scrollbar thumb</td>
+<td>Scrolls</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="layout">Layout</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">area.setWordWrap(true); // default; long lines wrap to the box width
+area.setLineSpacing(4f); // extra points between lines (default 4)
+area.setPaddingX(8f); // horizontal inset (default 8)
+area.setPaddingY(6f); // vertical inset (default 6)
+area.setFontSize(18f);</code></pre></div>
+<p>With word wrap <strong>off</strong>, a line wider than the box scrolls sideways: with the horizontal wheel or trackpad
+movement, when the caret moves out of view, or by dragging the thin bar along the bottom. <code>getMaxScrollX</code>,
+<code>getScrollOffsetX</code>, <code>scrollToX</code> and <code>scrollByX</code> do it from code.</p>
+<h2 id="scrolling">Scrolling</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">area.setScrollSpeed(40f); // points per unit of wheel offset (default 40)
+area.setScrollbarVisible(true); // default true; also only drawn when there is something to scroll
+
+area.scrollBy(60); // relative, clamped to [0, maxScroll]
+area.scrollTo(0); // back to the top
+double y = area.getScrollOffsetY();
+double max = area.getMaxScrollY();
+
+ScrollBarStyle bar = area.getScrollBarStyle(); // same class ScrollContainer uses
+bar.setThickness(6f);
+bar.setThumbColor(Color.GRAY);</code></pre></div>
+<p>The scrollbar's lane (its thickness plus margin) is kept free on the right whenever <code>isScrollbarVisible()</code> is true, so
+text wraps before it and never runs underneath. On top of that lane the text keeps a gap before the bar, which by
+default is <code>getPaddingX()</code>, the same as the space at the left edge. Set it separately:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">area.setScrollbarPadding(14f); // space between the text and the scrollbar, in points
+area.setScrollbarPadding(null); // back to following setPaddingX (the default)</code></pre></div>
+<p>The padding applies to <code>RichTextAreaOverlay</code> as well, which extends this class. Without a visible scrollbar the
+text keeps <code>getPaddingX()</code> from the right edge.</p>
+<h2 id="selection-and-inspection">Selection and inspection</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">area.hasSelection();
+area.getSelectedText();
+area.clearSelection();
+area.isFocused();</code></pre></div>
+<h2 id="appearance">Appearance</h2>
+<p>Identical to <a href="text-field-overlay.html#appearance"><code>TextFieldOverlay</code></a> and backed by the same
+<a href="../text/text-editing-options.html"><code>TextEditingOptions</code></a>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">area.getStyling().setCornerRadius(6f);
+area.setCaretColor(Color.BLUE);
+area.setSelectionColor(new Color(1f, 0.85f, 0.3f, 0.5f));
+area.getOptions().setCaretShape(TextEditingOptions.CaretShape.UNDERSCORE);
+area.getOptions().setCopyEnabled(false);</code></pre></div>
+<h2 id="as-a-code-editor">As a code editor</h2>
+<p>A few settings turn the box into a place to write code. They are all off by default.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">RichTextAreaOverlay code = new RichTextAreaOverlay(0, 0, 640, 480);
+code.setTypeface(Font.monospace());       // letters of one width: Menlo, Consolas, DejaVu Sans Mono...
+code.getOptions().setIndentSize(4);       // Tab indents; Shift+Tab takes a level off
+code.getOptions().setAutoIndent(true);    // Enter keeps the indentation; a new level after &quot;{&quot;
+code.getOptions().setAutoCloseBrackets(true); // &quot;(&quot;, &quot;[&quot;, &quot;{&quot; and quotes bring their closers; typing one goes over it; Backspace takes both; with text selected they go round it
+code.setParenCloser((text, at) -&gt; &quot;);&quot;);  // optional: what goes after &quot;(&quot; (null for nothing), here with a semicolon
+code.setLineNumbers(true);                // a column of numbers down the left
+code.setStyler(text -&gt; mySpans(text));    // colors, see RichTextAreaOverlay</code></pre></div>
+<ul>
+<li><strong>Tab.</strong> Once the indent size is above 0 the box uses Tab itself, so it no longer moves focus away
+(<code>wantsTab()</code>; see <a href="../input/input-and-focus.html">input and focus</a>). With nothing selected, Tab adds spaces up to the next
+multiple of the indent size. With a selection, every line it touches gets one level. <strong>Shift+Tab</strong> takes a level off
+those lines, or the caret's line. Blank lines are left blank, and the whole thing is one undo step.</li>
+<li><strong>Auto-indent.</strong> Enter starts the new line at the indentation of the one before it, one level more if that line ends
+with <code>{</code>. Pressing it between <code>{</code> and <code>}</code> puts the <code>}</code> on a line of its own and the caret on the line between. A <code>}</code>
+typed on a line of only spaces takes one level off the line.</li>
+<li><strong>Line numbers.</strong> <code>setLineNumbers(true)</code> reserves a column that is as wide as the highest number needs. The numbers
+are of the <em>text's</em> lines: a long line that wraps keeps one number. The caret's number is drawn in the text color.
+<code>setLineNumberColor(Color)</code> changes the others.</li>
+<li><strong>Marked lines.</strong> <code>setLineMarks(Map&lt;Integer, Color&gt;)</code> washes whole lines in a color, such as the lines a compiler
+complained about. The keys count from 1.</li>
+<li><strong>Highlighted text.</strong> <code>setHighlights(List&lt;int[]&gt; ranges, Color)</code> washes stretches of the text, each <code>{start, end}</code> as indexes
+with the end not included, behind the text and under the selection, such as every match of a search. They do not move
+when the text is edited, so set them again after an edit. An empty list or null clears them.</li>
+<li><strong>Window shortcuts.</strong> A focused box is sent every key, so a shortcut the window polls, such as Ctrl+S, never sees it.
+<code>setKeyFilter((key, mods) -&gt; ...)</code> is offered each key press first; return true for a key you used and the box ignores
+it. Releases aren't offered.</li>
+<li><strong>Positions.</strong> <code>getLineCount()</code>, <code>getCursorLine()</code> and <code>getCursorColumn()</code> (all from 1), and <code>goToLine(n)</code>, which puts
+the caret at the start of a line and scrolls it into the middle of the box when it wasn't in view.</li>
+<li><strong>Editing from code.</strong> <code>getCaretIndex()</code> and <code>setCaretIndex(i)</code> read and place the caret by its index into the text.
+<code>replaceText(start, end, text)</code> replaces a range as if it were selected and typed over, with the caret after it, as one
+step to undo, and fires <code>onTextChanged</code>; a read-only box ignores it. This is what taking a suggestion from a list of
+completions does.</li>
+<li><strong>Where things are.</strong> <code>getLineAt(x, y)</code> is the line of the text, from 1, under a point in the window, for a click on it.
+<code>getCaretBounds()</code> is the caret's <code>{x, y, height}</code> in the window, for showing a list or a tip beside it.</li>
+</ul>
+<p>A tab character is not laid out in tab stops: the box shows it as a single narrow glyph. Turn tabs in loaded code into
+spaces before <code>setText</code>.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="a-read-only-viewer">A read-only viewer</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">TextAreaOverlay viewer = new TextAreaOverlay(20, 20, 400, 200);
+viewer.setText(&quot;This text cannot be changed.\nBut it can be selected and scrolled.&quot;);
+viewer.setReadOnly(true);</code></pre></div>
+<p>Selection, copy and scrolling still work. <code>setText</code> still works too, so the app can keep updating it.</p>
+<h3 id="a-chat-input-that-sends-on-ctrlcmdenter">A chat input that sends on Ctrl/Cmd+Enter</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">TextAreaOverlay input = new TextAreaOverlay(20, 300, 500, 90);
+input.setPlaceholder(&quot;Type a message. Ctrl+Enter to send.&quot;);
+input.onSubmit(message -&gt; {
+    System.out.println(&quot;Sending: &quot; + message);
+    input.setText(&quot;&quot;);
+});</code></pre></div>
+<h2 id="cleanup">Cleanup</h2>
+<p><code>dispose()</code> releases the native font.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td><code>getText</code>, <code>setText</code>, <code>getMaxLength</code>, <code>setMaxLength</code></td>
+</tr>
+<tr>
+<td>Read-only / undo</td>
+<td><code>isReadOnly/setReadOnly</code>, <code>isUndoEnabled/setUndoEnabled</code>, <code>getUndoHistory</code>, <code>undo()</code>, <code>redo()</code> (the same as the keys; see the text field page for why an app might call them)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td><code>getOptions/setOptions</code>, <code>getTextColor/setTextColor</code>, <code>getPlaceholder/setPlaceholder</code>, <code>getPlaceholderColor/setPlaceholderColor</code>, <code>getCaretColor/setCaretColor</code>, <code>getSelectionColor/setSelectionColor</code>, <code>getFontSize/setFontSize</code>, <code>setFontFile</code></td>
+</tr>
+<tr>
+<td>Layout</td>
+<td><code>isWordWrap/setWordWrap</code>, <code>getLineSpacing/setLineSpacing</code>, <code>getPaddingX/setPaddingX</code>, <code>getPaddingY/setPaddingY</code>, <code>getScrollbarPadding/setScrollbarPadding</code></td>
+</tr>
+<tr>
+<td>Scrolling</td>
+<td><code>getScrollSpeed/setScrollSpeed</code>, <code>isScrollbarVisible/setScrollbarVisible</code>, <code>getScrollBarStyle/setScrollBarStyle</code>, <code>getScrollOffsetY</code>, <code>getMaxScrollY</code>, <code>scrollBy</code>, <code>scrollTo</code>, <code>getScrollOffsetX</code>, <code>getMaxScrollX</code>, <code>scrollByX</code>, <code>scrollToX</code></td>
+</tr>
+<tr>
+<td>Selection</td>
+<td><code>hasSelection</code>, <code>getSelectedText</code>, <code>clearSelection</code></td>
+</tr>
+<tr>
+<td>Callbacks</td>
+<td><code>onTextChanged</code>, <code>onSubmit</code>, <code>onFocusChanged</code></td>
+</tr>
+<tr>
+<td>Code</td>
+<td><code>setTypeface</code>, <code>getOptions().setIndentSize/setAutoIndent/setAutoCloseBrackets</code>, <code>setParenCloser</code>, <code>isLineNumbers/setLineNumbers</code>, <code>setLineNumberColor</code>, <code>setLineMarks</code>, <code>setHighlights</code>, <code>getHighlightCount</code>, <code>getLineCount</code>, <code>getCursorLine</code>, <code>getCursorColumn</code>, <code>goToLine</code>, <code>wantsTab</code>, <code>setKeyFilter</code>, <code>getCaretIndex/setCaretIndex</code>, <code>setSelection</code>, <code>replaceText</code>, <code>getLineAt</code>, <code>getCaretBounds</code></td>
+</tr>
+<tr>
+<td>Subclass hooks (protected)</td>
+<td><code>drawLineText</code>, <code>indexAtPoint</code>, <code>replaceRange</code>, <code>getCursorIndex</code></td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td><code>dispose</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="text-field-overlay.html"><small>← Previous</small>TextFieldOverlay</a><a class="next" href="rich-text-area-overlay.html"><small>Next →</small>RichTextAreaOverlay</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/overlays/text-area-overlay.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#text">Text</a></li><li class="l2"><a href="#callbacks">Callbacks</a></li><li class="l2"><a href="#keyboard-and-mouse">Keyboard and mouse</a></li><li class="l2"><a href="#layout">Layout</a></li><li class="l2"><a href="#scrolling">Scrolling</a></li><li class="l2"><a href="#selection-and-inspection">Selection and inspection</a></li><li class="l2"><a href="#appearance">Appearance</a></li><li class="l2"><a href="#as-a-code-editor">As a code editor</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l3"><a href="#a-read-only-viewer">A read-only viewer</a></li><li class="l3"><a href="#a-chat-input-that-sends-on-ctrlcmdenter">A chat input that sends on Ctrl/Cmd+Enter</a></li><li class="l2"><a href="#cleanup">Cleanup</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

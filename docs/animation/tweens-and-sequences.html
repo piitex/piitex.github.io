@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tweens and sequences – RenGL docs</title>
+  <meta name="description" content="A Tween moves any value from one number, point or color to another over time. A Sequence plays steps one after another: &quot;wait 2 seconds, then open the…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec" open><summary>Animation</summary><ul><li><a href="transitions.html">Animation and transitions</a></li><li><a href="tweens-and-sequences.html" aria-current="page">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="transitions.html">Animation</a><i aria-hidden="true">›</i><span>Tweens and sequences</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#playing-one">Playing one</a></li><li class="l2"><a href="#tweens">Tweens</a></li><li class="l2"><a href="#sequences">Sequences</a></li><li class="l2"><a href="#your-own-steps">Your own steps</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="tweens-and-sequences">Tweens and sequences</h1>
+<p>A <code>Tween</code> moves any value from one number, point or color to another over time. A <code>Sequence</code> plays steps one after
+another: &quot;wait 2 seconds, then open the door, then zoom in&quot;. Both are in <code>me.piitex.engine.scheduler</code>.</p>
+<p><a href="transitions.html">Transitions</a> animate UI elements. Tweens are for everything else: a camera, a sprite, a score
+counting up, a value your <code>render</code> reads.</p>
+<p>An animation that depends only on time, such as a panel rising in as a scene opens or a glow that breathes, can
+also be worked out in <code>render</code> from a clock, with
+<a href="../game/geometry.html#mathutil"><code>MathUtil.progress</code>, <code>pulse</code> and <code>fadeInOut</code></a>. There is then nothing to play or
+cancel.</p>
+<h2 id="playing-one">Playing one</h2>
+<p>Nothing moves until you play it, and where you play it decides which clock it runs on:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Clock</th>
+<th>Paused with the game?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scene.play(playable)</code></td>
+<td>The scene's <a href="../game/game-time.html">game time</a>: follows the time scale</td>
+<td>Yes, and cancelled when the scene is removed</td>
+</tr>
+<tr>
+<td><code>Scheduler.play(playable)</code></td>
+<td>Real time, like the <a href="../core/scheduler.html"><code>Scheduler</code></a> timers</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both return a <code>Task</code> to <code>cancel()</code>. For a tween or a sequence, that is the object itself.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">public class Level extends Scene {
+    private float flash;
+
+    @Override
+    protected void onEnter() {
+        play(Tween.of(1f, 0f, 0.5f, v -&gt; flash = v)); // fade a white flash out over half a second
+    }
+}</code></pre></div>
+<p>Played from the render thread, which includes every scene hook and UI callback, a tween starts at once, so its
+starting value is set before the next frame is drawn. Played from another thread, it starts on the next frame.</p>
+<h2 id="tweens">Tweens</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">Tween.of(0f, 1f, 0.4f, v -&gt; alpha = v);                            // a number, from and to
+Tween.to(camera::getZoom, camera::setZoom, 2f, 0.5f);               // from wherever it is now
+Tween.of(Color.WHITE, Color.RED, 1f, Lerp.COLOR, c -&gt; tint = c);    // any type, with a Lerp
+Tween.of(start, end, 2f, Lerp.VEC2, p -&gt; sprite.setPosition(p.x(), p.y()));</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Factory</th>
+<th>What it tweens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>of(from, to, seconds, setter)</code></td>
+<td>A <code>float</code>. <code>setter</code> is <code>v -&gt; field = v</code> or a method such as <code>camera::setZoom</code></td>
+</tr>
+<tr>
+<td><code>to(getter, setter, to, seconds)</code></td>
+<td>A <code>float</code>, starting from what <code>getter</code> reads when the tween begins</td>
+</tr>
+<tr>
+<td><code>of(from, to, seconds, lerp, setter)</code></td>
+<td>Any type, blended by a <code>Lerp</code>: <code>Lerp.VEC2</code>, <code>Lerp.COLOR</code>, or your own <code>(from, to, t) -&gt; ...</code></td>
+</tr>
+<tr>
+<td><code>to(getter, setter, to, seconds, lerp)</code></td>
+<td>Any type, starting from what <code>getter</code> reads</td>
+</tr>
+</tbody>
+</table></div>
+<p>Options chain, and are set before playing:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>easing(Easing)</code></td>
+<td>The curve the value follows; <code>LINEAR</code> by default. See <a href="transitions.html#easing">Easing</a></td>
+</tr>
+<tr>
+<td><code>delay(seconds)</code></td>
+<td>Wait first. Nothing is set during the wait, and <code>to</code> reads its start value when the wait ends</td>
+</tr>
+<tr>
+<td><code>repeat(times)</code></td>
+<td>Play this many times in all</td>
+</tr>
+<tr>
+<td><code>loop()</code></td>
+<td>Play until cancelled</td>
+</tr>
+<tr>
+<td><code>yoyo()</code></td>
+<td>Every second play runs backwards: <code>repeat(2).yoyo()</code> goes there and back</td>
+</tr>
+<tr>
+<td><code>onComplete(Runnable)</code></td>
+<td>Runs once the end value is set. Not called when cancelled, nor for a <code>loop</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">// A coin that bobs forever
+play(Tween.of(0f, -6f, 0.6f, v -&gt; coinOffset = v).easing(Easing.EASE_IN_OUT).loop().yoyo());
+
+// A score that counts up, then pops
+play(Tween.of(shown, score, 0.8f, v -&gt; shown = v).easing(Easing.EASE_OUT)
+        .onComplete(() -&gt; play(Tween.of(1.3f, 1f, 0.3f, v -&gt; scoreScale = v).easing(Easing.EASE_OUT_BACK))));</code></pre></div>
+<p><code>cancel()</code> stops a tween where it is. A tween that finished can be played again, and it starts over. A cancelled one
+cannot.</p>
+<h2 id="sequences">Sequences</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">play(new Sequence()
+        .delay(2f)
+        .run(door::open)
+        .then(Tween.to(camera::getZoom, camera::setZoom, 2f, 1f).easing(Easing.EASE_IN_OUT))
+        .waitUntil(() -&gt; player.x &gt; door.x)
+        .run(door::close)
+        .onComplete(() -&gt; saveCheckpoint()));</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>then(playable)</code></td>
+<td>Any step: a tween, another sequence, your own <code>Playable</code></td>
+</tr>
+<tr>
+<td><code>delay(seconds)</code></td>
+<td>A wait</td>
+</tr>
+<tr>
+<td><code>run(Runnable)</code></td>
+<td>An action that runs and moves straight on</td>
+</tr>
+<tr>
+<td><code>waitUntil(condition)</code></td>
+<td>A wait until the condition is true, checked once per update</td>
+</tr>
+<tr>
+<td><code>parallel(playables...)</code></td>
+<td>Several steps at once. It moves on when the last one finishes</td>
+</tr>
+<tr>
+<td><code>repeat(times)</code>, <code>loop()</code></td>
+<td>Plays the whole sequence again</td>
+</tr>
+<tr>
+<td><code>onComplete(Runnable)</code></td>
+<td>Runs when the last step finishes. Not called when cancelled, nor for a <code>loop</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Things to know:</p>
+<ul>
+<li><strong>Timing is exact.</strong> Time a step doesn't use goes on to the next, so <code>delay(0.3f)</code> then a tween, updated by 0.5
+seconds, leaves the tween 0.2 seconds in. A sequence plays out the same at any frame rate.</li>
+<li>Steps that take no time, such as <code>run</code>, all happen on the same update. A looping sequence whose steps take no time
+at all goes round once per update rather than forever.</li>
+<li>A <code>run</code> action that throws is logged, and the sequence carries on.</li>
+<li>A tween cancelled while it is a step in a sequence is skipped, and the sequence moves on.</li>
+<li>A step is started each time the sequence reaches it, so a <code>Tween.to</code> inside a repeating sequence reads its start
+value afresh each time round.</li>
+</ul>
+<h2 id="your-own-steps">Your own steps</h2>
+<p><code>Playable</code> is the interface every step implements. <code>update(delta)</code> returns <code>Playable.RUNNING</code> while there is more to
+do, and once it has finished, the part of <code>delta</code> it did not use:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Playable waitForAnimation = delta -&gt; player.isFinished() ? delta : Playable.RUNNING;
+
+play(new Sequence().run(() -&gt; player.play(attack)).then(waitForAnimation).run(this::dealDamage));</code></pre></div>
+<p>A step with state resets it in <code>start()</code>, which is called each time the step begins. The static helpers
+<code>Playable.delay</code>, <code>Playable.run</code>, <code>Playable.waitUntil</code> and <code>Playable.parallel</code> build the same steps the sequence
+methods add. <code>update</code> may be called with a <code>delta</code> of 0, when a step starts at once.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li>A tween or sequence plays in one place at a time. Don't play the same one twice at once, or add it to two
+sequences.</li>
+<li>A tween's setter, or your own <code>Playable</code>, that throws is logged, and that tween or sequence stops.</li>
+<li>Everything runs on the render thread, so setters can change elements and anything else the frame uses.</li>
+<li><code>scene.after</code> and <code>every</code> timers, tweens and sequences all run together on the scene's clock, before the scene's
+<code>update</code>. See <a href="../game/scenes.html#timers-tweens-and-sequences">Scenes</a>.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="transitions.html"><small>← Previous</small>Animation and transitions</a><a class="next" href="../input/index.html"><small>Next →</small>Input</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/animation/tweens-and-sequences.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#playing-one">Playing one</a></li><li class="l2"><a href="#tweens">Tweens</a></li><li class="l2"><a href="#sequences">Sequences</a></li><li class="l2"><a href="#your-own-steps">Your own steps</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

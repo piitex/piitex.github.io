@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile maps – RenGL docs</title>
+  <meta name="description" content="Needs the rengl-tilemap module. A TileMap (me.piitex.engine.tilemap) is a level made of tiles, usually drawn in the free Tiled map editor: layers of…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec" open><summary>Graphics</summary><ul><li><a href="index.html">Overview</a></li><li><a href="camera.html">Camera</a></li><li><a href="sprites.html">Sprites</a></li><li><a href="atlases.html">Texture atlases</a></li><li><a href="tile-maps.html" aria-current="page">Tile maps</a></li><li><a href="sprite-animation.html">Sprite animation</a></li><li><a href="particles.html">Particles</a></li><li><a href="shaders.html">Shaders and post effects</a></li><li><a href="debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Graphics</a><i aria-hidden="true">›</i><span>Tile maps</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#loading">Loading</a></li><li class="l3"><a href="#custom-class-defaults">Custom class defaults</a></li><li class="l2"><a href="#drawing">Drawing</a></li><li class="l3"><a href="#sprites-between-layers">Sprites between layers</a></li><li class="l3"><a href="#changing-layers-while-the-game-runs">Changing layers while the game runs</a></li><li class="l2"><a href="#layers">Layers</a></li><li class="l3"><a href="#tile-layers">Tile layers</a></li><li class="l2"><a href="#isometric-staggered-and-hexagonal-maps">Isometric, staggered and hexagonal maps</a></li><li class="l2"><a href="#collision">Collision</a></li><li class="l2"><a href="#objects">Objects</a></li><li class="l2"><a href="#properties">Properties</a></li><li class="l2"><a href="#building-a-map-in-code">Building a map in code</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="tile-maps">Tile maps</h1>
+<blockquote>
+<p>Needs the <code>rengl-tilemap</code> <a href="../modules.html">module</a>.</p>
+</blockquote>
+<p>A <code>TileMap</code> (<code>me.piitex.engine.tilemap</code>) is a level made of tiles, usually drawn in the free
+<a href="https://www.mapeditor.org" target="_blank" rel="noopener" class="ext">Tiled</a> map editor: layers of tiles, layers of placed objects such as spawn points and
+doors, background pictures, and the custom properties set on all of them. The engine loads Tiled's files, draws the
+map, and turns its collision into <a href="../game/geometry.html">shapes</a> that <a href="../game/geometry.html#pushing-apart-and-sliding"><code>Slide</code></a>
+and <a href="../game/spatial-grid.html"><code>SpatialGrid</code></a> work with.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TileMap map = TileMap.load(&quot;assets/levels/forest.tmx&quot;);
+map.setSmooth(false);                                   // pixel art: hard pixel edges when zoomed
+List&lt;Shape&gt; walls = map.getCollisionShapes();           // drawn in Tiled&#x27;s tile collision editor
+MapObject start = map.findObject(&quot;player_start&quot;);
+player.setPosition(start.getX(), start.getY());
+camera.setBounds(map.getBounds());
+
+// Scene.update
+map.update(delta);                                      // animated tiles
+Slide slide = Slide.move(player.hitBox(), dx, dy, walls);
+
+// Scene.render
+camera.begin(renderer);
+map.draw(renderer, camera.getVisibleBounds());          // only what is in view
+camera.end(renderer);</code></pre></div>
+<h2 id="loading">Loading</h2>
+<p><code>TileMap.load(path)</code> reads either of Tiled's formats, TMX (<code>.tmx</code>, XML) or JSON (<code>.tmj</code>, <code>.json</code>), and everything the
+map uses: tile sets inside it or in their own files (<code>.tsx</code>, <code>.tsj</code>), images and templates (<code>.tx</code>, <code>.tj</code>). Each is
+looked for relative to the file that names it, as Tiled saves them. <code>load</code> takes a <code>String</code>, <code>File</code> or <code>Path</code>; a
+<code>Path</code> can point into a zip file system such as a mounted asset pack.</p>
+<p>Loading can run on any thread, so it fits in a <a href="../core/loading.html"><code>Loader</code></a> step. A file the reader can't use
+throws an <code>IllegalArgumentException</code> that names the file and what is wrong with it; a file that is missing throws an
+<code>UncheckedIOException</code> that names it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Read</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maps</td>
+<td><a href="#isometric-staggered-and-hexagonal-maps">Orthogonal</a> (fixed size or infinite), isometric, staggered and hexagonal; every tile layer format (CSV, base64 uncompressed, zlib, gzip or zstd, and XML)</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>Tile layers, object layers, image layers and groups, with visibility, opacity, tint, blend mode, offset and parallax</td>
+</tr>
+<tr>
+<td>Tiles</td>
+<td>Mirrored and turned tiles, tiles bigger than the grid, drawing offsets, animations, collision shapes, &quot;Tile Render Size&quot; and &quot;Fill Mode&quot;</td>
+</tr>
+<tr>
+<td>Tile sets</td>
+<td>One image cut into a grid (with margin and spacing), or a collection of images, as files or embedded in a <code>.tmx</code>; a transparent color that is cut out</td>
+</tr>
+<tr>
+<td>Objects</td>
+<td>Rectangles, ellipses, capsules, points, polygons, polylines, text and tile objects, turned, and templates</td>
+</tr>
+<tr>
+<td>Properties</td>
+<td>Every type: string, int, float, bool, color, file, object and custom classes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not supported:</p>
+<ul>
+<li><strong>Infinite isometric, staggered and hexagonal maps</strong>, and the rotation of hexagonal tiles: see
+<a href="#isometric-staggered-and-hexagonal-maps">the other orientations</a>.</li>
+<li><strong>Images embedded in a JSON map.</strong> Tiled can't write them there; only a <code>.tmx</code> holds them. They must be base64, plain or compressed.</li>
+<li><strong>Fonts for text objects.</strong> Every text object is drawn in the engine's <a href="../styling/fonts.html">default font</a>, whatever family
+Tiled shows. The family name is there to read (<code>getTextFormat().fontFamily()</code>).</li>
+</ul>
+<h3 id="custom-class-defaults">Custom class defaults</h3>
+<p>Tiled doesn't save a class member left at its default, so by itself a map only holds what was changed. Give the loader the
+project file and it fills in the rest:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">TiledProject project = TiledProject.load(&quot;assets/game.tiled-project&quot;);
+TileMap map = TileMap.load(&quot;assets/levels/forest.tmx&quot;, project);
+float speed = enemy.getProperties().getFloat(&quot;speed&quot;, 80f);   // the class default when the map doesn&#x27;t set it</code></pre></div>
+<p>It applies to anything with a class (a map, layer, tile set, tile or object), and to a property whose type is a class, down
+through classes made of classes. A class that overrides the default of a member that is itself a class (an <code>Enemy</code> whose
+<code>stats</code> start at attack 5) wins over that class's own defaults. Without the project, those members read as not set and
+the getter's default applies, as before. <code>project.getClassNames()</code> lists what it defines.</p>
+<h2 id="drawing">Drawing</h2>
+<p><code>map.draw(renderer, view)</code> draws the map as Tiled shows it, inside a <a href="camera.html">camera</a>. Pass the camera's
+<code>getVisibleBounds()</code>: only the tiles in it are drawn, one draw call per layer for tiles from one image, so the size of
+the map doesn't matter. If the map has a background color, the view is filled with it first.</p>
+<ul>
+<li><strong>Animated tiles</strong> follow the map's clock. Call <code>map.update(delta)</code> every frame; <code>setTime</code> sets it.</li>
+<li><strong>Pixel art</strong> wants <code>map.setSmooth(false)</code>, which sets it on every image the map uses.</li>
+<li><strong>Tiles bigger than the grid</strong>, like a tree two cells tall, sit on the bottom-left corner of their cell and reach
+up and right, as in Tiled.</li>
+</ul>
+<h3 id="sprites-between-layers">Sprites between layers</h3>
+<p><code>map.draw</code> draws every layer. To draw characters above the ground but under the tree tops, draw the layers one at a
+time and the sprites in between:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">Rect view = camera.getVisibleBounds();
+for (MapLayer layer : map.getLayers()) {
+    layer.draw(renderer, view);
+    if (layer.getName().equals(&quot;ground&quot;)) batch.draw(renderer, view);
+}</code></pre></div>
+<h3 id="changing-layers-while-the-game-runs">Changing layers while the game runs</h3>
+<p>Every layer can be hidden, faded, tinted, moved and given parallax from code, the same settings as in Tiled's layer
+properties. A group's settings apply on top of those of the layers in it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setVisible(boolean)</code></td>
+<td>Hides or shows it. Hidden layers still count for collision</td>
+</tr>
+<tr>
+<td><code>setOpacity(float)</code></td>
+<td>0 invisible, 1 solid: fade a roof out when the player walks inside</td>
+</tr>
+<tr>
+<td><code>setTint(color)</code></td>
+<td>Multiplied with everything the layer draws; null for none</td>
+</tr>
+<tr>
+<td><code>setBlendMode(BlendMode)</code></td>
+<td>How it combines with what is below: <code>NORMAL</code>, <code>ADD</code>, <code>MULTIPLY</code>, <code>SCREEN</code>, <code>OVERLAY</code>, <code>DARKEN</code>, <code>LIGHTEN</code>, <code>COLOR_DODGE</code>, <code>COLOR_BURN</code>, <code>HARD_LIGHT</code>, <code>SOFT_LIGHT</code>, <code>DIFFERENCE</code>, <code>EXCLUSION</code>. Tiled's layer &quot;Mode&quot; loads here</td>
+</tr>
+<tr>
+<td><code>setOffset(x, y)</code></td>
+<td>Moves it, in pixels</td>
+</tr>
+<tr>
+<td><code>setParallax(x, y)</code></td>
+<td>How fast it scrolls: 1 with the map, 0.5 half as fast, 0 not at all</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parallax</strong> is measured from the middle of the view you draw with: when it is at the map's parallax origin, (0, 0)
+unless set in the map's properties, every layer sits where Tiled shows it. It only moves what is drawn, not tile
+or object positions.</p>
+<p><code>draw(renderer)</code>, without a view, draws the whole map, without a background or parallax: into an image for a
+minimap, say, drawn once with an <a href="../core/snapshots.html"><code>OffscreenRenderer</code></a>.</p>
+<h2 id="layers">Layers</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>TileMap</code> method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getLayers()</code></td>
+<td>The layers at the top, bottom first; groups hold more</td>
+</tr>
+<tr>
+<td><code>getAllLayers()</code></td>
+<td>Every layer, groups and their contents included, in drawing order</td>
+</tr>
+<tr>
+<td><code>getLayer(name)</code>, <code>findLayer(name)</code></td>
+<td>The first layer of that name, searching groups too. <code>get</code> throws if there is none, <code>find</code> returns null</td>
+</tr>
+<tr>
+<td><code>getTileLayer(name)</code>, <code>getObjectLayer(name)</code></td>
+<td>The same, as the kind you expect. Throws if the layer is another kind</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>TileLayer</code>, <code>ObjectLayer</code>, <code>ImageLayer</code> and <code>GroupLayer</code> all extend <code>MapLayer</code>, which has the settings above and
+<code>getName()</code>, <code>getId()</code>, <code>getType()</code> (the layer's class) and <code>getProperties()</code>.</p>
+<h3 id="tile-layers">Tile layers</h3>
+<p>A grid with a <code>Tile</code> or nothing in each cell. Cells count in tiles from the map's top-left corner.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getTile(x, y)</code></td>
+<td>The tile in the cell, or null if it is empty or outside the layer</td>
+</tr>
+<tr>
+<td><code>getTileAt(worldX, worldY)</code></td>
+<td>The tile under a world point, allowing for the layer's offset: the tile under the player's feet</td>
+</tr>
+<tr>
+<td><code>getFlags(x, y)</code></td>
+<td>How it is mirrored or turned: <code>FLIP_X</code>, <code>FLIP_Y</code> and <code>FLIP_DIAGONAL</code> or'ed together</td>
+</tr>
+<tr>
+<td><code>setTile(x, y, tile)</code>, <code>setTile(x, y, tile, flags)</code></td>
+<td>Changes the cell; null empties it. Flags such as <code>ROTATE_90</code>, <code>ROTATE_180</code>, <code>ROTATE_270</code></td>
+</tr>
+<tr>
+<td><code>getWidth()</code>, <code>getHeight()</code>, <code>getStartX()</code>, <code>getStartY()</code></td>
+<td>The cells it covers. The start is 0 except in an infinite map, whose layers can reach into negative cells</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>Tile</code> is the kind of tile, shared by every cell it is placed in: <code>getType()</code> (its class), <code>getProperties()</code>,
+<code>getRegion()</code> (its picture), <code>getAnimation()</code>, and <code>getCollisionShapes()</code>. To test what the player stands on:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Tile under = map.getTileLayer(&quot;ground&quot;).getTileAt(player.x, player.bottom() + 1);
+if (under != null &amp;&amp; under.getType().equals(&quot;Ice&quot;)) friction = 0.1f;</code></pre></div>
+<p><code>TileMap.toTileX(worldX)</code> and <code>toTileY</code> give the cell a world point is in on an orthogonal map, and <code>getCellBounds(x, y)</code>
+the rectangle a cell covers. For the other orientations, and in general for picking, use <code>toCell</code> and <code>getCellShape</code>: see
+<a href="#isometric-staggered-and-hexagonal-maps">below</a>.</p>
+<h2 id="isometric-staggered-and-hexagonal-maps">Isometric, staggered and hexagonal maps</h2>
+<p><code>map.getOrientation()</code> says how the grid is laid out, as Tiled's <em>Orientation</em> does:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>Orientation</code></th>
+<th>The grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ORTHOGONAL</code></td>
+<td>Rows and columns of rectangles. What the rest of this page assumes unless it says otherwise</td>
+</tr>
+<tr>
+<td><code>ISOMETRIC</code></td>
+<td>A diamond of cells. Cell (0, 0) is at the top, <strong>x</strong> runs down and to the right and <strong>y</strong> down and to the left</td>
+</tr>
+<tr>
+<td><code>STAGGERED</code></td>
+<td>Isometric diamonds in the rows (or columns) of a rectangular map, every other one shifted half a cell</td>
+</tr>
+<tr>
+<td><code>HEXAGONAL</code></td>
+<td>Hexagons in rows (<code>StaggerAxis.Y</code>, pointed tops) or columns (<code>StaggerAxis.X</code>, flat tops), every other one shifted</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>getStaggerAxis()</code>, <code>isStaggerOdd()</code> (whether the odd rows or columns are the shifted ones, rather than the even) and
+<code>getHexSideLength()</code> are Tiled's <em>Stagger Axis</em>, <em>Stagger Index</em> and <em>Tile Side Length</em>. They load from <code>.tmx</code> and <code>.tmj</code> like
+everything else, and a map can be built in code with <code>TileMap.isometric(...)</code>, <code>TileMap.staggered(...)</code> and
+<code>TileMap.hexagonal(...)</code>.</p>
+<p><strong>Cells are not at <code>x * tileWidth</code> any more</strong>, so ask the map where they are and which one a point is in. These work on every
+orientation, and what is named <em>box</em> is the <code>tileWidth</code> by <code>tileHeight</code> rectangle the diamond or hexagon sits in:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">TileMap.Cell cell = map.toCell(mouseWorldX, mouseWorldY);       // the cell under the mouse, also outside the map
+Tile tile = map.getTileLayer(&quot;ground&quot;).getTile(cell.x(), cell.y());
+
+Shape outline = map.getCellShape(cell.x(), cell.y());           // a Polygon (a diamond or a hexagon), or a Rect on an orthogonal map
+float[] middle = map.getCellCenter(cell.x(), cell.y());         // where to put a unit standing on the cell
+Rect box = map.getCellBounds(cell.x(), cell.y());</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Orthogonal</th>
+<th>The others</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getBounds()</code></td>
+<td>width and height times the tile size</td>
+<td>The area Tiled shows: for an isometric map <code>(width + height) * tileWidth / 2</code> across and <code>(width + height) * tileHeight / 2</code> down; the shifted rows or columns add half a cell</td>
+</tr>
+<tr>
+<td><code>toCell</code>, <code>getTileAt</code></td>
+<td>Plain division</td>
+<td>Looks at the few cells around the point and takes the one whose outline holds it, so a point near a corner is in the right cell</td>
+</tr>
+<tr>
+<td><code>toTileX</code>, <code>toTileY</code></td>
+<td>The column and the row</td>
+<td>Throw <code>UnsupportedOperationException</code>: with diamonds and hexagons each depends on both coordinates, so use <code>toCell</code></td>
+</tr>
+<tr>
+<td><code>layer.getSolidRects(...)</code></td>
+<td>Joined rectangles</td>
+<td>Throws: use <code>layer.getSolidShapes(...)</code>, which gives joined rectangles on an orthogonal map and one diamond or hexagon for each solid cell on the others</td>
+</tr>
+<tr>
+<td><code>layer.getCollisionShapes()</code></td>
+<td>Cells solid all over are joined</td>
+<td>Each tile's own shapes are placed on its picture; nothing is joined</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Drawing</strong> follows Tiled: tiles sit on the bottom of their cell's box, on the left of it, except on an isometric map where a tile
+narrower or wider than the cell is centred across it. Tiles are drawn bottom first (rows, or for staggered columns, whole columns, in
+the map's render order), so a tall tile overlaps the ones behind it as it should, and only the cells in view are drawn.</p>
+<p><strong>Objects on an isometric map</strong> are saved by Tiled on a square grid whose unit is <code>tileHeight</code> and drawn as diamonds. They are read
+where they are drawn, in the same units as everything else: <code>getX()</code> and <code>getY()</code> of a point or a tile are screen pixels, a polygon or
+polyline has its points converted, a <strong>rectangle</strong> (or capsule) comes out as a <code>POLYGON</code> of four corners (the parallelogram it is),
+and an <strong>ellipse</strong> as a 16-sided <code>POLYGON</code>. Their rotation is dropped. A tile object's <em>Object Alignment</em> is <em>Bottom</em> by default there, as
+in Tiled, so it stands on its point. Objects on the other three orientations are in plain pixels and are read as they are.</p>
+<p><code>me.piitex.examples.demo.TileMapDemo</code> builds all five layouts in code, with tile pictures drawn at startup, and lets you point at a
+cell (<code>toCell</code> and <code>getCellShape</code>), click to change its tile, and show the grid and the solid cells (<code>getSolidShapes</code>). Keys 1 to
+5 switch the layout, or start it with <code>-Drengl.demo.layout=3</code>.</p>
+<p>Not read: the 60 and 120 degree rotation flags of hexagonal tiles (a rotated hexagonal tile is drawn unrotated; mirrored ones are
+mirrored), and <strong>infinite</strong> maps that are not orthogonal, which fail to load saying so. Collision shapes drawn on a tile in an isometric
+<em>tile set</em> (whose grid Tiled shows as diamonds) are taken as measured on the tile's picture, as for any tile.</p>
+<h2 id="collision">Collision</h2>
+<p>Three ways to mark what is solid in Tiled, each a line of code:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Marked in Tiled with</th>
+<th>Shapes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shapes drawn on tiles in the tile set's collision editor</td>
+<td><code>map.getCollisionShapes()</code>: from every tile layer, placed wherever those tiles are, mirrored and turned with them. <code>layer.getCollisionShapes()</code> for one layer</td>
+</tr>
+<tr>
+<td>A layer of solid tiles, or a class or property on the tiles</td>
+<td><code>layer.getSolidRects(tile -&gt; true)</code>, or <code>tile -&gt; tile.getType().equals(&quot;Wall&quot;)</code>: rectangles over the cells</td>
+</tr>
+<tr>
+<td>Rectangles, ellipses and polygons on an object layer</td>
+<td><code>map.getObjectLayer(&quot;collision&quot;).getShapes()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cells that are solid all over are joined into large rectangles, so a floor of a hundred tiles is one shape: fewer
+shapes to test, and nothing for a sliding character to catch on. Concave polygons are cut into convex ones.</p>
+<p>The shapes are a snapshot: after changing tiles, ask again. For a big level, put them in a
+<a href="../game/spatial-grid.html"><code>SpatialGrid</code></a> and pass <code>Slide</code> only the ones near the move:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">SpatialGrid&lt;Shape&gt; walls = new SpatialGrid&lt;&gt;(64f);
+for (Shape shape : map.getCollisionShapes()) walls.add(shape, shape);
+
+Rect box = player.hitBox();
+Rect sweep = box.union(box.translate(dx, dy)).expand(1f);
+Slide slide = Slide.move(box, dx, dy, walls.query(sweep, nearbyWalls));</code></pre></div>
+<h2 id="objects">Objects</h2>
+<p>Everything placed on an object layer is a <code>MapObject</code>: where the player starts, where enemies spawn, doors, pickups,
+paths. Find them by name or by class and read their properties:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">for (MapObject object : map.getObjectLayer(&quot;entities&quot;).getObjects()) {
+    switch (object.getType()) {
+        case &quot;Coin&quot; -&gt; coins.add(new Coin(object.getX(), object.getY()));
+        case &quot;Enemy&quot; -&gt; enemies.add(new Enemy(object.getBounds(), object.getProperties().getFloat(&quot;speed&quot;, 60f)));
+        case &quot;Door&quot; -&gt; doors.add(new Door(object.getBounds(), object.getProperties().getObject(&quot;leadsTo&quot;)));
+    }
+}</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map.findObject(name)</code>, <code>layer.find(name)</code></td>
+<td>The first object of that name, or null</td>
+</tr>
+<tr>
+<td><code>map.getObjectsOfType(type)</code>, <code>layer.getObjectsOfType(type)</code></td>
+<td>Every object of that class</td>
+</tr>
+<tr>
+<td><code>map.getObject(id)</code></td>
+<td>By the number Tiled gave it, which object properties point to</td>
+</tr>
+<tr>
+<td><code>getKind()</code></td>
+<td><code>RECTANGLE</code>, <code>ELLIPSE</code>, <code>CAPSULE</code>, <code>POINT</code>, <code>POLYGON</code>, <code>POLYLINE</code>, <code>TEXT</code> or <code>TILE</code></td>
+</tr>
+<tr>
+<td><code>getX()</code>, <code>getY()</code></td>
+<td>Where Tiled puts it, plus its layer's offset. The top-left corner, <strong>but for a tile object its bottom-left corner</strong>, as Tiled saves it</td>
+</tr>
+<tr>
+<td><code>getWidth()</code>, <code>getHeight()</code>, <code>getRotation()</code></td>
+<td>As set in Tiled. It turns clockwise around (<code>getX()</code>, <code>getY()</code>)</td>
+</tr>
+<tr>
+<td><code>getBounds()</code></td>
+<td>The box it really covers, turned, whatever its kind</td>
+</tr>
+<tr>
+<td><code>getShapes()</code></td>
+<td>Its shapes for collision; empty for points and polylines</td>
+</tr>
+<tr>
+<td><code>getPoints()</code></td>
+<td>A polygon's or polyline's points in the world: a path to patrol</td>
+</tr>
+<tr>
+<td><code>getTile()</code>, <code>isFlipX()</code>, <code>isFlipY()</code></td>
+<td>What a tile object shows</td>
+</tr>
+<tr>
+<td><code>getText()</code>, <code>getTextFormat()</code></td>
+<td>A text object's text, and its font family, size, color, style and alignment</td>
+</tr>
+<tr>
+<td><code>setVisible(boolean)</code></td>
+<td>Hides a tile object, such as a coin that was picked up</td>
+</tr>
+<tr>
+<td><code>makeSprite()</code></td>
+<td>A <a href="sprites.html"><code>Sprite</code></a> that looks like a tile object: hide the object and move the sprite, for a crate that can be pushed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Objects made from a <strong>template</strong> have the template's settings with the object's own on top, including their
+properties. Drawing an object layer draws its visible tile objects and text objects; other kinds are only for the game.</p>
+<p>A <strong>text object</strong> is drawn inside its box, turned with the object and clipped to the box, in the size, color,
+weight and alignment Tiled shows: wrapped to the width when &quot;Word wrap&quot; is on, and placed at the top, middle or bottom of
+the box. A text object whose box has no size draws without clipping from its corner.</p>
+<h2 id="properties">Properties</h2>
+<p>Maps, layers, tile sets, tiles and objects all have <code>getProperties()</code>: the custom properties set on them in Tiled.
+Each getter takes the value to return when the property isn't set.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getString(name)</code>, <code>getString(name, default)</code></td>
+<td>Any property as text; null if not set</td>
+</tr>
+<tr>
+<td><code>getInt(name, default)</code>, <code>getFloat(name, default)</code></td>
+<td>Numbers</td>
+</tr>
+<tr>
+<td><code>getBoolean(name, default)</code></td>
+<td><code>bool</code> properties</td>
+</tr>
+<tr>
+<td><code>getColor(name)</code></td>
+<td><code>color</code> properties, as a <code>Color</code></td>
+</tr>
+<tr>
+<td><code>getFile(name)</code></td>
+<td><code>file</code> properties, as a <code>Path</code> resolved against the file the property was set in</td>
+</tr>
+<tr>
+<td><code>getObject(name)</code></td>
+<td>The <code>MapObject</code> an <code>object</code> property points to</td>
+</tr>
+<tr>
+<td><code>getMembers(name)</code></td>
+<td>The members of a custom class property, as more <code>Properties</code></td>
+</tr>
+<tr>
+<td><code>has(name)</code>, <code>getNames()</code>, <code>get(name)</code></td>
+<td>What is set, and the value as loaded</td>
+</tr>
+</tbody>
+</table></div>
+<p>A value that can't be read as asked, such as text read with <code>getInt</code>, throws, naming the property.</p>
+<h2 id="building-a-map-in-code">Building a map in code</h2>
+<p>A generated level, or a map from another editor, can be built with the same classes and drawn and tested the same
+way:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">TileSet terrain = TileSet.fromGrid(&quot;terrain&quot;, Texture.load(&quot;assets/terrain.png&quot;), 16, 16);
+TileMap map = new TileMap(100, 60, 16, 16);
+map.addTileSet(terrain);
+TileLayer ground = new TileLayer(&quot;ground&quot;, 100, 60);
+map.addLayer(ground);
+for (int x = 0; x &lt; 100; x++) ground.setTile(x, 59, terrain.getTile(3));
+List&lt;Rect&gt; floor = ground.getSolidRects(tile -&gt; true);</code></pre></div>
+<p>Groups are <code>new GroupLayer(name)</code> with layers <code>add</code>ed to them, and pictures <code>new ImageLayer(name, texture)</code>.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>Units are the map's pixels.</strong> A tile covers <code>getTileWidth()</code> by <code>getTileHeight()</code> world units. Zoom the camera
+to show them bigger, and keep the game's positions in the same units.</li>
+<li><strong>Not thread-safe.</strong> Load anywhere; after that, use the map on the render thread.</li>
+<li><strong>Pictures are shared.</strong> Two maps using the same tile set image share it, so <code>setSmooth</code> on one changes both.</li>
+<li><strong>Tiled keeps working.</strong> Maps are read as they are saved, so edit in Tiled, save, and load again; nothing needs
+exporting.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="atlases.html"><small>← Previous</small>Texture atlases</a><a class="next" href="sprite-animation.html"><small>Next →</small>Sprite animation</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/graphics/tile-maps.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#loading">Loading</a></li><li class="l3"><a href="#custom-class-defaults">Custom class defaults</a></li><li class="l2"><a href="#drawing">Drawing</a></li><li class="l3"><a href="#sprites-between-layers">Sprites between layers</a></li><li class="l3"><a href="#changing-layers-while-the-game-runs">Changing layers while the game runs</a></li><li class="l2"><a href="#layers">Layers</a></li><li class="l3"><a href="#tile-layers">Tile layers</a></li><li class="l2"><a href="#isometric-staggered-and-hexagonal-maps">Isometric, staggered and hexagonal maps</a></li><li class="l2"><a href="#collision">Collision</a></li><li class="l2"><a href="#objects">Objects</a></li><li class="l2"><a href="#properties">Properties</a></li><li class="l2"><a href="#building-a-map-in-code">Building a map in code</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

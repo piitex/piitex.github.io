@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DateTimePickerOverlay – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.overlays.DateTimePickerOverlay is a closed box showing a date, a time, or both. Clicking it opens a panel with a month calendar and/or…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec" open><summary>Overlays</summary><ul><li><a href="index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="text-overlay.html">TextOverlay</a></li><li><a href="text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="text-field-overlay.html">TextFieldOverlay</a></li><li><a href="text-area-overlay.html">TextAreaOverlay</a></li><li><a href="rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="button-overlay.html">ButtonOverlay</a></li><li><a href="link-overlay.html">LinkOverlay</a></li><li><a href="checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="dropdown-overlay.html">DropdownOverlay</a></li><li><a href="slider-overlay.html">SliderOverlay</a></li><li><a href="range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="spinner-overlay.html">SpinnerOverlay</a></li><li><a href="toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="date-time-picker-overlay.html" aria-current="page">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="separator-overlay.html">SeparatorOverlay</a></li><li><a href="spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="knob-overlay.html">KnobOverlay</a></li><li><a href="gauge-overlay.html">GaugeOverlay</a></li><li><a href="joystick-overlay.html">JoystickOverlay</a></li><li><a href="minimap-overlay.html">MinimapOverlay</a></li><li><a href="hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="image-overlay.html">ImageOverlay</a></li><li><a href="icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Overlays</a><i aria-hidden="true">›</i><span>DateTimePickerOverlay</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-value">The value</a></li><li class="l2"><a href="#using-the-panel">Using the panel</a></li><li class="l2"><a href="#options">Options</a></li><li class="l2"><a href="#typing-a-value">Typing a value</a></li><li class="l2"><a href="#opening-and-closing-from-code">Opening and closing from code</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#limitations">Limitations</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="datetimepickeroverlay">DateTimePickerOverlay</h1>
+<p><code>me.piitex.engine.ui.overlays.DateTimePickerOverlay</code> is a closed box showing a date, a time, or both. Clicking it opens a
+panel with a month calendar and/or hour and minute controls. One widget covers all three uses, chosen with a <code>Mode</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">DateTimePickerOverlay due = new DateTimePickerOverlay(200, 34, DateTimePickerOverlay.Mode.DATE);
+due.setPlaceholder(&quot;Pick a date&quot;);
+due.onChange(p -&gt; System.out.println(&quot;due: &quot; + p.getDate()));
+layout.addElement(due);</code></pre></div>
+<p>The constructor is <code>DateTimePickerOverlay(double width, double height)</code> (a date picker) or <code>(width, height, Mode mode)</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>Mode</code></th>
+<th>The panel shows</th>
+<th>Reads with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATE</code></td>
+<td>A month calendar</td>
+<td><code>getDate()</code></td>
+</tr>
+<tr>
+<td><code>TIME</code></td>
+<td>Hour and minute controls</td>
+<td><code>getTime()</code></td>
+</tr>
+<tr>
+<td><code>DATE_TIME</code></td>
+<td>The calendar above the clock</td>
+<td><code>getDateTime()</code>, or <code>getDate()</code> and <code>getTime()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The panel is shown through <code>Window.showPopup</code>, so it paints over sibling elements, is <strong>not clipped</strong> by a parent
+<a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>, and closes on an outside click or Escape. It follows the picker if the
+picker moves while open, and closes if the picker is removed, disabled or scrolled out of view.</p>
+<h2 id="the-value">The value</h2>
+<p>Values are <code>java.time</code> types, and the picker starts <strong>empty</strong>: the getters return null until something is chosen and the closed
+box shows the placeholder.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">LocalDate d = picker.getDate(); // or null
+LocalTime t = picker.getTime(); // or null; to the minute, or the second with setShowSeconds(true)
+LocalDateTime both = picker.getDateTime(); // null unless BOTH are set
+
+picker.setDate(LocalDate.of(2026, 9, 19)); // silent: onChange does NOT fire
+picker.setTime(LocalTime.of(14, 30)); // seconds are dropped unless shown
+picker.setDateTime(LocalDateTime.now()); // null clears both
+
+picker.onChange(p -&gt; ...); // user changes only; the callback receives the picker itself</code></pre></div>
+<p>In <code>DATE_TIME</code> mode, choosing one half through the panel fills the other with a default (today, or the current time) so the
+value is never half-set by the user. Setting only one half from code does leave <code>getDateTime()</code> null.</p>
+<p><code>getDisplayText()</code> returns the text the closed box shows, or null when it would show the placeholder. This is useful for a
+status line.</p>
+<h2 id="using-the-panel">Using the panel</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>«</code> <code>‹</code> <code>›</code> <code>»</code></td>
+<td>Previous year, previous month, next month, next year</td>
+</tr>
+<tr>
+<td>Day</td>
+<td>Picks it. In <code>DATE</code> mode the panel then closes. Days from neighbouring months are dimmed but pickable</td>
+</tr>
+<tr>
+<td>Hour, minute and second arrows</td>
+<td>Step the value. Hours wrap at midnight without changing the date. Minutes and seconds wrap within their hour and minute</td>
+</tr>
+<tr>
+<td>AM/PM</td>
+<td>Adds or removes 12 hours (12-hour clock only)</td>
+</tr>
+<tr>
+<td>Mouse wheel</td>
+<td>Over the clock, changes the column under the pointer. Over the calendar, changes the month</td>
+</tr>
+<tr>
+<td>Today / Now</td>
+<td>Picks today, or the current time. In <code>DATE_TIME</code> mode it sets both</td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>Empties the value and closes. Only present with <code>setClearable(true)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In <code>DATE_TIME</code> mode the panel stays open after a pick so you can adjust both halves. Close it with Escape, Enter or an
+outside click. Until a time is chosen the clock shows the current time dimmed.</p>
+<h2 id="options">Options</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">picker.setMinDate(LocalDate.now()); // earlier days are dimmed and cannot be picked
+picker.setMaxDate(LocalDate.now().plusDays(30)); // likewise for later days; null removes a limit
+picker.setUse24Hour(false); // 12-hour clock with an AM/PM column. Default true
+picker.setMinuteStep(15); // the minute arrows move by this many minutes. Default 1, range 1 to 30
+picker.setShowSeconds(true); // adds a seconds column and shows seconds in the box. Default false
+picker.setClearable(true); // adds a Clear button. Default false
+picker.setFirstDayOfWeek(DayOfWeek.MONDAY); // default: the system locale&#x27;s first day of the week
+picker.setPlaceholder(&quot;Pick a date&quot;);
+picker.setDateFormatter(DateTimeFormatter.ofPattern(&quot;d MMM yyyy&quot;)); // closed-box text. Default yyyy-MM-dd
+picker.setTimeFormatter(DateTimeFormatter.ofPattern(&quot;HH:mm&quot;)); // default HH:mm, or h:mm a with a 12-hour clock
+picker.setFontSize(15f);
+picker.setTextColor(Color.WHITE); // pins the text color</code></pre></div>
+<p><code>setMode</code>, <code>setUse24Hour</code> and <code>setClearable</code> close an open panel so it can be rebuilt. Month and weekday names come from the
+default locale. Min and max limits are not applied to values you set from code, only to what the user can pick.</p>
+<h2 id="typing-a-value">Typing a value</h2>
+<p>With the closed box focused, type the value instead of opening the panel: text replaces what the box shows, with a caret,
+and <strong>Enter</strong> reads it. It is read with the formatters that show the value, so <code>2026-09-19</code> by default, <code>14:30</code> for a time, and
+both joined by a space for <code>DATE_TIME</code>. Backspace edits, Ctrl/Cmd+Backspace clears what was typed, Ctrl/Cmd+V pastes, and
+Escape throws it away. Leaving the box keeps text that reads as a value and drops anything else. Text that does not read
+as a value, or is outside the min and max dates, shows in red and is refused. A typed value fires <code>onChange</code> like a pick.
+Enter, Space or Down with nothing typed still opens the panel.</p>
+<h2 id="opening-and-closing-from-code">Opening and closing from code</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">picker.open(); // no-op with no window
+picker.close();
+picker.toggleOpen();
+boolean open = picker.isOpen();</code></pre></div>
+<h2 id="keyboard">Keyboard</h2>
+<p>The closed box is <a href="../input/input-and-focus.html#keyboard-focus"><code>Focusable</code></a> and a Tab stop. Enter, Space or Down opens the
+panel. While the panel is open it takes every key, including Tab.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left / Right</td>
+<td>Move the highlighted day by one. In the clock, choose hours, minutes or AM/PM</td>
+</tr>
+<tr>
+<td>Up / Down</td>
+<td>Move the highlighted day by a week. In the clock, change the value</td>
+</tr>
+<tr>
+<td>Page Up / Page Down</td>
+<td>Move by a month. With Shift, by a year</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Pick the highlighted day</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Pick and close</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>In <code>DATE_TIME</code> mode, switch between the calendar and the clock</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Close without changing anything further</td>
+</tr>
+</tbody>
+</table></div>
+<p>The highlighted day only shows after a key press, and clicking with the mouse hides it again.</p>
+<h2 id="look">Look</h2>
+<p>The box uses the text-field theme tokens, and the panel reuses the overlay's own styling. The selected day uses the theme
+selection color, and today gets an outline.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">picker.getStyling().setBackgroundColor(new Color(0.12f, 0.12f, 0.14f, 1f));
+picker.getStyling().setCornerRadius(8f);</code></pre></div>
+<p>The background, border and text colors may be a <a href="../styling/colors-and-paints.html#color"><code>Color</code></a> or a gradient, on the box and the popup
+alike. The soft highlight under the pointer is the selection paint at half strength.</p>
+<p><code>onMouseClick</code> is safe to use on a picker: the click that opens the panel is handled apart from it, and your listener runs
+after. To react to a chosen value, use <code>onChange</code>.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>No time zones or date ranges.</strong> The value is a local date and time.</li>
+<li><strong>The calendar is always six rows</strong>, so it does not change height between months.</li>
+</ul>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td><code>getMode</code>, <code>setMode</code>, <code>get/setDate</code>, <code>get/setTime</code>, <code>get/setDateTime</code> (<code>getDateTime</code>, <code>setDateTime</code>), <code>getDisplayText</code>, <code>onChange</code></td>
+</tr>
+<tr>
+<td>Limits</td>
+<td><code>get/setMinDate</code>, <code>get/setMaxDate</code></td>
+</tr>
+<tr>
+<td>Options</td>
+<td><code>is/setUse24Hour</code>, <code>get/setMinuteStep</code>, <code>setClearable</code>, <code>is/setShowSeconds</code>, <code>setFirstDayOfWeek</code>, <code>setPlaceholder</code>, <code>setDateFormatter</code>, <code>setTimeFormatter</code>, <code>get/setFontSize</code>, <code>get/setTextColor</code></td>
+</tr>
+<tr>
+<td>Panel</td>
+<td><code>isOpen</code>, <code>open</code>, <code>close</code>, <code>toggleOpen</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="color-picker-overlay.html"><small>← Previous</small>ColorPickerOverlay</a><a class="next" href="progress-bar-overlay.html"><small>Next →</small>ProgressBarOverlay</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/overlays/date-time-picker-overlay.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-value">The value</a></li><li class="l2"><a href="#using-the-panel">Using the panel</a></li><li class="l2"><a href="#options">Options</a></li><li class="l2"><a href="#typing-a-value">Typing a value</a></li><li class="l2"><a href="#opening-and-closing-from-code">Opening and closing from code</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#limitations">Limitations</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

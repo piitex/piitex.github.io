@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packaging – RenGL docs</title>
+  <meta name="description" content="Your players do not have Java, so an app has to carry its own. Packaging turns your jars into something a player can run or install: You get How An…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec" open><summary>Reference</summary><ul><li><a href="index.html">Overview</a></li><li><a href="custom-elements.html">Writing custom elements</a></li><li><a href="utilities.html">Utilities</a></li><li><a href="browser.html">Browser</a></li><li><a href="packaging.html" aria-current="page">Packaging</a></li><li><a href="app-environment.html">AppEnvironment</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="config.html">Config</a></li><li><a href="known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Reference</a><i aria-hidden="true">›</i><span>Packaging</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#quick-start">Quick start</a></li><li class="l2"><a href="#the-rengl-packager">The RenGL packager</a></li><li class="l3"><a href="#the-input-folder">The input folder</a></li><li class="l3"><a href="#running-it">Running it</a></li><li class="l3"><a href="#installers">Installers</a></li><li class="l3"><a href="#right-click-entries-and-open-with">Right-click entries and Open with</a></li><li class="l3"><a href="#macos-document-types">macOS document types</a></li><li class="l3"><a href="#troubleshooting">Troubleshooting</a></li><li class="l3"><a href="#what-was-checked-and-what-was-not">What was checked, and what was not</a></li><li class="l3"><a href="#rebuilding-the-windows-launcher-and-setup">Rebuilding the Windows launcher and setup</a></li><li class="l2"><a href="#with-jpackage">With jpackage</a></li><li class="l2"><a href="#opening-files-from-the-os">Opening files from the OS</a></li><li class="l2"><a href="#signing-and-notarizing-on-macos">Signing and notarizing on macOS</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="packaging">Packaging</h1>
+<p>Your players do not have Java, so an app has to carry its own. Packaging turns your jars into something a player can run
+or install:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You get</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>An app-image</strong>: a folder (or <code>.app</code>) with a native launcher, a private Java runtime and your jars. Zip it, and it runs anywhere with no install.</td>
+<td>The RenGL packager</td>
+</tr>
+<tr>
+<td><strong>An installer</strong>: a <code>setup.exe</code> (Windows), or a <code>.deb</code> and an <code>.rpm</code> (Linux), that adds shortcuts and an uninstaller.</td>
+<td>The RenGL packager with <code>--installer</code></td>
+</tr>
+<tr>
+<td><strong>A <code>.msi</code>, <code>.dmg</code> or <code>.pkg</code></strong>, or file-type registration on Windows and Linux.</td>
+<td><code>jpackage</code>, <a href="#with-jpackage">below</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The RenGL packager builds <strong>all five platforms from one computer</strong>, Windows included. <code>jpackage</code> can only build for the
+platform it runs on. <a href="app-environment.html"><code>AppEnvironment</code></a> behaves the same under both.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>This turns any RenGL project into an app you can hand to someone. It assumes only this:</p>
+<ul>
+<li><strong>JDK 25</strong> is installed and on your <code>PATH</code>. <code>java -version</code> should say 25.</li>
+<li><strong>The RenGL source folder</strong> (this repository) is on your computer. Below, <code>C:\Path\To\RenGL</code> stands for wherever you
+cloned it.</li>
+<li><strong>Your project is a Maven project</strong> (it has a <code>pom.xml</code>) that depends on <code>io.github.piitex:RenGL</code> and has a class
+with a <code>main</code> method. It needs no packaging files of its own.</li>
+</ul>
+<p>You need an internet connection the first time.</p>
+<p>The commands below are for Windows (PowerShell or <code>cmd</code>). Each step also has a macOS and Linux version, for any POSIX
+shell (<code>sh</code>, <code>bash</code>, <code>zsh</code>, <code>dash</code>). Both versions do the same thing, because the work is done by the packager jar,
+<code>java -jar rengl-packager-&lt;version&gt;.jar project</code>. <code>package-app.ps1</code> and <code>package-app.sh</code> only find that jar and start it.</p>
+<p><strong>1. Once: install the engine and its packager.</strong> In the RenGL folder:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-powershell">cd C:\Path\To\RenGL
+.\mvnw.cmd install -DskipTests
+powershell -ExecutionPolicy Bypass -File rengl-packager\install-natives.ps1</code></pre></div>
+<p>On macOS and Linux:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-bash">cd /path/to/RenGL
+./mvnw install -DskipTests
+sh rengl-packager/install-natives.sh</code></pre></div>
+<p>The first command builds the engine and the packager into your local Maven repository (<code>~/.m2</code>) and takes a while. The
+second adds the <code>rengl-natives-&lt;platform&gt;</code> artifacts (Skiko's runtime, with LWJGL's natives as their dependencies) that
+your other platforms' images need. Repeat both when you update the engine.</p>
+<p><strong>2. Once per project: create its settings.</strong> In your project's folder (the one with <code>pom.xml</code>), run the RenGL folder's
+<code>package-app.ps1</code> with <code>-Init</code>:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-powershell">cd C:\Path\To\MyApp
+powershell -ExecutionPolicy Bypass -File C:\Path\To\RenGL\rengl-packager\package-app.ps1 -Init</code></pre></div>
+<p>On macOS and Linux:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-bash">cd /path/to/MyApp
+sh /path/to/RenGL/rengl-packager/package-app.sh -Init</code></pre></div>
+<p>This is the last long command. It looks at your <code>pom.xml</code> and sources, and writes two files into the project:</p>
+<ul>
+<li><strong><code>rengl-package.properties</code></strong> holds the settings: the app's name, its main class, the version, which platforms to
+build. The values are guesses, so open it and check them. The same file works on every operating system.</li>
+<li><strong><code>package.cmd</code></strong> (Windows) or <strong><code>package.sh</code></strong> (macOS, Linux) is a one-line launcher for the script, with the path to
+the RenGL folder already filled in. That path belongs to this computer, so do not copy the launcher to another one.
+Run <code>-Init</code> there instead. When the settings file already exists, <code>-Init</code> leaves it alone and writes only the missing
+launcher, so a project made on Windows gets its <code>package.sh</code> the first time it is built on a Mac.</li>
+</ul>
+<p>(<code>-ExecutionPolicy Bypass</code> is there because PowerShell refuses to run unsigned scripts by default. <code>package.cmd</code> has it
+built in.)</p>
+<p>The settings file looks like this, with comments that explain each line:</p>
+<div class="code"><div class="code-bar"><span>properties</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-properties">name=MyApp
+mainClass=com.example.Main
+version=1.0.0
+platform=windows-x64
+installer=false</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>none, required</td>
+<td>The app's name, also its launcher's file name (<code>MyApp.exe</code>)</td>
+</tr>
+<tr>
+<td><code>mainClass</code></td>
+<td>none, required</td>
+<td>The class with <code>main</code>, package included</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>1.0.0</code></td>
+<td>The app's version</td>
+</tr>
+<tr>
+<td><code>platform</code></td>
+<td><code>all</code></td>
+<td>What to build, comma separated: <code>windows-x64</code>, <code>linux-x64</code>, <code>linux-arm64</code>, <code>macos-x64</code>, <code>macos-arm64</code>. <code>-Init</code> writes this computer's platform, which is the quick one</td>
+</tr>
+<tr>
+<td><code>installer</code></td>
+<td><code>false</code></td>
+<td><code>true</code> makes a <code>setup.exe</code> for Windows, with a RenGL window, and a <code>.deb</code> and an <code>.rpm</code> for Linux instead of the <code>.zip</code> and <code>.tar.gz</code>. <code>plain</code> makes the same with the small plain Windows window in the setup, which is about 50 MB smaller when the app cannot share its Java runtime with the window. See <a href="#installers">Installers</a> and <a href="#a-rengl-window-for-the-setup">A RenGL window for the setup</a></td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>none</td>
+<td>The Windows, Linux and macOS icons: <code>MyApp.ico,MyApp.png,icns=MyApp-1024.png</code>. The last is made from a square 1024 px PNG</td>
+</tr>
+<tr>
+<td><code>vendor</code>, <code>description</code></td>
+<td>none</td>
+<td>Shown in the setup, in the properties of the Windows <code>.exe</code> files, and in the <code>.deb</code> and <code>.rpm</code></td>
+</tr>
+<tr>
+<td><code>identifier</code></td>
+<td><code>me.rengl.&lt;name&gt;</code></td>
+<td>The macOS bundle id, which also names the Windows uninstall entry</td>
+</tr>
+<tr>
+<td><code>addModules</code></td>
+<td>none</td>
+<td>Java modules the app loads by reflection, e.g. <code>java.logging,java.prefs</code></td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>none</td>
+<td>A folder of files to ship beside the jars, e.g. <code>assets</code></td>
+</tr>
+<tr>
+<td><code>fileAssociation</code></td>
+<td>none</td>
+<td>A type the app opens, <code>ext,mime,description</code>. Give the line once per type</td>
+</tr>
+<tr>
+<td><code>shellVerb</code></td>
+<td>none</td>
+<td>An Explorer right-click entry, <code>target|id|label|args</code>. Give the line once per entry</td>
+</tr>
+<tr>
+<td><code>documentTypes</code></td>
+<td>none</td>
+<td>A file, relative to the project, of macOS <code>Info.plist</code> document types</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td><code>dist\app-images</code></td>
+<td>Where the results go. Keep it short</td>
+</tr>
+<tr>
+<td><code>mainJar</code></td>
+<td>the jar Maven builds</td>
+<td>Only for a project that builds more than one jar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paths in the file (<code>icon</code>, <code>content</code>, <code>output</code>) are relative to the project. A line starting with <code>#</code> is a comment, and
+a setting with nothing after the <code>=</code> is ignored. A misspelled setting is an error, not silently skipped. On macOS and
+Linux a <code>\</code> in a path setting is read as <code>/</code>, so a file written on Windows still works there.</p>
+<p><strong>3. Build.</strong> In the project's folder:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-powershell">.\package.cmd</code></pre></div>
+<p>On macOS and Linux:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-bash">./package.sh</code></pre></div>
+<p>It builds your project with Maven (replacing its <code>target</code> folder), collects the jars and natives, and runs the
+packager. Anything on the command line wins over the file for that run, so you rarely edit the file to try something:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-powershell">.\package.cmd -Installer true
+.\package.cmd -Platform all
+.\package.cmd -Platform linux-x64,macos-arm64</code></pre></div>
+<p><code>package.sh</code> takes the same parameters. They can also be written the usual Unix way, <code>--platform linux-x64</code> or
+<code>--installer=true</code>. Every setting is a parameter with the same name. <code>Get-Help C:\Path\To\RenGL\rengl-packager\package-app.ps1 -Detailed</code>
+or <code>sh /path/to/RenGL/rengl-packager/package-app.sh --help</code> lists them. You can also skip the file:
+<code>package-app.ps1 -Name MyApp -MainClass com.example.Main</code> works on its own.</p>
+<p>Maven comes from the project's own wrapper (<code>mvnw.cmd</code>, or <code>mvnw</code> on macOS and Linux) when it has one, else from the
+RenGL folder's wrapper, else from <code>mvn</code> on the <code>PATH</code>. <code>package-app.ps1</code> also runs in PowerShell 7 on macOS and Linux.</p>
+<p><strong>4. Take the result</strong> from the <code>dist\app-images</code> folder of your project:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9">dist\app-images\
+    MyApp-1.0.0-windows-x64.zip          unzip and run MyApp.exe
+    MyApp-1.0.0-linux-x64.tar.gz         extract and run bin/MyApp
+    MyApp-1.0.0-macos-arm64.tar.gz       extract and open MyApp.app
+    windows-x64\MyApp\                   the same, as folders
+    ...</code></pre></div>
+<p>With <code>installer=true</code> or <code>-Installer true</code>, the Windows <code>.zip</code> becomes <code>MyApp-1.0.0-windows-x64-setup.exe</code> and each Linux
+<code>.tar.gz</code> becomes a <code>.deb</code> and an <code>.rpm</code>. macOS keeps its <code>.tar.gz</code>. The first build of another platform downloads that platform's Java
+modules once into <code>~/.rengl/jdks</code> (about 340 MB for the four platforms besides your own). Keep the project's path short:
+Windows fails on paths over about 260 characters.</p>
+<p>CCA, RenGL Editor, Phorg and SketchGL have their own <code>packaging\app-images.ps1</code> with their settings filled in, so
+there it is just <code>powershell -ExecutionPolicy Bypass -File packaging\app-images.ps1</code>, with the same <code>-Platform</code> and
+<code>-Installer</code>. Your project does not have one, and does not need one. To run the packager without the scripts, see
+<a href="#running-it">Running it</a>.</p>
+<h2 id="the-rengl-packager">The RenGL packager</h2>
+<p><code>rengl-packager</code> is a command-line tool in this repository. Its images have the same layout <code>jpackage --type app-image</code>
+makes, so <a href="app-environment.html"><code>AppEnvironment</code></a> cannot tell them apart:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10">Windows   MyApp\MyApp.exe, app\ (jars and MyApp.cfg), runtime\
+Linux     MyApp/bin/MyApp, lib/app/, lib/runtime/
+macOS     MyApp.app/Contents/MacOS/MyApp, Contents/app/, Contents/runtime/, Contents/Info.plist</code></pre></div>
+<p><strong>The launcher.</strong> On Windows, <code>MyApp.exe</code> is a small native program (<code>rengl-packager/native/windows/launcher.c</code>, built
+once and checked in, so you need no compiler). It loads the bundled <code>jvm.dll</code> and starts your <code>main</code> in the same
+process, as <code>jpackage</code>'s does. It accepts <code>main(String[])</code> and the Java 25 <code>main()</code> forms. It reads <code>app\MyApp.cfg</code>, where you can
+edit the JVM options after the build. On Linux and macOS the launcher is a shell script that <code>exec</code>s the bundled <code>java</code>,
+so the process is the app and the Dock, Apple events and signals reach it.</p>
+<p><strong>The runtime.</strong> The packager runs <code>jlink</code> with the JDK that runs it, so the image holds only the Java modules your jars
+use (found with <code>jdeps</code>). For another platform, <code>jlink</code> needs that platform's modules. The packager downloads them from
+Amazon Corretto once, of the same release as the JDK running it, and keeps them in <code>~/.rengl/jdks</code>. To use a JDK you
+already have, pass <code>--jdk linux-x64=/path/to/jdk</code>.</p>
+<h3 id="the-input-folder">The input folder</h3>
+<p>The packager, and <code>jpackage</code>, take <strong>one folder holding your app jar and every dependency jar</strong>. For a Maven project:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-powershell">.\mvnw.cmd clean package dependency:copy-dependencies &quot;-DoutputDirectory=target/input&quot;
+Copy-Item target\myapp.jar target\input\</code></pre></div>
+<p>Use your project's own Maven (<code>mvn</code> if you have it installed; the RenGL folder only ships <code>mvnw</code>). Add
+<code>-DincludeScope=runtime</code> if test libraries end up in the folder.</p>
+<p>The folder also needs <strong>the natives of every platform you build for</strong>. These are Skiko's runtime
+(<code>rengl-natives-&lt;platform&gt;</code>) and LWJGL's native libraries (<code>lwjgl-*-natives-&lt;platform&gt;</code>), and a platform's image starts
+and then fails to find them if its jars are missing. The packager picks them by file name (<code>natives-windows</code>,
+<code>natives-linux-arm64</code>, <code>natives-macos-arm64</code>, ...) and gives each image only its own. Your build brings only the jars of
+the computer it runs on; <code>package-app.ps1</code> fetches the rest. Doing it by hand, from a pom that depends on the
+<code>rengl-natives-&lt;platform&gt;</code> artifact of each other platform (a throwaway pom in a scratch folder will do), run Maven's
+<code>dependency:copy-dependencies</code> for it with <code>-DoutputDirectory</code> set to your <code>target\input</code>.</p>
+<p><code>0.2.0</code> is the engine's version in its <code>pom.xml</code>.</p>
+<h3 id="running-it">Running it</h3>
+<p>The packager is the jar that step 1 installed, with a version in its name. Run it with Java 25:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-powershell">$packager = &quot;$env:USERPROFILE\.m2\repository\io\github\piitex\rengl-packager\0.2.0\rengl-packager-0.2.0.jar&quot;
+
+java --enable-native-access=ALL-UNNAMED -jar $packager `
+  --name MyApp --app-version 1.0.0 `
+  --input target\input --main-jar myapp.jar --main-class com.example.Main `
+  --icon MyApp.ico --icon MyApp.png --icon icns=MyApp-1024.png `
+  --platform windows-x64,linux-x64,macos-arm64 --output dist</code></pre></div>
+<p>On macOS or Linux it is the same command, with <code>~/.m2/...</code> for the path and <code>\</code> ending the lines. Without
+<code>--enable-native-access=ALL-UNNAMED</code> it still works, but Java prints a warning about setting the icon. It writes:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13">dist/windows-x64/MyApp/                 dist/MyApp-1.0.0-windows-x64.zip
+dist/linux-x64/MyApp/                   dist/MyApp-1.0.0-linux-x64.tar.gz
+dist/macos-arm64/MyApp.app/             dist/MyApp-1.0.0-macos-arm64.tar.gz</code></pre></div>
+<p>The <code>.tar.gz</code> files keep their executable bits even when built on Windows. <code>--platform all</code> builds all five, and with
+no <code>--platform</code> it builds this computer's. Keep <code>--output</code> short: Windows paths over about 260 characters fail (see
+<a href="#troubleshooting">Troubleshooting</a>). <code>--help</code> lists every option.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--name</code>, <code>--input</code>, <code>--main-jar</code>, <code>--main-class</code></td>
+<td>Required: the app's name (also the launcher's file name), the jar folder, your jar in it, and the class with <code>main</code></td>
+</tr>
+<tr>
+<td><code>--app-version</code>, <code>--vendor</code>, <code>--description</code></td>
+<td>The app's identity. The version defaults to <code>1.0.0</code></td>
+</tr>
+<tr>
+<td><code>--icon</code></td>
+<td>Repeat for each platform: <code>.ico</code> is set on <code>MyApp.exe</code> (only when building on Windows), <code>.icns</code> goes in the app bundle, <code>.png</code> is the Linux icon. <code>--icon icns=MyApp-1024.png</code> makes the macOS icon from a square 128, 256, 512 or 1024 px PNG, so you do not need a Mac to draw one</td>
+</tr>
+<tr>
+<td><code>--java-option</code></td>
+<td>A JVM option for every platform. <code>-XstartOnFirstThread</code> and <code>-Djava.awt.headless=true</code> (macOS) and <code>--enable-native-access=ALL-UNNAMED</code> are added for you. Headless keeps <code>BufferedImage</code>, <code>Graphics2D</code> and fonts working but stops AWT starting its own event loop on the first thread, which would freeze the app; pass your own <code>-Djava.awt.headless=...</code> to override it</td>
+</tr>
+<tr>
+<td><code>--modules</code>, <code>--add-modules</code></td>
+<td>Replace or extend the Java modules in the runtime, when the app uses one <code>jdeps</code> cannot see (loaded by reflection or <code>ServiceLoader</code>). The <code>java.logging,java.prefs</code> pair is a common one</td>
+</tr>
+<tr>
+<td><code>--content &lt;dir&gt;</code></td>
+<td>A folder of files to ship beside the jars (assets, default data). Its contents are copied into every platform's app folder</td>
+</tr>
+<tr>
+<td><code>--file-association ext,mime,description</code></td>
+<td>A type the app opens; repeat for several. macOS lists it in the <code>Info.plist</code>. The Windows setup adds the app to the type's Open with list (<a href="#right-click-entries-and-open-with">details</a>). A Windows <code>.zip</code> and a Linux image register nothing, but a file passed on the command line arrives like any launch</td>
+</tr>
+<tr>
+<td><code>--shell-verb target|id|label|args</code></td>
+<td>An Explorer right-click entry, added by the Windows setup; repeat for several. See <a href="#right-click-entries-and-open-with">Right-click entries and Open with</a></td>
+</tr>
+<tr>
+<td><code>--document-types &lt;file&gt;</code></td>
+<td>macOS: the <code>Info.plist</code> entries to use instead of the types made from <code>--file-association</code>, for an app that claims the system's own types without replacing the system's app. See <a href="#macos-document-types">below</a></td>
+</tr>
+<tr>
+<td><code>--identifier</code></td>
+<td>The macOS bundle id; defaults to <code>me.rengl.&lt;name&gt;</code>. On Windows it also names the Apps &amp; features entry</td>
+</tr>
+<tr>
+<td><code>--installer</code></td>
+<td>A <code>setup.exe</code> for Windows and a <code>.deb</code> and an <code>.rpm</code> for Linux instead of the <code>.zip</code> and <code>.tar.gz</code>. See <a href="#installers">Installers</a></td>
+</tr>
+<tr>
+<td><code>--installer-ui &lt;dir&gt;</code></td>
+<td>Like <code>--installer</code>, and the Windows setup shows a RenGL window instead of the plain Windows one. <code>&lt;dir&gt;</code> is <code>rengl-packager/target/ui-input</code>. See <a href="#a-rengl-window-for-the-setup">A RenGL window for the setup</a></td>
+</tr>
+<tr>
+<td><code>--no-archive</code></td>
+<td>Leave the folders only; write no archives or installers</td>
+</tr>
+<tr>
+<td><code>--jdk platform=path</code></td>
+<td>Use this JDK for a platform instead of downloading Corretto's modules</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="installers">Installers</h3>
+<p><code>--installer</code> (<code>-Installer</code> in a project's <code>app-images.ps1</code>) makes an installer from the image, still without
+<code>jpackage</code>, WiX or NSIS.</p>
+<p><strong>Windows: <code>MyApp-1.0.0-windows-x64-setup.exe</code>.</strong> One file: a small native setup program
+(<code>rengl-packager/native/windows/setup.c</code>, built once and checked in) with the image appended to it as a zip. Run it and
+it asks for the install folder and offers <strong>a desktop shortcut</strong> and <strong>a Start menu shortcut</strong> (both ticked), then
+offers to launch the app. It installs for the current user, by default into <code>%LOCALAPPDATA%\Programs\MyApp</code>, so it needs
+no administrator rights, and it adds an Apps &amp; features entry. It also writes <code>uninstall.exe</code> into the install folder.
+The uninstaller removes exactly the files the installer wrote, plus the shortcuts and the registry entry, so a folder
+chosen by mistake only loses what the installer put there. Files the app made itself in its install folder stay, and so
+does the data it keeps in its data folder.</p>
+<p><strong>Install for all users</strong> is a third choice, unticked. It installs into <code>%ProgramFiles%\MyApp</code> instead, puts the
+shortcuts in the shared Desktop and Start menu folders, and writes the Apps &amp; features entry for the whole computer.
+That needs administrator rights, so the setup starts a second copy of itself and Windows asks the person to confirm; if
+they decline, nothing is installed. The uninstaller of such an install asks the same way. An app that writes into its
+own folder will not be allowed to there for a standard user, so keep its data in the
+<a href="app-environment.html">data folder</a> instead.</p>
+<p><code>setup.exe</code> and <code>MyApp.exe</code> both carry a version resource built from <code>--app-version</code>, <code>--vendor</code> and <code>--description</code>: it
+is the Details tab of their properties and what Task Manager shows for the app. Only the first four numbers of a version
+such as <code>1.2.3-beta</code> count (<code>1.2.3.0</code>); the text keeps the whole string. Setting it uses a Windows function, so it
+happens only when building on Windows.</p>
+<p>For scripts and package managers it also runs without a window:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-powershell">.\MyApp-1.0.0-windows-x64-setup.exe /S /DIR=C:\Tools\MyApp /DESKTOP=0 /STARTMENU=1 /LAUNCH
+C:\Tools\MyApp\uninstall.exe /S</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/S</code></td>
+<td>Silent: no window</td>
+</tr>
+<tr>
+<td><code>/DIR=path</code></td>
+<td>Install folder</td>
+</tr>
+<tr>
+<td><code>/DESKTOP=0</code> or <code>1</code></td>
+<td>Desktop shortcut (default 1)</td>
+</tr>
+<tr>
+<td><code>/STARTMENU=0</code> or <code>1</code></td>
+<td>Start menu shortcut (default 1)</td>
+</tr>
+<tr>
+<td><code>/ALLUSERS=0</code> or <code>1</code></td>
+<td>Install for all users (default 0). Asks Windows for administrator rights unless it already has them, and <code>/DIR</code> then defaults to <code>%ProgramFiles%\MyApp</code></td>
+</tr>
+<tr>
+<td><code>/LAUNCH</code></td>
+<td>Start the app when done</td>
+</tr>
+<tr>
+<td><code>/PROGRESS</code></td>
+<td>Print <code>progress=&lt;percent&gt;</code> lines on stdout, and <code>error=&lt;text&gt;</code> if it fails. The <a href="#a-rengl-window-for-the-setup">RenGL window</a> reads these</td>
+</tr>
+<tr>
+<td><code>/NOUI</code></td>
+<td>Show the plain Windows wizard even when the setup carries a RenGL window</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="right-click-entries-and-open-with">Right-click entries and Open with</h3>
+<p>A zip tool, an image viewer or an editor usually wants to be in Explorer's menus. The Windows setup writes them when the
+app asks:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-powershell">java -jar rengl-packager.jar ... --installer `
+  --shell-verb &#x27;.zip|OpenZip.Open|Open with OpenZip|\&quot;%1\&quot;&#x27; `
+  --shell-verb &#x27;Directory|OpenZip.Compress1Zip|Compress to ZIP|--compress=zip \&quot;%1\&quot;&#x27; `
+  --shell-verb &#x27;Directory|OpenZip.Compress2Options|Compress with OpenZip...|\&quot;%1\&quot;&#x27; `
+  --file-association zip,application/zip,ZIP archive</code></pre></div>
+<p>(The <code>\&quot;</code> is for Windows PowerShell, which hands a quote inside an argument to a program unescaped. In a project's
+<code>rengl-package.properties</code> write the line as it is, one <code>shellVerb=</code> line per entry, and <code>package-app.ps1</code> does that
+for you: <code>shellVerb=.zip|OpenZip.Open|Open with OpenZip|&quot;%1&quot;</code>.)</p>
+<p><strong><code>--shell-verb &quot;&lt;target&gt;|&lt;id&gt;|&lt;label&gt;|&lt;args&gt;&quot;</code></strong> adds one entry. <code>&lt;target&gt;</code> is an extension with its dot, or one of
+<code>Directory</code>, <code>Directory\Background</code> (the empty space inside a folder), <code>Drive</code>, <code>AllFilesystemObjects</code> and <code>*</code>. The setup
+writes, under <code>Software\Classes</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SystemFileAssociations\.zip\shell\&lt;id&gt;</code> for an extension, <code>Directory\shell\&lt;id&gt;</code> for a class</td>
+<td>The label as the default value, and <code>Icon</code>, the app's exe in quotes</td>
+</tr>
+<tr>
+<td>the same, <code>\command</code></td>
+<td><code>&quot;&lt;install folder&gt;\MyApp.exe&quot; &lt;args&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>An extension goes under <code>SystemFileAssociations</code>, so the entry joins the menu of every <code>.zip</code> without touching whatever
+program owns the type. It is written to <code>HKEY_CURRENT_USER</code> for a per-user install and <code>HKEY_LOCAL_MACHINE</code> for an
+all-users one, like the Apps &amp; features entry. <strong>Explorer sorts the entries of a target by their key name, so choose
+ids in the order you want the menu to show</strong> (<code>OpenZip.Compress1Zip</code> before <code>OpenZip.Compress2Options</code>). <code>&lt;args&gt;</code> is the
+command line after the exe; <code>%1</code> is the file or folder that was clicked, and it needs its own quotes in the argument
+because a path may hold spaces. Windows 11 puts entries registered this way under <em>Show more options</em> in its short menu;
+a place in the short menu needs a shell extension, which the setup does not write.</p>
+<p><strong><code>--file-association</code></strong> now also adds the app to the type's <strong>Open with</strong> list on Windows, as jpackage did. The setup
+writes a ProgID of the app (<code>&lt;identifier&gt;.&lt;ext&gt;</code>, opening the file with <code>&quot;&lt;exe&gt;&quot; &quot;%1&quot;</code>) and lists it under the
+extension's <code>OpenWithProgids</code>. That offers the app without making it the default, and it does not touch what the person
+already chose.</p>
+<p>Both are listed in <code>uninstall.dat</code> (<code>regkey=</code> and <code>regvalue=</code> lines), and the uninstaller removes exactly those keys and
+values, then tells Explorer that associations changed (<code>SHChangeNotify</code>); the setup does the same after installing.
+Nothing outside <code>Software\Classes</code> is ever deleted, and the class (<code>Directory</code>, <code>.zip</code>) keeps its other entries. If the
+setup cannot write a key it carries on, as it does for a shortcut.</p>
+<h3 id="macos-document-types">macOS document types</h3>
+<p><code>--file-association</code> writes a plain <code>CFBundleDocumentTypes</code> entry for the extension. An app that should be offered for
+the system's own types, at <strong>Alternate</strong> rank so that Finder's Open With lists it without replacing Archive Utility,
+needs entries by UTI, which the option cannot say. Give them yourself:</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c16">Copy</button></div><pre><code id="c16" class="language-powershell">--document-types types.plist</code></pre></div>
+<p>The file holds the <code>&lt;array&gt;</code> of types (the packager adds the <code>CFBundleDocumentTypes</code> key), or <code>&lt;key&gt;</code> entries when you
+need more beside it, such as <code>UTImportedTypeDeclarations</code>:</p>
+<div class="code"><div class="code-bar"><span>xml</span><button class="copy" type="button" data-copy="#c17">Copy</button></div><pre><code id="c17" class="language-xml">&lt;array&gt;
+  &lt;dict&gt;
+    &lt;key&gt;CFBundleTypeName&lt;/key&gt;&lt;string&gt;ZIP archive&lt;/string&gt;
+    &lt;key&gt;CFBundleTypeRole&lt;/key&gt;&lt;string&gt;Viewer&lt;/string&gt;
+    &lt;key&gt;LSHandlerRank&lt;/key&gt;&lt;string&gt;Alternate&lt;/string&gt;
+    &lt;key&gt;LSItemContentTypes&lt;/key&gt;&lt;array&gt;&lt;string&gt;public.zip-archive&lt;/string&gt;&lt;/array&gt;
+  &lt;/dict&gt;
+&lt;/array&gt;</code></pre></div>
+<p>It replaces the types made from <code>--file-association</code> in the macOS <code>Info.plist</code>; the Windows setup still uses
+<code>--file-association</code>. The text is checked for well-formed XML when the packager starts, not by macOS.</p>
+<p>Installing over an older version replaces its files. Close the app first: files in use cannot be written or removed,
+and the setup and uninstaller say so. The uninstaller keeps its file list when that happens, so running it again after
+closing the app finishes the job. <code>--icon</code> with a <code>.ico</code> sets the setup's own icon too.</p>
+<h4 id="a-rengl-window-for-the-setup">A RenGL window for the setup</h4>
+<p>The plain wizard is a small native program. With <code>installer=true</code> (<code>-Installer true</code> for <code>package-app.ps1</code>, or
+<code>--installer-ui</code> for the packager) the window you see is a RenGL app instead: the <code>me.piitex.engine.installer</code> package of the <code>rengl-packager</code> module, which
+you can restyle like any other RenGL UI. Its <code>InstallerWindow</code> builds its pages (options, progress, done, failed)
+from the ordinary overlays, and <code>mvnw install</code> rebuilds it into <code>rengl-packager/target/ui-input</code>, which is what the
+packager reads. Do that once, with step 1 of the quick start, on a Windows computer: the window only ever runs on
+<code>windows-x64</code>, and the folder holds that platform's natives.</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c18">Copy</button></div><pre><code id="c18" class="language-powershell">.\package.cmd -Installer true</code></pre></div>
+<p>For the small plain window instead, use <code>installer=plain</code> (or <code>-Installer plain</code>).</p>
+<p>How it fits together:</p>
+<ul>
+<li>The setup is still one file. Besides the app's files it carries the installer window under <code>ui/</code> in the same zip.
+<code>setup.ini</code> names its launcher (<code>ui=installer.exe</code>), and the <code>ui/</code> files are never installed. The window either runs on
+the app's own Java runtime or brings one of its own, see the cost below.</li>
+<li>Run it, and the native setup unpacks <code>ui/</code> into <code>%TEMP%\rengl-setup-&lt;pid&gt;</code>, shows a small &quot;Preparing ... Setup&quot; box for
+the second or two the window takes to start, runs the window and waits. The window asks for the folder and the
+shortcuts, then runs the same setup program again with <code>/S /PROGRESS</code> and draws what it prints. All the installing,
+the uninstaller and the Apps &amp; features entry are the native code described above, so the two windows install the same
+way and <code>/S</code> behaves the same with either.</li>
+<li>If the window cannot open (no usable graphics driver, a remote session without OpenGL) it exits with code 3 and the
+setup shows the plain wizard instead, so a computer that cannot show RenGL can still install. The temp folder is
+removed either way.</li>
+</ul>
+<p><strong>The window shares the app's runtime when it can.</strong> An app built with RenGL already carries the engine, Skia and the
+LWJGL natives the window needs, and a Java runtime with the modules they use. When every jar of the window (the files in
+<code>rengl-packager/target/ui-input</code>) is in the app's input folder, byte for byte, and the app's runtime has the modules the
+window needs, the setup carries only the window's launcher and its small jar. At run time it unpacks the app's <code>runtime/</code>
+and <code>app/*.jar</code> from the same zip, which are there anyway, beside them. A sample setup made this way was 54 MB where
+the same one with a runtime of its own was 107 MB. The packager says which it chose and why:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c19">Copy</button></div><pre><code id="c19">Installer window: runs on the app&#x27;s own Java runtime
+Installer window: carries a Java runtime of its own (rengl-core.jar in the app is a different build)</code></pre></div>
+<p>An app built with another version of the engine, an app that is not a RenGL app, or one built with <code>--modules</code> that
+leaves out something the window needs gets the second form: the window as an app-image of its own, with its own <code>jlink</code>
+runtime, about 51 MB more. The temp folder is larger with the shared form (the app's whole runtime, 68 MB in a small
+test), but it is removed when the window closes. For an app that cannot share, the plain wizard (<code>installer=plain</code>) is
+the smaller trade.</p>
+<p><strong>Linux: <code>MyApp-1.0.0-linux-x64.deb</code> and <code>MyApp-1.0.0-linux-x64.rpm</code>.</strong> Both put the image in <code>/opt/MyApp</code>, link the
+launcher as <code>/usr/bin/myapp</code>, and add a <code>.desktop</code> file and the PNG icon, which give the app an entry in the desktop's
+application menu. Install them with <code>sudo apt install ./MyApp-1.0.0-linux-x64.deb</code> or
+<code>sudo dnf install ./MyApp-1.0.0-linux-x64.rpm</code>. They have no install-time choices, so the menu entry is always made.
+Both are built without <code>dpkg</code> or <code>rpmbuild</code>, from any OS. The <code>.rpm</code> is unsigned (it carries its size and digests) and
+lists no dependencies beyond rpm itself, like the <code>.deb</code>.</p>
+<p><strong>macOS</strong> has no installer here. Players drag <code>MyApp.app</code> out of the archive into Applications.</p>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>The argument 'packaging\app-images.ps1' to the -File parameter does not exist</code></td>
+<td>Your project has no such file: only CCA, RenGL Editor, Phorg and SketchGL do. Use the RenGL folder's <code>package-app.ps1</code> with its full path, as in the <a href="#quick-start">quick start</a></td>
+</tr>
+<tr>
+<td><code>There is no pom.xml in ...</code></td>
+<td><code>package-app.ps1</code> was started in the wrong folder. Go to your project's folder first, or pass <code>-Project C:\Path\To\MyApp</code></td>
+</tr>
+<tr>
+<td><code>The app has no name</code> or <code>The app has no main class</code></td>
+<td><code>name</code> or <code>mainClass</code> is empty in <code>rengl-package.properties</code>, or the file is missing. Run <code>package-app.ps1 -Init</code> once, or fill them in</td>
+</tr>
+<tr>
+<td><code>'platfrom' is not a setting</code> (or another word)</td>
+<td>A setting in <code>rengl-package.properties</code> is misspelled. The message lists the settings that exist</td>
+</tr>
+<tr>
+<td><code>rengl-package.properties and package.cmd already exist</code></td>
+<td><code>-Init</code> never overwrites. Edit the file, or delete it and run <code>-Init</code> again</td>
+</tr>
+<tr>
+<td><code>package.cmd</code> is not recognized</td>
+<td>In PowerShell a file in the current folder needs <code>.\</code>: run <code>.\package.cmd</code>. Also check you are in the project's folder</td>
+</tr>
+<tr>
+<td><code>package.sh: Permission denied</code></td>
+<td>The file lost its executable bit (copied from Windows, or a zip). Run <code>sh package.sh</code>, or <code>chmod +x package.sh</code> once</td>
+</tr>
+<tr>
+<td><code>package.cmd</code> cannot find <code>package-app.ps1</code> (or <code>package.sh</code> cannot find <code>package-app.sh</code>)</td>
+<td>The RenGL folder has moved since <code>-Init</code> wrote it. Delete the launcher and run <code>-Init</code> again</td>
+</tr>
+<tr>
+<td><code>mvn</code> is not recognized</td>
+<td>The RenGL folder ships the Maven wrapper instead: use <code>.\mvnw.cmd</code> (<code>./mvnw</code> on macOS and Linux)</td>
+</tr>
+<tr>
+<td><code>Maven was not found</code></td>
+<td>The jar was started on its own, with no RenGL folder known. Start it through <code>package-app.ps1</code> or <code>package-app.sh</code>, set <code>RENGL_HOME</code> to the RenGL folder, or put Maven on the <code>PATH</code></td>
+</tr>
+<tr>
+<td><code>Unable to access jarfile rengl-packager.jar</code></td>
+<td>There is no jar by that name. Use the full path of the installed one, as in <a href="#running-it">Running it</a></td>
+</tr>
+<tr>
+<td><code>The RenGL packager is not built</code></td>
+<td>Step 1 of the quick start has not been run</td>
+</tr>
+<tr>
+<td><code>The windows-x64 natives are missing</code> (or another platform)</td>
+<td>Run <code>install-natives.ps1</code> (<code>install-natives.sh</code> on macOS and Linux) from step 1</td>
+</tr>
+<tr>
+<td><code>running scripts is disabled on this system</code></td>
+<td>Run <code>package.cmd</code>, which starts the script with the policy bypassed, or start the script as <code>powershell -ExecutionPolicy Bypass -File ...</code>, as in the quick start</td>
+</tr>
+<tr>
+<td><code>Could not set the icon: Could not open ...\MyApp.exe</code></td>
+<td>The output path is too long for Windows (over about 260 characters). Build into a short folder such as <code>C:\dist</code></td>
+</tr>
+<tr>
+<td>The app starts and then cannot find its native libraries</td>
+<td>That platform's natives jars (<code>rengl-natives-&lt;platform&gt;</code> and LWJGL's) were not in the input folder</td>
+</tr>
+<tr>
+<td>The app crashes at start for a missing Java class</td>
+<td><code>jdeps</code> did not find a module the app loads by reflection. Add it with <code>--add-modules</code></td>
+</tr>
+<tr>
+<td>Warnings about &quot;restricted method&quot; while packaging</td>
+<td>Start Java with <code>--enable-native-access=ALL-UNNAMED</code>, as the commands above do</td>
+</tr>
+<tr>
+<td>The setup or uninstaller reports files in use</td>
+<td>The app is running. Close it and run the setup or uninstaller again</td>
+</tr>
+<tr>
+<td>macOS says the app &quot;cannot be opened because the developer cannot be verified&quot;</td>
+<td>The image is not signed. Right-click the app and choose Open, or remove the quarantine flag with <code>xattr -dr com.apple.quarantine MyApp.app</code>. Signing is covered <a href="#signing-and-notarizing-on-macos">below</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-was-checked-and-what-was-not">What was checked, and what was not</h3>
+<p>On Windows 11: the Windows images of the RenGL examples and of Phorg were built and started and showed their window;
+the icon was read back from the <code>.exe</code>; the Phorg setup was run both with its wizard and with <code>/S</code>, its files were
+compared with the image, and it was uninstalled, also while the app was running (the retry finished the job). The
+other projects' scripts were run and built their images and installers, but those apps were not launched. The macOS
+arm64 image was run on a Mac and works. Not checked:</p>
+<ul>
+<li>
+<p><strong><code>package-app.sh</code> and <code>install-natives.sh</code> have not been run on a Mac or Linux.</strong> On Windows, <code>package-app.sh</code> ran
+under Git Bash's <code>sh</code> and built a project from end to end, setup window included. The project mode's macOS and Linux
+branch was run as far as <code>-Init</code> (it writes <code>package.sh</code> and this computer's platform), with the operating system's
+name faked. Still to be run on a real Mac or Linux computer: the build itself (Maven through <code>mvnw</code>, <code>jlink</code>), the
+executable bit on the new <code>package.sh</code>, and <code>install-natives.sh</code>.</p>
+</li>
+<li>
+<p><strong>The RenGL setup window</strong> was tested on one Windows 11 computer: run through the real <code>setup.exe</code> (options, progress,
+done), installed, shortcuts left unticked, uninstalled, and the plain-wizard fallback was forced and shown. That
+was done with the window sharing the app's runtime and with one of its own, and its pages (Cancel, the failed page,
+Back and a second try) are driven by tests in <code>rengl-packager</code>, by posting the clicks to its window. Not tried: the
+<strong>Browse...</strong> folder dialog, the <strong>Launch</strong> checkbox ticked, a computer with no GPU or a remote session, and a
+high-DPI display.</p>
+</li>
+<li>
+<p><strong>Install for all users</strong> was run only as far as the prompt: the second copy of the setup was started as the current
+user (a switch for tests, <code>/NOELEVATE</code>), which fails on <code>%ProgramFiles%</code> and passes that error back, and installs
+into a folder of your own with its progress passed back, with <code>scope=allusers</code> recorded in the uninstall list. Not run:
+the real administrator prompt, an install into <code>%ProgramFiles%</code>, the shared shortcuts, the entry under
+<code>HKEY_LOCAL_MACHINE</code>, and the uninstaller asking for rights. Try it once with a click on the prompt before relying on it.</p>
+</li>
+<li>
+<p><strong>The <code>.deb</code> was not installed.</strong> Its structure was inspected (control file, modes, link and <code>.desktop</code> file); no
+Debian system was available to run <code>dpkg -i</code>.</p>
+</li>
+<li>
+<p><strong>The <code>.rpm</code> was not installed either.</strong> It was read back by a reader written from the file format (the lead, both
+headers with their region trailers, the digests, and the payload against the file list) and listed by <code>tar</code>
+(libarchive), which saw the right files, modes and link. No computer with <code>rpm</code> was available, so the tags rpm itself
+checks on install, which no other reader looks at, have not been run through it. If <code>rpm -i</code> or <code>dnf</code> rejects it, the
+message names the tag.</p>
+</li>
+<li>
+<p><strong>The Linux images and the macOS x64 image were not launched.</strong> If one fails, the first thing to read is the launcher
+script: <code>bin/MyApp</code> (Linux) or <code>Contents/MacOS/MyApp</code> (macOS).</p>
+</li>
+<li>
+<p><strong>Nothing is signed.</strong> The Windows setup and <code>MyApp.exe</code> trigger SmartScreen when downloaded, even with their
+version resource. Sign with <code>signtool</code>. macOS signing is <a href="#signing-and-notarizing-on-macos">below</a>,
+done to <code>MyApp.app</code> with <code>codesign --deep</code> rather than <code>--mac-sign</code> of <code>jpackage</code>.</p>
+</li>
+<li>
+<p><strong>Windows on ARM</strong> has no launcher yet, and Corretto no build to download. <code>windows-x64</code> apps run there under
+emulation.</p>
+</li>
+<li>
+<p><strong>The Windows setup has no file associations and makes no <code>.msi</code>.</strong> Use <code>jpackage</code> for those, or give the Windows
+folder to Inno Setup or NSIS.</p>
+</li>
+<li>
+<p>A path to the install folder with characters outside the Windows ANSI code page works, but then <code>user.dir</code> is the
+install folder rather than where the app was started.</p>
+</li>
+</ul>
+<h3 id="rebuilding-the-windows-launcher-and-setup">Rebuilding the Windows launcher and setup</h3>
+<p>The two <code>.exe</code> files in <code>rengl-packager/src/main/resources/me/piitex/engine/packager/</code> (<code>launcher-windows-x64.exe</code> and
+<code>setup-windows-x64.exe</code>) are the compiled output of <code>launcher.c</code> and <code>setup.c</code> in <code>rengl-packager/native/windows</code>, built
+with MSVC by the two scripts below and checked in so that the packager needs no compiler. They are not code-signed, so
+Windows SmartScreen may warn about an app or setup made with them. The builds are not reproducible byte for byte, so to
+check what you run, rebuild from the C files.</p>
+<p>You only need this to change <code>launcher.c</code> or <code>setup.c</code>. It needs Visual Studio's C++ build tools. Then rebuild the
+packager with <code>.\mvnw.cmd -pl rengl-packager install -DskipTests</code> so it picks up the new <code>.exe</code>.</p>
+<div class="code"><div class="code-bar"><span>powershell</span><button class="copy" type="button" data-copy="#c20">Copy</button></div><pre><code id="c20" class="language-powershell">rengl-packager\native\windows\build-launcher.cmd &quot;C:\path\to\jdk-25&quot;
+rengl-packager\native\windows\build-setup.cmd</code></pre></div>
+<p>The RenGL setup window is plain Java: change <code>InstallerWindow</code> in <code>rengl-packager</code>, run <code>.\mvnw.cmd -pl rengl-packager install -DskipTests</code>,
+and build the app again. Only the <code>--installer-ui</code> code path in <code>setup.c</code> (unpacking <code>ui/</code> and the shared runtime, the
+<code>/PROGRESS</code> lines, the fallback) needs the C build, and so does everything about all users.</p>
+<h2 id="with-jpackage">With jpackage</h2>
+<p><code>jpackage</code>, which ships with the JDK, builds a native app with its own Java runtime: an <code>.app</code> or <code>.dmg</code> on macOS, an
+<code>.exe</code> or <code>.msi</code> on Windows, a <code>.deb</code>, <code>.rpm</code> or app folder on Linux. It has to be run on the platform it builds for.
+Give it the <a href="#the-input-folder">input folder</a>, with the natives jars of <strong>that</strong> platform.</p>
+<p>What was checked while writing this: a RenGL app built as a macOS <code>app-image</code> with a <code>.zip</code> file association, launched
+with <code>open -a</code>, received the file through <a href="../core/engine.html#files-the-os-asks-the-app-to-open"><code>Engine.onOpenFiles</code></a>,
+both on a cold start and while running. The Windows and Linux commands, and everything about signing and
+notarization, are the standard <code>jpackage</code> and Apple tools and were <strong>not</strong> run here.</p>
+<p>The flags that matter, then the commands:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--name</code>, <code>--app-version</code>, <code>--vendor</code>, <code>--description</code></td>
+<td>The app's identity. On macOS the version must be <code>x.y.z</code> and start with 1 or more</td>
+</tr>
+<tr>
+<td><code>--icon</code></td>
+<td><code>.icns</code> on macOS, <code>.ico</code> on Windows, <code>.png</code> on Linux</td>
+</tr>
+<tr>
+<td><code>--main-jar</code>, <code>--main-class</code></td>
+<td>What to start</td>
+</tr>
+<tr>
+<td><code>--java-options &quot;-XstartOnFirstThread&quot;</code></td>
+<td><strong>macOS only.</strong> GLFW has to run on the first thread. Do not pass it on Windows or Linux, where the JVM does not know the option</td>
+</tr>
+<tr>
+<td><code>--java-options &quot;-Djava.awt.headless=true&quot;</code></td>
+<td><strong>macOS only</strong>, with <code>-XstartOnFirstThread</code>. Without it the first <code>Graphics2D</code> or font use starts AWT's event loop on the first thread and the app freezes</td>
+</tr>
+<tr>
+<td><code>--java-options &quot;--enable-native-access=ALL-UNNAMED&quot;</code></td>
+<td>All platforms: LWJGL and Skiko load native code</td>
+</tr>
+<tr>
+<td><code>--file-associations types.properties</code></td>
+<td>Registers file types; see <a href="#opening-files-from-the-os">below</a></td>
+</tr>
+<tr>
+<td><code>--runtime-image &lt;JDK&gt;</code></td>
+<td>Optional: use a whole JDK as the runtime. Without it, <code>jpackage</code> builds a smaller one from the modules it finds your jar needs, which may leave out a module a library loads by reflection, so run the installed app before shipping it</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c21">Copy</button></div><pre><code id="c21" class="language-bash"># macOS
+jpackage --type dmg --name MyApp --app-version 1.0.0 --icon MyApp.icns \
+  --input target/input --main-jar myapp.jar --main-class com.example.Main \
+  --java-options &quot;-XstartOnFirstThread&quot; --java-options &quot;--enable-native-access=ALL-UNNAMED&quot;
+
+# Windows (an .msi needs the WiX Toolset installed; use --type exe or app-image to skip it)
+jpackage --type msi --name MyApp --app-version 1.0.0 --icon MyApp.ico --win-menu --win-shortcut \
+  --input target/input --main-jar myapp.jar --main-class com.example.Main \
+  --java-options &quot;--enable-native-access=ALL-UNNAMED&quot;
+
+# Linux
+jpackage --type deb --name myapp --app-version 1.0.0 --icon myapp.png \
+  --input target/input --main-jar myapp.jar --main-class com.example.Main \
+  --java-options &quot;--enable-native-access=ALL-UNNAMED&quot;</code></pre></div>
+<p><code>jpackage</code> does not make AppImages. For one, build with <code>--type app-image</code> and give the folder to <code>appimagetool</code>.</p>
+<h2 id="opening-files-from-the-os">Opening files from the OS</h2>
+<p>Describe the types in a properties file and pass it to <code>jpackage</code> with <code>--file-associations</code>. Repeat the flag for each
+type.</p>
+<div class="code"><div class="code-bar"><span>properties</span><button class="copy" type="button" data-copy="#c22">Copy</button></div><pre><code id="c22" class="language-properties">extension=zip
+mime-type=application/zip
+description=Zip archive
+# icon=zip.icns</code></pre></div>
+<p>Registering the type only makes the OS offer your app. How the file reaches it depends on the platform:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>How the path arrives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, Linux</td>
+<td>As <code>main(String[] args)</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>As an Apple event, with <strong>empty</strong> <code>args</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../core/engine.html#files-the-os-asks-the-app-to-open"><code>Engine.onOpenFiles</code></a> takes both, so set it up in <code>main</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c23">Copy</button></div><pre><code id="c23" class="language-java">public static void main(String[] args) {
+    Engine.onOpenFiles(paths -&gt; archive.open(paths.getFirst()));
+    Engine.openFilesFromArguments(args);
+    new Engine().start(window);
+}</code></pre></div>
+<p>While testing, a freshly built app may not be offered for the file type until the OS has noticed it. Launching it once,
+or moving it to <code>/Applications</code>, does that.</p>
+<h2 id="signing-and-notarizing-on-macos">Signing and notarizing on macOS</h2>
+<p>Without both, Gatekeeper warns that the app cannot be checked and the user has to override it. You need a paid Apple
+Developer account and a <strong>Developer ID Application</strong> certificate in your keychain.</p>
+<ol>
+<li>
+<p>Build with signing on. A Java app needs entitlements for the hardened runtime, because the JVM compiles code at
+run time and loads native libraries it extracted itself:</p>
+<div class="code"><div class="code-bar"><span>xml</span><button class="copy" type="button" data-copy="#c24">Copy</button></div><pre><code id="c24" class="language-xml">&lt;!-- entitlements.plist --&gt;
+&lt;plist version=&quot;1.0&quot;&gt;&lt;dict&gt;
+  &lt;key&gt;com.apple.security.cs.allow-jit&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;com.apple.security.cs.allow-unsigned-executable-memory&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;com.apple.security.cs.disable-library-validation&lt;/key&gt;&lt;true/&gt;
+&lt;/dict&gt;&lt;/plist&gt;</code></pre></div>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c25">Copy</button></div><pre><code id="c25" class="language-bash">jpackage ... --type dmg --mac-sign \
+  --mac-signing-key-user-name &quot;Your Name (TEAMID)&quot; \
+  --mac-entitlements entitlements.plist</code></pre></div>
+</li>
+<li>
+<p>Upload for notarization and wait. Store the credentials once with <code>xcrun notarytool store-credentials</code>:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c26">Copy</button></div><pre><code id="c26" class="language-bash">xcrun notarytool submit MyApp-1.0.0.dmg --keychain-profile &quot;notary&quot; --wait</code></pre></div>
+</li>
+<li>
+<p>Staple the ticket to the disk image, so it checks out offline:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c27">Copy</button></div><pre><code id="c27" class="language-bash">xcrun stapler staple MyApp-1.0.0.dmg</code></pre></div>
+</li>
+</ol>
+<p>If notarization fails, <code>xcrun notarytool log &lt;id&gt; --keychain-profile notary</code> says which file was refused. The usual
+cause is an unsigned library inside the app.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li>Build each <code>jpackage</code> installer on its own platform, with that platform's natives in the input folder. The RenGL
+packager has no such limit.</li>
+<li>Use <a href="app-environment.html"><code>AppEnvironment</code></a> so an installed app finds its data in the right place without launch flags.</li>
+<li>The <code>-XstartOnFirstThread</code> flag is also what Vulkan needs on macOS.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="browser.html"><small>← Previous</small>Browser</a><a class="next" href="app-environment.html"><small>Next →</small>AppEnvironment</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/reference/packaging.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#quick-start">Quick start</a></li><li class="l2"><a href="#the-rengl-packager">The RenGL packager</a></li><li class="l3"><a href="#the-input-folder">The input folder</a></li><li class="l3"><a href="#running-it">Running it</a></li><li class="l3"><a href="#installers">Installers</a></li><li class="l3"><a href="#right-click-entries-and-open-with">Right-click entries and Open with</a></li><li class="l3"><a href="#macos-document-types">macOS document types</a></li><li class="l3"><a href="#troubleshooting">Troubleshooting</a></li><li class="l3"><a href="#what-was-checked-and-what-was-not">What was checked, and what was not</a></li><li class="l3"><a href="#rebuilding-the-windows-launcher-and-setup">Rebuilding the Windows launcher and setup</a></li><li class="l2"><a href="#with-jpackage">With jpackage</a></li><li class="l2"><a href="#opening-files-from-the-os">Opening files from the OS</a></li><li class="l2"><a href="#signing-and-notarizing-on-macos">Signing and notarizing on macOS</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture – RenGL docs</title>
+  <meta name="description" content="This page explains what happens between &quot;the user moves the mouse&quot; and &quot;pixels change&quot;. Knowing it makes the rest of the API predictable.">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="docs" data-docs-root="">
+  <script src="../js/layout.js" data-root="../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../index.html">Home</a><a href="index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="architecture.html" aria-current="page">Architecture</a></li><li><a href="modules.html">Modules</a></li><li><a href="3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="core/index.html">Overview</a></li><li><a href="core/engine.html">Engine</a></li><li><a href="core/window.html">Window</a></li><li><a href="core/element.html">Element</a></li><li><a href="core/overlay.html">Overlay</a></li><li><a href="core/snapshots.html">Snapshots</a></li><li><a href="core/rendering-apis.html">Rendering APIs</a></li><li><a href="core/scheduler.html">Scheduler</a></li><li><a href="core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="containers/index.html">Overview</a></li><li><a href="containers/container.html">Container</a></li><li><a href="containers/scroll-container.html">ScrollContainer</a></li><li><a href="containers/resizable-container.html">ResizableContainer</a></li><li><a href="containers/modal-container.html">ModalContainer</a></li><li><a href="containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="containers/tree-view.html">TreeView</a></li><li><a href="containers/table-view.html">TableView</a></li><li><a href="containers/list-box.html">ListBox</a></li><li><a href="containers/accordion-container.html">AccordionContainer</a></li><li><a href="containers/toast-manager.html">ToastManager</a></li><li><a href="containers/message-box.html">MessageBox</a></li><li><a href="containers/tool-bar.html">ToolBar</a></li><li><a href="containers/status-bar.html">StatusBar</a></li><li><a href="containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="layouts/index.html">Overview</a></li><li><a href="containers/layout-files.html">Layout files</a></li><li><a href="layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="layouts/grid-layout.html">GridLayout</a></li><li><a href="layouts/stack-layout.html">StackLayout</a></li><li><a href="layouts/flow-layout.html">FlowLayout</a></li><li><a href="layouts/dock-layout.html">DockLayout</a></li><li><a href="containers/split-container.html">SplitContainer</a></li><li><a href="containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="overlays/text-overlay.html">TextOverlay</a></li><li><a href="overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="overlays/link-overlay.html">LinkOverlay</a></li><li><a href="overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="overlays/image-overlay.html">ImageOverlay</a></li><li><a href="overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="charts/index.html">Overview</a></li><li><a href="charts/line-chart.html">Line chart</a></li><li><a href="charts/bar-chart.html">Bar chart</a></li><li><a href="charts/scatter-chart.html">Scatter chart</a></li><li><a href="charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="game/index.html">Overview</a></li><li><a href="game/scenes.html">Scenes</a></li><li><a href="game/pointer.html">The pointer in the world</a></li><li><a href="game/entities.html">Entities and scene files</a></li><li><a href="game/game-time.html">Game time</a></li><li><a href="game/transitions.html">Scene transitions</a></li><li><a href="game/geometry.html">Geometry and raycasts</a></li><li><a href="game/spatial-grid.html">Spatial grid</a></li><li><a href="game/random.html">Random numbers</a></li><li><a href="game/events.html">Events</a></li><li><a href="game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="graphics/index.html">Overview</a></li><li><a href="graphics/camera.html">Camera</a></li><li><a href="graphics/sprites.html">Sprites</a></li><li><a href="graphics/atlases.html">Texture atlases</a></li><li><a href="graphics/tile-maps.html">Tile maps</a></li><li><a href="graphics/sprite-animation.html">Sprite animation</a></li><li><a href="graphics/particles.html">Particles</a></li><li><a href="graphics/shaders.html">Shaders and post effects</a></li><li><a href="graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="3d/index.html">Overview</a></li><li><a href="3d/viewport-3d.html">Viewport3D</a></li><li><a href="3d/background-3d.html">Background3D</a></li><li><a href="3d/scenes.html">Scenes</a></li><li><a href="3d/scene-files.html">Scene files</a></li><li><a href="3d/lighting.html">Lighting</a></li><li><a href="3d/models.html">Models</a></li><li><a href="3d/animation.html">Animation</a></li><li><a href="3d/physics.html">Physics</a></li><li><a href="3d/instancing.html">Instancing</a></li><li><a href="3d/custom-rendering.html">Custom rendering</a></li><li><a href="3d/lod.html">Levels of detail</a></li><li><a href="3d/physx.html">PhysX</a></li><li><a href="3d/ray-tracing.html">Ray tracing</a></li><li><a href="3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="audio/index.html">Overview</a></li><li><a href="audio/sound.html">Sound</a></li><li><a href="audio/music.html">Music</a></li><li><a href="audio/playback.html">Playback</a></li><li><a href="audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="styling/index.html">Overview</a></li><li><a href="styling/colors-and-paints.html">Colors and paints</a></li><li><a href="styling/styling.html">Styling</a></li><li><a href="styling/theming.html">Theming</a></li><li><a href="styling/backgrounds.html">Backgrounds</a></li><li><a href="styling/fonts.html">Fonts</a></li><li><a href="styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="animation/transitions.html">Animation and transitions</a></li><li><a href="animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="input/index.html">Overview</a></li><li><a href="input/input-and-focus.html">Input and focus</a></li><li><a href="input/game-input.html">Game input</a></li><li><a href="input/accessibility.html">Accessibility</a></li><li><a href="input/gamepad.html">Gamepads</a></li><li><a href="input/tooltips.html">Tooltips</a></li><li><a href="input/file-dialogs.html">File dialogs</a></li><li><a href="input/menus.html">Menus</a></li><li><a href="input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="text/index.html">Overview</a></li><li><a href="text/text-editing-options.html">TextEditingOptions</a></li><li><a href="text/spell-checking.html">Spell checking</a></li><li><a href="text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="reference/index.html">Overview</a></li><li><a href="reference/custom-elements.html">Writing custom elements</a></li><li><a href="reference/utilities.html">Utilities</a></li><li><a href="reference/browser.html">Browser</a></li><li><a href="reference/packaging.html">Packaging</a></li><li><a href="reference/app-environment.html">AppEnvironment</a></li><li><a href="reference/downloads.html">Downloads</a></li><li><a href="reference/config.html">Config</a></li><li><a href="reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><i aria-hidden="true">›</i><span>Architecture</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-object-model">The object model</a></li><li class="l2"><a href="#two-threads">Two threads</a></li><li class="l2"><a href="#one-frame">One frame</a></li><li class="l3"><a href="#update-vs-render">Update vs. render</a></li><li class="l2"><a href="#coordinates-and-drawing-order">Coordinates and drawing order</a></li><li class="l2"><a href="#how-input-finds-its-target">How input finds its target</a></li><li class="l2"><a href="#rendering-backends">Rendering backends</a></li><li class="l2"><a href="#memory-and-lifetime">Memory and lifetime</a></li></ul></details>
+      <article class="prose">
+<h1 id="architecture">Architecture</h1>
+<p>This page explains what happens between &quot;the user moves the mouse&quot; and &quot;pixels change&quot;. Knowing it makes the
+rest of the API predictable.</p>
+<h2 id="the-object-model">The object model</h2>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-text">Window                       one per program
+ └─ containers (by index)    a sorted map: lower index draws first, higher draws on top
+     └─ Container            is itself an Element
+         └─ Element / Overlay / nested Container</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="core/engine.html"><code>Engine</code></a></td>
+<td>Owns the OS windows, the two threads and the frame loop</td>
+</tr>
+<tr>
+<td><a href="core/window.html"><code>Window</code></a></td>
+<td>The top-level list of containers plus focus, popup and modal state</td>
+</tr>
+<tr>
+<td><a href="core/element.html"><code>Element</code></a></td>
+<td>A rectangle with styling, events, tooltip and transitions</td>
+</tr>
+<tr>
+<td><a href="containers/container.html"><code>Container</code></a></td>
+<td>An <a href="core/element.html"><code>Element</code></a> that also holds children</td>
+</tr>
+<tr>
+<td><a href="layouts/index.html"><code>Layout</code></a></td>
+<td>A <a href="containers/container.html"><code>Container</code></a> that positions its children automatically</td>
+</tr>
+<tr>
+<td><a href="core/overlay.html"><code>Overlay</code></a></td>
+<td>An <code>Element</code> that draws something specific (text, button, image, ...)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <a href="layouts/index.html"><code>Layout</code></a> is a <code>Container</code>, and a <code>Container</code> is an <code>Element</code>. RenEngine treated layouts and containers as
+separate renderers; RenGL does not.</p>
+<h2 id="two-threads">Two threads</h2>
+<p><code>Engine.start(window)</code> runs on the <strong>main thread</strong> and starts a <strong>render thread</strong>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Main</strong></td>
+<td>Creates and destroys the GLFW windows, calls <code>glfwPollEvents</code> in a tight loop, shows each window after its first frame, and services the clipboard and mouse cursor (both are main-thread-only in GLFW)</td>
+</tr>
+<tr>
+<td><strong>Render</strong></td>
+<td>Runs the frame loop for every open window: drains input events, updates every element, draws everything, presents</td>
+</tr>
+</tbody>
+</table></div>
+<p>GLFW callbacks only enqueue events. The render thread drains that queue at the start of each frame.</p>
+<p><strong>Practical consequence:</strong> every callback you register (<code>onAction</code>, <code>onTextChanged</code>, <code>onUpdate</code>, ...)
+runs on the render thread, right in the middle of a frame. Don't block in them. If you start your own
+worker threads and want to change the UI from them, be aware the render thread may be reading the same
+element at the same time. Post the work with <a href="core/scheduler.html"><code>Scheduler.runLater</code></a>, which runs it on the render
+thread at the start of the next frame.</p>
+<h2 id="one-frame">One frame</h2>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-text"> 1. Handle window resize                (recreate the drawing surface if needed)
+ 2. InputProcessor.processEvents        (mouse move, click and scroll, keys, typed chars; the game&#x27;s Input state)
+ 3. Advance the window background       (an animated paint, and the window&#x27;s Background effect if set; a Background3D reads the game&#x27;s Input here)
+ 4. Deliver queued callbacks            (native menu choices, file dialog results)
+ 5. Scheduler.update                    (runLater tasks, timers, async results)
+ 6. Scene fixed steps                   (Scene.fixedUpdate, as many ticks as this frame&#x27;s game time covers)
+ 7. Scene updates                       (scene transition clock, then scene timers and Scene.update with the frame&#x27;s game time)
+ 8. container.update(delta)             (every enabled top-level container, recursively)
+ 9. TooltipManager.update
+10. Clear the canvas; draw the window background and its Background effect (a [`Background3D`](3d/background-3d.md) renders its picture here)
+11. container.renderWithTransitions     (every enabled top-level container, in index order; scenes, or a scene transition, come first)
+12. TooltipManager.render               (above every container)
+13. Present
+14. Pace the frame                      (vsync waits for the display; with vsync off, sleep to WindowOptions.maxFPS)</code></pre></div>
+<p>With <a href="core/engine.html#several-windows">several windows</a> open, steps 1 to 3 run for each window in turn, steps 4 and 5
+once, steps 6 and 7 for every window's scenes, and steps 8 to 13 for each window in turn.</p>
+<p>Steps 6 and 7 run on the game clock, which can be scaled and paused, except for scene transitions. Everything
+else runs on real time. See
+<a href="game/game-time.html">Game time</a> and <a href="game/scenes.html">Scenes</a>.</p>
+<p><code>delta</code> is the seconds since the previous frame, capped at 0.25 s so a debugger pause or GC stall does not
+make animations jump. Use it for anything time-based:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">container.onUpdate(event -&gt; {
+    // 200 points per second regardless of frame rate
+    container.setX(container.getX() + 200 * event.getDelta());
+});</code></pre></div>
+<h3 id="update-vs-render">Update vs. render</h3>
+<ul>
+<li><code>update(delta)</code> advances state: animated paints, backgrounds, transitions, layouts, your <code>onUpdate</code>
+hook.</li>
+<li><code>render(renderer)</code> only draws. Do not change state there.</li>
+</ul>
+<p>For a <a href="containers/container.html"><code>Container</code></a>, both methods recurse into children. A disabled element is skipped entirely
+(<code>setEnabled(false)</code> hides it, stops its updates, and removes it from hit-testing).</p>
+<h2 id="coordinates-and-drawing-order">Coordinates and drawing order</h2>
+<ul>
+<li>Origin top-left, units are logical points, <code>x</code>/<code>y</code> is an element's top-left corner.</li>
+<li>A child's <code>x</code>/<code>y</code> is <strong>relative to the container it is in</strong>: <code>(0, 0)</code> is that container's top-left corner. A
+top-level container's <code>x</code>/<code>y</code> are window coordinates. Moving a <a href="containers/container.html"><code>Container</code></a> (drag,
+<code>moveTo</code>, <code>setX</code>) moves everything inside it, because children only ever store their own offset. Use
+<code>getAbsoluteX()</code>/<code>getAbsoluteY()</code> for the position in the window. A container translates the canvas by its
+position before drawing its children, which is why an element draws itself at its own <code>getX()</code>/<code>getY()</code>.
+Layouts set child positions for you.</li>
+<li>Children of a container draw in ascending index order, so <strong>later children draw on top</strong>.
+<code>addElement(el)</code> appends. <code>addElement(el, index)</code> picks the slot. Top-level containers work the same
+way through <code>Window.addContainer</code>.</li>
+<li>Containers <strong>clip</strong> their children to their own box by default (<code>setClipping(false)</code> turns that off).</li>
+</ul>
+<h2 id="how-input-finds-its-target">How input finds its target</h2>
+<p>The <a href="input/input-and-focus.html#reference-the-input-types"><code>InputProcessor</code></a> runs once per frame on the render thread.</p>
+<p><strong>Hit-testing.</strong> Starting from the highest-index top-level container that contains the point, it descends
+into children, always preferring the highest-index child that contains the point. The result is the
+<em>topmost element</em> under the cursor. If that element has no click listener, the click goes up to the nearest
+container above it that has one, so clicking a <code>Label</code> inside a clickable <code>Panel</code> fires the panel's listener. Only
+one listener runs: if the label has a listener of its own, the panel's does not fire, unless the label
+<a href="core/element.html#onmouseclick">propagates clicks</a>. Drags and the cursor shape go up the same way (see the table).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse move</td>
+<td>Topmost element becomes <code>hovered</code> (and every container on the path to it); the OS cursor follows its <a href="input/input-and-focus.html#hover-and-cursor-shape"><code>CursorMode</code></a>, or the nearest ancestor's if it has none; an active drag receives <code>onDragUpdate</code></td>
+</tr>
+<tr>
+<td>Mouse press</td>
+<td>Runs the <code>onMouseClick</code> listener of the topmost element, or of the nearest ancestor with one (on <strong>press</strong>, for any button, unless the element <a href="core/element.html#onmouseclick">clicks on release</a>); moves keyboard focus if the element is <a href="input/input-and-focus.html#keyboard-focus"><code>Focusable</code></a>, otherwise clears focus; with the <strong>left</strong> button, starts a drag on the nearest <a href="input/input-and-focus.html#dragging"><code>Draggable</code></a> at or above the element</td>
+</tr>
+<tr>
+<td>Mouse release</td>
+<td>The left button ends the drag, and clicks a button-like element if the press began on it and the cursor is still over it; other buttons do neither</td>
+</tr>
+<tr>
+<td>Scroll</td>
+<td>Goes to the innermost <a href="input/input-and-focus.html#scrolling"><code>Scrollable</code></a> under the cursor, whatever child is directly beneath</td>
+</tr>
+<tr>
+<td>Key / char</td>
+<td>Goes to the focused <code>Focusable</code>, except Tab (focus traversal) and Escape (closes a popup/modal first)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whatever the interface leaves is game input. A key press no focused element, popup or modal took goes to the
+scenes' <code>onKey</code>, top first, and then to the polled <a href="input/game-input.html"><code>Input</code></a> state and its input contexts. A
+mouse press no element used (no click listener, focus, context menu or drag) and a wheel turn nothing scrolled go to
+<code>Input</code> too. Releases always reach the game. A controls menu waiting for a binding
+(<a href="input/game-input.html#rebindings"><code>listenForBinding</code></a>) gets the next press before all of this. See
+<a href="input/game-input.html#what-reaches-the-game">What reaches the game</a>.</p>
+<p>Two special layers sit above normal containers:</p>
+<ul>
+<li>A <strong>popup</strong> (dropdown list, spell-check suggestions) is one temporary container. A press <em>outside</em> it
+closes it, and the press is consumed.</li>
+<li>A <strong>modal</strong> dims the window (or the <a href="containers/modal-container.html#limiting-the-modal-to-part-of-the-window">area</a> it is limited to) and traps clicks, scrolling and Tab inside itself.</li>
+</ul>
+<p>Details on each: <a href="input/input-and-focus.html">Input and focus</a>, <a href="core/window.html">Window</a>,
+<a href="containers/modal-container.html">ModalContainer</a>.</p>
+<h2 id="rendering-backends">Rendering backends</h2>
+<p>You never call these directly, but it helps to know what draws your UI:</p>
+<ul>
+<li><strong>Skia (via Skiko)</strong> is the 2D engine on every platform. All widgets draw through the <a href="reference/custom-elements.html#the-renderer"><code>Renderer</code></a>
+interface (<code>drawQuad</code>, <code>drawBorder</code>, <code>drawLine</code>, <code>drawPolyline</code>, <code>drawCircle</code>, <code>drawPolygon</code>, <code>drawText</code>, <code>drawGradient</code>, <code>drawGradientBorder</code>, <code>drawImage</code>,
+<code>drawImageRegion</code>, <code>drawImageQuads</code>, <code>drawShader</code>, clips, translations, scales, transforms, opacity layers and
+shader effects).</li>
+<li><strong>OpenGL 3.3 core</strong> backs Skia on Windows and Linux (<code>SkikoRenderer</code>).</li>
+<li><strong>Metal</strong> backs Skia on macOS (<code>MetalSkikoRenderer</code>). macOS windows are created without an OpenGL
+context.</li>
+<li><strong>Vulkan</strong> is opt-in on every platform (<code>VulkanSkikoRenderer</code>, with <code>VulkanContext</code> owning the instance, GPU,
+swapchain and synchronization). On macOS it runs on MoltenVK, bundled with LWJGL. It lives in its own artifact,
+<code>rengl-vulkan</code>: the core finds it through a <code>RenderBackend</code> service (<code>java.util.ServiceLoader</code>), so a program
+without the module carries no Vulkan code or libraries.</li>
+</ul>
+<p>All three share one drawing implementation (<code>SkiaRenderer</code>); a backend only decides what the Skia canvas draws to.
+Pick one per window with <code>WindowOptions.setRenderer(RenderAPI.VULKAN)</code>, or for any app with
+<code>-Drengl.backend=vulkan</code>. A request the machine can't meet falls back to the platform default with a warning, and
+<code>Window.getRenderer()</code> tells you what you really got. That includes the case where <code>rengl-vulkan</code> is not on the
+classpath: the warning says so and the window opens on the platform default. The choices, the fallbacks, and the Vulkan debugging switches are
+on <a href="core/rendering-apis.html">Rendering APIs</a>.</p>
+<p>The OpenGL and Vulkan renderers also implement <code>GpuInterop</code>, the one hook the optional <a href="3d/index.html">3D layer</a> uses to
+share Skia's GPU context (<code>backendContext()</code> gives the Vulkan device to it, and is null on OpenGL): 3D renders into an offscreen picture and Skia draws it like an image, in a
+<a href="3d/viewport-3d.html"><code>Viewport3D</code></a> element or behind the window as a <a href="3d/background-3d.html"><code>Background3D</code></a>. The Metal
+renderer and the CPU renderer behind <a href="core/snapshots.html">snapshots</a> don't implement it, so 3D needs OpenGL or Vulkan; a
+snapshot gets a viewport's picture by copying back the one the window last showed.
+Nothing in the core knows about 3D: a program that never uses it never starts it.</p>
+<p><code>Renderer</code> calls are only legal on the render thread, between <code>begin()</code> and <code>end()</code>. That is
+already true inside <code>render</code>, <code>onRender</code> and <code>Transition.render</code>.</p>
+<h2 id="memory-and-lifetime">Memory and lifetime</h2>
+<ul>
+<li>Fonts (<code>Typeface</code>) and decoded images are cached process-wide and shared, within a size limit: the ones used longest ago are let go (not closed, so nothing on screen breaks) and loaded again if asked for.</li>
+<li>A text overlay owns a native Skia <code>Font</code>. Call <code>dispose()</code> when permanently discarding a <a href="overlays/text-overlay.html"><code>TextOverlay</code></a>,
+<a href="overlays/text-field-overlay.html"><code>TextFieldOverlay</code></a>, <a href="overlays/text-area-overlay.html"><code>TextAreaOverlay</code></a> or <a href="overlays/slider-overlay.html"><code>SliderOverlay</code></a> to release it.</li>
+<li>Themeable elements register with <a href="styling/theming.html"><code>ThemeManager</code></a> through a weak set, so you do not need to unregister them.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="getting-started.html"><small>← Previous</small>Getting started</a><a class="next" href="modules.html"><small>Next →</small>Modules</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/architecture.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-object-model">The object model</a></li><li class="l2"><a href="#two-threads">Two threads</a></li><li class="l2"><a href="#one-frame">One frame</a></li><li class="l3"><a href="#update-vs-render">Update vs. render</a></li><li class="l2"><a href="#coordinates-and-drawing-order">Coordinates and drawing order</a></li><li class="l2"><a href="#how-input-finds-its-target">How input finds its target</a></li><li class="l2"><a href="#rendering-backends">Rendering backends</a></li><li class="l2"><a href="#memory-and-lifetime">Memory and lifetime</a></li></ul></aside>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/docs.js"></script>
+</body>
+</html>

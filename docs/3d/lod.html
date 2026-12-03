@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levels of detail – RenGL docs</title>
+  <meta name="description" content="Needs the rengl-3d module. A mesh far from the camera covers a few dozen pixels, but without help it is still drawn with every triangle it has. A level of…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html" aria-current="page">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Levels of detail</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#where-the-levels-come-from">Where the levels come from</a></li><li class="l2"><a href="#how-a-level-is-picked">How a level is picked</a></li><li class="l2"><a href="#changing-level-without-a-pop">Changing level without a pop</a></li><li class="l2"><a href="#shadows-and-rays">Shadows and rays</a></li><li class="l2"><a href="#picture-cards">Picture cards</a></li><li class="l2"><a href="#virtual-geometry">Virtual geometry</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></details>
+      <article class="prose">
+<h1 id="levels-of-detail">Levels of detail</h1>
+<blockquote>
+<p>Needs the <code>rengl-3d</code> <a href="../modules.html">module</a>.</p>
+</blockquote>
+<p>A mesh far from the camera covers a few dozen pixels, but without help it is still drawn with every triangle it has. A
+<strong>level of detail</strong> is a simpler version of the mesh drawn in its place when the difference can't be seen. The scene
+picks a level for every node and every instance each frame, so the rest of the game does not change: picking, physics,
+bounds and animation all keep using the mesh itself.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Mesh tree = model.root().find(&quot;tree&quot;).getMesh();
+tree.generateLods();          // simpler levels, made with meshoptimizer
+tree.setImpostor(true);       // and a picture card for the far distance</code></pre></div>
+<h2 id="where-the-levels-come-from">Where the levels come from</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>How</th>
+<th>Call</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made for you</td>
+<td><code>mesh.generateLods()</code>, <code>mesh.generateLods(LodSettings)</code></td>
+<td>meshoptimizer takes away triangles while keeping the shape, the shading and the texture as well as it can. By default four levels with a half, a quarter, an eighth and a sixteenth of the triangles, stopping at 64 triangles or when a level would be more than a tenth of the mesh's size off. Skinning, blend shapes and the second texture coordinates come along. A few milliseconds per hundred thousand triangles, on any thread.</td>
+</tr>
+<tr>
+<td>For a whole model</td>
+<td><code>Model.load(path, new LodSettings())</code>, <code>model.generateLods(settings)</code></td>
+<td>Every mesh of the file, with its full mesh reordered for the GPU too. In a scene file, the &quot;Detail Levels&quot; box of a model node.</td>
+</tr>
+<tr>
+<td>Made by hand</td>
+<td><code>mesh.addLod(level, error)</code>, <code>mesh.addLod(level)</code></td>
+<td>Your own simpler mesh. Without an error, it is measured: the farthest a sample of either mesh's vertices is from the other's surface.</td>
+</tr>
+<tr>
+<td>From the model file</td>
+<td>nodes named <code>rock_LOD0</code>, <code>rock_LOD1</code>, ... (the Unity and Unreal way); glTF <code>MSFT_lod</code></td>
+<td>Read on every load. The first becomes <code>rock</code>, the others leave the tree and become its levels. <code>MSFT_screencoverage</code> gives the size on a 1080 pixel high screen at which each level starts, and the last value the size below which nothing is drawn.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A level made by hand takes the place of the made level with the same number, so <code>generateLods</code> after <code>addLod</code> keeps it.</p>
+<h2 id="how-a-level-is-picked">How a level is picked</h2>
+<p>Each level knows its <strong>error</strong>: how far, in the mesh's units, its surface is from the full mesh's. The scene draws the
+simplest level whose error, seen from where the camera is, is under <code>Scene3D.setLodPixelError</code> pixels (1 by default).
+So the switch happens at the distance where it can't be seen, whatever the size of the object, the window or the field
+of view, with no distances to tune. A node keeps its level until the error is 15% past the limit either way, so one at
+the border does not flick. The pick is made for the picture as shown, so an upscaled frame keeps the same levels.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Scene3D.setLodEnabled(boolean)</code></td>
+<td>Off, every node draws its mesh itself (apart from forced levels). On by default.</td>
+</tr>
+<tr>
+<td><code>Scene3D.setLodPixelError(pixels)</code></td>
+<td>The quality knob. 2 to 4 still looks right in a busy scene and draws far fewer triangles.</td>
+</tr>
+<tr>
+<td><code>Scene3D.setLodBias(bias)</code>, <code>Node3D.setLodBias(bias)</code></td>
+<td>Each 1 doubles the error allowed (simpler sooner); -1 halves it. The node's adds to the scene's.</td>
+</tr>
+<tr>
+<td><code>Node3D.setForcedLod(level)</code></td>
+<td>Always this level; -1 lets the scene pick.</td>
+</tr>
+<tr>
+<td><code>Node3D.setCullScreenSize(share)</code></td>
+<td>Stops drawing a node (or an instance), shadow and all, once it is shorter than this share of the screen's height.</td>
+</tr>
+<tr>
+<td><code>Scene3D.setLodDebugColors(boolean)</code></td>
+<td>Paints each node by the level it draws: white, green, yellow, orange, red, magenta, blue, cyan.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Scene3D.getStats()</code> has <code>triangles()</code> and <code>recordsAtLevel(level)</code>.</p>
+<h2 id="changing-level-without-a-pop">Changing level without a pop</h2>
+<p><code>Scene3D.setLodTransition(LodTransition.DITHER)</code>, the default, draws both levels for <code>setLodFadeTime</code> seconds (a quarter
+by default), each in a scattered half of the pixels that moves from the old level to the new. The two together always
+cover the surface once, so nothing is see-through. With a temporal upscaler the pattern changes every frame and becomes a
+smooth fade. <code>NONE</code> changes at once. A node blended on the CPU (more than 16 blend shapes on) changes at once too.</p>
+<h2 id="shadows-and-rays">Shadows and rays</h2>
+<ul>
+<li><code>Scene3D.setShadowLodBias(levels)</code>: shadows are drawn this many levels simpler than the picture, 1 by default. A shadow
+shows an outline only, and blurred. Set it to 0 in a scene with many cheap instances, where the extra shadow draws cost
+more than the triangles they save.</li>
+<li><code>Scene3D.setRayTracingLodBias(levels)</code>: rays hit the level the camera sees, this many simpler; 0 by default, so traced
+shadows fit the shapes on screen. Each level has its own acceleration structure. For a mesh drawn from clusters, see
+<a href="#virtual-geometry">Virtual geometry</a>.</li>
+<li>The occlusion picture of occluders (<code>Node3D.setOccluder</code>) uses the simplest level.</li>
+</ul>
+<h2 id="picture-cards">Picture cards</h2>
+<p><code>mesh.setImpostor(true)</code> (or <code>LodSettings.impostor(true)</code>) adds a last level after the simplest mesh: a card facing the
+camera with pictures of the mesh from 64 directions spread all round. Each pixel blends the four views nearest the
+direction it is seen from. The pictures hold the colour, the direction the surface faces and its depth, so the card is lit
+and shadowed like the mesh, and hides and is hidden by what is in front. A forest of thousands of trees costs two triangles
+a tree in the distance.</p>
+<ul>
+<li>The level number of the card is one past the simplest mesh (<code>chain.size()</code>).</li>
+<li>It is drawn once its outline error (a twentieth of the mesh's radius, for how far apart the views are) is under the pixel
+error: about 40 pixels across at the default.</li>
+<li>The pictures are taken on the GPU the first time a card is needed, once per material, and hold 8 MB (two 1024 pixel
+square atlases).</li>
+<li>No card for a skinned or morphed node, a see-through or additive material, or lines. The material's other maps (metal and
+roughness, occlusion, glow) are their plain values on a card.</li>
+<li>Outside the picture itself (shadows, depth, motion, bounced light) the simplest mesh stands in for the card.</li>
+</ul>
+<h2 id="virtual-geometry">Virtual geometry</h2>
+<p>On Vulkan, a mesh can also be split into <strong>clusters</strong> of up to 124 triangles at many levels at once, the way Nanite does
+it. Each frame, a compute shader on the GPU picks the detail of every part of every instance: a big mesh is fine where it
+faces the camera and coarse at its back and far end, with no crack between parts at different levels and no change of level
+to fade.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">rock.buildClusters();               // or LodSettings.clusters(true) when a model loads
+scene.setVirtualGeometry(true);     // Vulkan only; elsewhere the classic levels are drawn</code></pre></div>
+<ul>
+<li><strong>How the clusters are picked.</strong> The finest clusters are grouped by fours. Each group is simplified to half with its
+outline held in place, then split again, over and over. A cluster is drawn when its own error is under the pixel error on
+screen and its coarser replacement's is not. The compute shader makes that choice for every cluster of every instance and
+writes one draw command per cluster. The passes then draw the list with <code>vkCmdDrawIndexedIndirectCount</code>. The commands use
+the mesh's own vertices and the scene's own shaders, so materials, lights, shadows, fades and motion are as for any mesh.</li>
+<li><strong>Shadows</strong> get a list of their own, picked with the error doubled for each step of <code>setShadowLodBias</code>, from every
+instance, in view or not.</li>
+<li><strong>A tree over the clusters.</strong> Each level's clusters sit under a tree that splits them by place, eight ways, down to leaves
+of 16. Each node knows the spheres around what is under it, the finest error under it and the coarsest replacement. Where
+many instances times many clusters would be tested (about 4 million or more), the GPU walks the tree a depth at a time
+instead. It skips each node whose clusters are all replaced, all too coarse, or out of view, and tests only the clusters of
+the leaves it reaches. It picks the same clusters. Smaller jobs test every cluster, which costs less than the walk's passes
+there.</li>
+<li><strong>Hidden clusters</strong> (<code>Scene3D.setVirtualGeometryOcclusion</code>, off by default). Each cluster is first tested against a depth
+pyramid of last frame. What it does not hide is drawn, with the scene's solid things, into a depth picture of this frame.
+The rest is then tested again against a pyramid of that picture. What the camera turns to see is found in the same frame,
+and nothing in view is left out. It costs an extra depth pass of what is in view, so it pays only where much is hidden.</li>
+<li><strong>With classic levels too.</strong> A mesh that has both draws its clusters while the chain would need the full mesh, and the
+chain's simpler levels and its card once it is smaller than that. A simpler level of the chain has fewer triangles than
+clusters cut to the same error: measured on a lumpy ball of 9,000 triangles, 1,104 against 2,380 at 12 units. Each cluster
+carries the error of every simplification below it, and the held outlines simplify less. A mesh without levels always
+draws its clusters.</li>
+<li><strong>One node off.</strong> <code>Node3D.setVirtualGeometry(false)</code> (the <code>virtualGeometry</code> property in a scene file) draws that node's
+classic levels, or its mesh where it has none, while the rest of the scene draws clusters.</li>
+<li><strong>Rays</strong> can't change detail along a mesh as the picture does. A mesh with clusters and no levels is traced as an even cut
+of its clusters: every part at the error the mesh's nearest point allows, so nowhere coarser than the picture. Each step
+of <code>setRayTracingLodBias</code> doubles that error. The cuts are made the first time they are needed and kept, each with its own
+acceleration structure. With virtual geometry off, rays hit the whole mesh, as the picture does.</li>
+<li><code>Scene3D.isUsingVirtualGeometry()</code> says whether the last frame drew any. Its <code>getStats().triangles()</code> includes the
+clusters' triangles as the GPU counted them a frame or two before.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measured (4090, 192 pixel view)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU's pick against the CPU's reference cut, ten balls of 9,024 triangles</td>
+<td>3,096 triangles both</td>
+</tr>
+<tr>
+<td>A wall hiding half the row, hidden clusters off and on</td>
+<td>3,108 and 1,253 triangles; the same picture</td>
+</tr>
+<tr>
+<td>A ball close enough to mix levels</td>
+<td>no pixel shows the sky through it</td>
+</tr>
+<tr>
+<td>A fine ball half behind a wall whose edge moves a sixteenth of a pixel at a time, hidden clusters off and on, 1, 4 and 8 samples, the wall straight and turned (256 pixel view)</td>
+<td>about 790,000 and 270,000 triangles over the 16 steps; not one pixel differs</td>
+</tr>
+<tr>
+<td>1,600 balls of 65,000 triangles with shadows, every cluster tested and the tree walked</td>
+<td>271,308 triangles both; not one pixel differs</td>
+</tr>
+<tr>
+<td>Clusters the tree's walk tests, over 400 views from close to far</td>
+<td>28% of a 231 cluster graph, 13% of a 1,714 cluster one</td>
+</tr>
+<tr>
+<td>The pick for 100,000 balls of 9,000 triangles (23 million cluster tests)</td>
+<td>0.39 ms testing every cluster, 0.14 ms walking the tree</td>
+</tr>
+</tbody>
+</table></div>
+<p>Limits:</p>
+<ul>
+<li>Vulkan only, on a GPU with multi-draw indirect and draw indirect count, and drawn only for nodes that are not skinned,
+morphed or see-through. Everywhere else the classic levels are drawn. <code>-Drengl.3d.virtualgeometry=false</code> turns it off.</li>
+<li>One indirect draw per visible cluster; the GPU's command processor takes them, not the CPU. At most about a million
+cluster draws a frame (20 MB of commands). Each list gets room for every finest cluster of every instance; past the
+million, each gets the same share of that. A list that fills its share leaves clusters out, and a warning is logged.</li>
+<li>The pick itself is cheap. On a 4090, smaller jobs take less time than the CPU takes to record the work, about a tenth of a
+millisecond. The tree's walk only shows its gain in the biggest scenes.</li>
+<li>The finest cut of every instance in view is a draw per finest cluster: tens of thousands of instances of a big mesh, all
+close, are what this handles worst.</li>
+<li>Rays trace the classic level picked for the node, or an even cut of its clusters where it has no levels; picking uses the
+whole mesh. A traced shadow can change at once where the even cut changes, as it does when a classic level changes.</li>
+<li>Hidden clusters are found from depth drawn at one sample per pixel. With multisampling no edge sample was lost in the
+measurement above the limits: the finest texels the test reads hold two by two pixels, and a cluster's box reaches past
+its triangles.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Each level is a mesh of its own on the GPU. A level picked once is uploaded the first time it is drawn, as any mesh is.
+<code>Scene3D.preload</code> uploads the levels too.</li>
+<li>Picking a level costs about 0.1 microseconds an instance on the render thread (measured: 7,200 instances add 0.7 ms a
+frame). On a fast GPU a few million triangles cost less than that, so levels pay off on slower GPUs, bigger meshes or
+more instances.</li>
+<li>Hysteresis is kept per node per renderer: two viewports of one scene with different cameras share it.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="custom-rendering.html"><small>← Previous</small>Custom rendering</a><a class="next" href="physx.html"><small>Next →</small>PhysX</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/lod.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#where-the-levels-come-from">Where the levels come from</a></li><li class="l2"><a href="#how-a-level-is-picked">How a level is picked</a></li><li class="l2"><a href="#changing-level-without-a-pop">Changing level without a pop</a></li><li class="l2"><a href="#shadows-and-rays">Shadows and rays</a></li><li class="l2"><a href="#picture-cards">Picture cards</a></li><li class="l2"><a href="#virtual-geometry">Virtual geometry</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysX – RenGL docs</title>
+  <meta name="description" content="The rengl-physx module steps a PhysicsWorld with NVIDIA PhysX 5 in place of the built-in solver. The game keeps talking to the same PhysicsWorld,…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html" aria-current="page">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>PhysX</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#adding-it">Adding it</a></li><li class="l2"><a href="#what-stays-and-what-changes">What stays and what changes</a></li><li class="l2"><a href="#differences-to-know-about">Differences to know about</a></li><li class="l2"><a href="#speed">Speed</a></li><li class="l2"><a href="#writing-another-backend">Writing another backend</a></li><li class="l2"><a href="#licenses">Licenses</a></li><li class="l2"><a href="#demo">Demo</a></li></ul></details>
+      <article class="prose">
+<h1 id="physx">PhysX</h1>
+<p>The <code>rengl-physx</code> module steps a <a href="physics.html"><code>PhysicsWorld</code></a> with <strong>NVIDIA PhysX 5</strong> in place of the built-in solver.
+The game keeps talking to the same <code>PhysicsWorld</code>, <code>RigidBody</code>, joints, <code>CharacterController</code>, queries and listeners;
+only what moves the bodies changes. So an existing game switches with one line and can switch back.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">if (PhysX.isAvailable()) PhysX.install();   // once, at startup: every PhysicsWorld made from now on steps with PhysX
+
+PhysicsWorld world = new PhysicsWorld();    // a PhysX world, as is the world of a loaded scene file
+scene.setPhysics(world);
+world.add(new RigidBody(crate).addShape(new BoxShape(0.5f, 0.5f, 0.5f)));</code></pre></div>
+<p>Or one world at a time:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">PhysicsWorld world = new PhysicsWorld().setBackend(new PhysXBackend());
+...
+world.close();                              // PhysX memory is outside the Java heap; free it when the world is done
+world.setBackend(null);                     // or hand the same bodies back to the built-in solver</code></pre></div>
+<h2 id="adding-it">Adding it</h2>
+<p><code>rengl-physx</code> is not part of <code>RenGL</code>, the all-in-one artifact. Add it and the PhysX natives for each platform the
+program ships on. The natives come from <a href="https://github.com/fabmax/physx-jni" target="_blank" rel="noopener" class="ext">physx-jni</a>, the binding this module is
+built on, about 3 MB a platform:</p>
+<div class="code"><div class="code-bar"><span>xml</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+    &lt;artifactId&gt;rengl-physx&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;de.fabmax&lt;/groupId&gt;
+    &lt;artifactId&gt;physx-jni&lt;/artifactId&gt;
+    &lt;version&gt;2.9.0&lt;/version&gt;
+    &lt;classifier&gt;natives-windows&lt;/classifier&gt;   &lt;!-- natives-linux, natives-macos, natives-macos-arm64 --&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre></div>
+<p>There are natives for Windows, Linux and macOS on x86-64 and for macOS on Apple silicon. There are none for Windows or
+Linux on arm64: there <code>PhysX.isAvailable()</code> is false (<code>PhysX.getFailure()</code> says why) and the built-in solver is what a
+game falls back to, which is why the first example asks before installing.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>PhysX</code> method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isAvailable()</code> / <code>getFailure()</code></td>
+<td>Whether the native library loaded, and why not</td>
+</tr>
+<tr>
+<td><code>install()</code> / <code>uninstall()</code></td>
+<td>Makes PhysX the solver of every world created afterwards, or stops doing so</td>
+</tr>
+<tr>
+<td><code>setThreads(int)</code></td>
+<td>Worker threads PhysX steps with, shared by all worlds (cores minus one, up to 8). Before the first world</td>
+</tr>
+<tr>
+<td><code>setQuiet(boolean)</code></td>
+<td>Keeps PhysX's own warnings off the error stream</td>
+</tr>
+<tr>
+<td><code>version()</code></td>
+<td>The PhysX version</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-stays-and-what-changes">What stays and what changes</h2>
+<p>The world still does these itself, the same code as without PhysX: fixed steps and node interpolation, the step handler,
+<a href="physics.html#characters">characters</a>, <a href="physics.html#queries">raycasts and overlap queries</a> (against where PhysX left the
+bodies), the <a href="physics.html#seeing-the-colliders">collider view</a>, and calling the
+<a href="physics.html#contacts-events-and-triggers">contact listeners</a>.</p>
+<p>PhysX does these: finding contacts, solving them and the joints, sleeping, continuous collision, moving the bodies.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>In the world</th>
+<th>With PhysX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gravity, fixed step, substeps, sleeping on or off</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><code>setVelocityIterations(n)</code></td>
+<td>PhysX's solver passes per body (its position iterations); it uses the TGS solver</td>
+</tr>
+<tr>
+<td><code>setPositionIterations</code>, <code>setSolverThreads</code></td>
+<td>Not used. Threads are <code>PhysX.setThreads</code></td>
+</tr>
+<tr>
+<td>Shapes</td>
+<td>Sphere, box, capsule and plane as PhysX's own; a <code>ConvexHullShape</code> and a <code>MeshShape</code> are cooked once and shared by every body that uses them</td>
+</tr>
+<tr>
+<td>Mass, inertia, centre of mass and their overrides</td>
+<td>The same: mass spread evenly through the shapes</td>
+</tr>
+<tr>
+<td>Friction and restitution</td>
+<td>Combined as the built-in solver does (root of the product; the larger)</td>
+</tr>
+<tr>
+<td>Collision layers and masks</td>
+<td>The same rule: both bodies have to agree. Up to 32 different layer and mask pairs in one world</td>
+</tr>
+<tr>
+<td>Triggers</td>
+<td>PhysX triggers. A <code>MeshShape</code> can't be one and is left out</td>
+</tr>
+<tr>
+<td><code>setContinuous(true)</code></td>
+<td>PhysX's swept continuous collision, which also covers two moving bodies</td>
+</tr>
+<tr>
+<td>Locked axes, damping, gravity scale, <code>setSleepingAllowed</code></td>
+<td>The same</td>
+</tr>
+<tr>
+<td>Kinematic bodies</td>
+<td>Moved by their velocity as before, as PhysX kinematic targets, so they push what they meet</td>
+</tr>
+<tr>
+<td>Hinge</td>
+<td>A PhysX revolute joint, with limits and motor</td>
+</tr>
+<tr>
+<td>Slider, ball</td>
+<td>PhysX six-axis joints: travel limits and a motor for the slider, swing and twist limits for the ball</td>
+</tr>
+<tr>
+<td>Distance joint</td>
+<td>A PhysX distance joint: a rod, a rope, or a spring</td>
+</tr>
+<tr>
+<td>Fixed joint</td>
+<td>A PhysX fixed joint</td>
+</tr>
+<tr>
+<td>Breaking, <code>setCollideConnected</code>, <code>getReactionForce</code> / <code>getReactionTorque</code></td>
+<td>The same</td>
+</tr>
+<tr>
+<td><code>getContacts()</code>, <code>Contact</code> in listeners</td>
+<td>Filled from PhysX's contact reports, up to four points a pair, deepest first</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changes a game makes between steps reach PhysX at the next step: moving or turning a body, setting its velocity,
+forces and impulses, waking and sleeping, new shapes, a new type or material, and a joint's limits or motor.</p>
+<h2 id="differences-to-know-about">Differences to know about</h2>
+<ul>
+<li>A stop on a hinge, slider or ball joint takes hold once it is passed, so a fast swing overshoots a limit by up to a
+step's travel before it is brought back.</li>
+<li>A spring <code>DistanceJoint</code> holds its length with the spring alone; its own shortest and longest lengths are not applied.</li>
+<li><code>HingeJoint.getMotorTorque()</code> and <code>SliderJoint.getMotorForce()</code> read 0.</li>
+<li>A body with a <code>PlaneShape</code> is a PhysX static actor even when it is kinematic; it still moves when told to.</li>
+<li>A trigger's <code>Contact</code> has one point and no real normal; triggers only say who entered and left.</li>
+<li>Results differ from the built-in solver in the details: it is another solver. A pile settles to the same place, not
+the same last millimetre.</li>
+<li>The built-in solver gives the same result on every machine and thread count. PhysX with worker threads does not
+promise that; <code>PhysX.setThreads(0)</code> is the closest to it.</li>
+<li>GPU PhysX is not available: the binding has not carried it since PhysX 5.6.</li>
+</ul>
+<h2 id="speed">Speed</h2>
+<p>Reading every lasting contact back each step is the larger part of what the module itself costs. A game that only
+listens for contacts beginning and ending can turn it off:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">world.setBackend(new PhysXBackend().setContactUpdates(false));   // a contact keeps the points it began with</code></pre></div>
+<p>3000 boxes dropped into one pile, 300 steps of 1/60 s, on a 12-core, 24-thread desktop: the built-in solver took 19.5 ms a step,
+PhysX 7.0 ms, and PhysX without contact updates 3.4 ms.</p>
+<h2 id="writing-another-backend">Writing another backend</h2>
+<p><code>PhysXBackend</code> is an implementation of <code>PhysicsBackend</code>, an interface in <code>rengl-3d</code>. A backend is told when bodies and
+joints come and go, steps the world when asked, and writes results back through <code>PhysicsBridge</code> (<code>place</code> for a body,
+<code>contact</code> for a touching pair, <code>reaction</code> for a joint). Another engine can be put behind the same world that way.</p>
+<h2 id="licenses">Licenses</h2>
+<p>PhysX is NVIDIA's, under the BSD 3-Clause license; physx-jni is under the MIT license. Their natives jar also contains
+V-HACD (BSD 3-Clause). A program that ships the natives ships those notices with them: see
+<a href="https://github.com/piitex/RenGL/blob/v0.2.0/licenses/physx-jni-NOTICE.md" target="_blank" rel="noopener" class="ext">licenses/physx-jni-NOTICE.md</a>.</p>
+<h2 id="demo">Demo</h2>
+<p><code>PhysicsDemo</code> runs on PhysX with <code>-Drengl.demo.physics=physx</code>; its status line then names the solver.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="lod.html"><small>← Previous</small>Levels of detail</a><a class="next" href="ray-tracing.html"><small>Next →</small>Ray tracing</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/physx.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#adding-it">Adding it</a></li><li class="l2"><a href="#what-stays-and-what-changes">What stays and what changes</a></li><li class="l2"><a href="#differences-to-know-about">Differences to know about</a></li><li class="l2"><a href="#speed">Speed</a></li><li class="l2"><a href="#writing-another-backend">Writing another backend</a></li><li class="l2"><a href="#licenses">Licenses</a></li><li class="l2"><a href="#demo">Demo</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

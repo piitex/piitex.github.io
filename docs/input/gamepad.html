@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamepads – RenGL docs</title>
+  <meta name="description" content="RenGL reads game controllers (Xbox, PlayStation and Switch Pro pads, and the many that report as one) through GLFW, with no setup: plug one in and it is…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec" open><summary>Input</summary><ul><li><a href="index.html">Overview</a></li><li><a href="input-and-focus.html">Input and focus</a></li><li><a href="game-input.html">Game input</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="gamepad.html" aria-current="page">Gamepads</a></li><li><a href="tooltips.html">Tooltips</a></li><li><a href="file-dialogs.html">File dialogs</a></li><li><a href="menus.html">Menus</a></li><li><a href="radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Input</a><i aria-hidden="true">›</i><span>Gamepads</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#bindings">Bindings</a></li><li class="l2"><a href="#which-pad">Which pad</a></li><li class="l2"><a href="#polling-a-pad">Polling a pad</a></li><li class="l2"><a href="#dead-zones">Dead zones</a></li><li class="l2"><a href="#what-counts-as-game-input">What counts as game input</a></li><li class="l2"><a href="#rebinding">Rebinding</a></li><li class="l2"><a href="#which-pads-work">Which pads work</a></li><li class="l2"><a href="#not-available">Not available</a></li></ul></details>
+      <article class="prose">
+<h1 id="gamepads">Gamepads</h1>
+<p>RenGL reads game controllers (Xbox, PlayStation and Switch Pro pads, and the many that report as one) through GLFW, with no setup:
+plug one in and it is there. A controller is another way to trigger the same <a href="game-input.html">actions</a> a key does, so most games add
+bindings and never poll a pad.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">InputContext controls = new InputContext(&quot;gameplay&quot;)
+        .bind(&quot;jump&quot;, Binding.key(GLFW_KEY_SPACE), Binding.gamepad(Gamepad.Button.A))
+        .bind(&quot;fire&quot;, Binding.mouse(GLFW_MOUSE_BUTTON_LEFT), Binding.gamepadTrigger(Gamepad.Axis.RIGHT_TRIGGER))
+        .bind(&quot;move_left&quot;, Binding.key(GLFW_KEY_A), Binding.gamepadAxis(Gamepad.Axis.LEFT_X, false))
+        .bind(&quot;move_right&quot;, Binding.key(GLFW_KEY_D), Binding.gamepadAxis(Gamepad.Axis.LEFT_X, true));
+scene.addInputContext(controls);
+
+// Scene.fixedUpdate
+velocityX = controls.getAxis(&quot;move_left&quot;, &quot;move_right&quot;) * speed;   // -1 to 1 on a stick, -1, 0 or 1 on keys
+if (controls.isJustPressed(&quot;jump&quot;)) jump();</code></pre></div>
+<p><code>me.piitex.examples.demo.GamepadDemo</code> is a controller tester that shows all of it: a diagram of the pad that lights up, the numbers for
+sticks and triggers, a log of presses, and boxes that rebind actions by pressing a button.</p>
+<h2 id="bindings">Bindings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Triggered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Binding.gamepad(Gamepad.Button.A)</code></td>
+<td>A button of the pad. The D-pad is four buttons, and pressing a stick in is <code>LEFT_THUMB</code> or <code>RIGHT_THUMB</code></td>
+</tr>
+<tr>
+<td><code>Binding.gamepadAxis(Gamepad.Axis.LEFT_X, false)</code></td>
+<td>A stick pushed one way: <code>false</code> is left (or up, on a <code>_Y</code> axis), <code>true</code> is right (or down)</td>
+</tr>
+<tr>
+<td><code>Binding.gamepadTrigger(Gamepad.Axis.RIGHT_TRIGGER)</code></td>
+<td>A trigger pulled</td>
+</tr>
+</tbody>
+</table></div>
+<p>Controller bindings have no keyboard modifiers, and they save and load with the rest as <code>PAD_A</code>, <code>PAD_DPAD_UP</code>, <code>PAD_LEFT_STICK_LEFT</code>,
+<code>PAD_RIGHT_TRIGGER</code> and so on (see <a href="game-input.html#bindings"><code>Binding.toString</code></a>). An action can mix keys and buttons freely: it is held while any
+of them is, and presses once however many are.</p>
+<p><strong>Sticks and triggers are analog.</strong> A stick binding counts as pressed once the stick passes a press point (half way by default,
+<code>Gamepads.setPressPoint</code>), which suits menus and <code>isJustPressed</code>, but <code>getValue(action)</code> follows the stick all the way from 0 to 1, so
+<code>getAxis</code> and <code>getVector</code> give smooth movement. With several bindings held the strongest value wins, so a player on a keyboard still
+moves at full speed.</p>
+<h2 id="which-pad">Which pad</h2>
+<p>Any connected pad triggers an action. For one pad per player give each player's context its own slot, and it ignores the others:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">InputContext player1 = new InputContext(&quot;p1&quot;).bind(&quot;jump&quot;, Binding.gamepad(Gamepad.Button.A)).setGamepad(0);
+InputContext player2 = new InputContext(&quot;p2&quot;).bind(&quot;jump&quot;, Binding.gamepad(Gamepad.Button.A)).setGamepad(1);</code></pre></div>
+<p>A slot is the order the OS found the pad in, 0 to 15, and stays with a pad while it is plugged in. A context for one pad does not take presses
+from the others, so they go on to the contexts below it.</p>
+<h2 id="polling-a-pad">Polling a pad</h2>
+<p><code>window.getInput().getGamepad()</code> is the first pad that is plugged in (or slot 0, not connected, if there is none), <code>getGamepad(index)</code> a slot, and
+<code>getGamepads()</code> all of them. A slot with nothing in it still gives a <code>Gamepad</code> that reads as untouched, so there is nothing to null check.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isConnected()</code>, <code>getName()</code>, <code>getGuid()</code>, <code>getIndex()</code></td>
+<td>What and where the pad is</td>
+</tr>
+<tr>
+<td><code>isDown(button)</code>, <code>isJustPressed(button)</code>, <code>isJustReleased(button)</code>, <code>getHeldTime(button)</code></td>
+<td>Buttons, with the same just-pressed rule as <a href="game-input.html#just-pressed-in-steps-and-frames">keys</a></td>
+</tr>
+<tr>
+<td><code>getLeftStick()</code>, <code>getRightStick()</code>, <code>getStick(stick)</code></td>
+<td>A <code>Vec2</code>, at most 1 long</td>
+</tr>
+<tr>
+<td><code>getLeftTrigger()</code>, <code>getRightTrigger()</code></td>
+<td>0 (released) to 1</td>
+</tr>
+<tr>
+<td><code>getAxis(axis)</code>, <code>getRawAxis(axis)</code></td>
+<td>One axis with the dead zone out, and as the hardware reports it</td>
+</tr>
+<tr>
+<td><code>getLayout()</code></td>
+<td><code>XBOX</code>, <code>PLAYSTATION</code>, <code>NINTENDO</code> or <code>GENERIC</code>, for naming buttons</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Y grows downwards</strong>, like the screen and <code>InputContext.getVector</code>: pushing a stick up gives a negative y. (<code>JoystickOverlay</code>, the on-screen stick, is the
+other way round, up positive, so a demo that shows a pad on one needs a sign flip.)</p>
+<p>Plugging in and removing are told to a listener:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">input.addGamepadListener(new Gamepad.Listener() {
+    @Override public void connected(Gamepad pad) { toasts.show(&quot;Controller connected: &quot; + pad.getName()); }
+    @Override public void disconnected(Gamepad pad) { pauseGame(); }
+});</code></pre></div>
+<p>A pad that is already plugged in when the window opens is announced in the window's first frame. Removing a pad lets go of everything it held,
+so no action is left pressed. A button held when a pad is plugged in is held, not pressed.</p>
+<h2 id="dead-zones">Dead zones</h2>
+<p>Sticks do not rest at exactly 0. RenGL takes a circular dead zone out of each stick (20% of its travel by default) and stretches the rest so the
+edge still reads 1, so a pad on a table reads exactly 0 and no movement starts with a jump. Triggers have a small one (5%).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Gamepads.setStickDeadZone(0.15f);    // 0 to 0.9; a worn stick needs more
+Gamepads.setTriggerDeadZone(0.05f);
+Gamepads.setPressPoint(0.5f);        // how far a stick or trigger must go to press a binding made on it</code></pre></div>
+<p><code>getRawAxis</code> ignores all of this. A settings screen can offer the dead zone as a slider while the player watches the raw numbers.</p>
+<h2 id="what-counts-as-game-input">What counts as game input</h2>
+<p>The interface comes first, as with the keyboard. While a popup or modal is open or an element has keyboard focus, the pad belongs to it:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pad</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-pad, left stick</td>
+<td>The arrow keys, repeating while held</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Enter</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Escape: closes a popup or modal</td>
+</tr>
+<tr>
+<td>Left and right bumper</td>
+<td>Shift+Tab and Tab: previous and next field</td>
+</tr>
+</tbody>
+</table></div>
+<p>So menus, dropdown lists, popup and <a href="radial-menu.html">radial</a> menus, sliders and text fields can be used from the pad. Meanwhile the game sees nothing:
+buttons pressed then do not show in <code>Gamepad</code> or in any context, and the sticks read 0 (raw values do not change). A release always reaches the game, so a
+button held when a menu opens is not stuck. The interface only takes the pad where it already has the keyboard: with nothing open or focused, the pad is
+the game's, and nothing moves a highlight over plain buttons yet.</p>
+<p>A window that does not have the OS focus sees an untouched pad too, and what is held when it comes back is held, not pressed. Turn controllers off for
+a program that never uses them with <code>Gamepads.setEnabled(false)</code>.</p>
+<h2 id="rebinding">Rebinding</h2>
+<p><code>input.listenForGamepad(callback)</code> hands the next button or stick direction pressed to the callback as a <code>Binding</code>, before the interface sees it, so B and
+the D-pad can be bound too. Keys and the mouse are not affected. (<code>input.listenForBinding</code> takes the next input from any device, pads included.) Mostly
+you use <a href="../overlays/hotkey-overlay.html#controllers"><code>HotkeyOverlay</code></a>, which does this for a controls screen:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">HotkeyOverlay keyBox = new HotkeyOverlay(150, 28);
+keyBox.bindTo(controls, &quot;jump&quot;);              // edits the first key or mouse binding
+HotkeyOverlay padBox = new HotkeyOverlay(150, 28);
+padBox.bindToGamepad(controls, &quot;jump&quot;);       // edits the first controller binding, and learns only the pad</code></pre></div>
+<p>Name inputs for the pad the player has. The layouts differ in names and, on a Switch pad, in which button is where:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">binding.getDisplayName(Gamepad.Layout.PLAYSTATION);    // &quot;Cross&quot; for Binding.gamepad(Gamepad.Button.A)
+binding.getDisplayName(pad.getLayout());               // as the connected pad labels it</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Xbox</th>
+<th>PlayStation</th>
+<th>Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Button.A</code>, the bottom button</td>
+<td>A</td>
+<td>Cross</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>Button.B</code>, the right button</td>
+<td>B</td>
+<td>Circle</td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>Button.BACK</code>, <code>Button.START</code></td>
+<td>View, Menu</td>
+<td>Share, Options</td>
+<td>-, +</td>
+</tr>
+<tr>
+<td><code>LEFT_BUMPER</code>, left trigger</td>
+<td>LB, LT</td>
+<td>L1, L2</td>
+<td>L, ZL</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Gamepad.Button</code> names buttons by position, the layout of an Xbox pad, whatever the pad: <code>A</code> is always the bottom one.</p>
+<h2 id="which-pads-work">Which pads work</h2>
+<p>GLFW has a built-in database of controller mappings (SDL_GameControllerDB), which covers the common Xbox, PlayStation and Switch pads. A pad that is not in it, or an arcade stick or a wheel, appears in the log as &quot;has no gamepad mapping, so it is ignored&quot;. Add a mapping
+in SDL's text form with <code>Gamepads.loadMappings(text)</code> or <code>Gamepads.loadMappings(path)</code> (a <code>gamecontrollerdb.txt</code> works), before the pad is plugged in
+or by plugging it in again. Flight sticks and wheels have no mapping and are not read at all.</p>
+<h2 id="not-available">Not available</h2>
+<ul>
+<li><strong>Rumble.</strong> GLFW has no way to drive a controller's motors, so the engine cannot either.</li>
+<li><strong>Motion, touchpad, adaptive triggers and the lightbar.</strong> The same: GLFW exposes only buttons and six axes.</li>
+<li><strong>Moving a highlight over buttons.</strong> The pad drives a popup, a dropdown or a field that already has the keyboard, but nothing yet walks from one plain
+button to the next with the D-pad.</li>
+</ul>
+<p>Controller input is read on the main thread about a hundred times a second, and each window takes the latest reading at the start of its frame. So a button
+pressed and let go again within one frame (about 16 ms at 60 frames per second) can be missed; a real press lasts several times that.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="accessibility.html"><small>← Previous</small>Accessibility</a><a class="next" href="tooltips.html"><small>Next →</small>Tooltips</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/input/gamepad.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#bindings">Bindings</a></li><li class="l2"><a href="#which-pad">Which pad</a></li><li class="l2"><a href="#polling-a-pad">Polling a pad</a></li><li class="l2"><a href="#dead-zones">Dead zones</a></li><li class="l2"><a href="#what-counts-as-game-input">What counts as game input</a></li><li class="l2"><a href="#rebinding">Rebinding</a></li><li class="l2"><a href="#which-pads-work">Which pads work</a></li><li class="l2"><a href="#not-available">Not available</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

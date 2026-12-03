@@ -52,8 +52,8 @@
           <h2>Four steps, every time.</h2>
           <p>Every RenGL program does the same four things: make a <code>Window</code>, put a <code>Container</code> in it, put elements in the container, and hand the window to an <code>Engine</code>. Everything below builds on this. Imports are shown here once; later examples leave them out so the code stays readable.</p>
           <div class="doc-links">
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Getting started guide ↗</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/architecture.md" target="_blank" rel="noopener">How the pieces fit ↗</a>
+            <a href="docs/getting-started.html">Getting started guide →</a>
+            <a href="docs/architecture.html">How the pieces fit →</a>
           </div>
         </div>
         <div class="example">
@@ -91,7 +91,7 @@ public class Hello {
         </div>
         <div class="example">
           <h3>Add RenGL to a Maven project</h3>
-          <p class="ex-desc">RenGL is on Maven Central under <code>io.github.piitex</code>. Take the all-in-one <code>RenGL</code> artifact or only the modules you use, and add the <code>rengl-natives-&lt;platform&gt;</code> artifact for each platform you run on: <code>windows</code>, <code>linux</code> or <code>macos</code>, each with an <code>-arm64</code> variant. The <a href="https://github.com/piitex/RenGL/blob/main/docs/getting-started.md#setting-up-a-maven-project" target="_blank" rel="noopener" style="color:var(--cyan)">getting started guide</a> has a full <code>pom.xml</code> with one profile per platform. The <code>rengl-upscale</code> and <code>rengl-physx</code> modules are not part of <code>RenGL</code>; add them yourself if you want them.</p>
+          <p class="ex-desc">RenGL is on Maven Central under <code>io.github.piitex</code>. Take the all-in-one <code>RenGL</code> artifact or only the modules you use, and add the <code>rengl-natives-&lt;platform&gt;</code> artifact for each platform you run on: <code>windows</code>, <code>linux</code> or <code>macos</code>, each with an <code>-arm64</code> variant. The <a href="docs/getting-started.html#setting-up-a-maven-project" style="color:var(--cyan)">getting started guide</a> has a full <code>pom.xml</code> with one profile per platform. The <code>rengl-upscale</code> and <code>rengl-physx</code> modules are not part of <code>RenGL</code>; add them yourself if you want them.</p>
           <div class="code reveal">
             <div class="code-bar"><span>pom.xml</span><button class="copy" type="button" data-copy="#hello_pom">Copy</button></div>
 <pre><code id="hello_pom">&lt;dependency&gt;
@@ -117,7 +117,7 @@ public class Hello {
           <p>Widgets are overlays you add to containers. Most take a size in the constructor and report what the user did through a single callback. Value setters such as <code>setText</code> or <code>setSelected</code> are silent, so a callback only ever means the user did something.</p>
           <div class="doc-links">
             <a href="features.html#ui">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/overlays/README.md" target="_blank" rel="noopener">Widget catalog ↗</a>
+            <a href="docs/overlays/index.html">Widget catalog →</a>
           </div>
         </div>
         <div class="example">
@@ -301,7 +301,7 @@ root.addElement(tree);</code></pre>
           <p>A layout positions its children every frame, so you never set an <code>x</code> and <code>y</code> by hand. Layouts nest freely and keep working as the window is resized.</p>
           <div class="doc-links">
             <a href="features.html#layouts">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/layouts/README.md" target="_blank" rel="noopener">Layout docs ↗</a>
+            <a href="docs/layouts/index.html">Layout docs →</a>
           </div>
         </div>
         <div class="example">
@@ -398,7 +398,7 @@ window.onResize((width, height) -&gt; {
           <p>No CSS engine and no native defaults. A theme gives every widget a baseline; anything you set yourself is <em>pinned</em> and survives theme switches.</p>
           <div class="doc-links">
             <a href="features.html#styling">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/styling/README.md" target="_blank" rel="noopener">Styling docs ↗</a>
+            <a href="docs/styling/index.html">Styling docs →</a>
           </div>
         </div>
         <div class="example">
@@ -465,7 +465,7 @@ root.setBackground(dots);</code></pre>
           <p>Containers that can be moved, resized and reordered by the user, with sensible limits so nothing ends up off-screen.</p>
           <div class="doc-links">
             <a href="features.html#containers">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/containers/README.md" target="_blank" rel="noopener">Container docs ↗</a>
+            <a href="docs/containers/index.html">Container docs →</a>
           </div>
         </div>
         <div class="example">
@@ -533,8 +533,8 @@ root.addElement(grid);</code></pre>
           <p>Transitions animate UI elements. Tweens and sequences animate any value, or script a series of steps. Everything is driven by delta time, so it plays at the same real-world speed on every machine.</p>
           <div class="doc-links">
             <a href="features.html#animation">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/animation/transitions.md" target="_blank" rel="noopener">Transitions ↗</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/animation/tweens-and-sequences.md" target="_blank" rel="noopener">Tweens &amp; sequences ↗</a>
+            <a href="docs/animation/transitions.html">Transitions →</a>
+            <a href="docs/animation/tweens-and-sequences.html">Tweens &amp; sequences →</a>
           </div>
         </div>
         <div class="example">
@@ -632,8 +632,8 @@ title.fadeIn(2f).lock().skippable();</code></pre>
           <p>A <code>Scene</code> is one screen of a game. Logic runs at a fixed rate, drawing is smoothed between steps, and the scene's container holds ordinary UI that draws above the world.</p>
           <div class="doc-links">
             <a href="features.html#game">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/game/README.md" target="_blank" rel="noopener">Game docs ↗</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/graphics/README.md" target="_blank" rel="noopener">Graphics docs ↗</a>
+            <a href="docs/game/index.html">Game docs →</a>
+            <a href="docs/graphics/index.html">Graphics docs →</a>
           </div>
         </div>
         <div class="example">
@@ -910,8 +910,8 @@ void entities(Window window) {
           <p>Short sounds are decoded once and overlap freely. Music streams from disk. Positional audio works in 2D games too, and a video is just another element.</p>
           <div class="doc-links">
             <a href="features.html#media">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/audio/README.md" target="_blank" rel="noopener">Audio docs ↗</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/video/README.md" target="_blank" rel="noopener">Video docs ↗</a>
+            <a href="docs/audio/index.html">Audio docs →</a>
+            <a href="docs/video/index.html">Video docs →</a>
           </div>
         </div>
         <div class="example">
@@ -983,7 +983,7 @@ intro.dispose();            // when you are done: stops decoding and closes the 
           <p>The 3D layer draws into a picture that the UI shows like an image: in a panel, or behind the whole window. It needs OpenGL or Vulkan, so on macOS a 3D program asks for Vulkan. Coordinates are right-handed with +Y up, and colors are written as you see them on screen.</p>
           <div class="doc-links">
             <a href="features.html#3d">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/3d/README.md" target="_blank" rel="noopener">3D docs ↗</a>
+            <a href="docs/3d/index.html">3D docs →</a>
           </div>
         </div>
         <div class="example">
@@ -1233,8 +1233,8 @@ world.add(new RigidBody(crate).addShape(new BoxShape(0.5f, 0.5f, 0.5f)));</code>
           <p>Callbacks always arrive on the render thread, so you can change the UI from them directly. Slow work goes on a worker thread, and its results come back the same way.</p>
           <div class="doc-links">
             <a href="features.html#app">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/README.md" target="_blank" rel="noopener">Reference docs ↗</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/core/scheduler.md" target="_blank" rel="noopener">Scheduler ↗</a>
+            <a href="docs/reference/index.html">Reference docs →</a>
+            <a href="docs/core/scheduler.html">Scheduler →</a>
           </div>
         </div>
         <div class="example">
@@ -1442,8 +1442,8 @@ WindowOptions options = new WindowOptions("My App")
           <p>Your players do not have Java, so an app carries its own. The RenGL packager turns a Maven project into a folder with a native launcher, a private Java runtime and your jars, or into a <code>setup.exe</code>, a <code>.deb</code> or an <code>.rpm</code>. It builds all five platforms from one computer. It needs JDK 25, a Maven project that depends on <code>io.github.piitex:RenGL</code>, and the RenGL source folder.</p>
           <div class="doc-links">
             <a href="features.html#packaging">Feature details</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/packaging.md" target="_blank" rel="noopener">Packaging guide ↗</a>
-            <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/app-environment.md" target="_blank" rel="noopener">AppEnvironment ↗</a>
+            <a href="docs/reference/packaging.html">Packaging guide →</a>
+            <a href="docs/reference/app-environment.html">AppEnvironment →</a>
           </div>
         </div>
         <div class="example">
@@ -1519,7 +1519,7 @@ C:\Tools\MyApp\uninstall.exe /S</code></pre>
       </section>
 
       <div class="verified reveal">
-        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source, the examples added for ray tracing, upscaling, PhysX, levels of detail, widgets, gamepads, accessibility, web views and the splash in November 2026, and the tree table, world pointer, virtual geometry and fullscreen code in December 2026 against the 0.2.0 source. The packaging commands and settings come from the engine's packaging guide; the macOS and Linux scripts have not been run on a real Mac or Linux computer. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
+        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source, the examples added for ray tracing, upscaling, PhysX, levels of detail, widgets, gamepads, accessibility, web views and the splash in November 2026, and the tree table, world pointer, virtual geometry and fullscreen code in December 2026 against the 0.2.0 source. The packaging commands and settings come from the engine's packaging guide; the macOS and Linux scripts have not been run on a real Mac or Linux computer. RenGL's API can still change before 1.0, and the <a href="docs/index.html" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
       </div>
     </div>
 

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input and focus – RenGL docs</title>
+  <meta name="description" content="Input is captured by GLFW on the main thread, queued, and handled by the render thread at the start of each frame. Your callbacks therefore run on the…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec" open><summary>Input</summary><ul><li><a href="index.html">Overview</a></li><li><a href="input-and-focus.html" aria-current="page">Input and focus</a></li><li><a href="game-input.html">Game input</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="gamepad.html">Gamepads</a></li><li><a href="tooltips.html">Tooltips</a></li><li><a href="file-dialogs.html">File dialogs</a></li><li><a href="menus.html">Menus</a></li><li><a href="radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Input</a><i aria-hidden="true">›</i><span>Input and focus</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#mouse-clicks">Mouse clicks</a></li><li class="l2"><a href="#hover-and-cursor-shape">Hover and cursor shape</a></li><li class="l3"><a href="#reading-the-mouse-directly">Reading the mouse directly</a></li><li class="l2"><a href="#dragging">Dragging</a></li><li class="l2"><a href="#scrolling">Scrolling</a></li><li class="l2"><a href="#pointerinput">PointerInput</a></li><li class="l2"><a href="#keyboard-focus">Keyboard focus</a></li><li class="l3"><a href="#tab-order">Tab order</a></li><li class="l3"><a href="#controls-that-leave-the-keyboard-to-the-game">Controls that leave the keyboard to the game</a></li><li class="l3"><a href="#reserved-keys">Reserved keys</a></li><li class="l2"><a href="#keyboard-shortcuts-in-text-widgets">Keyboard shortcuts in text widgets</a></li><li class="l2"><a href="#clipboard">Clipboard</a></li><li class="l2"><a href="#reference-the-input-types">Reference: the input types</a></li></ul></details>
+      <article class="prose">
+<h1 id="input-and-focus">Input and focus</h1>
+<p>Input is captured by GLFW on the main thread, queued, and handled by the render thread at the start of each frame.
+Your callbacks therefore run on the render thread. See <a href="../architecture.html#how-input-finds-its-target">Architecture</a>
+for the pipeline.</p>
+<h2 id="mouse-clicks">Mouse clicks</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">element.onMouseClick(event -&gt; {
+    double x = event.getMouseX();
+    double y = event.getMouseY();
+    int button = event.getButton(); // GLFW.GLFW_MOUSE_BUTTON_LEFT (0), RIGHT (1), MIDDLE (2)
+});</code></pre></div>
+<ul>
+<li>Fires on <strong>press</strong> for <strong>every</strong> mouse button. Check <code>getButton()</code> if you only care about one.</li>
+<li>Buttons, checkboxes, radio buttons and toggle switches instead fire when the left button is <strong>released</strong> over
+them, and only if the press began on them. Give your own element that behavior with <code>setClickOnRelease(true)</code>.
+See <a href="../core/element.html#onmouseclick">Element</a>.</li>
+<li>The <strong>topmost</strong> element under the cursor gets it if it has a listener. If it has none, the press goes up to the
+nearest container above it that has one, so a press on the label or icon inside a clickable row counts as a press
+on the row. Only one listener runs per press: a child with its own listener stops the press there, unless it
+calls <code>setPropagateClicks(true)</code>, which passes the press on to the next ancestor with a listener.</li>
+<li>One listener per element. Setting another replaces it.</li>
+<li>Widgets with their own click behavior (button, checkbox, radio, toggle switch, dropdown, color and date pickers,
+menu bar, rich text area, table and tree views) handle clicks themselves. That is kept apart from <code>onMouseClick</code>, so setting yours does not replace it and it runs after. See <a href="../core/element.html#onmouseclick">Element</a>.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">import org.lwjgl.glfw.GLFW;
+
+canvas.onMouseClick(event -&gt; {
+    if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        System.out.println(&quot;left click at &quot; + event.getMouseX() + &quot;, &quot; + event.getMouseY());
+    } else if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        System.out.println(&quot;context menu at &quot; + event.getMouseX() + &quot;, &quot; + event.getMouseY());
+    }
+});</code></pre></div>
+<h2 id="hover-and-cursor-shape">Hover and cursor shape</h2>
+<p>Hovered state is set on the topmost element under the cursor and on every container on the path to it.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">boolean over = element.isHovered();
+element.getStyling().setHoverColor(new Color(0.9f, 0.9f, 1f, 1f)); // background switches on hover
+element.setCursorMode(CursorMode.POINTER); // OS cursor while hovered</code></pre></div>
+<p><code>CursorMode</code> values: <code>DEFAULT</code>, <code>TEXT</code> (I-beam), <code>POINTER</code> (hand), <code>CROSSHAIR</code>, <code>RESIZE_HORIZONTAL</code>,
+<code>RESIZE_VERTICAL</code>, <code>RESIZE_NWSE</code>, <code>RESIZE_NESW</code>, <code>RESIZE_ALL</code>, <code>NOT_ALLOWED</code>. Set it once per element and it just
+works. A <code>null</code> mode takes the cursor of the nearest container above that has one, and <code>DEFAULT</code> if none does, so
+children of a <code>POINTER</code> row show the pointer too. Text fields and areas set <code>TEXT</code>, buttons and dropdowns set
+<code>POINTER</code>, and the split divider sets a resize cursor.</p>
+<p>When the mouse leaves the window all hover state is cleared.</p>
+<h3 id="reading-the-mouse-directly">Reading the mouse directly</h3>
+<p><code>MouseTracker</code> is a static holder for the last mouse position, for the rare element that needs it outside
+hit-testing (for example a mouse-following effect):</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">if (MouseTracker.isInWindow()) {
+    double x = MouseTracker.getX();
+    double y = MouseTracker.getY();
+}</code></pre></div>
+<p><code>getX()/getY()</code> are stale while <code>isInWindow()</code> is false. Only read it from the render thread (an <code>onUpdate</code> or
+<code>onRender</code> hook). With <a href="../core/engine.html#several-windows">several windows</a> open, it answers for the window whose
+elements are being updated or drawn.</p>
+<h2 id="dragging">Dragging</h2>
+<p>An element that implements <code>Draggable</code> gets continuous drag events:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">public interface Draggable {
+    void onDragStart(double x, double y); // left press landed on this element or a child that passed it up
+    void onDragUpdate(double x, double y); // mouse moved while the button is held
+    void onDragEnd(double x, double y); // left button released
+}</code></pre></div>
+<p><code>onDragUpdate</code> keeps firing even after the cursor leaves the element, and the dragged element keeps control of the
+cursor shape for the whole drag. It fires <strong>independently</strong> of
+<code>onMouseClick</code>, so implementing <code>Draggable</code> does not consume your click listener. <a href="../containers/container.html"><code>Container</code></a>,
+<a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>, <a href="../overlays/text-field-overlay.html"><code>TextFieldOverlay</code></a>, <a href="../overlays/text-area-overlay.html"><code>TextAreaOverlay</code></a>, <a href="../overlays/slider-overlay.html"><code>SliderOverlay</code></a> and the split divider implement it.</p>
+<p>Only the <strong>left</strong> button drags. A right-click never starts a drag or a text selection, and releasing another
+button mid-drag does not end it.</p>
+<p>A press goes to the nearest <code>Draggable</code> at or above the element under the cursor. An element that is not
+<code>Draggable</code> at all (a label, an image) <strong>passes it up</strong> to its container. <code>Draggable</code> also has
+<code>default boolean canDrag(double x, double y)</code>, which is only consulted for a <a href="../containers/container.html"><code>Container</code></a>:
+a container returning <code>false</code> (a plain layout that fills its parent) passes the press up too. A <code>Container</code> returns
+<code>true</code> only after <code>setDraggable(true)</code>.</p>
+<p>Passing up stops at an element with a click listener. A button, checkbox or clickable row keeps its press, so
+pressing a button on a draggable panel clicks the button without moving the panel. An element that should also
+work as a handle, such as a title bar with a click listener, calls <code>setDragsContainer(true)</code>: a press released
+in place still clicks it (on release), and moving the mouse a few points drags the panel instead.</p>
+<p>A container can also claim the mouse ahead of its children with
+<code>public boolean interceptsPointer(double x, double y)</code> (default <code>false</code>). <code>ResizableContainer</code> uses it for its
+drag-to-resize handles, so they work even where a child sits under them.</p>
+<p>A container can hear about what happens to its descendants without taking it from them. Override
+<code>onDescendantPressed(target, button)</code> to be told of a press on any element inside it before that element gets it, and
+<code>onDescendantReleased(target, button)</code> to be told when the left button that press began is let go.
+<code>onDescendantKey(focused, key, action, mods)</code> is offered each key meant for a focused element inside it first; return
+<code>true</code> to use the key up. <a href="../containers/table-view.html#controls-in-cells"><code>TableView</code></a> uses these to select the row of a
+control in a cell, and to take Escape back from it.</p>
+<p>For a draggable panel you rarely implement it yourself. Use <code>container.setDraggable(true)</code>. See
+<a href="../containers/container.html#dragging">Container</a>.</p>
+<p>The <code>x</code>/<code>y</code> passed to these callbacks (and to <code>onMouseClick</code>) are <strong>window coordinates</strong>, whichever container the
+element is in. To compare one with the element's own geometry, use <code>toLocalX(x)</code>/<code>toLocalY(y)</code> (the same space as
+<code>getX()</code>), or <code>getAbsoluteX()</code>/<code>getAbsoluteY()</code>.</p>
+<p>A minimal custom draggable overlay:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">public class Handle extends Overlay implements Draggable {
+    private double grabDx, grabDy;
+
+    public Handle() {
+        setBounds(0, 0, 24, 24);
+        setCursorMode(CursorMode.RESIZE_ALL);
+    }
+
+    @Override
+    public void onDragStart(double x, double y) {
+        grabDx = x - getX();
+        grabDy = y - getY();
+    }
+
+    @Override
+    public void onDragUpdate(double x, double y) {
+        setPosition(x - grabDx, y - grabDy);
+    }
+
+    @Override
+    public void onDragEnd(double x, double y) {
+    }
+}</code></pre></div>
+<h2 id="scrolling">Scrolling</h2>
+<p>An element that implements <code>Scrollable</code> receives wheel and trackpad input:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">public interface Scrollable {
+    void onScroll(double deltaX, double deltaY); // raw GLFW offsets; +y = up/away from the user
+    default boolean canScroll(double deltaX, double deltaY) { return true; } // would onScroll move anything?
+}</code></pre></div>
+<p>The engine routes a scroll to the <strong>innermost</strong> <code>Scrollable</code> under the cursor, so a scrollable list nested inside
+another scrolls whichever the cursor is over. It fires whatever child is directly under the cursor. It is not
+limited to the scrollable's own empty background. A <code>Scrollable</code> whose <code>canScroll</code> returns false for the event is
+skipped, so the wheel passes on to the next one outward. A <code>TextAreaOverlay</code> already at its top or bottom, for example,
+lets a form's <code>ScrollContainer</code> scroll on instead of trapping the wheel. Override <code>canScroll</code> in your own
+<code>Scrollable</code> if it can run out of room. <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>, <a href="../overlays/text-area-overlay.html"><code>TextAreaOverlay</code></a>, <a href="../overlays/spinner-overlay.html"><code>SpinnerOverlay</code></a>
+and the dropdown's open list implement it. While a <a href="../containers/modal-container.html">modal</a> is up, scrolling is limited
+to it.</p>
+<h2 id="pointerinput">PointerInput</h2>
+<p>For an element that shows someone else's interface (a web page, a remote desktop, an emulator) clicks and drags are not
+enough. An element that implements <code>PointerInput</code> gets the raw pointer:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">public interface PointerInput {
+    void onPointerMove(double x, double y, int buttons, int mods);                  // also with no button held
+    void onPointerButton(double x, double y, int button, boolean pressed, int mods); // every button, press and release
+    void onPointerScroll(double x, double y, double deltaX, double deltaY, int mods);
+    default void onPointerLeave() {}
+}</code></pre></div>
+<p>Positions are in the element's own coordinates. A press on it is its own: it opens no context menu, does not start a
+drag of the draggable it sits in, and is not passed to the game. Once a button goes down the element keeps the pointer
+until every button is released, so a drag that leaves its bounds (or the window) still reaches it, with <code>buttons</code> saying
+which are held. The wheel goes to it before any <code>Scrollable</code> under the same point. A disabled element, and any element
+while a popup is open, hears nothing. <a href="../webview/index.html"><code>WebViewOverlay</code></a> is built on it.</p>
+<h2 id="keyboard-focus">Keyboard focus</h2>
+<p>At most one element holds keyboard focus. Only elements implementing <code>Focusable</code> can:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">public interface Focusable {
+    void onFocusGained();
+    void onFocusLost();
+    void onCharTyped(int codepoint); // actual typed text (layout, shift and dead keys resolved)
+    void onKeyPressed(int key, int action, int mods); // raw GLFW key; control keys and shortcuts
+}</code></pre></div>
+<ul>
+<li><strong>Clicking</strong> a <code>Focusable</code> gives it focus, unless it is one that does not <a href="#controls-that-leave-the-keyboard-to-the-game">take the keyboard</a>
+(a button, check box, radio button, link or slider). Clicking anything else, including empty space, clears focus. The
+exception is a click listener (or a menu item it runs) that gives focus to something itself, such as a Rename item
+that opens a field to type in: that focus stays.</li>
+<li>While focused, it receives every char and key event except Tab, which moves focus (unless <code>wantsTab()</code> is
+overridden to return true, as a code editor does), and an Escape that closes an
+open popup or modal. <code>onKeyPressed</code> gets presses, repeats and releases; <code>action</code> says which, and most controls
+ignore <code>GLFW_RELEASE</code>.</li>
+<li><code>mods</code> is a GLFW modifier bitmask (<code>GLFW.GLFW_MOD_SHIFT</code>, <code>_CONTROL</code>, <code>_ALT</code>, <code>_SUPER</code>).</li>
+<li>For text, use <code>onCharTyped</code>. Use <code>onKeyPressed</code> for backspace, arrows, Enter and shortcuts.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">window.requestFocus(field); // give focus from code
+window.requestFocus(null); // clear focus
+Element focused = window.getFocusedElement();</code></pre></div>
+<p><code>requestFocus</code> fires <code>onFocusLost</code> on the old element and <code>onFocusGained</code> on the new one. It is a no-op if the
+element already has focus.</p>
+<p>A custom focusable overlay:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">public class KeyLogger extends Overlay implements Focusable {
+    public KeyLogger() {
+        setBounds(0, 0, 200, 40);
+        setFocusTraversable(true); // reachable with Tab
+    }
+
+    @Override public void onFocusGained() { getStyling().setBorderColor(Color.BLUE); }
+    @Override public void onFocusLost() { getStyling().setBorderColor(Color.LIGHT_GRAY); }
+
+    @Override
+    public void onCharTyped(int codepoint) {
+        System.out.println(&quot;typed: &quot; + new String(Character.toChars(codepoint)));
+    }
+
+    @Override
+    public void onKeyPressed(int key, int action, int mods) {
+        if (key == GLFW.GLFW_KEY_ESCAPE) System.out.println(&quot;escape&quot;);
+    }
+}</code></pre></div>
+<h3 id="tab-order">Tab order</h3>
+<p><code>Tab</code> moves focus to the next tab stop, <code>Shift+Tab</code> to the previous one, wrapping at the ends. An element is a
+tab stop if it is <strong>enabled</strong>, <code>isFocusTraversable()</code> is true, <strong>and</strong> it implements <code>Focusable</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">element.setFocusTraversable(true); // text fields, areas, dropdowns, buttons, check boxes, radio buttons, links and sliders already do this
+element.setTabIndex(0); // explicit order; -1 (default) = natural order</code></pre></div>
+<ul>
+<li><strong>Natural order</strong> is the order elements were added, walked depth-first through the window's containers in
+draw order.</li>
+<li>Elements with a <strong>non-negative <code>tabIndex</code></strong> come first, in ascending order (ties keep natural order),
+followed by all natural-order elements. This is the same convention as HTML's <code>tabindex</code>.</li>
+<li>With a <a href="../containers/modal-container.html">modal</a> open, Tab is trapped inside the modal.</li>
+<li>A mouse click grants focus regardless of <code>focusTraversable</code>, which only gates Tab.</li>
+</ul>
+<h3 id="controls-that-leave-the-keyboard-to-the-game">Controls that leave the keyboard to the game</h3>
+<p>A text field takes every key while it has focus, which is right for typing and wrong for a button in a game's HUD:
+clicking it would stop WASD working. <code>ButtonOverlay</code>, <code>CheckBoxOverlay</code>, <code>RadioButtonOverlay</code>, <code>LinkOverlay</code> and
+<code>SliderOverlay</code> are <code>Focusable</code> and Tab stops, but they:</p>
+<ul>
+<li><strong>do not take focus from a click</strong>, so a mouse user never notices them;</li>
+<li><strong>use only a few keys while Tab has focused them</strong>: Space and Enter (a gamepad's A button is Enter) for the first
+four, the arrows, Home and End for a slider (Shift moves ten steps). Every other key goes to the game as if
+nothing had focus;</li>
+<li><strong>draw a focus ring</strong> around themselves, only when Tab or a key brought focus there, as a browser does.</li>
+</ul>
+<p>Your own control does the same by implementing <code>Activatable</code> (one <code>activate()</code> method, for a thing that does one
+action), or by implementing <code>Focusable</code> and overriding <code>grabsKeyboard()</code> to return false and <code>handlesKey(key, mods)</code> to
+name the keys it uses. Override <code>usesFocusRing()</code> on the element to get the ring. For screen readers and spoken
+output, see <a href="accessibility.html">Accessibility</a>.</p>
+<h3 id="reserved-keys">Reserved keys</h3>
+<ul>
+<li><strong>Tab / Shift+Tab</strong> are consumed for focus traversal before any focused widget sees them, unless the focused widget
+says <code>wantsTab()</code> (a <code>TextAreaOverlay</code> with an indent size does; no popup or modal may be open). While nothing has focus
+and no popup or modal is open, the game gets Tab first, and it moves focus only if no scene's <code>onKey</code> consumes it and
+no <a href="game-input.html">input context</a> binds it.</li>
+<li><strong>Escape</strong> first closes an open popup, then an open modal (if it allows dismissing on Escape). Only if neither
+is open does it reach the focused widget.</li>
+<li><strong>A popup that implements <code>PopupKeyListener</code></strong> (the <a href="menus.html">menus</a> do, for arrow-key navigation) gets every key
+press and repeat first, Tab and Escape included, and nothing else sees them while it is open. Implement
+<code>onPopupKey(int key, int mods)</code> on your own popup container to do the same.</li>
+</ul>
+<h2 id="keyboard-shortcuts-in-text-widgets">Keyboard shortcuts in text widgets</h2>
+<p>Ctrl <strong>or</strong> Cmd on any platform:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl/Cmd + A</td>
+<td>Select all</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + C</td>
+<td>Copy</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + X</td>
+<td>Cut</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + V</td>
+<td>Paste</td>
+</tr>
+<tr>
+<td>Shift + arrows / Home / End</td>
+<td>Extend the selection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Enter submits a <a href="../overlays/text-field-overlay.html"><code>TextFieldOverlay</code></a> (<code>onSubmit</code>); Ctrl/Cmd + Enter submits a <a href="../overlays/text-area-overlay.html"><code>TextAreaOverlay</code></a>. Copy, cut and paste
+can be disabled per widget with <a href="../text/text-editing-options.html"><code>TextEditingOptions</code></a>.</p>
+<h2 id="clipboard">Clipboard</h2>
+<p><code>me.piitex.engine.input.Clipboard</code> is a thread-safe bridge to the OS clipboard (GLFW only allows clipboard access
+on the main thread, and your callbacks run on the render thread).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">Clipboard.copy(&quot;hello&quot;); // queues the write; safe from any thread
+String text = Clipboard.paste(); // blocks briefly while the main thread reads; safe from any thread</code></pre></div>
+<p><code>paste()</code> returns an empty string (never <code>null</code>) if the clipboard does not currently hold plain text, or if the main thread does not answer within about 200 ms.</p>
+<h2 id="reference-the-input-types">Reference: the input types</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Package</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InputManager</code></td>
+<td><code>input</code></td>
+<td>GLFW callback sink; queues <code>InputEvent</code>s (<code>window.getInputManager()</code>)</td>
+</tr>
+<tr>
+<td><code>InputProcessor</code></td>
+<td><code>input</code></td>
+<td>Drains the queue each frame; hit-testing, hover, click, drag, scroll, keys</td>
+</tr>
+<tr>
+<td><code>InputEvent</code></td>
+<td><code>input</code></td>
+<td>One queued event. <code>Type</code> is <code>MOUSE_MOVE</code>, <code>MOUSE_BUTTON</code>, <code>KEY</code>, <code>MOUSE_ENTER</code>, <code>CHAR</code> or <code>SCROLL</code></td>
+</tr>
+<tr>
+<td><code>Input</code>, <code>InputContext</code>, <code>Binding</code></td>
+<td><code>input</code></td>
+<td>Polled game input, named actions and rebinding. See <a href="game-input.html">Game input</a></td>
+</tr>
+<tr>
+<td><code>MouseTracker</code></td>
+<td><code>input</code></td>
+<td>Last known mouse position</td>
+</tr>
+<tr>
+<td><code>CursorManager</code></td>
+<td><code>input</code></td>
+<td>Main-thread bridge that applies the requested OS cursor</td>
+</tr>
+<tr>
+<td><code>Clipboard</code></td>
+<td><code>input</code></td>
+<td>Main-thread bridge for copy/paste</td>
+</tr>
+<tr>
+<td><code>Draggable</code>, <code>Scrollable</code>, <code>Focusable</code></td>
+<td><code>ui</code></td>
+<td>Opt-in interfaces described above</td>
+</tr>
+<tr>
+<td><code>PopupKeyListener</code></td>
+<td><code>ui</code></td>
+<td>Lets an open popup take the keyboard (see <a href="#reserved-keys">Reserved keys</a>)</td>
+</tr>
+<tr>
+<td><code>CursorMode</code></td>
+<td><code>ui</code></td>
+<td>Cursor shapes</td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Input</a><a class="next" href="game-input.html"><small>Next →</small>Game input</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/input/input-and-focus.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#mouse-clicks">Mouse clicks</a></li><li class="l2"><a href="#hover-and-cursor-shape">Hover and cursor shape</a></li><li class="l3"><a href="#reading-the-mouse-directly">Reading the mouse directly</a></li><li class="l2"><a href="#dragging">Dragging</a></li><li class="l2"><a href="#scrolling">Scrolling</a></li><li class="l2"><a href="#pointerinput">PointerInput</a></li><li class="l2"><a href="#keyboard-focus">Keyboard focus</a></li><li class="l3"><a href="#tab-order">Tab order</a></li><li class="l3"><a href="#controls-that-leave-the-keyboard-to-the-game">Controls that leave the keyboard to the game</a></li><li class="l3"><a href="#reserved-keys">Reserved keys</a></li><li class="l2"><a href="#keyboard-shortcuts-in-text-widgets">Keyboard shortcuts in text widgets</a></li><li class="l2"><a href="#clipboard">Clipboard</a></li><li class="l2"><a href="#reference-the-input-types">Reference: the input types</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

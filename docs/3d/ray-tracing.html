@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ray tracing – RenGL docs</title>
+  <meta name="description" content="On a GPU that can trace rays, a scene can have five things traced in place of the usual approximations: Setting Replaces What it gives setRayTracedShadows…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html" aria-current="page">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Ray tracing</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#what-you-need">What you need</a></li><li class="l2"><a href="#shadows">Shadows</a></li><li class="l2"><a href="#reflections">Reflections</a></li><li class="l2"><a href="#ambient-occlusion">Ambient occlusion</a></li><li class="l2"><a href="#global-illumination">Global illumination</a></li><li class="l3"><a href="#the-noise-and-the-filter">The noise and the filter</a></li><li class="l2"><a href="#path-tracing">Path tracing</a></li><li class="l3"><a href="#dlss-ray-reconstruction">DLSS Ray Reconstruction</a></li><li class="l2"><a href="#the-demo">The demo</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#without-ray-queries">Without ray queries</a></li><li class="l2"><a href="#using-it-yourself">Using it yourself</a></li><li class="l2"><a href="#not-done-yet">Not done yet</a></li></ul></details>
+      <article class="prose">
+<h1 id="ray-tracing">Ray tracing</h1>
+<p>On a GPU that can trace rays, a scene can have five things <strong>traced</strong> in place of the usual approximations:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Replaces</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#shadows"><code>setRayTracedShadows</code></a></td>
+<td>Shadow maps</td>
+<td>Exact hard shadows at any distance: no map to size, no cascades, no bias</td>
+</tr>
+<tr>
+<td><a href="#reflections"><code>setRayTracedReflections</code></a></td>
+<td>The sky's reflection on smooth surfaces</td>
+<td>A polished floor, a metal ball or a window shows the objects around it, lit and textured</td>
+</tr>
+<tr>
+<td><a href="#ambient-occlusion"><code>setRayTracedAmbientOcclusion</code></a></td>
+<td>Occlusion read from the depth picture</td>
+<td>Darkening in corners and under objects from what is really there, off screen or thin included</td>
+</tr>
+<tr>
+<td><a href="#global-illumination"><code>setRayTracedGlobalIllumination</code></a></td>
+<td>The flat or sky ambient light on lit surfaces</td>
+<td>Light that bounces: a red wall tints the floor beside it, a glowing box lights what is around it, a roof shuts the sky out</td>
+</tr>
+<tr>
+<td><a href="#path-tracing"><code>setPathTracing</code></a></td>
+<td>One bounce of global illumination</td>
+<td>The same with the rest of the way: light goes round several corners, so a room is lit through a doorway and shadowed corners are not black</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">scene.setRayTracedShadows(true);
+scene.setRayTracedReflections(true);
+scene.setAmbientOcclusion(1.5f).setRayTracedAmbientOcclusion(true);
+scene.setRayTracedGlobalIllumination(true);
+scene.setPathTracing(true);                    // instead of the one above, for several bounces</code></pre></div>
+<p>All are off by default, and a scene that asks for one where the GPU can not do it keeps what it had (maps, the sky, the depth
+picture, the flat ambient light), so the settings are safe to leave on. <code>isUsingRayTracedShadows()</code>,
+<code>isUsingRayTracedReflections()</code>, <code>isUsingRayTracedAmbientOcclusion()</code>, <code>isUsingRayTracedGlobalIllumination()</code> and
+<code>isUsingPathTracing()</code> say which one the last frame used.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><strong>Vulkan</strong> on a GPU with ray queries: NVIDIA RTX, AMD RDNA 2 and later, Intel Arc. They are the Khronos extensions
+<code>VK_KHR_acceleration_structure</code> and <code>VK_KHR_ray_query</code>, so every vendor's driver provides them the same way. OpenGL has
+nothing like it.</li>
+<li>Nothing to install and no vendor code: the 3D layer asks for the extensions when the window's device is made, and a GPU
+that lacks them is made exactly as before. <code>-Drengl.3d.raytracing=false</code> leaves them off on a GPU that has them.</li>
+<li><strong>Any other Vulkan 1.2 GPU</strong> (a Mac through MoltenVK, older AMD and Intel GPUs, an integrated GPU) traces the same rays in
+shader code instead: <a href="#without-ray-queries">without ray queries</a>. It looks the same and is slower.</li>
+</ul>
+<h2 id="shadows">Shadows</h2>
+<p>A ray goes from the point being shaded to the light, and the point is in shadow if the ray hits something on the way. There is
+no map to size, no cascades, no bias to tune, no halo or shimmer at the edge and no limit on how far away or how small a shadow
+can be.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRayTracedShadows(boolean)</code></td>
+<td>Trace the shadows of every light that has them (<code>light.setCastShadow(true)</code>), in place of maps</td>
+</tr>
+<tr>
+<td><code>isUsingRayTracedShadows()</code></td>
+<td>Whether the last frame was drawn that way: asked for, and the GPU can trace rays</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Shadow maps</th>
+<th>Ray traced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edge</td>
+<td>Soft, filtered (<code>ShadowFilter</code>), as wide as the map's texels allow</td>
+<td>Hard and exact</td>
+</tr>
+<tr>
+<td>Reach</td>
+<td><code>setShadowDistance</code>, or the light's range, and as sharp as the cascades make it</td>
+<td>Anywhere in the scene</td>
+</tr>
+<tr>
+<td>Lights with shadows</td>
+<td>Up to <code>Scene3D.MAX_SHADOW_LIGHTS</code></td>
+<td>Every light that has them, up to <code>Scene3D.MAX_LIGHTS</code></td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Drawing the casters once per view, which grows with the scene</td>
+<td>One ray for each lit pixel and each shadow light, which grows with the screen</td>
+</tr>
+<tr>
+<td>Quality, filter, bias, softness, distance, cascades</td>
+<td>Used</td>
+<td>Ignored</td>
+</tr>
+</tbody>
+</table></div>
+<p>What casts a shadow: nodes with <code>setCastShadow(true)</code> (the default) that are opaque, drawn as triangles, and not skinned or
+blend-shaped, with every instance of an <a href="instancing.html">instanced</a> node. What does not, yet, casts none (it still receives
+them): a <strong>skinned</strong> or <strong>blend-shaped</strong> node, because its shape is not its mesh's; a <strong>see-through</strong> one; and a material with
+an <strong>alpha cutoff</strong> (leaves, fences), whose holes a ray can not tell from solid. Shadow-map shadows keep all of these.</p>
+<h2 id="reflections">Reflections</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">scene.setRayTracedReflections(true)
+        .setRayTracedReflectionRoughness(0.3f)   // the roughest surface that reflects by ray
+        .setRayTracedReflectionDistance(500f);   // how far a reflection ray looks
+floor.setMaterial(new Material(Color.WHITE).setMetallic(1f).setRoughness(0.05f));</code></pre></div>
+<p>Every pixel of a physically based (see <a href="scenes.html">scenes</a>) surface sends a ray along its reflection. What the ray hits is shaded where it
+landed: the material's colour and <strong>base colour texture</strong> (the level of the texture picked by how far away it is), its
+emissive colour, and light from the scene's lights, <strong>shadowed by rays</strong> wherever a light has shadows, plus the sky or the flat
+ambient light. A ray that hits nothing shows what the sky would have, so the traced reflection joins the old one seamlessly
+at the horizon.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRayTracedReflections(boolean)</code></td>
+<td>Reflect what is really there on the smooth parts of PBR surfaces</td>
+</tr>
+<tr>
+<td><code>isUsingRayTracedReflections()</code></td>
+<td>Whether the last frame did</td>
+</tr>
+<tr>
+<td><code>setRayTracedReflectionRoughness(float)</code></td>
+<td>The roughness up to which a surface reflects by ray (0.3 by default); between half this and this it fades back to the sky</td>
+</tr>
+<tr>
+<td><code>setRayTracedReflectionDistance(float)</code></td>
+<td>How far a reflection ray looks (500 by default); past it the sky shows</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the smooth part of a material reflects by ray, because one ray can not blur a reflection the way a rough surface does.
+Mirror-like surfaces (roughness under about 0.1) are sharp and clean. A surface that is a little rough scatters its rays, a
+different way at each pixel, so the reflection is slightly grainy at its edges; a <a href="upscaling.html">temporal upscaler</a> averages the
+grain away over frames. Rougher surfaces keep the sky's blurred reflection, as before.</p>
+<p>What a reflection shows is what ray traced shadows show, plus every node that does not cast a shadow: opaque nodes drawn as
+triangles, not skinned or blend-shaped, see-through or alpha-cut ones. It does <strong>not</strong> show a reflection in a reflection (a ray
+is one bounce), normal maps, metallic-roughness, occlusion or emissive textures, the second set of texture coordinates, fog, or
+the lights of the <a href="lighting.html">light grid</a> (the lights every pixel tests are all there). At most 32 different base colour
+textures are shown in one frame; a material beyond that shows in its colour alone.</p>
+<h2 id="ambient-occlusion">Ambient occlusion</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">scene.setAmbientOcclusion(1.5f)            // the strength, as ever
+        .setAmbientOcclusionRadius(1.0f)   // how far a blocker darkens
+        .setRayTracedAmbientOcclusion(true);</code></pre></div>
+<p>The <a href="scenes.html">screen-space occlusion</a> reads a depth picture: it can not see what is off the screen or behind
+something, and it darkens a surface because of something far in front of it. With rays, each pixel (at half size, then blurred
+the same way) sends eight rays over the hemisphere above its surface as far as the radius, and counts the ones that hit, the
+nearer the hit the more. Nothing is darkened by what is merely in front of it in the picture, and a thin post, a ledge out of
+sight or a wall behind the camera counts like anything else. It takes its strength and radius from the same two settings, so
+turning it on changes nothing else, and nothing shows until the strength is above 0.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRayTracedAmbientOcclusion(boolean)</code></td>
+<td>Work the occlusion out by rays</td>
+</tr>
+<tr>
+<td><code>isUsingRayTracedAmbientOcclusion()</code></td>
+<td>Whether the last frame did: asked for, strength above 0, and the GPU can trace rays</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same nodes are traced as for reflections. Skinned and blend-shaped nodes are darkened like any other but do not darken what
+is around them.</p>
+<h2 id="global-illumination">Global illumination</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">scene.setRayTracedGlobalIllumination(true)
+        .setRayTracedGlobalIlluminationRays(1)         // rays per pixel, 1 to 8
+        .setRayTracedGlobalIlluminationDistance(100f)  // how far a ray looks for something to bounce off
+        .setRayTracedGlobalIlluminationStrength(1f);   // how much of the indirect light is added</code></pre></div>
+<p>A lit surface gets light from the lights, and until now the rest of its light was one flat colour (<code>setAmbient</code>) or what the
+sky gives a surface facing that way (<code>setEnvironmentLighting</code>), the same everywhere. With global illumination each pixel sends
+rays over the hemisphere above its surface, shades what they land on (its colour and texture, the glow, the scene's lights
+with their shadows traced, as for <a href="#reflections">reflections</a>) and takes the average as the light the surface receives from
+around it. Where a ray finds nothing it gets the sky, or the flat ambient light, so an open floor is lit exactly as it was.</p>
+<ul>
+<li><strong>Colour bleeds.</strong> A red wall in the sun tints the white floor beside it; a glowing box (<code>Material.setEmissive</code>) lights its
+surroundings; a green carpet gives a white ceiling a green cast.</li>
+<li><strong>The sky is shut out where it can not get in.</strong> A floor under a roof, or inside a room, gets the light that reaches it
+through the openings and bounces off the rest, not the whole sky. It does what ambient occlusion tries to do, so with
+global illumination on you will want the occlusion strength lower or off.</li>
+<li><strong>Only the diffuse light changes.</strong> The specular light of a surface (the sky's shine, and <a href="#reflections">reflections</a>) is as
+before, and so are the lights themselves.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRayTracedGlobalIllumination(boolean)</code></td>
+<td>Light surfaces with what bounces off the others</td>
+</tr>
+<tr>
+<td><code>isUsingRayTracedGlobalIllumination()</code></td>
+<td>Whether the last frame did: asked for, and the GPU can trace rays</td>
+</tr>
+<tr>
+<td><code>setRayTracedGlobalIlluminationRays(int)</code></td>
+<td>Rays per pixel, 1 to 8 (1 by default); they cost in proportion</td>
+</tr>
+<tr>
+<td><code>setRayTracedGlobalIlluminationDistance(float)</code></td>
+<td>How far a ray looks (100 by default); past it the sky shows</td>
+</tr>
+<tr>
+<td><code>setRayTracedGlobalIlluminationStrength(float)</code></td>
+<td>1 is the light that is there (the default), 0 none, above 1 more</td>
+</tr>
+</tbody>
+</table></div>
+<p>It turns on the offscreen drawing the effects use (like bloom and occlusion), and it needs the same GPU as the other ray traced
+effects. It is not free: one ray and its shading, plus one more ray to see how much of the sky reaches what it hit, for each ray of
+each pixel, and the filter below.</p>
+<h3 id="the-noise-and-the-filter">The noise and the filter</h3>
+<p>One ray per pixel is a rough guess at the average, so the picture the rays make is noisy, and a filter makes it smooth again
+before it is used:</p>
+<ol>
+<li><strong>Over time.</strong> Each pixel is found where it was last frame, and a share of what it traced is blended into what the
+last frames had there: one over the number of frames it holds, down to a tenth, so a pixel that has just come into view takes
+its first frames as they come and one that has been there a while settles. A surface that is not what the pixel showed
+(something moved into or out of view) starts again.</li>
+<li><strong>Over the neighbours.</strong> Three passes of a wavelet filter spread the light up to 14 pixels around each pixel, never across
+an edge: a neighbour counts less the farther its surface is from the plane of the pixel's own.</li>
+</ol>
+<p>Smooth, broad light (the sun on a wall, the sky, a bright room) is clean after a frame or two. Two things show what the
+filter is doing:</p>
+<ul>
+<li><strong>The light follows a moving light or object a few frames late</strong>, about as long as ten frames, as a trail. Moving the camera
+does not do this: history is found by where each pixel was.</li>
+<li><strong>A small, bright thing is hit by few rays and its light is blotchy</strong>, and it lights a surface as faintly banded patches
+far from it. More rays per pixel smooth it (4 does, at 4 times the cost of the tracing); a light that stands for it (a point
+light, or <code>Material.setGlow</code> which makes the surface one, see <a href="lighting.html">lighting</a>) is cleaner and cheaper.</li>
+</ul>
+<p>What bounces light is what reflections show: opaque nodes drawn as triangles, not skinned, blend-shaped, see-through or
+alpha-cut ones. Those still receive it (a skinned character is lit by the room), but do not bounce any. Surfaces drawn
+see-through, lines, and unlit materials receive none. A surface at the very edge of an object, where the picture's pixel belongs
+to what is behind it, takes the light of the neighbour that matches, and keeps the sky's where none does.</p>
+<p>The sky reaches the thing a ray landed on only as far as it sees it (one more ray), and the light that would arrive there after more
+bounces is a fixed share (15 percent) where it does not. A room lit by a window is therefore lit by the sun and the sky through it, once
+bounced, and a little more; it is darker than a full simulation would make it.</p>
+<h2 id="path-tracing">Path tracing</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">scene.setPathTracing(true)
+        .setPathTracingBounces(3)                      // surfaces a ray can bounce off, 1 to 8
+        .setRayTracedGlobalIlluminationRays(1)         // paths per pixel, as for global illumination
+        .setRayTracedGlobalIlluminationDistance(100f)
+        .setRayTracedGlobalIlluminationStrength(1f);</code></pre></div>
+<p>Global illumination looks one surface away. Path tracing follows each ray on: from every surface it lands on, a new ray leaves
+in a direction chosen with more of them near its normal, and the light it finds is what that surface gives of the light it
+receives (its colour). At each surface the scene's lights are counted, shadowed by rays, and its glow, so:</p>
+<ul>
+<li><strong>Light goes round corners.</strong> A room with a lamp in one corner is lit all over: the far wall gets what the near wall got
+from the lamp, and so on, as many surfaces as the bounces allow. With one bounce the far side of such a room is dark; with
+three or four most of the light is there. A doorway lights a room beyond it, and shadowed corners are not black.</li>
+<li><strong>The sky counts where a path sees it.</strong> A path that finds nothing adds the sky (or the flat ambient light) and ends, so an
+open floor is lit as ever and a floor under a roof gets what the openings let in. There is no stand-in for light that would
+come after more bounces: after the last bounce a ray only looks for the sky, so the light is the real light of that many
+bounces, no more, and a scene looks darker with 1 or 2 than with global illumination, whose 15 percent stands in for the rest.</li>
+<li><strong>Light is not made.</strong> A path ends by chance after the third surface with the chance of the light it still carries, and the
+ones that go on count for the ones that ended, so the average stays right. A white world under a white sky stays nearly as
+bright under a roof as in the open.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setPathTracing(boolean)</code></td>
+<td>Trace paths in place of the one bounce of global illumination (it replaces it; both on is path tracing)</td>
+</tr>
+<tr>
+<td><code>isUsingPathTracing()</code></td>
+<td>Whether the last frame did: asked for, and the GPU can trace rays</td>
+</tr>
+<tr>
+<td><code>setPathTracingBounces(int)</code></td>
+<td>The surfaces a ray can bounce off, 1 to 8 (3 by default); each adds a ray per path and a fainter share of light</td>
+</tr>
+</tbody>
+</table></div>
+<p>It takes the settings of global illumination for the rest: paths per pixel (<code>setRayTracedGlobalIlluminationRays</code>), how far a
+ray looks and the strength. It draws and reads the picture in the same way, so what applies to global illumination (diffuse light
+only, the offscreen drawing, what bounces and what receives) applies here. Its cost is the paths' rays: the bounces plus one, and
+the lights' shadow rays at every surface.</p>
+<p>The picture is noisier than global illumination's, so its filter is stricter. Once a pixel has settled it takes a twentieth of
+each frame's own light (global illumination takes a tenth), so a still view is cleaner and a moving light is followed later,
+after about twenty frames. The spatial passes also weigh a neighbour by how much its brightness differs from the pixel's, in
+steps of the noise there, so a bright patch keeps its edge while the grain is averaged away.</p>
+<p>It works under a temporal upscaler, with the picture drawn at the render size and the paths traced there.</p>
+<h3 id="dlss-ray-reconstruction">DLSS Ray Reconstruction</h3>
+<p>Where the upscaler is <a href="upscaling.html#dlss-ray-reconstruction">DLSS with the Ray Reconstruction libraries</a> the scene does not filter
+the paths itself. NVIDIA's denoiser is built for exactly this picture, and does the enlarging at the same time, so the scene gives
+it the light as the rays found it (one noisy path per pixel, nothing averaged) and what it needs to tell the surfaces apart, and
+takes back the clean, display-size picture:</p>
+<ul>
+<li>the <strong>diffuse albedo</strong>: the colour each surface reflects diffusely (a metal has none), so the denoiser can tell the light from the
+colour it is seen on;</li>
+<li>the <strong>specular albedo</strong>: how much of the light each surface reflects like a mirror, from the same fit of the split-sum integral the
+sky's reflection uses;</li>
+<li>the <strong>normal</strong> in world space and the <strong>roughness</strong> in its alpha channel.</li>
+</ul>
+<p>They are drawn at the render size, with the jitter of the scene, in three more passes over the solid objects in view (the
+material's own shader writes them, so textures, normal maps, metallic-roughness maps and classic materials are all in); the sky is
+zero. The depth and motion are the ones every temporal upscaler gets.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRayReconstruction(boolean)</code></td>
+<td>Let an upscaler that can denoise path tracing do it (on by default); off, the scene's own filter runs and DLSS only enlarges</td>
+</tr>
+<tr>
+<td><code>isUsingRayReconstruction()</code></td>
+<td>Whether the last frame's paths were cleaned by the upscaler</td>
+</tr>
+</tbody>
+</table></div>
+<p>It needs a temporal upscaler whose <code>denoisesPathTracing()</code> is true, and path tracing on; with any other upscaler, with the setting
+off, or where the GPU can not trace rays, the scene's own filter is used as before. Switching between them restarts the history.</p>
+<h2 id="the-demo">The demo</h2>
+<p><code>me.piitex.examples.demo.RayTracingDemo</code> (in <code>rengl-examples</code>) is a white room, open on the side the camera looks in from, with a red
+wall, a green one, a polished floor, a mirror ball, a tall box, a spinning cube, a lamp in the ceiling and an orange orb that circles
+inside with a light of its own. The panel has a preset (rasterized, shadows, shadows with reflections and occlusion, one bounce of
+global illumination, path tracing) and a check box for each effect, sliders for the path bounces and the rays per pixel, the upscaler
+and render scale of <a href="upscaling.html#the-demo">the upscaling demo</a>, a check box for Ray Reconstruction, one for the ceiling lamp and one to
+freeze the motion, and the camera either sweeps in front of the room or is orbited with the mouse. Under them are the frame rate and the
+sizes drawn and shown, which effects the last frame really used, and what cleaned up the noise: DLSS Ray Reconstruction, the engine's own
+filter, or nothing where nothing is noisy. Things worth trying:</p>
+<ul>
+<li>the mirror ball and the floor go from black and the sky to the room as reflections are switched on;</li>
+<li>with path tracing the red and green walls tint the box, the floor and the ceiling beside them, which one bounce only half does;</li>
+<li>turn the lamp off: the room is lit by the orb alone, by light that went round the walls, and it follows the orb about a few frames
+late (the denoiser averages over frames);</li>
+<li>at 33% or 50% with DLSS, switch Ray Reconstruction off and on to compare it with the engine's filter, and the upscalers with each other.</li>
+</ul>
+<p>It starts with path tracing and the best upscaler there is. Run it from the repository folder; the libraries of the vendors are found
+as for the upscaling demo, and the extra options choose where it starts:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6">--enable-native-access=ALL-UNNAMED
+-Drengl.dlss.dir=C:/path/to/dlss          (sl.*.dll, nvngx_*.dll; add sl.dlss_d.dll and nvngx_dlssd.dll for Ray Reconstruction)
+-Drengl.demo.preset=0                     (0 rasterized ... 4 path tracing)
+-Drengl.demo.upscaler=builtin             (smooth, builtin, fsr or dlss)
+-Drengl.demo.reconstruction=false         (start without Ray Reconstruction)</code></pre></div>
+<p>It draws with Vulkan, without vsync. On a GPU without ray queries the rays are traced in shader code, which is slower.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>The 3D layer turns each mesh into a <strong>bottom-level acceleration structure</strong> (once, when it first has to be traced, and freed
+when the scene stops using it) and, every frame, places them all in a <strong>top-level acceleration structure</strong> with the transform of
+each node and instance. The scene's fragment shader (shadows, reflections) and the occlusion pass hold that structure and shoot
+their rays with a <code>rayQueryEXT</code>. Moving nodes cost nothing extra: the top level is rebuilt from their current transforms. The
+rebuild is one copy of the structure for each frame in flight, so the frame being drawn never reads one that is being rebuilt.</p>
+<p>Each placement carries a ray mask: shadow rays see the nodes that cast shadows, reflection, occlusion and global illumination
+rays see every solid node.</p>
+<p>Global illumination draws the solid objects in view one more time before the scene, with the scene's camera, into a half float
+picture whose shader traces the rays and writes the light a surface receives (and its depth); the post pass filters that picture
+(with the packed depth picture occlusion uses, drawn for it) and the scene's own pass then reads the result at each pixel in place
+of the flat or sky ambient light.</p>
+<p>What a reflection reads where it hits is in a table the top level keeps next to it, one record for each placement: the
+address of the mesh's vertices and indices (the shader reads them through a buffer reference, so a hit's normal and texture
+coordinates are interpolated from its triangle), the material's colour and parameters, and the place of its texture in an
+array of up to 32 that is bound with the frame (picked per pixel, which the ray tracing devices allow). That is the
+&quot;bindless&quot; part of hit shading: nothing is bound per draw for it.</p>
+<h2 id="without-ray-queries">Without ray queries</h2>
+<p>A GPU with no ray queries (and a Mac, where MoltenVK has none) traces the rays in the fragment shaders themselves, so shadows,
+reflections, occlusion, global illumination and path tracing are all there, drawn the same way. Nothing is asked for: it is used
+wherever <code>supportsRayTracing()</code> would otherwise be false and the device is Vulkan 1.2 or newer; <code>softwareRayTracing()</code> says it
+is the one in use, and the log says so when the device starts.</p>
+<p>What the hardware keeps, the CPU builds. Each mesh gets a <strong>bounding volume hierarchy</strong> over its triangles (cut by the surface area
+heuristic, once, when it is first traced) and each frame a second hierarchy over the placed instances, rebuilt from their
+transforms like the top level is. They are kept in storage buffers: one holds every mesh's hierarchy, triangles and vertices
+and grows as meshes come, the other the frame's instances, one copy for each frame in flight. The shader walks the instances,
+takes the ray into the mesh's own space with the instance's inverse matrix, walks the triangles, and tests them (Möller-Trumbore).
+It is the same two levels as an acceleration structure, so everything built on a hit (the table of materials, the masks, the
+nearest-hit and any-hit rules) is shared.</p>
+<p>It costs more: the walk runs on the shader cores instead of the RT cores, so several effects at once on a big scene want a fast
+GPU. Use fewer rays (<code>setRayTracedGlobalIlluminationRays</code>), shorter ones, or only the effects you need. It has run on an Apple
+M5 through MoltenVK, where <code>RayTracingDemo</code>'s default preset (path tracing) drew about 15 to 24 frames a second at 3200 by 1800;
+the other presets were not timed there. On an RTX 4090 it is not what you would choose, but every ray test passes with it forced
+on. The triangles of all the
+meshes share one storage buffer, so a scene with more than fits the GPU's (<code>maxStorageBufferRange</code>) leaves the meshes that do not
+fit out, with an error in the log.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Drengl.3d.softrays=false</code></td>
+<td>Never trace in shader code: a GPU without ray queries keeps its shadow maps and sky as before</td>
+</tr>
+<tr>
+<td><code>-Drengl.3d.softrays=true</code></td>
+<td>Always, also where ray queries exist (to compare them)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="using-it-yourself">Using it yourself</h2>
+<p>The same pieces are on <code>GpuDevice</code> for <a href="custom-rendering.html">custom rendering</a>: <code>supportsRayTracing()</code>,
+<code>createRayGeometry(vertices, vertexCount, floatsPerVertex, indices)</code> for a mesh, <code>createRayScene(capacity)</code> and
+<code>RayScene.update(instances)</code> for a world of <code>RayInstance</code>s, and <code>RenderPass.bindAccelerationStructure(binding, scene)</code> to give
+one to a shader, which declares it with <code>layout(set = 0, binding = N) uniform accelerationStructureEXT world;</code>. A shader that
+uses <code>GL_EXT_ray_query</code> has to be <code>#version 460</code> and only compiles on Vulkan.</p>
+<p>A <code>RayInstance</code> also takes a ray <code>mask</code> (a ray only hits an instance whose mask shares a bit with its cull mask) and up to 20
+floats of <code>data</code> of your own. <code>RayScene.dataAddress()</code> is the GPU address of a table with one 96 byte record for each
+instance, in order (the address of its geometry's vertices, the address of its indices, then the data), and
+<code>RayGeometry.vertexAddress()</code> / <code>indexAddress()</code> are the addresses of one mesh's; a shader with <code>GL_EXT_buffer_reference</code> reads a
+hit through them, the <code>gl_InstanceCustomIndexEXT</code> of the hit being its place in the table.
+<code>RenderPass.bindTextures(binding, textures)</code> binds an array of samplers.</p>
+<div class="code"><div class="code-bar"><span>glsl</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-glsl">#version 460
+#extension GL_EXT_ray_query : require
+layout(set = 0, binding = 0) uniform accelerationStructureEXT world;
+// ...
+rayQueryEXT query;
+rayQueryInitializeEXT(query, world, gl_RayFlagsOpaqueEXT, 0xFF, origin, 0.001, direction, 1000.0);
+while (rayQueryProceedEXT(query)) { }
+bool hit = rayQueryGetIntersectionTypeEXT(query, true) != gl_RayQueryCommittedIntersectionNoneEXT;</code></pre></div>
+<p>Where <code>softwareRayTracing()</code> is true the scene is bound twice, with <code>bindAccelerationStructure(binding, scene)</code> and
+<code>bindRayGeometry(otherBinding, scene)</code>, and the shader takes its declarations and <code>softTrace</code> from
+<code>SoftRayShaders.declarations(binding, otherBinding)</code> (<code>#version 450</code>, no extension) in place of the structure and the query:</p>
+<div class="code"><div class="code-bar"><span>glsl</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-glsl">SoftHit hit;
+bool found = softTrace(origin, direction, 0.001, 1000.0, 0xFFu, false, hit); // hit.t, hit.instance, hit.triangle, hit.bary</code></pre></div>
+<p><code>dataAddress()</code>, <code>vertexAddress()</code> and <code>indexAddress()</code> are 0 there: the shader reads a hit's instance data and vertices through
+<code>SoftRayShaders</code> too.</p>
+<h2 id="not-done-yet">Not done yet</h2>
+<p>Soft shadows from a light with a size, reflections of reflections, rough reflections that blur (they need many paths and a
+filter for the specular light, which path tracing does not have yet: only the diffuse light is traced), light picked straight
+from bright surfaces and lights so a small one is not noisy, shadows and reflections of skinned and alpha-cut nodes, a specular
+hit distance for Ray Reconstruction (it is not given one, so it follows a reflection by the surface's own motion), and a denoiser
+for other vendors (NRD) are what come next.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="physx.html"><small>← Previous</small>PhysX</a><a class="next" href="upscaling.html"><small>Next →</small>Upscaling</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/ray-tracing.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#what-you-need">What you need</a></li><li class="l2"><a href="#shadows">Shadows</a></li><li class="l2"><a href="#reflections">Reflections</a></li><li class="l2"><a href="#ambient-occlusion">Ambient occlusion</a></li><li class="l2"><a href="#global-illumination">Global illumination</a></li><li class="l3"><a href="#the-noise-and-the-filter">The noise and the filter</a></li><li class="l2"><a href="#path-tracing">Path tracing</a></li><li class="l3"><a href="#dlss-ray-reconstruction">DLSS Ray Reconstruction</a></li><li class="l2"><a href="#the-demo">The demo</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#without-ray-queries">Without ray queries</a></li><li class="l2"><a href="#using-it-yourself">Using it yourself</a></li><li class="l2"><a href="#not-done-yet">Not done yet</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

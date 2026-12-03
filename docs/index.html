@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RenGL Documentation – RenGL docs</title>
+  <meta name="description" content="RenGL is a Java window toolkit built on GLFW and Skia (through Skiko), drawing with Metal on macOS and OpenGL on Windows and Linux, or Vulkan if you ask…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="docs" data-docs-root="">
+  <script src="../js/layout.js" data-root="../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../index.html">Home</a><a href="index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="modules.html">Modules</a></li><li><a href="3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="core/index.html">Overview</a></li><li><a href="core/engine.html">Engine</a></li><li><a href="core/window.html">Window</a></li><li><a href="core/element.html">Element</a></li><li><a href="core/overlay.html">Overlay</a></li><li><a href="core/snapshots.html">Snapshots</a></li><li><a href="core/rendering-apis.html">Rendering APIs</a></li><li><a href="core/scheduler.html">Scheduler</a></li><li><a href="core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="containers/index.html">Overview</a></li><li><a href="containers/container.html">Container</a></li><li><a href="containers/scroll-container.html">ScrollContainer</a></li><li><a href="containers/resizable-container.html">ResizableContainer</a></li><li><a href="containers/modal-container.html">ModalContainer</a></li><li><a href="containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="containers/tree-view.html">TreeView</a></li><li><a href="containers/table-view.html">TableView</a></li><li><a href="containers/list-box.html">ListBox</a></li><li><a href="containers/accordion-container.html">AccordionContainer</a></li><li><a href="containers/toast-manager.html">ToastManager</a></li><li><a href="containers/message-box.html">MessageBox</a></li><li><a href="containers/tool-bar.html">ToolBar</a></li><li><a href="containers/status-bar.html">StatusBar</a></li><li><a href="containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="layouts/index.html">Overview</a></li><li><a href="containers/layout-files.html">Layout files</a></li><li><a href="layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="layouts/grid-layout.html">GridLayout</a></li><li><a href="layouts/stack-layout.html">StackLayout</a></li><li><a href="layouts/flow-layout.html">FlowLayout</a></li><li><a href="layouts/dock-layout.html">DockLayout</a></li><li><a href="containers/split-container.html">SplitContainer</a></li><li><a href="containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="overlays/text-overlay.html">TextOverlay</a></li><li><a href="overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="overlays/link-overlay.html">LinkOverlay</a></li><li><a href="overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="overlays/image-overlay.html">ImageOverlay</a></li><li><a href="overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="charts/index.html">Overview</a></li><li><a href="charts/line-chart.html">Line chart</a></li><li><a href="charts/bar-chart.html">Bar chart</a></li><li><a href="charts/scatter-chart.html">Scatter chart</a></li><li><a href="charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="game/index.html">Overview</a></li><li><a href="game/scenes.html">Scenes</a></li><li><a href="game/pointer.html">The pointer in the world</a></li><li><a href="game/entities.html">Entities and scene files</a></li><li><a href="game/game-time.html">Game time</a></li><li><a href="game/transitions.html">Scene transitions</a></li><li><a href="game/geometry.html">Geometry and raycasts</a></li><li><a href="game/spatial-grid.html">Spatial grid</a></li><li><a href="game/random.html">Random numbers</a></li><li><a href="game/events.html">Events</a></li><li><a href="game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="graphics/index.html">Overview</a></li><li><a href="graphics/camera.html">Camera</a></li><li><a href="graphics/sprites.html">Sprites</a></li><li><a href="graphics/atlases.html">Texture atlases</a></li><li><a href="graphics/tile-maps.html">Tile maps</a></li><li><a href="graphics/sprite-animation.html">Sprite animation</a></li><li><a href="graphics/particles.html">Particles</a></li><li><a href="graphics/shaders.html">Shaders and post effects</a></li><li><a href="graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="3d/index.html">Overview</a></li><li><a href="3d/viewport-3d.html">Viewport3D</a></li><li><a href="3d/background-3d.html">Background3D</a></li><li><a href="3d/scenes.html">Scenes</a></li><li><a href="3d/scene-files.html">Scene files</a></li><li><a href="3d/lighting.html">Lighting</a></li><li><a href="3d/models.html">Models</a></li><li><a href="3d/animation.html">Animation</a></li><li><a href="3d/physics.html">Physics</a></li><li><a href="3d/instancing.html">Instancing</a></li><li><a href="3d/custom-rendering.html">Custom rendering</a></li><li><a href="3d/lod.html">Levels of detail</a></li><li><a href="3d/physx.html">PhysX</a></li><li><a href="3d/ray-tracing.html">Ray tracing</a></li><li><a href="3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="audio/index.html">Overview</a></li><li><a href="audio/sound.html">Sound</a></li><li><a href="audio/music.html">Music</a></li><li><a href="audio/playback.html">Playback</a></li><li><a href="audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="styling/index.html">Overview</a></li><li><a href="styling/colors-and-paints.html">Colors and paints</a></li><li><a href="styling/styling.html">Styling</a></li><li><a href="styling/theming.html">Theming</a></li><li><a href="styling/backgrounds.html">Backgrounds</a></li><li><a href="styling/fonts.html">Fonts</a></li><li><a href="styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="animation/transitions.html">Animation and transitions</a></li><li><a href="animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="input/index.html">Overview</a></li><li><a href="input/input-and-focus.html">Input and focus</a></li><li><a href="input/game-input.html">Game input</a></li><li><a href="input/accessibility.html">Accessibility</a></li><li><a href="input/gamepad.html">Gamepads</a></li><li><a href="input/tooltips.html">Tooltips</a></li><li><a href="input/file-dialogs.html">File dialogs</a></li><li><a href="input/menus.html">Menus</a></li><li><a href="input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="text/index.html">Overview</a></li><li><a href="text/text-editing-options.html">TextEditingOptions</a></li><li><a href="text/spell-checking.html">Spell checking</a></li><li><a href="text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="reference/index.html">Overview</a></li><li><a href="reference/custom-elements.html">Writing custom elements</a></li><li><a href="reference/utilities.html">Utilities</a></li><li><a href="reference/browser.html">Browser</a></li><li><a href="reference/packaging.html">Packaging</a></li><li><a href="reference/app-environment.html">AppEnvironment</a></li><li><a href="reference/downloads.html">Downloads</a></li><li><a href="reference/config.html">Config</a></li><li><a href="reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#how-the-docs-are-organized">How the docs are organized</a></li><li class="l2"><a href="#conventions-used-in-these-docs">Conventions used in these docs</a></li></ul></details>
+      <article class="prose">
+<h1 id="rengl-documentation">RenGL Documentation</h1>
+<p>RenGL is a Java window toolkit built on GLFW and Skia (through Skiko), drawing with Metal on macOS and OpenGL on
+Windows and Linux, or Vulkan if you ask for it. It draws its own widgets instead of wrapping a native widget set, and
+it has no CSS engine. Everything is styled from Java. An optional <a href="3d/index.html">3D layer</a> adds OpenGL and Vulkan 3D to
+the same windows; programs that don't use it never pay for it.</p>
+<p>The API keeps the same four-level shape as RenEngine:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-text">Engine ──drives──▶ Window ──holds──▶ Container ──holds──▶ Element / Overlay
+                                        ▲
+                       Layout, ScrollContainer, SplitContainer and
+                       ModalContainer are all just Containers</code></pre></div>
+<p>If you are new, read <a href="getting-started.html">Getting started</a> and then <a href="architecture.html">Architecture</a>.</p>
+<h2 id="how-the-docs-are-organized">How the docs are organized</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="getting-started.html">Getting started</a></td>
+<td>Requirements, building, running, your first window</td>
+</tr>
+<tr>
+<td><a href="architecture.html">Architecture</a></td>
+<td>Threads, the frame loop, coordinates, how events reach elements</td>
+</tr>
+<tr>
+<td><a href="modules.html">Modules</a></td>
+<td>The Maven artifacts, what each one brings, and which to depend on</td>
+</tr>
+<tr>
+<td><a href="3d-status.html">Vulkan and 3D status</a></td>
+<td>Progress, known issues and next steps for the Vulkan backend and the optional 3D layer</td>
+</tr>
+<tr>
+<td><strong><a href="core/index.html">Core</a></strong></td>
+<td>Engine, Window, Element, Overlay</td>
+</tr>
+<tr>
+<td><a href="core/engine.html">Engine</a></td>
+<td>Starting the engine and what it does every frame</td>
+</tr>
+<tr>
+<td><a href="core/window.html">Window</a></td>
+<td><code>Window</code>, <code>WindowOptions</code>, popups, modals, focus</td>
+</tr>
+<tr>
+<td><a href="core/element.html">Element</a></td>
+<td>The base class of everything drawable: position, events, tooltips, scale, transitions</td>
+</tr>
+<tr>
+<td><a href="core/overlay.html">Overlay</a></td>
+<td>The base class of every widget, and how to write your own</td>
+</tr>
+<tr>
+<td><a href="core/snapshots.html">Snapshots</a></td>
+<td>Capture a container or the window as an image (PNG, or an <code>ImageOverlay</code>)</td>
+</tr>
+<tr>
+<td><a href="core/rendering-apis.html">Rendering APIs</a></td>
+<td><code>RenderAPI</code>: OpenGL, Metal or Vulkan per window, fallbacks, and the Vulkan debugging switches</td>
+</tr>
+<tr>
+<td><a href="core/scheduler.html">Scheduler</a></td>
+<td>Timers, <code>runLater</code>, and background work with results delivered on the render thread</td>
+</tr>
+<tr>
+<td><a href="core/loading.html">Loading</a></td>
+<td><code>Loader</code>: background loading in named steps, with progress for a loading screen</td>
+</tr>
+<tr>
+<td><strong><a href="containers/index.html">Containers</a></strong></td>
+<td>Container, ScrollContainer, ResizableContainer, ModalContainer, ReorderableGrid, TreeView</td>
+</tr>
+<tr>
+<td><a href="containers/container.html">Container</a></td>
+<td>Holding children, dragging, collision, clipping</td>
+</tr>
+<tr>
+<td><a href="containers/scroll-container.html">ScrollContainer</a></td>
+<td>Scrollable, clipped content</td>
+</tr>
+<tr>
+<td><a href="containers/resizable-container.html">ResizableContainer</a></td>
+<td>Follows the window, scales its contents, drag-to-resize</td>
+</tr>
+<tr>
+<td><a href="containers/modal-container.html">ModalContainer</a></td>
+<td>Dialogs that block the rest of the UI</td>
+</tr>
+<tr>
+<td><a href="containers/reorderable-grid.html">ReorderableGrid</a></td>
+<td>Drag-to-rearrange grid of items</td>
+</tr>
+<tr>
+<td><a href="containers/tree-view.html">TreeView</a></td>
+<td>A tree of items, like an editor's hierarchy or a file browser</td>
+</tr>
+<tr>
+<td><a href="containers/table-view.html">TableView</a></td>
+<td>Rows and columns with a fixed header, click-to-sort and resizable columns, check boxes and cells that edit in place</td>
+</tr>
+<tr>
+<td><a href="containers/table-view.html#tree-tables">TreeTableView</a></td>
+<td>A table whose rows form a tree, with columns across every level</td>
+</tr>
+<tr>
+<td><a href="containers/list-box.html">ListBox</a> · <a href="containers/accordion-container.html">AccordionContainer</a></td>
+<td>A pick-one-or-many list; sections that fold</td>
+</tr>
+<tr>
+<td><a href="containers/toast-manager.html">ToastManager</a> · <a href="containers/message-box.html">MessageBox</a></td>
+<td>Corner notifications; one-line alert, confirm, prompt and choose dialogs</td>
+</tr>
+<tr>
+<td><a href="containers/tool-bar.html">ToolBar</a> · <a href="containers/status-bar.html">StatusBar</a></td>
+<td>The strips along the top and bottom of a window</td>
+</tr>
+<tr>
+<td><a href="containers/console-log.html">ConsoleLog</a></td>
+<td>A scrolling log with a command line, history and completion: a developer console or a chat window</td>
+</tr>
+<tr>
+<td><strong><a href="layouts/index.html">Layouts</a></strong></td>
+<td>Automatic positioning</td>
+</tr>
+<tr>
+<td><a href="layouts/index.html">Layouts overview</a></td>
+<td>How automatic positioning works</td>
+</tr>
+<tr>
+<td><a href="containers/layout-files.html">Layout files</a></td>
+<td>Load a screen designed in the editor from JSON</td>
+</tr>
+<tr>
+<td><a href="layouts/vertical-layout.html">VerticalLayout</a> · <a href="layouts/horizontal-layout.html">HorizontalLayout</a> · <a href="layouts/grid-layout.html">GridLayout</a> · <a href="layouts/stack-layout.html">StackLayout</a> · <a href="layouts/flow-layout.html">FlowLayout</a> · <a href="layouts/dock-layout.html">DockLayout</a> · <a href="containers/split-container.html">SplitContainer</a> · <a href="containers/tab-container.html">TabContainer</a></td>
+<td>One page per layout</td>
+</tr>
+<tr>
+<td><strong><a href="overlays/index.html">Overlays</a></strong> (widgets)</td>
+<td>Every widget, one page each</td>
+</tr>
+<tr>
+<td><a href="overlays/index.html">Overlay catalog</a></td>
+<td>Every widget at a glance</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><a href="overlays/text-overlay.html">TextOverlay</a> · <a href="overlays/text-flow-overlay.html">TextFlowOverlay</a> · <a href="overlays/text-field-overlay.html">TextFieldOverlay</a> · <a href="overlays/text-area-overlay.html">TextAreaOverlay</a> · <a href="overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a> · <a href="overlays/formatted-text-overlay.html">FormattedTextOverlay</a></td>
+</tr>
+<tr>
+<td>Controls</td>
+<td><a href="overlays/button-overlay.html">ButtonOverlay</a> · <a href="overlays/link-overlay.html">LinkOverlay</a> · <a href="overlays/checkbox-overlay.html">CheckBoxOverlay</a> · <a href="overlays/radio-button-overlay.html">RadioButtonOverlay</a> · <a href="overlays/dropdown-overlay.html">DropdownOverlay</a> · <a href="overlays/slider-overlay.html">SliderOverlay</a> · <a href="overlays/range-slider-overlay.html">RangeSliderOverlay</a> · <a href="overlays/combo-box-overlay.html">ComboBoxOverlay</a> · <a href="overlays/spinner-overlay.html">SpinnerOverlay</a> · <a href="overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a> · <a href="overlays/color-picker-overlay.html">ColorPickerOverlay</a> · <a href="overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td><a href="overlays/progress-bar-overlay.html">ProgressBarOverlay</a> · <a href="overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a> · <a href="overlays/separator-overlay.html">SeparatorOverlay</a> · <a href="overlays/spacer-overlay.html">SpacerOverlay</a></td>
+</tr>
+<tr>
+<td>Game</td>
+<td><a href="overlays/knob-overlay.html">KnobOverlay</a> · <a href="overlays/gauge-overlay.html">GaugeOverlay</a> · <a href="overlays/joystick-overlay.html">JoystickOverlay</a> · <a href="overlays/minimap-overlay.html">MinimapOverlay</a> · <a href="overlays/hotkey-overlay.html">HotkeyOverlay</a> · <a href="overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></td>
+</tr>
+<tr>
+<td>Images</td>
+<td><a href="overlays/image-overlay.html">ImageOverlay</a> · <a href="overlays/icon-overlay.html">IconOverlay</a></td>
+</tr>
+<tr>
+<td><strong><a href="charts/index.html">Charts</a></strong></td>
+<td>Line, bar, scatter, pie and donut charts drawn by the engine, with live data</td>
+</tr>
+<tr>
+<td><a href="charts/line-chart.html">Line chart</a></td>
+<td><code>LineChartOverlay</code>: lines, smooth curves, filled areas, gaps, a log axis, a time axis</td>
+</tr>
+<tr>
+<td><a href="charts/bar-chart.html">Bar chart</a></td>
+<td><code>BarChartOverlay</code>: grouped, stacked and horizontal bars, on a log axis if you like</td>
+</tr>
+<tr>
+<td><a href="charts/scatter-chart.html">Scatter chart</a></td>
+<td><code>ScatterChartOverlay</code>: points and bubbles on two numeric axes</td>
+</tr>
+<tr>
+<td><a href="charts/pie-chart.html">Pie chart</a></td>
+<td><code>PieChartOverlay</code>: pies and donuts</td>
+</tr>
+<tr>
+<td><strong><a href="game/index.html">Game</a></strong></td>
+<td>Scenes and the game loop</td>
+</tr>
+<tr>
+<td><a href="game/scenes.html">Scenes</a></td>
+<td><code>Scene</code> and <code>SceneManager</code>: menus, gameplay, pause menus, and moving between them</td>
+</tr>
+<tr>
+<td><a href="game/pointer.html">The pointer in the world</a></td>
+<td>Hover, click and drag things in a scene's world: <code>Scene.setCamera</code>, pointer hooks, <code>PickLayer</code> and <code>Pickable</code>; interface elements in the world with <code>getWorldContainer()</code></td>
+</tr>
+<tr>
+<td><a href="game/entities.html">Entities and scene files</a></td>
+<td><code>EntityScene</code>, entities, components and <code>@Property</code>: levels as JSON files that load into running scenes</td>
+</tr>
+<tr>
+<td><a href="game/game-time.html">Game time</a></td>
+<td>Fixed-step updates, time scale, pausing, smooth drawing between steps</td>
+</tr>
+<tr>
+<td><a href="game/transitions.html">Scene transitions</a></td>
+<td>Fades, slides, wipes and custom effects when the scenes change</td>
+</tr>
+<tr>
+<td><a href="game/geometry.html">Geometry and raycasts</a></td>
+<td><code>Vec2</code>, <code>Rect</code>, <code>Circle</code>, <code>Polygon</code>: overlap tests, raycasts, pushing apart, moving and sliding among walls, and number, angle and animation helpers</td>
+</tr>
+<tr>
+<td><a href="game/spatial-grid.html">Spatial grid</a></td>
+<td><code>SpatialGrid</code>: find the things near a place quickly: in an area, within a radius, the nearest</td>
+</tr>
+<tr>
+<td><a href="game/random.html">Random numbers</a></td>
+<td><code>Rng</code>: ranges, odds, picks, weighted picks and points in a circle, from a seed</td>
+</tr>
+<tr>
+<td><a href="game/events.html">Events</a></td>
+<td><code>EventBus</code>: tell other parts of the game what happened without knowing about them</td>
+</tr>
+<tr>
+<td><a href="game/pooling.html">Object pools</a></td>
+<td><code>Pool</code>: reuse bullets, particles and other short-lived objects instead of creating new ones</td>
+</tr>
+<tr>
+<td><strong><a href="graphics/index.html">Graphics</a></strong></td>
+<td>Drawing a 2D game world</td>
+</tr>
+<tr>
+<td><a href="graphics/camera.html">Camera</a></td>
+<td><code>Camera</code>: position, zoom, rotation, viewports, following, shake, and mouse to world coordinates</td>
+</tr>
+<tr>
+<td><a href="graphics/sprites.html">Sprites</a></td>
+<td><code>Texture</code>, <code>TextureRegion</code>, <code>Sprite</code>, and <code>SpriteBatch</code> for drawing many in order and in few calls</td>
+</tr>
+<tr>
+<td><a href="graphics/atlases.html">Texture atlases</a></td>
+<td><code>TextureAtlas</code>: packed sprite sheets from TexturePacker, Aseprite and similar tools</td>
+</tr>
+<tr>
+<td><a href="graphics/tile-maps.html">Tile maps</a></td>
+<td><code>TileMap</code>: levels from the Tiled map editor, orthogonal, isometric, staggered or hexagonal: drawing, picking a cell, collision shapes, objects and properties</td>
+</tr>
+<tr>
+<td><a href="graphics/sprite-animation.html">Sprite animation</a></td>
+<td><code>Animation</code> and <code>AnimationPlayer</code>: frame animation, loop modes, frame events</td>
+</tr>
+<tr>
+<td><a href="graphics/particles.html">Particles</a></td>
+<td><code>ParticleSystem</code>, <code>ParticleEffect</code> and <code>ParticleEmitter</code>: sparks, smoke and debris, in bursts or a steady stream</td>
+</tr>
+<tr>
+<td><a href="graphics/shaders.html">Shaders and post effects</a></td>
+<td><code>ShaderEffect</code>: SkSL shaders to fill shapes or post-process a scene or element</td>
+</tr>
+<tr>
+<td><a href="graphics/debug-drawing.html">Debug drawing</a></td>
+<td><code>DebugDraw</code>: hit boxes, rays and labels drawn in world space</td>
+</tr>
+<tr>
+<td><strong><a href="3d/index.html">3D</a></strong> (optional)</td>
+<td>Showing 3D with OpenGL or Vulkan inside the UI</td>
+</tr>
+<tr>
+<td><a href="3d/viewport-3d.html">Viewport3D</a></td>
+<td>The element that shows 3D in a rectangle of the UI: <code>Content</code>, input, resolution, lifetime</td>
+</tr>
+<tr>
+<td><a href="3d/background-3d.html">Background3D</a></td>
+<td>3D behind the whole window, with the UI drawn over it</td>
+</tr>
+<tr>
+<td><a href="3d/scenes.html">Scenes</a></td>
+<td><code>Scene3D</code>, <code>Node3D</code>, <code>Mesh</code>, <code>Material</code> (classic and PBR), <code>Light</code>, <code>Camera</code>, <code>OrbitControls</code>, picking and the math types</td>
+</tr>
+<tr>
+<td><a href="3d/scene-files.html">Scene files</a></td>
+<td><code>Scene3DFile</code>: a scene built in the editor, saved as JSON and loaded by the game</td>
+</tr>
+<tr>
+<td><a href="3d/lighting.html">Lighting</a></td>
+<td>How lights add up, shadows, and the skybox</td>
+</tr>
+<tr>
+<td><a href="3d/models.html">Models</a></td>
+<td><code>Model.load</code>: glTF, GLB, OBJ, FBX and Collada files</td>
+</tr>
+<tr>
+<td><a href="3d/animation.html">Animation</a></td>
+<td>Clips, <code>AnimationPlayer</code> and skinned meshes</td>
+</tr>
+<tr>
+<td><a href="3d/physics.html">Physics</a></td>
+<td>Rigid bodies: gravity, forces, inertia, collisions, friction and bounce, raycasts and triggers, mesh and hull colliders, joints, a character controller</td>
+</tr>
+<tr>
+<td><a href="3d/instancing.html">Instancing</a></td>
+<td>Thousands of copies of one mesh in a single draw</td>
+</tr>
+<tr>
+<td><a href="3d/custom-rendering.html">Custom rendering</a></td>
+<td>Your own 3D with <code>GpuDevice</code>, pipelines and one GLSL shader for both APIs</td>
+</tr>
+<tr>
+<td><strong><a href="audio/index.html">Audio</a></strong></td>
+<td>Sound effects, streamed music, volume channels</td>
+</tr>
+<tr>
+<td><a href="audio/sound.html">Sound</a></td>
+<td>Short effects held in memory, with random pitch and limits on how often they play</td>
+</tr>
+<tr>
+<td><a href="audio/music.html">Music</a></td>
+<td>Streamed tracks, looping, crossfades</td>
+</tr>
+<tr>
+<td><a href="audio/playback.html">Playback</a></td>
+<td>Volume, pitch, pan, pause, fades and callbacks on a playing sound</td>
+</tr>
+<tr>
+<td><a href="audio/spatial-audio.html">3D audio</a></td>
+<td>Listener, positioned sounds, distance falloff, Doppler, and 2D hearing in one call</td>
+</tr>
+<tr>
+<td><strong><a href="video/index.html">Video</a></strong></td>
+<td><code>VideoOverlay</code> and <code>VideoPlayer</code>: streamed playback of large files with synced sound</td>
+</tr>
+<tr>
+<td><strong><a href="webview/index.html">Web views</a></strong></td>
+<td><code>WebViewOverlay</code>: a web page in an element, login portals (sign-in redirect, PKCE, system-browser sign-in) and an embedded browser; WebView2 on Windows, an installed Chromium browser elsewhere, WKWebView and WebKitGTK opt-in and never run</td>
+</tr>
+<tr>
+<td><strong><a href="styling/index.html">Styling</a></strong></td>
+<td>Colors, box styling, themes, backgrounds, fonts, images</td>
+</tr>
+<tr>
+<td><a href="styling/colors-and-paints.html">Colors and paints</a></td>
+<td><code>Color</code>, <code>RainbowColor</code> (RGB cycling), gradients, animated paints</td>
+</tr>
+<tr>
+<td><a href="styling/styling.html">Styling</a></td>
+<td>Background, border, hover, and corner radius on every element</td>
+</tr>
+<tr>
+<td><a href="styling/theming.html">Theming</a></td>
+<td><code>Theme</code>, <code>ThemeManager</code>, and the &quot;pinned&quot; rule</td>
+</tr>
+<tr>
+<td><a href="styling/backgrounds.html">Backgrounds</a></td>
+<td>Constellation, electric-node, and dot-grid effects behind an element</td>
+</tr>
+<tr>
+<td><a href="styling/fonts.html">Fonts</a></td>
+<td><code>Font</code> and custom fonts</td>
+</tr>
+<tr>
+<td><a href="styling/images-and-icons.html">Images and icons</a></td>
+<td><code>ImageLoader</code>, <code>IconCache</code>, the bundled Feather set</td>
+</tr>
+<tr>
+<td><strong><a href="animation/transitions.html">Animation</a></strong></td>
+<td><code>Transition</code>, fades, scaling, easing, custom transitions</td>
+</tr>
+<tr>
+<td><a href="animation/tweens-and-sequences.html">Tweens and sequences</a></td>
+<td><code>Tween</code> any value, and <code>Sequence</code> steps: &quot;wait 2 seconds, then...&quot;</td>
+</tr>
+<tr>
+<td><strong><a href="input/index.html">Input</a></strong></td>
+<td>Clicks, drags, scrolling, focus, cursors, tooltips, menus, game controls</td>
+</tr>
+<tr>
+<td><a href="input/input-and-focus.html">Input and focus</a></td>
+<td>Clicks, drags, scrolling, keyboard focus, cursors, clipboard</td>
+</tr>
+<tr>
+<td><a href="input/game-input.html">Game input</a></td>
+<td>Polled keys and mouse, named actions and contexts, rebinding, saved key bindings</td>
+</tr>
+<tr>
+<td><a href="input/accessibility.html">Accessibility</a></td>
+<td>Keyboard-only use, names and roles for each control, spoken output with <code>rengl-accessibility</code></td>
+</tr>
+<tr>
+<td><a href="input/gamepad.html">Gamepads</a></td>
+<td>Controllers as bindings or polled, dead zones, one pad per player, rebinding</td>
+</tr>
+<tr>
+<td><a href="input/tooltips.html">Tooltips</a></td>
+<td>Hover bubbles</td>
+</tr>
+<tr>
+<td><a href="input/file-dialogs.html">File dialogs</a></td>
+<td>Native open, save and choose-folder dialogs</td>
+</tr>
+<tr>
+<td><a href="input/menus.html">Menus</a></td>
+<td>Menu bar, popup menus and right-click context menus</td>
+</tr>
+<tr>
+<td><a href="input/radial-menu.html">RadialMenu</a></td>
+<td>A pie menu around the pointer, picked by direction</td>
+</tr>
+<tr>
+<td><strong><a href="text/index.html">Text editing</a></strong></td>
+<td>Shared text options and spell checking</td>
+</tr>
+<tr>
+<td><a href="text/text-editing-options.html">TextEditingOptions</a></td>
+<td>Shared knobs for text fields and areas</td>
+</tr>
+<tr>
+<td><a href="text/spell-checking.html">Spell checking</a></td>
+<td>Offline spell checking in <a href="overlays/rich-text-area-overlay.html"><code>RichTextAreaOverlay</code></a></td>
+</tr>
+<tr>
+<td><strong><a href="reference/index.html">Reference</a></strong></td>
+<td>Custom elements, utilities, known limitations</td>
+</tr>
+<tr>
+<td><a href="reference/custom-elements.html">Writing custom elements</a></td>
+<td>Subclassing <a href="core/element.html"><code>Element</code></a> / <a href="core/overlay.html"><code>Overlay</code></a></td>
+</tr>
+<tr>
+<td><a href="reference/utilities.html">Utilities</a></td>
+<td><code>FormID</code>, <code>AssetManager</code>, <code>FileUtil</code>, <code>ProcessUtil</code>, the AI-disclosure annotations</td>
+</tr>
+<tr>
+<td><a href="reference/browser.html">Browser</a></td>
+<td>Open a web address in the OS default browser, or open and reveal a file or folder, with <code>Browser</code></td>
+</tr>
+<tr>
+<td><a href="reference/packaging.html">Packaging</a></td>
+<td>Ship an app for Windows, macOS and Linux: the RenGL packager (no jpackage, builds every platform and a Windows setup.exe or Linux .deb from one machine), or jpackage for .msi and .dmg</td>
+</tr>
+<tr>
+<td><a href="reference/app-environment.html">AppEnvironment</a></td>
+<td>Dev vs release file locations, chosen automatically</td>
+</tr>
+<tr>
+<td><a href="reference/downloads.html">Downloads</a></td>
+<td>Background HTTP downloads with progress, speed and ETA displays</td>
+</tr>
+<tr>
+<td><a href="reference/config.html">Config</a></td>
+<td>Settings files with flat and nested values</td>
+</tr>
+<tr>
+<td><a href="reference/known-limitations.html">Known limitations</a></td>
+<td>Things that are not implemented yet</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conventions-used-in-these-docs">Conventions used in these docs</h2>
+<ul>
+<li><strong>Coordinates</strong> are logical points with the origin at the <strong>top-left</strong>. <code>x</code>/<code>y</code> on an element is its
+top-left corner. HiDPI scaling is handled inside the renderer, so you never deal with pixels.</li>
+<li><strong>Callbacks run on the render thread.</strong> <code>onAction</code>, <code>onTextChanged</code>, <code>onUpdate</code> and the rest all fire
+from the frame loop. Keep them short, and do not block in them.</li>
+<li><strong>One listener per hook.</strong> <code>onMouseClick</code>, <code>onRender</code>, <code>onUpdate</code> and most <code>onXxx</code> methods hold a single
+listener. Calling one again <em>replaces</em> the previous listener. Widgets such as <a href="overlays/button-overlay.html"><code>ButtonOverlay</code></a> register
+their own click handler, so read the &quot;Gotchas&quot; section of a widget's page before replacing one.</li>
+<li><strong>Setters that &quot;pin&quot;.</strong> Colors and geometry that a theme can drive are <em>pinned</em> the moment you call an
+explicit setter, and a later theme switch will not overwrite them. <code>followTheme()</code> undoes that. See
+<a href="styling/theming.html">Theming</a>.</li>
+<li><strong>Code samples</strong> assume the imports below unless a sample shows its own. Snippets that use a bare
+<code>window</code> or <code>root</code> refer to the <a href="core/window.html"><code>Window</code></a> and full-window <a href="containers/container.html"><code>Container</code></a> from the
+<a href="getting-started.html#your-first-window">first program</a>.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">import me.piitex.engine.*;
+import me.piitex.engine.ui.*;
+import me.piitex.engine.ui.color.*;
+import me.piitex.engine.ui.layout.*;
+import me.piitex.engine.ui.overlays.*;</code></pre></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="next" href="getting-started.html"><small>Next →</small>Getting started</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/README.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#how-the-docs-are-organized">How the docs are organized</a></li><li class="l2"><a href="#conventions-used-in-these-docs">Conventions used in these docs</a></li></ul></aside>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppEnvironment – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.io.AppEnvironment answers &quot;where do my files live?&quot; the same way whether you run from the IDE or from an installed build. There are no…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec" open><summary>Reference</summary><ul><li><a href="index.html">Overview</a></li><li><a href="custom-elements.html">Writing custom elements</a></li><li><a href="utilities.html">Utilities</a></li><li><a href="browser.html">Browser</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="app-environment.html" aria-current="page">AppEnvironment</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="config.html">Config</a></li><li><a href="known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Reference</a><i aria-hidden="true">›</i><span>AppEnvironment</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-two-roots">The two roots</a></li><li class="l2"><a href="#choosing-the-dev-directory">Choosing the dev directory</a></li><li class="l2"><a href="#how-the-mode-is-chosen">How the mode is chosen</a></li><li class="l2"><a href="#api">API</a></li><li class="l2"><a href="#first-run-and-config-defaults">First run and config defaults</a></li><li class="l2"><a href="#migrating-from-a-flag-based-setup">Migrating from a flag-based setup</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="appenvironment">AppEnvironment</h1>
+<p><code>me.piitex.engine.io.AppEnvironment</code> answers &quot;where do my files live?&quot; the same way whether you run from the IDE or
+from an installed build. There are no launch flags to pass and no <code>if (dev)</code> branches in your code: you ask for a
+location by purpose, and the environment picks the folder.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">AppEnvironment env = AppEnvironment.create(&quot;chat-app&quot;);
+
+Path logo = env.getAssetPath(&quot;logo.png&quot;); // shipped, read-only
+Path chars = env.getDirectory(&quot;characters&quot;); // per-user, writable, created if missing
+Config cfg = env.loadOrCreateConfig(&quot;settings.cfg&quot;, c -&gt; c.setDefault(&quot;engine-vsync&quot;, true));
+env.saveConfig(&quot;settings.cfg&quot;, cfg); // always saved to the data directory</code></pre></div>
+<h2 id="the-two-roots">The two roots</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Root</th>
+<th>Holds</th>
+<th>DEV (IDE)</th>
+<th>RELEASE (jar / jpackage)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong> (<code>getDataDirectory()</code>)</td>
+<td>Configs, saves, downloads. Anything the app writes</td>
+<td><code>&lt;working dir&gt;/run</code></td>
+<td>Per-user app data + app name (see <a href="utilities.html#fileutil-and-platform"><code>FileUtil.getAppData</code></a>)</td>
+</tr>
+<tr>
+<td><strong>Assets</strong> (<code>getAssetDirectory()</code>)</td>
+<td>Icons, default configs, anything you ship</td>
+<td><code>&lt;working dir&gt;/src/main/resources</code></td>
+<td>The folder holding the jar. With jpackage, the <code>app</code> folder next to the launcher</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule is: <strong>read shipped files from assets, write everything to data.</strong> An installed app usually cannot write to
+its own folder (<code>Program Files</code>, a signed <code>.app</code> bundle), so nothing should ever be saved to the asset root.
+Dev data lands in <code>run/</code> inside the project so testing never touches your real app data. Add <code>run/</code> to <code>.gitignore</code>.</p>
+<h2 id="choosing-the-dev-directory">Choosing the dev directory</h2>
+<p>To keep development files in the project's <code>app/</code> folder:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">AppEnvironment env = AppEnvironment.builder(&quot;chat-app&quot;)
+        .devDirectory(Path.of(&quot;app&quot;)) // &lt;project&gt;/app for both data and assets, DEV only
+        .build();</code></pre></div>
+<p>Release builds ignore it and keep their normal locations. Relative paths resolve against the working directory.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Builder method</th>
+<th>Applies in</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>devDirectory(dir)</code></td>
+<td>DEV</td>
+<td>Data and assets both use <code>dir</code></td>
+</tr>
+<tr>
+<td><code>devDataDirectory(dir)</code> / <code>devAssetDirectory(dir)</code></td>
+<td>DEV</td>
+<td>Move one root only, for example assets in <code>src/main/resources</code> and data in <code>app/</code></td>
+</tr>
+<tr>
+<td><code>dataDirectory(dir)</code> / <code>assetDirectory(dir)</code></td>
+<td>every mode</td>
+<td>Fixed location, for example a portable build. Wins over the <code>dev...</code> methods</td>
+</tr>
+</tbody>
+</table></div>
+<p>Using one folder for both roots is fine: <code>loadConfig</code> looks for a saved copy first, then the shipped default, so both
+resolve to the same file.</p>
+<h2 id="how-the-mode-is-chosen">How the mode is chosen</h2>
+<p><code>AppEnvironment.detectMode()</code> decides in this order:</p>
+<ol>
+<li>The system property <code>-Drengl.mode=dev</code> or <code>-Drengl.mode=release</code>, if set.</li>
+<li><code>RELEASE</code> if a jpackage launcher or a <a href="packaging.html#the-rengl-packager">RenGL packager</a> launcher started the process (<code>jpackage.app-path</code> is set; both set it).</li>
+<li>Otherwise, where <strong>your application's code</strong> was loaded from: the first class on the call stack outside
+<code>AppEnvironment</code> (the one that called <code>create</code> or <code>detectMode</code>). A jar file means <code>RELEASE</code>, a folder of classes
+(as in the IDE or <code>mvn</code>) means <code>DEV</code>, and <code>DEV</code> if the location cannot be found.</li>
+</ol>
+<p>It looks at your code, not the engine's, because the engine is a jar in both modes when your project depends on it.
+So the IDE gives <code>DEV</code> and every packaged build gives <code>RELEASE</code> without you doing anything. Use the property when you
+want to test release layout from the IDE.</p>
+<h2 id="api">API</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AppEnvironment.create(name)</code></td>
+<td>Detects the mode and uses the default locations. Throws <code>IOException</code> if the data directory cannot be created</td>
+</tr>
+<tr>
+<td><code>AppEnvironment.builder(name)</code></td>
+<td>Overrides, then <code>.build()</code>. <code>.mode(Mode)</code>; <code>.devDirectory(Path)</code>, <code>.devDataDirectory(Path)</code>, <code>.devAssetDirectory(Path)</code> change <strong>DEV only</strong>; <code>.dataDirectory(Path)</code>, <code>.assetDirectory(Path)</code> change <strong>every mode</strong></td>
+</tr>
+<tr>
+<td><code>getMode()</code> / <code>isDev()</code></td>
+<td><code>Mode.DEV</code> or <code>Mode.RELEASE</code></td>
+</tr>
+<tr>
+<td><code>getDataDirectory()</code> / <code>getAssetDirectory()</code></td>
+<td>The two roots. The data directory always exists</td>
+</tr>
+<tr>
+<td><code>getDirectory(first, more...)</code></td>
+<td>A data subfolder, created if missing</td>
+</tr>
+<tr>
+<td><code>getDataPath(relative)</code> / <code>getAssetPath(relative)</code></td>
+<td>A path inside a root. Nothing is created or checked. Paths that escape the root throw <code>IllegalArgumentException</code></td>
+</tr>
+<tr>
+<td><code>loadConfig(relative)</code></td>
+<td>The saved copy in the data directory, else the shipped default (loose file or mounted <code>.pak</code>), else an empty <a href="config.html"><code>Config</code></a></td>
+</tr>
+<tr>
+<td><code>hasSavedConfig(relative)</code></td>
+<td>True if the user has a saved copy. False on a first run, even when a shipped default exists</td>
+</tr>
+<tr>
+<td><code>loadOrCreateConfig(relative, defaults)</code></td>
+<td>First-run helper: loads, applies the <code>defaults</code> lambda, and saves to the data directory if there was no saved copy or the defaults added something</td>
+</tr>
+<tr>
+<td><code>saveConfig(relative, config)</code></td>
+<td>Writes to the data directory</td>
+</tr>
+<tr>
+<td><code>getAssets()</code></td>
+<td>An <a href="utilities.html#assetmanager"><code>AssetManager</code></a> over the asset directory, for packs and direct buffers</td>
+</tr>
+</tbody>
+</table></div>
+<p>A config from <code>loadConfig</code> or <code>loadOrCreateConfig</code> is already bound to its data-directory file, even when it started from
+a shipped default. Just call <code>config.save()</code> and you never have to rebuild the path.</p>
+<p>Create one <code>AppEnvironment</code> at startup and keep it in a static field (or pass it around). It logs where it settled at
+startup: <code>Environment 'chat-app' running in DEV mode (data: ..., assets: ...)</code>.</p>
+<h2 id="first-run-and-config-defaults">First run and config defaults</h2>
+<p><code>loadConfig</code> gives the user's file <strong>wholesale</strong> when one exists, so a setting you add in a later version would be
+missing from old files. <code>loadOrCreateConfig</code> solves both that and the first run:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">Config cfg = env.loadOrCreateConfig(&quot;settings.cfg&quot;, c -&gt; {
+    c.setDefault(&quot;engine-vsync&quot;, true); // only applied where the key is missing
+    c.setDefault(&quot;window.width&quot;, 1280);
+});</code></pre></div>
+<ul>
+<li><strong>First run:</strong> there is no saved copy, so it starts from the shipped default (or empty), applies your defaults,
+and writes the file to the data directory.</li>
+<li><strong>Later runs:</strong> the user's values are kept. Keys they do not have yet are added and the file is re-saved.</li>
+<li><strong>Only need to know if it is a first run?</strong> Use <code>!env.hasSavedConfig(&quot;settings.cfg&quot;)</code>.</li>
+</ul>
+<h2 id="migrating-from-a-flag-based-setup">Migrating from a flag-based setup</h2>
+<p>Replace the mode flags and per-mode <code>File</code> helpers with the environment:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Main.app</code> / <code>Main.run</code> flags, <code>-app</code> argument</td>
+<td>Delete. Detected automatically</td>
+</tr>
+<tr>
+<td><code>getExecutedDirectory()</code> + <code>&quot;logo.png&quot;</code></td>
+<td><code>env.getAssetPath(&quot;logo.png&quot;)</code></td>
+</tr>
+<tr>
+<td><code>getAppDirectory()</code></td>
+<td><code>env.getDataDirectory()</code></td>
+</tr>
+<tr>
+<td><code>new File(getAppDirectory(), &quot;characters/&quot;)</code> + <code>mkdirs()</code></td>
+<td><code>env.getDirectory(&quot;characters&quot;)</code></td>
+</tr>
+<tr>
+<td><code>getBackendDirectory()</code> with <code>if (Main.run) ...</code></td>
+<td><code>env.getDirectory(&quot;backend&quot;)</code> (or an asset path if it ships with the app)</td>
+</tr>
+<tr>
+<td><code>if (Main.app || Main.run)</code> to skip updates in the IDE</td>
+<td><code>if (!env.isDev())</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>Working directory matters in DEV.</strong> The defaults and relative dev paths resolve against <code>user.dir</code>, which is the
+project root when you run from IntelliJ but not if you change the run configuration's working directory. Pass an
+absolute path to the builder to pin them.</li>
+<li><strong>Asset directory can be empty in RELEASE.</strong> If you ship everything inside the jar, use the classpath (or a <code>.pak</code>
+through <code>getAssets()</code>) instead of loose files.</li>
+<li><strong>Testing the release layout:</strong> run with <code>-Drengl.mode=release</code>. Data then goes to the real per-user folder.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="packaging.html"><small>← Previous</small>Packaging</a><a class="next" href="downloads.html"><small>Next →</small>Downloads</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/reference/app-environment.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-two-roots">The two roots</a></li><li class="l2"><a href="#choosing-the-dev-directory">Choosing the dev directory</a></li><li class="l2"><a href="#how-the-mode-is-chosen">How the mode is chosen</a></li><li class="l2"><a href="#api">API</a></li><li class="l2"><a href="#first-run-and-config-defaults">First run and config defaults</a></li><li class="l2"><a href="#migrating-from-a-flag-based-setup">Migrating from a flag-based setup</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

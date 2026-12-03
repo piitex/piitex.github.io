@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started – RenGL docs</title>
+  <meta name="description" content="JDK 25. The project compiles with maven.compiler.source/target = 25. Maven. IntelliJ ships one, or install your own. A GPU/driver that supports OpenGL 3.3…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="docs" data-docs-root="">
+  <script src="../js/layout.js" data-root="../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../index.html">Home</a><a href="index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html" aria-current="page">Getting started</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="modules.html">Modules</a></li><li><a href="3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="core/index.html">Overview</a></li><li><a href="core/engine.html">Engine</a></li><li><a href="core/window.html">Window</a></li><li><a href="core/element.html">Element</a></li><li><a href="core/overlay.html">Overlay</a></li><li><a href="core/snapshots.html">Snapshots</a></li><li><a href="core/rendering-apis.html">Rendering APIs</a></li><li><a href="core/scheduler.html">Scheduler</a></li><li><a href="core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="containers/index.html">Overview</a></li><li><a href="containers/container.html">Container</a></li><li><a href="containers/scroll-container.html">ScrollContainer</a></li><li><a href="containers/resizable-container.html">ResizableContainer</a></li><li><a href="containers/modal-container.html">ModalContainer</a></li><li><a href="containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="containers/tree-view.html">TreeView</a></li><li><a href="containers/table-view.html">TableView</a></li><li><a href="containers/list-box.html">ListBox</a></li><li><a href="containers/accordion-container.html">AccordionContainer</a></li><li><a href="containers/toast-manager.html">ToastManager</a></li><li><a href="containers/message-box.html">MessageBox</a></li><li><a href="containers/tool-bar.html">ToolBar</a></li><li><a href="containers/status-bar.html">StatusBar</a></li><li><a href="containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="layouts/index.html">Overview</a></li><li><a href="containers/layout-files.html">Layout files</a></li><li><a href="layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="layouts/grid-layout.html">GridLayout</a></li><li><a href="layouts/stack-layout.html">StackLayout</a></li><li><a href="layouts/flow-layout.html">FlowLayout</a></li><li><a href="layouts/dock-layout.html">DockLayout</a></li><li><a href="containers/split-container.html">SplitContainer</a></li><li><a href="containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="overlays/text-overlay.html">TextOverlay</a></li><li><a href="overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="overlays/link-overlay.html">LinkOverlay</a></li><li><a href="overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="overlays/image-overlay.html">ImageOverlay</a></li><li><a href="overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="charts/index.html">Overview</a></li><li><a href="charts/line-chart.html">Line chart</a></li><li><a href="charts/bar-chart.html">Bar chart</a></li><li><a href="charts/scatter-chart.html">Scatter chart</a></li><li><a href="charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="game/index.html">Overview</a></li><li><a href="game/scenes.html">Scenes</a></li><li><a href="game/pointer.html">The pointer in the world</a></li><li><a href="game/entities.html">Entities and scene files</a></li><li><a href="game/game-time.html">Game time</a></li><li><a href="game/transitions.html">Scene transitions</a></li><li><a href="game/geometry.html">Geometry and raycasts</a></li><li><a href="game/spatial-grid.html">Spatial grid</a></li><li><a href="game/random.html">Random numbers</a></li><li><a href="game/events.html">Events</a></li><li><a href="game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="graphics/index.html">Overview</a></li><li><a href="graphics/camera.html">Camera</a></li><li><a href="graphics/sprites.html">Sprites</a></li><li><a href="graphics/atlases.html">Texture atlases</a></li><li><a href="graphics/tile-maps.html">Tile maps</a></li><li><a href="graphics/sprite-animation.html">Sprite animation</a></li><li><a href="graphics/particles.html">Particles</a></li><li><a href="graphics/shaders.html">Shaders and post effects</a></li><li><a href="graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="3d/index.html">Overview</a></li><li><a href="3d/viewport-3d.html">Viewport3D</a></li><li><a href="3d/background-3d.html">Background3D</a></li><li><a href="3d/scenes.html">Scenes</a></li><li><a href="3d/scene-files.html">Scene files</a></li><li><a href="3d/lighting.html">Lighting</a></li><li><a href="3d/models.html">Models</a></li><li><a href="3d/animation.html">Animation</a></li><li><a href="3d/physics.html">Physics</a></li><li><a href="3d/instancing.html">Instancing</a></li><li><a href="3d/custom-rendering.html">Custom rendering</a></li><li><a href="3d/lod.html">Levels of detail</a></li><li><a href="3d/physx.html">PhysX</a></li><li><a href="3d/ray-tracing.html">Ray tracing</a></li><li><a href="3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="audio/index.html">Overview</a></li><li><a href="audio/sound.html">Sound</a></li><li><a href="audio/music.html">Music</a></li><li><a href="audio/playback.html">Playback</a></li><li><a href="audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="styling/index.html">Overview</a></li><li><a href="styling/colors-and-paints.html">Colors and paints</a></li><li><a href="styling/styling.html">Styling</a></li><li><a href="styling/theming.html">Theming</a></li><li><a href="styling/backgrounds.html">Backgrounds</a></li><li><a href="styling/fonts.html">Fonts</a></li><li><a href="styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="animation/transitions.html">Animation and transitions</a></li><li><a href="animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="input/index.html">Overview</a></li><li><a href="input/input-and-focus.html">Input and focus</a></li><li><a href="input/game-input.html">Game input</a></li><li><a href="input/accessibility.html">Accessibility</a></li><li><a href="input/gamepad.html">Gamepads</a></li><li><a href="input/tooltips.html">Tooltips</a></li><li><a href="input/file-dialogs.html">File dialogs</a></li><li><a href="input/menus.html">Menus</a></li><li><a href="input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="text/index.html">Overview</a></li><li><a href="text/text-editing-options.html">TextEditingOptions</a></li><li><a href="text/spell-checking.html">Spell checking</a></li><li><a href="text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="reference/index.html">Overview</a></li><li><a href="reference/custom-elements.html">Writing custom elements</a></li><li><a href="reference/utilities.html">Utilities</a></li><li><a href="reference/browser.html">Browser</a></li><li><a href="reference/packaging.html">Packaging</a></li><li><a href="reference/app-environment.html">AppEnvironment</a></li><li><a href="reference/downloads.html">Downloads</a></li><li><a href="reference/config.html">Config</a></li><li><a href="reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Docs</a><i aria-hidden="true">›</i><span>Getting started</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#requirements">Requirements</a></li><li class="l2"><a href="#dependencies">Dependencies</a></li><li class="l2"><a href="#setting-up-a-maven-project">Setting up a Maven project</a></li><li class="l3"><a href="#using-an-unreleased-build">Using an unreleased build</a></li><li class="l3"><a href="#the-pom">The pom</a></li><li class="l3"><a href="#taking-only-some-modules">Taking only some modules</a></li><li class="l2"><a href="#building-the-engine-from-source">Building the engine from source</a></li><li class="l2"><a href="#running">Running</a></li><li class="l2"><a href="#your-first-window">Your first window</a></li><li class="l2"><a href="#a-slightly-bigger-example">A slightly bigger example</a></li><li class="l2"><a href="#where-to-go-next">Where to go next</a></li></ul></details>
+      <article class="prose">
+<h1 id="getting-started">Getting started</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>JDK 25.</strong> The project compiles with <code>maven.compiler.source/target = 25</code>.</li>
+<li><strong>Maven.</strong> IntelliJ ships one, or install your own.</li>
+<li><strong>A GPU/driver that supports OpenGL 3.3 core</strong> (Windows/Linux) or <strong>Metal</strong> (macOS). Vulkan 1.1 is an optional alternative on any of them, see <a href="core/rendering-apis.html">Rendering APIs</a>. The optional <a href="3d/index.html">3D layer</a> needs OpenGL or Vulkan, so on macOS a 3D program asks for Vulkan.</li>
+</ul>
+<h2 id="dependencies">Dependencies</h2>
+<p>RenGL is a set of Maven modules. Start with <code>rengl-core</code> and add the others when you need them (audio, video, Vulkan,
+3D, spell checking, ...), or depend on <code>io.github.piitex:RenGL</code> for all of them. <a href="modules.html">Modules</a> lists them.</p>
+<div class="code"><div class="code-bar"><span>xml</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+    &lt;artifactId&gt;rengl-core&lt;/artifactId&gt;
+    &lt;version&gt;0.2.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre></div>
+<p>That is the Java side. The native libraries (LWJGL's and Skiko's) are a separate artifact per platform,
+<code>rengl-natives-&lt;platform&gt;</code>, so a project also needs the one for the platform it runs on. <a href="#setting-up-a-maven-project">Setting up a Maven project</a> shows how.</p>
+<h2 id="setting-up-a-maven-project">Setting up a Maven project</h2>
+<p>RenGL is on Maven Central, so a project only needs a <code>pom.xml</code> that picks the natives for each platform.</p>
+<h3 id="using-an-unreleased-build">Using an unreleased build</h3>
+<p>Skip this to use a release. To build against the source instead, put the engine in your local Maven repository, in the
+folder you cloned RenGL into (<code>mvnw.cmd</code> on Windows), and give your pom the version the clone has:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-bash">./mvnw install -DskipTests</code></pre></div>
+<p>This installs every module into <code>~/.m2</code>. The native libraries of the six platforms come as separate artifacts,
+<code>rengl-natives-&lt;platform&gt;</code>, which are not part of that command. Install them with:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-bash">./mvnw -q -f rengl-natives/pom.xml -DskipTests -Dmaven.javadoc.skip=true install</code></pre></div>
+<p>Each one holds the Skiko runtime of its platform and depends on LWJGL's natives for it, which Maven downloads from
+Maven Central, so this needs the internet but no other operating system. The platforms are <code>windows</code>, <code>windows-arm64</code>,
+<code>linux</code>, <code>linux-arm64</code>, <code>macos</code> and <code>macos-arm64</code>. <code>rengl-packager\install-natives.ps1</code> (Windows) and
+<code>rengl-packager/install-natives.sh</code> (macOS, Linux) run the same command for you.
+(<code>./mvnw install -DskipTests -Dnatives.platform=all</code> installs the engine and the natives artifacts in one go.) Repeat
+all of it when you update the engine.</p>
+<h3 id="the-pom">The pom</h3>
+<p>A project depends on the engine twice: the engine jars, and the <code>rengl-natives-&lt;platform&gt;</code> artifact, which brings the
+native libraries. The platform comes from a property that one profile per platform sets, so the same <code>pom.xml</code> builds
+on Windows, Linux and macOS:</p>
+<div class="code"><div class="code-bar"><span>xml</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;groupId&gt;com.example&lt;/groupId&gt;
+    &lt;artifactId&gt;myapp&lt;/artifactId&gt;
+    &lt;version&gt;1.0&lt;/version&gt;
+
+    &lt;properties&gt;
+        &lt;maven.compiler.source&gt;25&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;25&lt;/maven.compiler.target&gt;
+        &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+        &lt;rengl.version&gt;0.2.0&lt;/rengl.version&gt;
+        &lt;!-- JVM flags for running the app. The macOS profiles below add -XstartOnFirstThread. --&gt;
+        &lt;rengl.jvmargs&gt;--enable-native-access=ALL-UNNAMED&lt;/rengl.jvmargs&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+            &lt;artifactId&gt;RenGL&lt;/artifactId&gt;
+            &lt;version&gt;${rengl.version}&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;!-- The native libraries (LWJGL and Skiko) of the platform the profiles below pick. --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+            &lt;artifactId&gt;rengl-natives-${rengl.natives}&lt;/artifactId&gt;
+            &lt;version&gt;${rengl.version}&lt;/version&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;profiles&gt;
+        &lt;profile&gt;
+            &lt;id&gt;rengl-windows-x64&lt;/id&gt;
+            &lt;activation&gt;&lt;os&gt;&lt;family&gt;windows&lt;/family&gt;&lt;arch&gt;amd64&lt;/arch&gt;&lt;/os&gt;&lt;/activation&gt;
+            &lt;properties&gt;&lt;rengl.natives&gt;windows&lt;/rengl.natives&gt;&lt;/properties&gt;
+        &lt;/profile&gt;
+        &lt;profile&gt;
+            &lt;id&gt;rengl-windows-arm64&lt;/id&gt;
+            &lt;activation&gt;&lt;os&gt;&lt;family&gt;windows&lt;/family&gt;&lt;arch&gt;aarch64&lt;/arch&gt;&lt;/os&gt;&lt;/activation&gt;
+            &lt;properties&gt;&lt;rengl.natives&gt;windows-arm64&lt;/rengl.natives&gt;&lt;/properties&gt;
+        &lt;/profile&gt;
+        &lt;profile&gt;
+            &lt;id&gt;rengl-linux-x64&lt;/id&gt;
+            &lt;activation&gt;&lt;os&gt;&lt;family&gt;unix&lt;/family&gt;&lt;name&gt;linux&lt;/name&gt;&lt;arch&gt;amd64&lt;/arch&gt;&lt;/os&gt;&lt;/activation&gt;
+            &lt;properties&gt;&lt;rengl.natives&gt;linux&lt;/rengl.natives&gt;&lt;/properties&gt;
+        &lt;/profile&gt;
+        &lt;profile&gt;
+            &lt;id&gt;rengl-linux-arm64&lt;/id&gt;
+            &lt;activation&gt;&lt;os&gt;&lt;family&gt;unix&lt;/family&gt;&lt;name&gt;linux&lt;/name&gt;&lt;arch&gt;aarch64&lt;/arch&gt;&lt;/os&gt;&lt;/activation&gt;
+            &lt;properties&gt;&lt;rengl.natives&gt;linux-arm64&lt;/rengl.natives&gt;&lt;/properties&gt;
+        &lt;/profile&gt;
+        &lt;profile&gt;
+            &lt;id&gt;rengl-macos-x64&lt;/id&gt;
+            &lt;activation&gt;&lt;os&gt;&lt;family&gt;mac&lt;/family&gt;&lt;arch&gt;x86_64&lt;/arch&gt;&lt;/os&gt;&lt;/activation&gt;
+            &lt;properties&gt;
+                &lt;rengl.natives&gt;macos&lt;/rengl.natives&gt;
+                &lt;rengl.jvmargs&gt;-XstartOnFirstThread --enable-native-access=ALL-UNNAMED&lt;/rengl.jvmargs&gt;
+            &lt;/properties&gt;
+        &lt;/profile&gt;
+        &lt;profile&gt;
+            &lt;id&gt;rengl-macos-arm64&lt;/id&gt;
+            &lt;activation&gt;&lt;os&gt;&lt;family&gt;mac&lt;/family&gt;&lt;arch&gt;aarch64&lt;/arch&gt;&lt;/os&gt;&lt;/activation&gt;
+            &lt;properties&gt;
+                &lt;rengl.natives&gt;macos-arm64&lt;/rengl.natives&gt;
+                &lt;rengl.jvmargs&gt;-XstartOnFirstThread --enable-native-access=ALL-UNNAMED&lt;/rengl.jvmargs&gt;
+            &lt;/properties&gt;
+        &lt;/profile&gt;
+    &lt;/profiles&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;!-- mvn compile exec:exec runs the app with the right flags for the platform. --&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.codehaus.mojo&lt;/groupId&gt;
+                &lt;artifactId&gt;exec-maven-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.5.0&lt;/version&gt;
+                &lt;configuration&gt;
+                    &lt;executable&gt;java&lt;/executable&gt;
+                    &lt;arguments&gt;
+                        &lt;argument&gt;${rengl.jvmargs}&lt;/argument&gt;
+                        &lt;argument&gt;-classpath&lt;/argument&gt;
+                        &lt;classpath/&gt;
+                        &lt;argument&gt;com.example.Main&lt;/argument&gt;
+                    &lt;/arguments&gt;
+                &lt;/configuration&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;</code></pre></div>
+<p>Maven picks the profile that matches the computer it runs on:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Profile</th>
+<th><code>rengl.natives</code></th>
+<th>Artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, x86-64</td>
+<td><code>rengl-windows-x64</code></td>
+<td><code>windows</code></td>
+<td><code>rengl-natives-windows</code></td>
+</tr>
+<tr>
+<td>Windows, arm64</td>
+<td><code>rengl-windows-arm64</code></td>
+<td><code>windows-arm64</code></td>
+<td><code>rengl-natives-windows-arm64</code></td>
+</tr>
+<tr>
+<td>Linux, x86-64</td>
+<td><code>rengl-linux-x64</code></td>
+<td><code>linux</code></td>
+<td><code>rengl-natives-linux</code></td>
+</tr>
+<tr>
+<td>Linux, arm64</td>
+<td><code>rengl-linux-arm64</code></td>
+<td><code>linux-arm64</code></td>
+<td><code>rengl-natives-linux-arm64</code></td>
+</tr>
+<tr>
+<td>macOS, Intel</td>
+<td><code>rengl-macos-x64</code></td>
+<td><code>macos</code></td>
+<td><code>rengl-natives-macos</code></td>
+</tr>
+<tr>
+<td>macOS, Apple silicon</td>
+<td><code>rengl-macos-arm64</code></td>
+<td><code>macos-arm64</code></td>
+<td><code>rengl-natives-macos-arm64</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The names are LWJGL's, so <code>macos</code> is the Intel Mac, and <code>linux</code> and <code>windows</code> are x86-64. The Skiko runtime is inside the
+natives artifact's jar, so a program cannot start without it, even on its own platform. The artifact's pom pulls in the
+LWJGL natives the engine's modules use (GLFW, OpenGL, stb, OpenAL, Opus, assimp, shaderc and the rest), whichever modules
+you take.</p>
+<p>To build for a platform other than the one you are on, name it yourself instead of letting a profile pick it:
+<code>mvn -Drengl.natives=linux package</code>.</p>
+<p>Run <code>mvn help:active-profiles</code> to see which profile Maven picked. If a build against an unreleased version says it cannot
+find <code>rengl-natives-...</code>, that platform's <a href="#using-an-unreleased-build">natives artifact was not installed</a>.</p>
+<h3 id="taking-only-some-modules">Taking only some modules</h3>
+<p>A project that depends on individual modules adds the same single natives artifact; it does not depend on which modules
+you take. Import the <a href="modules.html#using-them">BOM</a> so the versions agree:</p>
+<div class="code"><div class="code-bar"><span>xml</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-xml">&lt;dependencyManagement&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+            &lt;artifactId&gt;rengl-bom&lt;/artifactId&gt;
+            &lt;version&gt;${rengl.version}&lt;/version&gt;
+            &lt;type&gt;pom&lt;/type&gt;
+            &lt;scope&gt;import&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
+
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+        &lt;artifactId&gt;rengl-core&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+        &lt;artifactId&gt;rengl-audio&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
+        &lt;artifactId&gt;rengl-natives-${rengl.natives}&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre></div>
+<p><code>rengl-vulkan</code> needs nothing extra on Windows and Linux (they use the system's Vulkan driver); on macOS the natives
+artifact carries MoltenVK. <a href="modules.html#native-libraries">Modules</a> has the list of what each module needs.</p>
+<h2 id="building-the-engine-from-source">Building the engine from source</h2>
+<p>To work on RenGL itself rather than use it:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-bash">mvn compile</code></pre></div>
+<p>The native libraries (LWJGL and Skiko) are picked automatically by OS and architecture through Maven
+profiles (<code>lwjgl-natives-&lt;os&gt;-&lt;arch&gt;</code>). Supported: Linux, macOS and Windows, each on x86-64 and arm64.</p>
+<p>To publish, <code>-Dnatives.platform=all</code> (or the <code>natives-bundle-all</code> profile) also builds the <code>rengl-natives-&lt;platform&gt;</code>
+artifacts, six small jars that need the Skiko runtime of every platform:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-bash">./mvnw -DskipTests -Dnatives.platform=all package</code></pre></div>
+<h2 id="running">Running</h2>
+<p>Run the class that calls <code>Engine.start</code>. With the pom above, <code>mvn compile exec:exec</code> runs <code>com.example.Main</code> with the
+right flags for your platform. To run it any other way, pass these JVM flags yourself (the demos use them):</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-text">-XstartOnFirstThread --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=deny</code></pre></div>
+<ul>
+<li><code>-XstartOnFirstThread</code> matters on macOS, where windowing calls have to happen on the process's first thread. It is needed for Vulkan too.</li>
+<li>The other two flags reduce JVM warnings about native access.</li>
+</ul>
+<p>The window uses the platform's usual graphics API (Metal on macOS, OpenGL elsewhere). To use Vulkan, or to see which one
+you got, see <a href="core/rendering-apis.html">Rendering APIs</a>.</p>
+<h2 id="your-first-window">Your first window</h2>
+<p>Every program follows the same four steps: create a <a href="core/window.html"><code>Window</code></a>, put a <a href="containers/container.html"><code>Container</code></a> in it, put elements in the
+container, then hand the window to an <a href="core/engine.html"><code>Engine</code></a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">import me.piitex.engine.Engine;
+import me.piitex.engine.Window;
+import me.piitex.engine.WindowOptions;
+import me.piitex.engine.ui.containers.Container;
+import me.piitex.engine.ui.color.Color;
+import me.piitex.engine.ui.overlays.TextOverlay;
+
+public class Hello {
+    public static void main(String[] args) {
+        // 1. The window (title + size).
+        Window window = new Window(new WindowOptions(&quot;Hello RenGL&quot;).setDimensions(1280, 720));
+
+        // 2. A container that fills the window. Elements start transparent, so the
+        // window&#x27;s own background shows through it.
+        Container root = new Container(1280, 720);
+        window.addContainer(root);
+
+        // 3. Elements. x/y is the top-left corner.
+        TextOverlay title = new TextOverlay(&quot;Hello, RenGL!&quot;, 48f, Color.BLACK);
+        title.setPosition(50, 50);
+        root.addElement(title);
+
+        // 4. Start the engine. This call blocks until the window is closed.
+        new Engine().start(window);
+    }
+}</code></pre></div>
+<p><code>Engine.start</code> does not return until the window closes, so build the whole UI <em>before</em> calling it.
+Anything you need to do afterward, such as reacting to input, happens inside callbacks.</p>
+<h2 id="a-slightly-bigger-example">A slightly bigger example</h2>
+<p>Widgets go inside a layout so you do not position each one by hand. This puts a themed panel in the middle
+of the window with a text field and a button.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">import me.piitex.engine.*;
+import me.piitex.engine.ui.containers.Container;
+import me.piitex.engine.ui.layout.Layout;
+import me.piitex.engine.ui.layout.VerticalLayout;
+import me.piitex.engine.ui.overlays.*;
+import me.piitex.engine.ui.theme.DarkTheme;
+import me.piitex.engine.ui.theme.ThemeManager;
+
+public class Form {
+    public static void main(String[] args) {
+        ThemeManager.setCurrent(new DarkTheme()); // before building, so everything starts dark
+        Window window = new Window(new WindowOptions(&quot;Form&quot;).setDimensions(800, 600));
+
+        Container root = new Container(800, 600);
+        window.addContainer(root);
+
+        VerticalLayout panel = new VerticalLayout(250, 150, 300, 300);
+        panel.setSpacing(16);
+        panel.setPadding(20);
+        panel.setAlignment(Layout.Alignment.TOP_CENTER);
+        panel.useTheme(); // opt this panel into theme colors
+        root.addElement(panel);
+
+        TextFieldOverlay name = new TextFieldOverlay(200, 28);
+        name.setPlaceholder(&quot;Your name...&quot;);
+        panel.addElement(name);
+
+        ButtonOverlay submit = new ButtonOverlay(&quot;Submit&quot;, 200, 36);
+        submit.onAction(() -&gt; System.out.println(&quot;Hello, &quot; + name.getText()));
+        panel.addElement(submit);
+
+        new Engine().start(window);
+    }
+}</code></pre></div>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li>How the pieces fit together: <a href="architecture.html">Architecture</a>.</li>
+<li>Positioning things automatically: <a href="layouts/index.html">Layouts</a>.</li>
+<li>A tour of every widget: <a href="overlays/index.html">Overlay catalog</a>.</li>
+<li>Colors, borders, and dark mode: <a href="styling/styling.html">Styling</a> and <a href="styling/theming.html">Theming</a>.</li>
+<li>3D inside your UI, which is optional: <a href="3d/index.html">3D</a>.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Documentation</a><a class="next" href="architecture.html"><small>Next →</small>Architecture</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/getting-started.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#requirements">Requirements</a></li><li class="l2"><a href="#dependencies">Dependencies</a></li><li class="l2"><a href="#setting-up-a-maven-project">Setting up a Maven project</a></li><li class="l3"><a href="#using-an-unreleased-build">Using an unreleased build</a></li><li class="l3"><a href="#the-pom">The pom</a></li><li class="l3"><a href="#taking-only-some-modules">Taking only some modules</a></li><li class="l2"><a href="#building-the-engine-from-source">Building the engine from source</a></li><li class="l2"><a href="#running">Running</a></li><li class="l2"><a href="#your-first-window">Your first window</a></li><li class="l2"><a href="#a-slightly-bigger-example">A slightly bigger example</a></li><li class="l2"><a href="#where-to-go-next">Where to go next</a></li></ul></aside>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TextOverlay – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.overlays.TextOverlay draws one line of static text. x/y is the top-left corner, like every other element. Its width and height are…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec" open><summary>Overlays</summary><ul><li><a href="index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="text-overlay.html" aria-current="page">TextOverlay</a></li><li><a href="text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="text-field-overlay.html">TextFieldOverlay</a></li><li><a href="text-area-overlay.html">TextAreaOverlay</a></li><li><a href="rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="button-overlay.html">ButtonOverlay</a></li><li><a href="link-overlay.html">LinkOverlay</a></li><li><a href="checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="dropdown-overlay.html">DropdownOverlay</a></li><li><a href="slider-overlay.html">SliderOverlay</a></li><li><a href="range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="spinner-overlay.html">SpinnerOverlay</a></li><li><a href="toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="separator-overlay.html">SeparatorOverlay</a></li><li><a href="spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="knob-overlay.html">KnobOverlay</a></li><li><a href="gauge-overlay.html">GaugeOverlay</a></li><li><a href="joystick-overlay.html">JoystickOverlay</a></li><li><a href="minimap-overlay.html">MinimapOverlay</a></li><li><a href="hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="image-overlay.html">ImageOverlay</a></li><li><a href="icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Overlays</a><i aria-hidden="true">›</i><span>TextOverlay</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#changing-text-font-and-size">Changing text, font and size</a></li><li class="l2"><a href="#text-that-does-not-fit">Text that does not fit</a></li><li class="l2"><a href="#colors-and-gradients">Colors and gradients</a></li><li class="l2"><a href="#background-and-border">Background and border</a></li><li class="l2"><a href="#weight-and-slant-bold-and-italic">Weight and slant (bold and italic)</a></li><li class="l2"><a href="#text-is-one-line">Text is one line</a></li><li class="l2"><a href="#clicks-and-tooltips">Clicks and tooltips</a></li><li class="l3"><a href="#a-link-or-a-breadcrumb">A link or a breadcrumb</a></li><li class="l2"><a href="#cleanup">Cleanup</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="textoverlay">TextOverlay</h1>
+<p><code>me.piitex.engine.ui.overlays.TextOverlay</code> draws <strong>one line of static text</strong>. <code>x</code>/<code>y</code> is the top-left corner,
+like every other element. Its width and height are computed from the text, the font and the size.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TextOverlay title = new TextOverlay(&quot;Hello, RenGL!&quot;, 48f, Color.BLACK);
+title.setPosition(50, 50);
+root.addElement(title);</code></pre></div>
+<h2 id="constructors">Constructors</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constructor</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextOverlay(String text)</code></td>
+<td>16pt, black, default font</td>
+</tr>
+<tr>
+<td><code>TextOverlay(String text, float fontSize, Paint textColor)</code></td>
+<td>Default font</td>
+</tr>
+<tr>
+<td><code>TextOverlay(String text, File fontFile, float fontSize, Paint textColor)</code></td>
+<td>Custom font, cached by path</td>
+</tr>
+</tbody>
+</table></div>
+<p>The &quot;default font&quot; is <code>Font.getDefault()</code>. Set it once at startup with <code>Font.setDefaultFont(...)</code>. See
+<a href="../styling/fonts.html">Fonts</a>.</p>
+<blockquote>
+<p><strong>The constructor's color is only a baseline.</strong> <code>TextOverlay</code> is themed, and the current theme's text color
+replaces it immediately. To force a color, call <code>setTextColor(...)</code> after construction. That pins it
+against theme switches.</p>
+</blockquote>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">TextOverlay error = new TextOverlay(&quot;Something went wrong&quot;, 16f, Color.RED);
+error.setTextColor(Color.RED); // pinned: survives Dark/Light theme switches</code></pre></div>
+<h2 id="changing-text-font-and-size">Changing text, font and size</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">title.setText(&quot;New text&quot;); // size is recomputed
+title.setFontSize(24f);
+title.setFontFile(&quot;src/main/resources/Roboto-Regular.ttf&quot;); // File or String path
+String s = title.getText();
+float size = title.getFontSize();</code></pre></div>
+<p><code>setText</code>, <code>setFontSize</code> and <code>setFontFile</code> all recompute the overlay's width/height so layouts and
+alignment see the new size.</p>
+<h2 id="text-that-does-not-fit">Text that does not fit</h2>
+<p>A <code>TextOverlay</code> sizes itself to its text, so a long file name or status line makes a long overlay. To cap that:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">name.setMaxWidth(240);            // never wider than 240; shorter text still takes only what it needs
+status.setWidth(300);             // a box of a set width...
+status.setEllipsize(true);        // ...shortens text that is wider than it, instead of running past
+name.setEllipsizeMiddle(true);    // &quot;quarterl….xlsx&quot;: cut the middle, keep both ends (suits file names)</code></pre></div>
+<p>Text that is cut ends in an ellipsis (<code>…</code>). <code>getText()</code> still returns the whole string, so nothing is lost; only
+what is drawn is shortened. <code>setMaxWidth</code> is for an overlay that sizes itself, <code>setEllipsize</code> is for one given a width with
+<code>setWidth</code>; if both are set the narrower wins. Set a <a href="../core/element.html">tooltip</a> to the full text if the person may
+need to read it.</p>
+<p><code>TextFit.ellipsize(String, Font, float maxWidth[, boolean middle])</code> in <code>me.piitex.engine.ui.text</code> does the same for text you
+draw yourself. It never splits a surrogate pair, so an emoji is cut whole or not at all.</p>
+<h2 id="colors-and-gradients">Colors and gradients</h2>
+<p>The text color is a <a href="../styling/colors-and-paints.html"><code>Paint</code></a>: a solid <a href="../styling/colors-and-paints.html#color"><code>Color</code></a>, or a gradient stretched across the text's own bounds.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">title.setTextColor(Color.BLUE);
+
+title.setTextColor(new LinearGradient(Color.BLUE, Color.GREEN));
+
+// A gradient that scrolls over time. Give each element its own instance.
+title.setTextColor(new ScrollingGradient(Color.BLUE, Color.GREEN, 50f)); // speed in px/second
+
+// Cycles through the colour wheel (RGB). One instance can be shared by any number of elements.
+title.setTextColor(new RainbowColor());</code></pre></div>
+<p>See <a href="../styling/colors-and-paints.html">Colors and paints</a>.</p>
+<h2 id="background-and-border">Background and border</h2>
+<p>A <code>TextOverlay</code> is <strong>transparent with no border</strong> by default. Style it like any element:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">TextOverlay badge = new TextOverlay(&quot;NEW&quot;, 12f, Color.WHITE);
+badge.getStyling().setBackgroundColor(new Color(0.2f, 0.4f, 1f, 1f));
+badge.getStyling().setCornerRadius(6f);</code></pre></div>
+<p>The background is drawn at the overlay's own bounds, which are exactly the text's size, so add your own
+padding by placing the text inside a container or layout.</p>
+<h2 id="weight-and-slant-bold-and-italic">Weight and slant (bold and italic)</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">TextOverlay heading = new TextOverlay(&quot;Section Title&quot;, 20f, Color.BLACK);
+heading.setBold(true);
+heading.setItalic(true); // both can be on at once</code></pre></div>
+<p><code>setBold</code>/<code>setItalic</code> synthesize the weight/slant on whatever typeface is already loaded (Skia's font
+embolden and skew), instead of requiring a separate bold or italic cut of the font file. It won't look quite
+as clean as a real bold font, but works with any typeface — including one you only ever loaded a single
+Regular file for. This is what <a href="formatted-text-overlay.html"><code>FormattedTextOverlay</code></a> uses internally to draw
+headings bold without asking for a second font.</p>
+<h2 id="text-is-one-line">Text is one line</h2>
+<p><code>TextOverlay</code> does not wrap and does not interpret <code>\n</code>. For multiple lines use several overlays in a
+<a href="../layouts/vertical-layout.html"><code>VerticalLayout</code></a>, or a <a href="text-flow-overlay.html"><code>TextFlowOverlay</code></a> for wrapped paragraphs.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">VerticalLayout lines = new VerticalLayout(20, 20, 300, 80);
+lines.setSpacing(4);
+lines.addElement(new TextOverlay(&quot;Line one&quot;, 16f, Color.BLACK));
+lines.addElement(new TextOverlay(&quot;Line two&quot;, 16f, Color.BLACK));
+root.addElement(lines);</code></pre></div>
+<h2 id="clicks-and-tooltips">Clicks and tooltips</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">title.onMouseClick(e -&gt; System.out.println(&quot;clicked&quot;));
+title.setCursorMode(CursorMode.POINTER);
+title.setTooltip(&quot;Click me&quot;);</code></pre></div>
+<p>Hit-testing uses the overlay's computed bounds, so only the area covered by the text is clickable.</p>
+<h3 id="a-link-or-a-breadcrumb">A link or a breadcrumb</h3>
+<p><code>setHoverColor(Paint)</code> turns the text that color while the mouse is over it, and <code>setUnderlineOnHover(true)</code> underlines it
+then, in the color it is drawn in. With a pointer cursor and a click handler that is a link:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">TextOverlay crumb = new TextOverlay(&quot;Documents&quot;, 14f, Color.GRAY);
+crumb.setHoverColor(theme.getText());
+crumb.setUnderlineOnHover(true);
+crumb.setCursorMode(CursorMode.POINTER);
+crumb.onMouseClick(e -&gt; openFolder(path));</code></pre></div>
+<p><code>setHoverColor(null)</code> goes back to the normal color. It is shorthand for <code>getStyling().setTextHoverColor(...)</code>.</p>
+<h2 id="cleanup">Cleanup</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">title.dispose(); // release the native Font when permanently discarding this overlay</code></pre></div>
+<p><code>dispose()</code> does not close the shared <code>Typeface</code>.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getText()/setText(String)</code></td>
+<td>The string</td>
+</tr>
+<tr>
+<td><code>getFontSize()/setFontSize(float)</code></td>
+<td>Point size</td>
+</tr>
+<tr>
+<td><code>setFontFile(File)</code> / <code>setFontFile(String)</code></td>
+<td>Custom font file</td>
+</tr>
+<tr>
+<td><code>getTextColor()/setTextColor(Paint)</code></td>
+<td>Solid or gradient fill; setting pins it</td>
+</tr>
+<tr>
+<td><code>isBold()/setBold(boolean)</code></td>
+<td>Synthesized bold weight, no separate font file needed</td>
+</tr>
+<tr>
+<td><code>isItalic()/setItalic(boolean)</code></td>
+<td>Synthesized oblique slant, no separate font file needed</td>
+</tr>
+<tr>
+<td><code>getMaxWidth()/setMaxWidth(double)</code></td>
+<td>The widest an overlay that sizes itself may be; longer text is shortened with <code>…</code></td>
+</tr>
+<tr>
+<td><code>isEllipsize()/setEllipsize(boolean)</code></td>
+<td>Shorten text wider than a width set with <code>setWidth</code></td>
+</tr>
+<tr>
+<td><code>isEllipsizeMiddle()/setEllipsizeMiddle(boolean)</code></td>
+<td>Put the <code>…</code> in the middle, keeping both ends</td>
+</tr>
+<tr>
+<td><code>getHoverColor()/setHoverColor(Paint)</code></td>
+<td>The color while the mouse is over the text; null is the normal color</td>
+</tr>
+<tr>
+<td><code>isUnderlineOnHover()/setUnderlineOnHover(boolean)</code></td>
+<td>Underline the text while the mouse is over it</td>
+</tr>
+<tr>
+<td><code>render(Renderer)</code>, <code>update(float)</code></td>
+<td>Overridable; <code>update</code> also advances an animated text paint</td>
+</tr>
+<tr>
+<td><code>dispose()</code></td>
+<td>Releases the native <code>Font</code></td>
+</tr>
+<tr>
+<td>Protected</td>
+<td><code>drawText(Renderer)</code>, <code>getOrBuildFont()</code>, <code>updateComputedSize()</code>, <code>textLimit()</code>, <code>fit(String, Font, float)</code> (used by <a href="button-overlay.html"><code>ButtonOverlay</code></a>)</td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Overlays</a><a class="next" href="text-flow-overlay.html"><small>Next →</small>TextFlowOverlay</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/overlays/text-overlay.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#changing-text-font-and-size">Changing text, font and size</a></li><li class="l2"><a href="#text-that-does-not-fit">Text that does not fit</a></li><li class="l2"><a href="#colors-and-gradients">Colors and gradients</a></li><li class="l2"><a href="#background-and-border">Background and border</a></li><li class="l2"><a href="#weight-and-slant-bold-and-italic">Weight and slant (bold and italic)</a></li><li class="l2"><a href="#text-is-one-line">Text is one line</a></li><li class="l2"><a href="#clicks-and-tooltips">Clicks and tooltips</a></li><li class="l3"><a href="#a-link-or-a-breadcrumb">A link or a breadcrumb</a></li><li class="l2"><a href="#cleanup">Cleanup</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

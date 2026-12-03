@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout files – RenGL docs</title>
+  <meta name="description" content="Needs the rengl-ui-file module. A layout file holds a tree of containers and elements as JSON, so a screen can be designed in the RenGL Editor and loaded…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="index.html">Overview</a></li><li><a href="container.html">Container</a></li><li><a href="scroll-container.html">ScrollContainer</a></li><li><a href="resizable-container.html">ResizableContainer</a></li><li><a href="modal-container.html">ModalContainer</a></li><li><a href="reorderable-grid.html">ReorderableGrid</a></li><li><a href="tree-view.html">TreeView</a></li><li><a href="table-view.html">TableView</a></li><li><a href="list-box.html">ListBox</a></li><li><a href="accordion-container.html">AccordionContainer</a></li><li><a href="toast-manager.html">ToastManager</a></li><li><a href="message-box.html">MessageBox</a></li><li><a href="tool-bar.html">ToolBar</a></li><li><a href="status-bar.html">StatusBar</a></li><li><a href="console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec" open><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="layout-files.html" aria-current="page">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="split-container.html">SplitContainer</a></li><li><a href="tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="../layouts/index.html">Layouts</a><i aria-hidden="true">›</i><span>Layout files</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-format">The format</a></li><li class="l3"><a href="#styling">Styling</a></li><li class="l2"><a href="#documentation-for-an-editor">Documentation for an editor</a></li></ul></details>
+      <article class="prose">
+<h1 id="layout-files">Layout files</h1>
+<blockquote>
+<p>Needs the <code>rengl-ui-file</code> <a href="../modules.html">module</a>.</p>
+</blockquote>
+<p>A <strong>layout file</strong> holds a tree of containers and elements as JSON, so a screen can be designed in the RenGL Editor and
+loaded by the app. <code>UiFile</code> (in <code>me.piitex.engine.ui.file</code>) reads and writes them.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Container ui = UiFile.load(&quot;layouts/menu.json&quot;);
+window.addContainer(ui);
+UiFile.find(ui, &quot;play&quot;, ButtonOverlay.class).onAction(this::startGame);</code></pre></div>
+<p><code>load</code> makes the real containers and elements, so everything else in the engine works on them: themes, transitions,
+click hooks. An element is found by the name it has in the file. The first match, looking at the root and then through
+what it holds in order, wins. <code>find</code> with a class throws if there is no such element or it is another kind.</p>
+<p>The root is a container of the size it was designed at. To follow the window, resize it from <code>Window.onResize</code>;
+elements with an <a href="../core/element.html#anchoring">anchor</a> keep their place as it changes:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">window.onResize((width, height) -&gt; { ui.setWidth(width); ui.setHeight(height); });</code></pre></div>
+<h2 id="the-format">The format</h2>
+<div class="code"><div class="code-bar"><span>json</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;root&quot;: {
+    &quot;kind&quot;: &quot;vertical&quot;, &quot;name&quot;: &quot;Menu&quot;, &quot;width&quot;: 1280, &quot;height&quot;: 720, &quot;spacing&quot;: 12, &quot;alignment&quot;: &quot;CENTER&quot;,
+    &quot;children&quot;: [
+      { &quot;kind&quot;: &quot;text&quot;, &quot;name&quot;: &quot;title&quot;, &quot;text&quot;: &quot;My Game&quot;, &quot;fontSize&quot;: 48 },
+      { &quot;kind&quot;: &quot;button&quot;, &quot;name&quot;: &quot;play&quot;, &quot;text&quot;: &quot;Play&quot;, &quot;width&quot;: 160, &quot;height&quot;: 40, &quot;cornerRadius&quot;: 6 },
+      { &quot;kind&quot;: &quot;button&quot;, &quot;name&quot;: &quot;quit&quot;, &quot;text&quot;: &quot;Quit&quot;, &quot;width&quot;: 160, &quot;height&quot;: 40,
+        &quot;anchor&quot;: &quot;BOTTOM_RIGHT&quot;, &quot;offsetX&quot;: -16, &quot;offsetY&quot;: -16 }
+    ]
+  }
+}</code></pre></div>
+<p>Each element is a <code>kind</code>, a <code>name</code> and its properties; a container also has <code>children</code>. What is missing takes its
+default. A property that follows the theme until it is set, such as <code>background</code>, <code>border</code>, <code>borderWidth</code>,
+<code>cornerRadius</code> or a text <code>textColor</code>, is only in the file when it was set, so a theme change still reaches the rest.
+Colors are <code>[r, g, b, a]</code> from 0 to 1, or <code>&quot;#RRGGBB&quot;</code> / <code>&quot;#RRGGBBAA&quot;</code>.</p>
+<h3 id="styling">Styling</h3>
+<p>Every element has the same style properties, and each kind adds its own:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>background</code>, <code>border</code></td>
+<td>A <a href="../styling/colors-and-paints.html#paints-in-files">paint</a>: a color, a gradient (<code>{ &quot;type&quot;: &quot;gradient&quot;, &quot;colors&quot;: [...], &quot;angle&quot;: 90 }</code>), a gradient that moves (add <code>&quot;scroll&quot;: 60</code>), or a rainbow</td>
+</tr>
+<tr>
+<td><code>hoverBackground</code></td>
+<td>The background while the mouse is over the element. Buttons, fields, dropdowns, pickers and containers have it</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td>A <a href="../styling/backgrounds.html#backgrounds-in-files">background effect</a> behind the element: <code>{ &quot;type&quot;: &quot;constellation&quot;, &quot;particleCount&quot;: 80 }</code> or a picture <code>{ &quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;assets/sky.png&quot; }</code></td>
+</tr>
+<tr>
+<td><code>panel</code></td>
+<td><code>true</code> on a container to take its background, border and corners from the app's <a href="../styling/theming.html">theme</a>, as a panel does. Anything else set on it still wins</td>
+</tr>
+<tr>
+<td><code>borderWidth</code>, <code>cornerRadius</code>, <code>opacity</code>, <code>tooltip</code></td>
+<td>A number, a number from 0 to 1, text</td>
+</tr>
+<tr>
+<td><code>textColor</code></td>
+<td>A paint, for text and buttons, fields, areas</td>
+</tr>
+<tr>
+<td><code>textHover</code>, <code>textAlign</code></td>
+<td>A button's text color while hovered, and where text sits in its box (<code>&quot;CENTER_LEFT&quot;</code>...), left out until set</td>
+</tr>
+</tbody>
+</table></div>
+<p>A property that follows the theme is only in the file once it is set, so a <code>panel</code> that sets no <code>background</code> takes the
+theme's, gradient and effect included.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>container</code>, <code>scroll</code>, <code>resizable</code></td>
+<td><code>Container</code>, <code>ScrollContainer</code>, <code>ResizableContainer</code></td>
+</tr>
+<tr>
+<td><code>tabs</code></td>
+<td><code>TabContainer</code>: each child is a tab's content, titled by its <code>tabTitle</code></td>
+</tr>
+<tr>
+<td><code>hsplit</code>, <code>vsplit</code></td>
+<td><code>SplitContainer</code> side by side, or stacked: two children, the panes</td>
+</tr>
+<tr>
+<td><code>vertical</code>, <code>horizontal</code>, <code>stack</code>, <code>grid</code></td>
+<td><code>VerticalLayout</code>, <code>HorizontalLayout</code>, <code>StackLayout</code>, <code>GridLayout</code></td>
+</tr>
+<tr>
+<td><code>flow</code>, <code>dock</code></td>
+<td><code>FlowLayout</code>, <code>DockLayout</code>: each child of a <code>dock</code> has a <code>dock</code> edge</td>
+</tr>
+<tr>
+<td><code>text</code>, <code>textflow</code>, <code>button</code></td>
+<td><code>TextOverlay</code>, <code>TextFlowOverlay</code> (wrapping text), <code>ButtonOverlay</code></td>
+</tr>
+<tr>
+<td><code>image</code>, <code>icon</code></td>
+<td><code>ImageOverlay</code>, <code>IconOverlay</code> (an icon is one of the bundled Feather icons, by file name: <code>&quot;arrow-right&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>textfield</code>, <code>textarea</code>, <code>number</code></td>
+<td><code>TextFieldOverlay</code>, <code>TextAreaOverlay</code>, <code>SpinnerOverlay</code></td>
+</tr>
+<tr>
+<td><code>checkbox</code>, <code>radio</code>, <code>toggle</code></td>
+<td><code>CheckBoxOverlay</code>, <code>RadioButtonOverlay</code>, <code>ToggleSwitchOverlay</code></td>
+</tr>
+<tr>
+<td><code>slider</code>, <code>percent</code>, <code>dropdown</code></td>
+<td><code>SliderOverlay</code>, <code>PercentSliderOverlay</code>, <code>DropdownOverlay</code></td>
+</tr>
+<tr>
+<td><code>colorpicker</code>, <code>datepicker</code></td>
+<td><code>ColorPickerOverlay</code>, <code>DateTimePickerOverlay</code> (<code>date</code> as <code>&quot;2026-10-03&quot;</code>, <code>time</code> as <code>&quot;14:30&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>progress</code>, <code>spinner</code>, <code>separator</code>, <code>vseparator</code></td>
+<td><code>ProgressBarOverlay</code>, <code>LoadingSpinnerOverlay</code>, <code>SeparatorOverlay</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A few kinds ask something of what is in them or of themselves:</p>
+<ul>
+<li>A child of <code>tabs</code> has a <code>tabTitle</code> (its name when none is set), and the tabs set its size.</li>
+<li>A <code>hsplit</code> or <code>vsplit</code> holds at most two children, the first and second pane, and sets their sizes.</li>
+<li>A child of <code>dock</code> is docked <code>TOP</code> unless it has a <code>dock</code> of <code>BOTTOM</code>, <code>LEFT</code>, <code>RIGHT</code> or <code>FILL</code>.</li>
+<li><code>radio</code> buttons with the same <code>group</code> name choose one between them. After loading, <code>UiFile.find(ui, &quot;small&quot;, RadioButtonOverlay.class).getGroup()</code> is the <code>RadioGroup</code>, to listen to with <code>onChange</code>.</li>
+<li>A <code>number</code> field is one element: the text field and buttons inside it aren't children.</li>
+</ul>
+<p><code>TreeView</code>, <code>ReorderableGrid</code> and <code>ModalContainer</code> are filled and shown from code, so they have no kind.</p>
+<p><code>UiKinds.get(&quot;button&quot;).getProperties()</code> lists every property of a kind, with its type, so an editor can build a field
+for each. A kind of your own is added with <code>UiKinds.register</code>.</p>
+<p>Image paths are relative to the folder <code>load</code> is given (<code>UiFile.load(path, base)</code>), the working folder for
+<code>load(String)</code>. An image that can't be read shows nothing, and its path is kept when the file is saved again. A kind
+this version doesn't know loads as an empty container that is written back as it was, so opening and saving a file from
+a newer version loses nothing.</p>
+<h2 id="documentation-for-an-editor">Documentation for an editor</h2>
+<p>Every property of a kind has a tooltip, <code>UiProperty.getTooltip()</code>, that says what it does in a sentence. <code>UiDocs</code> goes
+further: it has the documentation of each kind as Markdown, to show beside an element in an editor.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">UiKind button = UiKinds.get(&quot;button&quot;);
+String summary = UiDocs.summary(button);   // &quot;A button the player clicks.&quot;
+String page = UiDocs.page(button);         // its name, what it is for and how it behaves, then its settings
+String every = UiDocs.commonPage();        // what every element has: the place, the size, the style</code></pre></div>
+<p>A page has two parts. The first is written by hand and comes with the engine: what the kind is for, how it works and what
+to watch for. The second is made from the kind's properties, with each one's label, its saved name, its tooltip and what
+it can be set to, so it can't fall out of step with them. The properties every kind has are left out of a kind's page and
+explained once on the common page. Show a page with a <a href="../overlays/formatted-text-overlay.html"><code>FormattedTextOverlay</code></a> and a
+<code>MarkdownFormatPreset</code>. A kind of your own gets the second part by itself, and the first from
+<code>UiDocs.register(&quot;mykind&quot;, markdown)</code>.</p>
+<p>A tooltip that is left off a property in <code>UiKinds</code> is filled in from a table of what each name means, so the editor can
+show one for every property. A test fails when a kind has a property with none.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../layouts/index.html"><small>← Previous</small>Layouts</a><a class="next" href="../layouts/vertical-layout.html"><small>Next →</small>VerticalLayout</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/containers/layout-files.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-format">The format</a></li><li class="l3"><a href="#styling">Styling</a></li><li class="l2"><a href="#documentation-for-an-editor">Documentation for an editor</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

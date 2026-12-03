@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Known limitations – RenGL docs</title>
+  <meta name="description" content="Things that are not implemented, or that behave in a way that may surprise you, and that RenGL could change. Choices that are the point of a feature, and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec" open><summary>Reference</summary><ul><li><a href="index.html">Overview</a></li><li><a href="custom-elements.html">Writing custom elements</a></li><li><a href="utilities.html">Utilities</a></li><li><a href="browser.html">Browser</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="app-environment.html">AppEnvironment</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="config.html">Config</a></li><li><a href="known-limitations.html" aria-current="page">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Reference</a><i aria-hidden="true">›</i><span>Known limitations</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#graphics">Graphics</a></li><li class="l2"><a href="#rendering-and-3d">Rendering and 3D</a></li><li class="l2"><a href="#physics">Physics</a></li><li class="l2"><a href="#file-dialogs">File dialogs</a></li><li class="l2"><a href="#operating-system-integration">Operating system integration</a></li><li class="l2"><a href="#audio">Audio</a></li><li class="l2"><a href="#video">Video</a></li></ul></details>
+      <article class="prose">
+<h1 id="known-limitations">Known limitations</h1>
+<p>Things that are not implemented, or that behave in a way that may surprise you, and that RenGL could change. Choices
+that are the point of a feature, and behavior that its own page already describes, are not repeated here. If you hit
+something not listed, please add it.</p>
+<h2 id="graphics">Graphics</h2>
+<ul>
+<li><strong>Tile maps: no infinite isometric or hexagonal maps, no rotated hexagonal tiles.</strong> <a href="../graphics/tile-maps.html#isometric-staggered-and-hexagonal-maps"><code>TileMap</code></a>
+reads all four of Tiled's orientations, but an infinite map must be orthogonal and a hexagonal tile's 60 and 120 degree
+rotations are drawn unrotated. Text objects are drawn in the engine's default font, whatever family Tiled shows.</li>
+<li><strong>Post effects on a turned camera are resampled.</strong> Inside a turned <code>Camera</code>, <code>pushEffect</code>'s layer is drawn upright
+and turned afterwards, so its content is slightly softer than without the effect. Push effects outside the camera,
+in window coordinates, to avoid it.</li>
+</ul>
+<h2 id="rendering-and-3d">Rendering and 3D</h2>
+<p>The 2D UI looks the same on every <a href="../core/rendering-apis.html">rendering API</a>. These limits are about Vulkan and the
+optional <a href="../3d/index.html">3D layer</a>; the <a href="../3d-status.html">3D status document</a> has the reasons and the plans.</p>
+<ul>
+<li><strong>Where it has been run:</strong> the demos work on macOS on Apple silicon (Vulkan through MoltenVK, OpenGL only in a
+harness), on Windows 11 with an NVIDIA RTX 4090 (Vulkan and OpenGL, both natively) and on Linux (Arch). The detailed
+checks in the <a href="../3d-status.html#verification-so-far">3D status document</a> were made on the first two, and the newer
+features (upscaling, frame generation, ray tracing, virtual geometry, PhysX) were checked on the RTX 4090 only; for
+Linux the GPU and API used were not recorded. AMD and Intel GPUs on Windows, and arm64 Windows, are untested.</li>
+<li><strong>No 3D in a Metal window.</strong> A <a href="../3d/viewport-3d.html"><code>Viewport3D</code></a> or <code>Background3D</code> needs OpenGL or Vulkan to share
+the GPU with, so on macOS, where the UI draws with Metal by default, pick <code>RenderAPI.VULKAN</code> for a window with 3D.</li>
+<li><strong>Ray tracing is Vulkan only.</strong> OpenGL has no <a href="../3d/ray-tracing.html">ray tracing</a>. A GPU without ray queries (a Mac
+through MoltenVK, older GPUs) traces the same effects in shader code, which is slower. Not done: soft shadows from a
+light with a size, reflections of reflections, rough reflections that blur, skinned, see-through and alpha-cut nodes in
+the rays, a specular hit distance for DLSS Ray Reconstruction (so a mirror's reflection moves with the mirror), and a
+denoiser of another vendor (NRD).</li>
+<li><strong>Upscalers and frame generation have gaps.</strong> There is no XeSS, and FSR 4 has not been run (it needs an AMD RDNA 4
+GPU). For a temporal <a href="../3d/upscaling.html#limits">upscaler</a>, skinned and morphed meshes carry only the camera's motion,
+so a fast character can ghost, and see-through surfaces take the motion of what is behind them. Frame generation is for
+one window whose 3D view fills it, the UI is interpolated with the scene, and DLSS frame generation needs vsync off.
+The vendors' libraries are not shipped; the <a href="../3d/upscaling.html">upscaling page</a> says where each comes from.</li>
+<li><strong>Virtual geometry is Vulkan only.</strong> On OpenGL a mesh with <a href="../3d/lod.html">clusters</a> draws its classic levels or its
+full mesh.</li>
+<li><strong>On Windows,</strong> the 3D and 2D demos, the GPU tests and several apps were run on both APIs with no errors in the logs
+(see the <a href="../3d-status.html#verification-so-far">3D status document</a>). Only a few of them were looked at by eye, and
+nobody has driven the demos with a real mouse and keyboard there. What is checked is a click, a check box and typing
+posted to a real window as Windows messages (<code>PostedInputTest</code> in <code>rengl-core</code>), which is how the system hands input
+to GLFW.</li>
+<li><strong>Light from the sky is an approximation.</strong> <a href="../3d/lighting.html#light-from-the-sky">Environment lighting</a> lights surfaces
+from nine spherical-harmonic terms and blurs reflections with the sky's mipmaps instead of filtering a real
+environment map. Skies other than an <a href="../3d/lighting.html#hdr-skies">HDR panorama</a> are 8-bit, so a bright sun in them
+adds no more light than white does, and a sharp reflection of a small bright thing is out of reach without ray tracing.</li>
+<li><strong>Shadow maps have a soft edge of the same width everywhere</strong> (<a href="../3d/lighting.html#shadows"><code>setShadowSoftness</code></a> scales
+it), at most 8 lights cast them at a time, and every shadow-casting light is a pass over the casters. Ray-traced
+shadows are hard.</li>
+<li><strong>A node with more than 16 blend shapes switched on at once is blended on the CPU,</strong> as is a mesh with more than about
+two million shape-vertices, so those cost frame time when their weights change every frame
+(<a href="../3d/animation.html#morph-targets">details</a>).</li>
+<li><strong>Frustum culling is by spheres</strong> (a node, each copy of an <a href="../3d/instancing.html">instanced</a> node, a skinned mesh's joints),
+so something just outside the view can still be drawn. <a href="../3d/scenes.html#occlusion-culling">Occlusion culling</a> is
+opt-in and only knows the nodes you mark as occluders, so other hidden things are still drawn. Only
+<a href="../3d/lod.html">virtual geometry</a>'s clusters (Vulkan) are culled against depth on the GPU.</li>
+<li><strong>Skinned and morphed meshes are picked by posing them on the CPU,</strong> once per pose (the result is kept while nothing moves),
+which follows the animation but costs a pass over the vertices when it changes.</li>
+<li><strong>Blended surfaces are sorted per node (and per copy of an instanced node), by the centre of its mesh,</strong> so overlapping
+see-through objects can still draw in the wrong order where they interpenetrate or one is much bigger than the other.
+Split a large see-through surface into pieces if that shows; a single mesh that folds over itself is fixed with
+<code>Node3D.setSortTriangles(true)</code>.</li>
+<li><strong>A <a href="../3d/background-3d.html"><code>Background3D</code></a> sees game input only</strong> (by design: the UI has priority). A container
+with a click listener, or a draggable or scrollable element under the mouse, takes the event first and the 3D never
+sees it. As an <code>Element</code>'s background (3D behind one panel) its input is checked only without a window.</li>
+</ul>
+<h2 id="physics">Physics</h2>
+<p>The <a href="../3d/physics.html#limits">built-in solver</a> and the <a href="../3d/physx.html#differences-to-know-about">PhysX backend</a> list
+their own limits; these are the ones most likely to matter.</p>
+<ul>
+<li><strong>The built-in solver runs on one thread,</strong> and leaves out gyroscopic effects.</li>
+<li><strong>Fast bodies are swept only against what stands still.</strong> Two fast bodies meeting each other, or one meeting a moving
+kinematic platform, are left to the contacts.</li>
+<li><strong>A mesh can't be on a moving body.</strong> A concave moving body is cut into hulls with <code>ConvexDecomposition</code>, which cuts
+only along the X, Y and Z axes.</li>
+<li><strong>PhysX has no natives for Windows or Linux on arm64</strong> (the built-in solver is used there) and no GPU PhysX.</li>
+</ul>
+<h2 id="file-dialogs">File dialogs</h2>
+<ul>
+<li><strong>The dialog is modal to the whole app.</strong> The engine keeps rendering under it, but the main loop is busy until it
+closes, so other queued dialogs, the clipboard and cursor changes wait for it.</li>
+<li><strong>No dialog title or parent-window option, and no in-engine file browser.</strong> The native file dialog library has no way
+to set a title or prompt text. A &quot;Choose where to extract to&quot; prompt has to go in your own UI beside the dialog.</li>
+</ul>
+<h2 id="operating-system-integration">Operating system integration</h2>
+<ul>
+<li><strong>Hover feedback while files are dragged over the window, and dragging files out of it, are Windows only.</strong> On macOS
+and Linux GLFW reports a <a href="../core/window.html#files-dropped-on-the-window">file drop</a> only when it happens, so a drop
+target cannot light up as the drag approaches, and <code>Window.startFileDrag</code> answers <code>UNSUPPORTED</code>.</li>
+<li><strong>A drag out of the window carries the files as paths, not as a stream.</strong> The files must exist when the user lets
+go, so an archive's folder is extracted at the drop, and the receiver waits while that happens. The drag shows the
+system's standard cursor with no picture of the files.</li>
+<li><strong>Only files on disk can be dragged in.</strong> Files that exist only inside another program (the contents of a zip
+folder in Explorer) are not taken.</li>
+<li><strong>No Dock or taskbar progress, and no system notification</strong> when a long job finishes in the background.</li>
+<li><strong>Web views need an installed browser outside Windows, by default.</strong> On macOS and Linux a <a href="../webview/index.html">web view</a>
+runs an installed Chrome, Edge, Chromium or Brave headless and draws it as pictures, with no native-window mode. That
+path has been run only on Windows, against Edge. Engines of the system's own, WKWebView (macOS) and WebKitGTK (Linux),
+exist and are opt-in with <code>setEngine</code>, but were written without a Mac or a Linux desktop and have never run; <code>AUTO</code>
+does not pick them. The web view page lists what is untested and has a self-check to run on a real machine.</li>
+</ul>
+<h2 id="audio">Audio</h2>
+<ul>
+<li><strong>Occlusion is not worked out for you.</strong> <code>Playback.occlusion(amount)</code> applies the amount you give it; nothing in the
+engine ray-tests your walls.</li>
+<li><strong>One reverb for the whole world,</strong> switched by hand as the player changes room; it is not tied to the listener's
+position, and it does not blend between two rooms.</li>
+</ul>
+<h2 id="video">Video</h2>
+<ul>
+<li><strong>On Windows the system decoder is new and lightly tested.</strong> H.264 and AAC play through Media Foundation; the
+tests ran only on small clips (640x360 and 320x180) on one machine, and speed on 1080p and 4K was not measured.
+Decoding is done by the CPU: the reader is not given a GPU device, so Windows' hardware decoders are not used.
+<strong>HEVC plays only where Windows has the HEVC Video Extensions</strong> (a free Store add-on that some editions lack); without
+them the file fails to open with the usual conversion hint. A machine without Media Foundation (a Windows &quot;N&quot;
+edition without the Media Feature Pack) has no system decoder at all.</li>
+<li><strong>The Linux decoder (GStreamer) is not confirmed.</strong> It was written from GStreamer's headers on a Windows machine:
+the logic around it is tested with a pipeline that is made up, and the real calls are checked only by
+<code>SystemMediaSourceTest</code> and <code>VideoPlayerTest</code> when they run on Linux (they skip when GStreamer lacks the MP4 demuxer
+or an H.264 decoder). The engine has since been run on Arch Linux, but playing real H.264 there was not recorded, so
+expect a mistake until it is. It needs GStreamer 1.10 or newer and a plug-in for each codec (<code>gst-libav</code> for H.264 and AAC). The time of
+each picture is read from a fixed place in GStreamer's buffer structure (64-bit builds only), and times that do not
+make sense are replaced by counting frames. A stream that changes its picture size part way through is not followed.
+A machine without GStreamer plays only the formats the engine decodes itself.</li>
+<li><strong>A seek restarts the sound,</strong> which leaves a brief gap while the decoder fills the first part (about 25 ms at 1080p,
+85 ms at 4K). Looping has no gap.</li>
+<li><strong>Tested with files the engine's own test writer produces,</strong> covering all three AVI index layouts, not yet with
+FFmpeg or camera output. If a real file fails to open or looks wrong, that is a bug to report.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="config.html"><small>← Previous</small>Config</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/reference/known-limitations.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#graphics">Graphics</a></li><li class="l2"><a href="#rendering-and-3d">Rendering and 3D</a></li><li class="l2"><a href="#physics">Physics</a></li><li class="l2"><a href="#file-dialogs">File dialogs</a></li><li class="l2"><a href="#operating-system-integration">Operating system integration</a></li><li class="l2"><a href="#audio">Audio</a></li><li class="l2"><a href="#video">Video</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

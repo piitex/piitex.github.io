@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Element – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.Element is the base class of everything the engine can draw and hit-test. It is a rectangle with styling, event hooks, a tooltip and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec" open><summary>Core</summary><ul><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="window.html">Window</a></li><li><a href="element.html" aria-current="page">Element</a></li><li><a href="overlay.html">Overlay</a></li><li><a href="snapshots.html">Snapshots</a></li><li><a href="rendering-apis.html">Rendering APIs</a></li><li><a href="scheduler.html">Scheduler</a></li><li><a href="loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Core</a><i aria-hidden="true">›</i><span>Element</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#geometry">Geometry</a></li><li class="l3"><a href="#anchoring">Anchoring</a></li><li class="l3"><a href="#sizing-by-fraction">Sizing by fraction</a></li><li class="l2"><a href="#enabled">Enabled</a></li><li class="l2"><a href="#disabled">Disabled</a></li><li class="l2"><a href="#styling">Styling</a></li><li class="l2"><a href="#hover-cursor-and-focus-flags">Hover, cursor and focus flags</a></li><li class="l2"><a href="#events">Events</a></li><li class="l3"><a href="#onmouseclick">onMouseClick</a></li><li class="l3"><a href="#onupdate">onUpdate</a></li><li class="l3"><a href="#onrender">onRender</a></li><li class="l2"><a href="#tooltip">Tooltip</a></li><li class="l2"><a href="#context-menu">Context menu</a></li><li class="l2"><a href="#text-alignment">Text alignment</a></li><li class="l2"><a href="#background-effects">Background effects</a></li><li class="l2"><a href="#opacity-fades-and-transitions">Opacity, fades and transitions</a></li><li class="l2"><a href="#scale">Scale</a></li><li class="l2"><a href="#shader-effect">Shader effect</a></li><li class="l2"><a href="#identity">Identity</a></li><li class="l2"><a href="#window-access">Window access</a></li><li class="l2"><a href="#draw-order-fields">Draw order fields</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="element">Element</h1>
+<p><code>me.piitex.engine.ui.Element</code> is the base class of everything the engine can draw and hit-test. It is a
+rectangle with styling, event hooks, a tooltip and transitions. <a href="../containers/container.html"><code>Container</code></a>
+extends it (so containers can be styled, clicked and animated too), and so does every
+<a href="overlay.html"><code>Overlay</code></a>.</p>
+<p>You rarely instantiate <code>Element</code> directly. You use it through the subclasses, but everything on this page
+works on <strong>every</strong> widget and container.</p>
+<h2 id="geometry">Geometry</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">element.setPosition(50, 80); // top-left corner, relative to the container it is in
+element.setWidth(200);
+element.setHeight(40);
+element.setBounds(50, 80, 200, 40); // x, y, width, height in one call
+
+double right = element.getX() + element.getWidth();
+boolean hit = element.contains(60, 90); // a WINDOW point, inclusive of all four edges</code></pre></div>
+<p>There is no single <code>setSize</code> method. Use <code>setWidth</code>/<code>setHeight</code> or <code>setBounds</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getX()/setX()</code>, <code>getY()/setY()</code></td>
+<td>Top-left corner in logical points, <strong>relative to the container it is in</strong> (window coordinates for a top-level container)</td>
+</tr>
+<tr>
+<td><code>getAbsoluteX()</code>, <code>getAbsoluteY()</code></td>
+<td>The position in the window: the sum of this element's and every container above it</td>
+</tr>
+<tr>
+<td><code>toLocalX(windowX)</code>, <code>toLocalY(windowY)</code></td>
+<td>Converts a window point (a mouse position) into the space <code>getX()</code> lives in</td>
+</tr>
+<tr>
+<td><code>getWidth()/setWidth()</code>, <code>getHeight()/setHeight()</code></td>
+<td>Size in logical points</td>
+</tr>
+<tr>
+<td><code>setPosition(x, y)</code></td>
+<td>Sets x and y together</td>
+</tr>
+<tr>
+<td><code>setBounds(x, y, w, h)</code></td>
+<td>Sets all four</td>
+</tr>
+<tr>
+<td><code>setAnchor(anchor[, pivot], offsetX, offsetY)</code>, <code>setAnchorMargin(margin)</code></td>
+<td>Keeps it in place in its container as that resizes. See <a href="#anchoring">Anchoring</a></td>
+</tr>
+<tr>
+<td><code>setRelativeSize(w, h)</code>, <code>setRelativeWidth(w)</code>, <code>setRelativeHeight(h)</code>, <code>setRelativeInset(points)</code>, <code>fill(margin)</code></td>
+<td>Keeps the size a fraction of its container's. See <a href="#sizing-by-fraction">Sizing by fraction</a></td>
+</tr>
+<tr>
+<td><code>setLayoutWeight(weight)</code></td>
+<td>Takes a share of the space left in a row or column. See <a href="../layouts/index.html#sharing-the-space-left-over">Sharing space</a></td>
+</tr>
+<tr>
+<td><code>contains(px, py)</code></td>
+<td>Whether a <strong>window</strong> point is inside this element. Used by hit-testing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some widgets compute their own size. <a href="../overlays/text-overlay.html"><code>TextOverlay</code></a> sizes itself to fit its text, and a <a href="../layouts/index.html"><code>Layout</code></a> sets its
+children's positions every frame, so a manual <code>setPosition</code> on a layout child is overwritten.</p>
+<h3 id="anchoring">Anchoring</h3>
+<p>An anchor keeps an element at the same place in its container however the container is resized, such as a
+<a href="../game/scenes.html#the-scenes-container">scene's</a> when the window is. There's no need to reposition it in <code>onResize</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">button.setAnchor(Anchor.CENTER);                   // centered
+close.setAnchor(Anchor.TOP_RIGHT, -12, 12);        // 12 points in from the top-right corner
+menu.setAnchor(Anchor.at(0.5, 0.3), Anchor.TOP_CENTER, 0, 0); // centered across, its top 30% of the way down
+menu.setAnchorMargin(20);                          // but never closer than 20 points to an edge</code></pre></div>
+<ul>
+<li><code>Anchor</code> (in <code>me.piitex.engine.ui</code>) is a point in a box as fractions of its size: <code>TOP_LEFT</code>, <code>TOP_CENTER</code>,
+<code>TOP_RIGHT</code>, <code>CENTER_LEFT</code>, <code>CENTER</code>, <code>CENTER_RIGHT</code>, <code>BOTTOM_LEFT</code>, <code>BOTTOM_CENTER</code>, <code>BOTTOM_RIGHT</code>, or any
+other with <code>Anchor.at(x, y)</code>.</li>
+<li><code>setAnchor(anchor, offsetX, offsetY)</code> puts the element's own point at <code>anchor</code> on the container's point at
+<code>anchor</code>, then moves it by the offsets (positive is right and down). <code>setAnchor(anchor, pivot, offsetX, offsetY)</code>
+puts the element's point at <code>pivot</code> there instead.</li>
+<li>The position is updated at once when the anchor is set, the element is added, or either one is resized, and
+every frame as well. <code>getX()</code>/<code>getY()</code> return it.</li>
+<li><code>setAnchorMargin(margin)</code> keeps the element at least that far inside every edge while it fits. When it doesn't
+fit, its top-left corner stays at the margin. Negative, the default, turns it off.</li>
+<li>Setting a position by hand (<code>setX</code>, <code>setY</code>, <code>setPosition</code>, <code>setBounds</code>, or dragging) drops the anchor, and so
+does <code>setAnchor(null)</code>.</li>
+<li>It has no effect without a container, such as on a container added straight to the window, nor inside a
+layout, which places its children itself.</li>
+</ul>
+<p>To keep a group of elements together, put them in a plain <code>Container</code> at fixed positions and anchor the container.</p>
+<h3 id="sizing-by-fraction">Sizing by fraction</h3>
+<p>A relative size keeps an element's width and height a fraction of its container's, the way an anchor keeps its
+position. Together they cover a layout that follows the window with no <code>onResize</code> code.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">sidebar.setRelativeSize(0.25, 1);                   // a quarter of the width, the full height
+sidebar.setAnchor(Anchor.TOP_LEFT);
+content.setRelativeSize(0.75, 1);
+content.setAnchor(Anchor.TOP_RIGHT);
+
+overlay.fill(16);                                   // covers the container, 16 points in from every edge
+panel.setRelativeWidth(0.5);                        // the width alone; the height stays as set</code></pre></div>
+<ul>
+<li>A fraction is of the container's box, or of a <a href="../layouts/index.html">layout's</a> area inside its padding. A negative
+fraction turns an axis back to its own size.</li>
+<li><code>setRelativeInset(points)</code> takes that much off each side, so <code>setRelativeSize(1, 1)</code> with an inset of 8 leaves an
+8 point border. <code>fill(margin)</code> is that and a <code>CENTER</code> anchor in one call.</li>
+<li>The size is worked out when the fraction is set, when the element is added, when either is resized, and every
+frame. While a fraction is set it wins over <code>setWidth</code> and <code>setHeight</code>, and over the scaling a
+<a href="../containers/resizable-container.html"><code>ResizableContainer</code></a> does to its children.</li>
+<li>Like an anchor, it has no effect without a container. In a <a href="../layouts/dock-layout.html"><code>DockLayout</code></a> or
+<a href="../layouts/grid-layout.html"><code>GridLayout</code></a> the fraction is of the whole layout, not of the child's edge or cell.</li>
+<li>In a layout file the properties are <code>relativeWidth</code>, <code>relativeHeight</code> and <code>relativeInset</code>; 0 leaves the size alone.</li>
+</ul>
+<h2 id="enabled">Enabled</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">element.setEnabled(false); // invisible, no updates, ignored by hit-testing and Tab order</code></pre></div>
+<p>A <code>setEnabled(false)</code> element is fully inert. To take a child out of its container entirely, use
+<code>Container.removeElement</code>.</p>
+<h2 id="disabled">Disabled</h2>
+<p><code>setEnabled(false)</code> hides an element. To show one that cannot be used right now, use <code>setDisabled(true)</code>. It works on
+every element, from a check box to a whole panel:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">saveButton.setDisabled(true);
+saveButton.setTooltip(&quot;Choose a folder first&quot;); // still shows, so it can say why
+saveButton.onDisabledClick(() -&gt; status.setText(&quot;Choose a folder first.&quot;));
+
+form.setDisabled(true); // everything inside the form is disabled too</code></pre></div>
+<p>A disabled element stays on screen, drawn faded (45% by default; <code>setDisabledOpacity(float)</code> changes it) and without
+its hover color, with the &quot;not allowed&quot; cursor. It takes no clicks, drags or keyboard focus, and Tab skips it. A click
+on it runs <code>onDisabledClick</code> if there is one, on release like a button's click; on a child of a disabled container
+that has no handler of its own, the container's handler runs. Fading is a layer of its own, separate from <code>setOpacity</code>,
+so a fade-in and a disabled element combine. <code>isDisabled()</code> is this element's own flag, <code>isEffectivelyDisabled()</code> also
+counts a disabled container above it.</p>
+<p>Disabling does not stop code: <code>onAction</code>, <code>setText</code> and the like still work if you call them. Wheel scrolling over a
+disabled scroll container still scrolls it.</p>
+<h2 id="styling">Styling</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">element.getStyling().setBackgroundColor(new Color(0.1f, 0.1f, 0.1f, 1f));
+element.getStyling().setBorderColor(Color.WHITE);
+element.getStyling().setBorderThickness(2f);
+element.getStyling().setCornerRadius(8f);</code></pre></div>
+<p>Every element owns a <a href="../styling/styling.html"><code>Styling</code></a> with a background, hover color, border color, border thickness and corner
+radius. <strong>A fresh <code>Element</code> is fully transparent</strong>: no fill, no hover color, and a 1pt border in a transparent
+color, so nothing shows until you set a color (or opt into a theme). A <a href="../containers/container.html"><code>Container</code></a>'s
+hover color follows its background, so hovering it never flashes a different color. Full details:
+<a href="../styling/styling.html">Styling</a>.</p>
+<h2 id="hover-cursor-and-focus-flags">Hover, cursor and focus flags</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">boolean over = element.isHovered(); // true while the mouse is over it
+element.setCursorMode(CursorMode.POINTER); // OS cursor shape while hovered
+element.setFocusTraversable(true); // reachable with Tab (only matters if Focusable)
+element.setTabIndex(2); // explicit Tab order; -1 = natural order</code></pre></div>
+<ul>
+<li><code>isHovered()</code> is driven by the engine. When an element is hovered, its background switches from
+<code>Styling.getBackgroundColor()</code> to <code>Styling.getHoverColor()</code>.</li>
+<li>Every container on the path to the hovered element is hovered too.</li>
+<li><a href="../input/input-and-focus.html#hover-and-cursor-shape"><code>CursorMode</code></a> values: <code>DEFAULT</code>, <code>TEXT</code>, <code>POINTER</code>, <code>CROSSHAIR</code>, <code>RESIZE_HORIZONTAL</code>,
+<code>RESIZE_VERTICAL</code>, <code>RESIZE_NWSE</code>, <code>RESIZE_NESW</code>, <code>RESIZE_ALL</code>, <code>NOT_ALLOWED</code>. <code>null</code> means &quot;no opinion&quot;: the
+element uses the cursor of the nearest container above it that has one, and <code>DEFAULT</code> if none does. A label
+inside a <code>POINTER</code> row therefore shows the pointer too.</li>
+<li><code>setFocusTraversable</code> and <code>setTabIndex</code> are covered in
+<a href="../input/input-and-focus.html#tab-order">Input and focus</a>.</li>
+</ul>
+<h2 id="events">Events</h2>
+<p>Three per-element hooks. <strong>Each holds one listener. Calling it again replaces the old one.</strong></p>
+<h3 id="onmouseclick"><code>onMouseClick</code></h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">element.onMouseClick(event -&gt; {
+    double x = event.getMouseX(); // window coordinates
+    double y = event.getMouseY();
+    int button = event.getButton(); // GLFW.GLFW_MOUSE_BUTTON_LEFT / RIGHT / MIDDLE
+    int action = event.getAction(); // GLFW.GLFW_PRESS, or GLFW_RELEASE if it clicks on release
+});</code></pre></div>
+<ul>
+<li>Widgets that react to clicks themselves (buttons, check boxes, radio buttons, toggle switches, dropdowns, pickers, links, the menu bar, <code>TableView</code>, <code>TreeView</code>, <code>RichTextAreaOverlay</code>, modals) keep that apart from this listener. Yours runs after theirs and does not replace it.</li>
+<li>Fires on <strong>press</strong>, not on release, for <strong>any</strong> mouse button. Check <code>getButton()</code> if you only want the
+left button.</li>
+<li><code>setClickOnRelease(true)</code> makes it fire the way a button does: when the <strong>left</strong> button is released, and only
+if the press began on this element and the cursor is still over it. Moving off before letting go cancels the
+click, and other buttons are taken without firing it. <code>ButtonOverlay</code>, <code>CheckBoxOverlay</code>, <code>RadioButtonOverlay</code>
+and <code>ToggleSwitchOverlay</code> turn it on. A press that started elsewhere never clicks it, including a click that
+opened a popup with a button under the cursor, or one on a popup scene still in its
+<a href="../game/scenes.html#popup-scenes">input delay</a>.</li>
+<li>The press goes to the <strong>topmost</strong> element under the cursor if it has a click listener. If it has none, the
+press goes up to the nearest container above it that does, so pressing the label or icon inside a clickable
+row counts as pressing the row. Only that one listener runs: once an element with a listener is found, the
+containers above it are not called. <code>setPropagateClicks(true)</code> on that element lets the press go on to the
+next ancestor with a listener as well, so a clickable card and the button inside it both hear the click.</li>
+<li><code>setDragsContainer(true)</code> makes a clickable element a handle for the draggable container around it, such as a
+title bar. A press that is released without moving still clicks (on release); moving the mouse a few points
+while it is held drags the container instead and drops the click.</li>
+<li>Several widgets install their own click handler (<a href="../overlays/button-overlay.html"><code>ButtonOverlay</code></a>, <a href="../overlays/checkbox-overlay.html"><code>CheckBoxOverlay</code></a>, <a href="../overlays/dropdown-overlay.html"><code>DropdownOverlay</code></a>,
+<a href="../overlays/radio-button-overlay.html"><code>RadioButtonOverlay</code></a>, <a href="../overlays/toggle-switch-overlay.html"><code>ToggleSwitchOverlay</code></a>, <a href="../overlays/color-picker-overlay.html"><code>ColorPickerOverlay</code></a>,
+<a href="../overlays/date-time-picker-overlay.html"><code>DateTimePickerOverlay</code></a>, <a href="../overlays/rich-text-area-overlay.html"><code>RichTextAreaOverlay</code></a>, <a href="../input/menus.html"><code>MenuBarOverlay</code></a>,
+<a href="../containers/modal-container.html"><code>ModalContainer</code></a>). Replacing it breaks that widget's
+behavior. Use the widget's own callback (<code>onAction</code>, <code>onToggle</code>, ...) instead.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">import org.lwjgl.glfw.GLFW;
+
+label.onMouseClick(event -&gt; {
+    if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        System.out.println(&quot;right click at &quot; + event.getMouseX() + &quot;, &quot; + event.getMouseY());
+    }
+});</code></pre></div>
+<h3 id="onupdate"><code>onUpdate</code></h3>
+<p>Runs at the end of every <code>update</code>, once per frame, for each enabled element.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">element.onUpdate(event -&gt; {
+    float dt = event.getDelta(); // seconds since the last frame
+    element.setX(element.getX() + 120 * dt);
+});</code></pre></div>
+<h3 id="onrender"><code>onRender</code></h3>
+<p>Runs at the end of <code>render</code>, after the element's own background and border, so you can draw on top of it.
+The <a href="../reference/custom-elements.html#the-renderer"><code>Renderer</code></a> is only valid inside this callback.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">element.onRender(event -&gt; {
+    Renderer r = event.getRenderer();
+    r.drawCircle((float) element.getX() + 10, (float) element.getY() + 10, 4f, Color.RED);
+});</code></pre></div>
+<p><code>Renderer</code> calls are documented in <a href="../architecture.html#rendering-backends">Architecture</a>. The common ones
+are <code>drawQuad</code>, <code>drawBorder</code>, <code>drawLine</code>, <code>drawCircle</code>, <code>drawPolygon</code>, <code>drawText</code>, <code>drawGradient</code>, <code>drawGradientBorder</code>,
+<code>drawImage</code> and <code>drawImageRegion</code>.</p>
+<p>The event classes are in <code>me.piitex.engine.ui.events</code>: <code>MouseClickEvent</code> (extends <code>MouseEvent</code>),
+<code>ElementUpdateEvent</code> and <code>ElementRenderEvent</code> (both extend <code>ElementEvent</code>, which has <code>getElement()</code>).</p>
+<h2 id="tooltip">Tooltip</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">element.setTooltip(&quot;Sends the form\nto the server&quot;); // \n for multiple lines
+element.setTooltipDelay(0.25f); // seconds the mouse must rest; default 0.5
+element.setTooltipTheme(new DarkTheme()); // draw this tooltip with a theme other than the current one</code></pre></div>
+<p>Works on any element, containers included. See <a href="../input/tooltips.html">Tooltips</a>.</p>
+<h2 id="context-menu">Context menu</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">element.setContextMenu(new PopupMenu(
+        new MenuItem(&quot;Rename&quot;, () -&gt; rename()),
+        new MenuItem(&quot;Delete&quot;, () -&gt; delete())));</code></pre></div>
+<p>Opens at the pointer on right-click. Works on any element, containers included. A right-click on a child with
+no menu of its own opens the nearest ancestor's. See <a href="../input/menus.html">Menus</a>.</p>
+<h2 id="text-alignment">Text alignment</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">button.setTextAlignment(Layout.Alignment.CENTER_LEFT); // text at the left edge, vertically centered
+button.setTextAlignment(null); // back to the widget&#x27;s own placement</code></pre></div>
+<p>Where the text sits inside an overlay's own box. <code>null</code> (the default) keeps each widget's natural placement:
+top-left for a <a href="../overlays/text-overlay.html"><code>TextOverlay</code></a>, centered for a <a href="../overlays/button-overlay.html"><code>ButtonOverlay</code></a>,
+left for a text field. It only matters when the box is larger than the text, and it is unrelated to a layout's
+alignment, which positions the element itself.</p>
+<h2 id="background-effects">Background effects</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">element.setBackground(new DotGridBackground());</code></pre></div>
+<p>Attaches an animated or decorative effect drawn behind the element's own content without becoming a child
+(so a layout does not try to position it). See <a href="../styling/backgrounds.html">Backgrounds</a>.</p>
+<p>Like a color, an effect is a themed property: a <a href="../styling/theming.html">theme</a> can give a panel one
+(<code>Theme.getContainerEffect()</code>), and <code>setBackground</code> <strong>pins</strong> it, so a theme change no longer replaces it.
+<code>resetBackground()</code> hands it back to the theme, and <code>isBackgroundSet()</code> says whether it is pinned.</p>
+<h2 id="opacity-fades-and-transitions">Opacity, fades and transitions</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c16">Copy</button></div><pre><code id="c16" class="language-java">element.setOpacity(0.5f); // static translucency, 0..1
+
+element.fadeIn(0.3f); // transparent -&gt; opaque
+element.fadeOut(0.3f, () -&gt; element.setEnabled(false)); // with a completion callback
+element.fadeIn(Color.BLACK, 1f); // dissolve from a solid color
+
+element.playTransition(myTransition); // any Transition
+boolean busy = element.isTransitioning();</code></pre></div>
+<ul>
+<li>The whole element, including background, border, content and (for containers) every child, fades together
+as one unit.</li>
+<li>Starting a fade while another is running replaces the running one.</li>
+<li><code>fadeOut</code> leaves the element fully transparent but still enabled. It still receives clicks. Disable it
+in the callback if it should stop interacting.</li>
+</ul>
+<p>See <a href="../animation/transitions.html">Animation</a>, including how a transition can <a href="../animation/transitions.html#locking-the-game">lock the game</a> until it ends.</p>
+<h2 id="scale">Scale</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c17">Copy</button></div><pre><code id="c17" class="language-java">card.setScale(1.1f); // draw at 110%, around its center
+card.setScaleOrigin(0, 0); // scale around a point instead, in the same space as getX()/getY()
+card.clearScaleOrigin(); // back to the center
+card.playTransition(new ScaleTransition(1f, 0.8f, 0.2f, Easing.EASE_OUT, null)); // animate it</code></pre></div>
+<ul>
+<li>The element and all of its children are drawn scaled. Default <code>1</code>.</li>
+<li>Only the drawing changes. Hit-testing, layout and <code>getWidth()</code>/<code>getHeight()</code> stay the same, so scale suits an
+animation (a pop-in, a press effect) better than a permanently smaller element.</li>
+<li>Scale and opacity combine, so a <a href="../animation/transitions.html#scaletransition"><code>ScaleTransition</code></a> can run next to a fade.</li>
+</ul>
+<h2 id="shader-effect">Shader effect</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c18">Copy</button></div><pre><code id="c18" class="language-java">ShaderEffect grayscale = ShaderEffect.compile(&quot;&quot;&quot;
+        uniform shader content;
+        half4 main(float2 coord) {
+            half4 c = content.eval(coord);
+            return half4(half3(dot(c.rgb, half3(0.3, 0.59, 0.11))), c.a);
+        }
+        &quot;&quot;&quot;);
+panel.setEffect(grayscale); // the panel and its children, in gray
+panel.setEffect(null);      // back to normal</code></pre></div>
+<ul>
+<li>Everything the element draws, children included, goes through the shader: post-processing. The shader must declare
+<code>uniform shader content;</code>, which holds the element's drawing, or <code>setEffect</code> throws.</li>
+<li><code>coord</code> is in the same space as <code>getX()</code>/<code>getY()</code>, and the result is cut to the element's bounds.</li>
+<li>Only the drawing changes. Hit-testing and layout stay the same.</li>
+<li>The effect is applied before opacity, so a fade fades the processed result. The element doesn't close the effect.</li>
+</ul>
+<p>See <a href="../graphics/shaders.html">Shaders and post effects</a>.</p>
+<h2 id="identity">Identity</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c19">Copy</button></div><pre><code id="c19" class="language-java">FormID id = element.getId(); // unique per concrete class
+System.out.println(id); // e.g. ELEMENT:TextOverlay#3</code></pre></div>
+<p>Every element gets a <code>FormID</code> at construction. See <a href="../reference/utilities.html#formid">Utilities</a>.</p>
+<h2 id="window-access">Window access</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c20">Copy</button></div><pre><code id="c20" class="language-java">Window window = element.getWindow(); // null until the element is inside a container on a window</code></pre></div>
+<p>Needed by widgets that open floating UI. Also useful for calling <code>window.requestFocus(this)</code> and similar.</p>
+<h2 id="draw-order-fields">Draw order fields</h2>
+<p><code>getDrawIndex()</code>, <code>getSuggestedDrawIndex()</code> and <code>setSuggestedDrawIndex(int)</code> exist for the draw-order
+system. In practice you control order with <code>Container.addElement(element, index)</code>. See
+<a href="../containers/container.html#draw-order">Container</a>.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geometry</td>
+<td><code>getX/Y/Width/Height</code>, <code>setX/Y/Width/Height</code>, <code>setPosition</code>, <code>setBounds</code>, <code>contains</code>, <code>setAnchor</code>, <code>getAnchor</code>, <code>getPivot</code>, <code>setAnchorMargin</code>, <code>getAnchorMargin</code>, <code>applyAnchor</code></td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>isEnabled/setEnabled</code>, <code>isDisabled/setDisabled/isEffectivelyDisabled</code>, <code>onDisabledClick</code>, <code>getDisabledOpacity/setDisabledOpacity</code>, <code>isHovered</code>, <code>getOpacity/setOpacity</code>, <code>getScale/setScale</code>, <code>setScaleOrigin</code>, <code>clearScaleOrigin</code>, <code>getEffect/setEffect</code></td>
+</tr>
+<tr>
+<td>Look</td>
+<td><code>getStyling/setStyling</code>, <code>followTheme</code>, <code>getBackground/setBackground</code>, <code>getCursorMode/setCursorMode</code>, <code>getTextAlignment/setTextAlignment</code></td>
+</tr>
+<tr>
+<td>Focus</td>
+<td><code>isFocusTraversable/setFocusTraversable</code>, <code>getTabIndex/setTabIndex</code></td>
+</tr>
+<tr>
+<td>Tooltip</td>
+<td><code>getTooltip/setTooltip</code>, <code>getTooltipDelay/setTooltipDelay</code>, <code>getTooltipTheme/setTooltipTheme</code></td>
+</tr>
+<tr>
+<td>Context menu</td>
+<td><code>getContextMenu/setContextMenu</code></td>
+</tr>
+<tr>
+<td>Snapshots</td>
+<td><code>takeSnapshot()</code>, <code>takeSnapshot(scale)</code>, <code>takeSnapshotAsync</code> (see <a href="snapshots.html">Snapshots</a>)</td>
+</tr>
+<tr>
+<td>Events</td>
+<td><code>onMouseClick</code>, <code>onUpdate</code>, <code>onRender</code> (and their <code>getXxxConsumer</code> getters)</td>
+</tr>
+<tr>
+<td>Transitions</td>
+<td><code>playTransition</code>, <code>isTransitioning</code>, <code>fadeIn</code> (4 overloads), <code>fadeOut</code> (4 overloads)</td>
+</tr>
+<tr>
+<td>Frame hooks (override in subclasses)</td>
+<td><code>update(float)</code>, <code>render(Renderer)</code>, <code>renderWithTransitions(Renderer)</code></td>
+</tr>
+<tr>
+<td>Misc</td>
+<td><code>getId</code>, <code>getWindow</code>, <code>toLocalX/toLocalY</code>, <code>getAbsoluteX/getAbsoluteY</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="window.html"><small>← Previous</small>Window</a><a class="next" href="overlay.html"><small>Next →</small>Overlay</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/core/element.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#geometry">Geometry</a></li><li class="l3"><a href="#anchoring">Anchoring</a></li><li class="l3"><a href="#sizing-by-fraction">Sizing by fraction</a></li><li class="l2"><a href="#enabled">Enabled</a></li><li class="l2"><a href="#disabled">Disabled</a></li><li class="l2"><a href="#styling">Styling</a></li><li class="l2"><a href="#hover-cursor-and-focus-flags">Hover, cursor and focus flags</a></li><li class="l2"><a href="#events">Events</a></li><li class="l3"><a href="#onmouseclick">onMouseClick</a></li><li class="l3"><a href="#onupdate">onUpdate</a></li><li class="l3"><a href="#onrender">onRender</a></li><li class="l2"><a href="#tooltip">Tooltip</a></li><li class="l2"><a href="#context-menu">Context menu</a></li><li class="l2"><a href="#text-alignment">Text alignment</a></li><li class="l2"><a href="#background-effects">Background effects</a></li><li class="l2"><a href="#opacity-fades-and-transitions">Opacity, fades and transitions</a></li><li class="l2"><a href="#scale">Scale</a></li><li class="l2"><a href="#shader-effect">Shader effect</a></li><li class="l2"><a href="#identity">Identity</a></li><li class="l2"><a href="#window-access">Window access</a></li><li class="l2"><a href="#draw-order-fields">Draw order fields</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

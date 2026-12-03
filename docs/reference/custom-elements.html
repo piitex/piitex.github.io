@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing custom elements – RenGL docs</title>
+  <meta name="description" content="Everything on screen is an Element. To draw something the built-in widgets do not cover, extend Overlay (or Element directly, or Container if it holds…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec" open><summary>Reference</summary><ul><li><a href="index.html">Overview</a></li><li><a href="custom-elements.html" aria-current="page">Writing custom elements</a></li><li><a href="utilities.html">Utilities</a></li><li><a href="browser.html">Browser</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="app-environment.html">AppEnvironment</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="config.html">Config</a></li><li><a href="known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Reference</a><i aria-hidden="true">›</i><span>Writing custom elements</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-minimum">The minimum</a></li><li class="l2"><a href="#the-frame-hooks">The frame hooks</a></li><li class="l2"><a href="#the-renderer">The Renderer</a></li><li class="l2"><a href="#drawing-text">Drawing text</a></li><li class="l3"><a href="#aligning-wrapping-and-shadowing">Aligning, wrapping and shadowing</a></li><li class="l2"><a href="#handling-input">Handling input</a></li><li class="l2"><a href="#coordinates-in-a-custom-element">Coordinates in a custom element</a></li><li class="l2"><a href="#a-complete-example-a-toggle-switch">A complete example: a toggle switch</a></li><li class="l2"><a href="#custom-containers">Custom containers</a></li><li class="l2"><a href="#checklist">Checklist</a></li></ul></details>
+      <article class="prose">
+<h1 id="writing-custom-elements">Writing custom elements</h1>
+<p>Everything on screen is an <a href="../core/element.html"><code>Element</code></a>. To draw something the built-in widgets do not cover,
+extend <a href="../core/overlay.html"><code>Overlay</code></a> (or <a href="../core/element.html"><code>Element</code></a> directly, or <a href="../containers/container.html"><code>Container</code></a> if it holds children), override the frame hooks, and use the
+<code>Renderer</code>.</p>
+<h2 id="the-minimum">The minimum</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">public class Dot extends Overlay {
+    private final Color color;
+
+    public Dot(double size, Color color) {
+        setWidth(size);
+        setHeight(size);
+        this.color = color;
+        // A fresh Element is transparent, so only the shape drawn below shows.
+    }
+
+    @Override
+    public void render(Renderer renderer) {
+        if (!isEnabled()) return;
+        super.render(renderer); // background, border, then your onRender hook
+        float r = (float) (getWidth() / 2);
+        renderer.drawCircle((float) getX() + r, (float) getY() + r, r, color);
+    }
+}</code></pre></div>
+<p>Add it like any other widget: <code>layout.addElement(new Dot(16, Color.RED))</code>.</p>
+<p><strong>Always call <code>super.render(renderer)</code> first</strong> so the styling, an attached <a href="../styling/backgrounds.html"><code>Background</code></a>, and the user's <code>onRender</code>
+hook still run. Then draw your own content on top.</p>
+<h2 id="the-frame-hooks">The frame hooks</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>render(Renderer)</code></td>
+<td>Every frame, if enabled</td>
+<td>Draw. Do not change state here</td>
+</tr>
+<tr>
+<td><code>update(float delta)</code></td>
+<td>Every frame, if enabled</td>
+<td>Advance animation and state. Call <code>super.update(delta)</code> first so animated paints, backgrounds, transitions and <code>onUpdate</code> still run</td>
+</tr>
+<tr>
+<td><code>renderWithTransitions(Renderer)</code></td>
+<td>The engine's entry point</td>
+<td>Applies opacity and transitions around <code>render</code>. Do not override it</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>render</code> must be cheap and allocation-light: it runs every frame. Never call <code>Renderer</code> methods outside <code>render</code>,
+<code>onRender</code> and <code>Transition.render</code>. They are only valid on the render thread between <code>begin()</code> and <code>end()</code>.</p>
+<h2 id="the-renderer">The Renderer</h2>
+<p>All coordinates are logical points, top-left origin.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drawQuad(x, y, w, h, Color, cornerRadius)</code></td>
+<td>Filled (rounded) rectangle</td>
+</tr>
+<tr>
+<td><code>drawBorder(x, y, w, h, Color, thickness, cornerRadius)</code></td>
+<td>Stroked outline</td>
+</tr>
+<tr>
+<td><code>drawLine(x0, y0, x1, y1, Color, thickness)</code></td>
+<td>Line segment</td>
+</tr>
+<tr>
+<td><code>drawPolyline(float[] points, pointCount, Color, thickness)</code></td>
+<td>Connected open line through packed <code>x0, y0, x1, y1, ...</code> points, with round joins and caps (no notches or doubled alpha at the joints). A <code>Paint</code> overload runs a gradient along the line's length</td>
+</tr>
+<tr>
+<td><code>drawCircle(x, y, radius, Color)</code></td>
+<td>Filled circle centered at (x, y)</td>
+</tr>
+<tr>
+<td><code>drawPolygon(float[] points, pointCount, Color)</code></td>
+<td>Filled shape through packed <code>x0, y0, x1, y1, ...</code> points, closed back to the first. Concave shapes work, and one that crosses itself (a star in one stroke) is filled solid</td>
+</tr>
+<tr>
+<td><code>drawPolygonOutline(float[] points, pointCount, Color, thickness)</code></td>
+<td>Its closed outline, with sharp corners</td>
+</tr>
+<tr>
+<td><code>drawPolygon(Polygon, Color)</code> / <code>drawPolygonOutline(Polygon, Color, thickness)</code></td>
+<td>The same for a <a href="../game/geometry.html#polygon"><code>Polygon</code></a>, such as a hit box</td>
+</tr>
+<tr>
+<td><code>drawRegularPolygon(cx, cy, radius, sides, degrees, Color)</code> / <code>drawRegularPolygonOutline(..., Color, thickness)</code></td>
+<td>A triangle, hexagon and so on, filled or outlined: <code>sides</code> corners on a circle, the first straight right of the center, turned clockwise by <code>degrees</code></td>
+</tr>
+<tr>
+<td><code>drawText(text, x, y, Font, Paint)</code></td>
+<td>One line of text; (x, y) is its top-left</td>
+</tr>
+<tr>
+<td><code>drawText(text, x, y, Font, Paint, TextAlign[, TextShadow])</code></td>
+<td>One line of text with x as its left edge, center or right edge (<code>TextAlign.LEFT</code>, <code>CENTER</code>, <code>RIGHT</code>), over an optional shadow</td>
+</tr>
+<tr>
+<td><code>drawTextLines(List&lt;String&gt; lines, x, y, lineHeight, Font, Paint, TextAlign)</code></td>
+<td>Lines one below the other, each placed at x by the alignment. Returns the y below the last line</td>
+</tr>
+<tr>
+<td><code>drawGradient(x, y, w, h, LinearGradient, cornerRadius)</code></td>
+<td>Gradient-filled rectangle. Pass the <em>original</em> gradient object so a <a href="../styling/colors-and-paints.html#scrolling-animated-gradients"><code>ScrollingGradient</code></a> keeps scrolling</td>
+</tr>
+<tr>
+<td><code>drawImage(Image, x, y, w, h, cornerRadius, opacity[, Color tint])</code></td>
+<td>Scaled image, sampled smoothly</td>
+</tr>
+<tr>
+<td><code>drawImageRegion(Image, srcX, srcY, srcW, srcH, x, y, w, h, Color, smooth)</code></td>
+<td>Part of an image, scaled into a rectangle. <code>Color</code> multiplies it (null for none); <code>smooth</code> false keeps hard pixel edges. Nothing outside the source rectangle shows</td>
+</tr>
+<tr>
+<td><code>drawImageQuads(Image, smooth, positions, texCoords, colors, count)</code></td>
+<td>Many parts of one image at once, each moved, turned, scaled or mirrored. What <a href="../graphics/sprites.html#drawing-many-spritebatch"><code>SpriteBatch</code></a> draws with</td>
+</tr>
+<tr>
+<td><code>drawShader(ShaderEffect, x, y, w, h, cornerRadius)</code></td>
+<td>A (rounded) rectangle filled by an SkSL <a href="../graphics/shaders.html">shader</a></td>
+</tr>
+<tr>
+<td><code>pushClip(x, y, w, h)</code> / <code>popClip()</code></td>
+<td>Clip subsequent drawing to a rectangle</td>
+</tr>
+<tr>
+<td><code>pushClip(x, y, w, h, cornerRadius)</code> / <code>popClip()</code></td>
+<td>Clip subsequent drawing to a rounded rectangle</td>
+</tr>
+<tr>
+<td><code>pushTranslate(dx, dy)</code> / <code>popTranslate()</code></td>
+<td>Shift subsequent drawing by (dx, dy)</td>
+</tr>
+<tr>
+<td><code>pushScale(scale, pivotX, pivotY)</code> / <code>popScale()</code></td>
+<td>Scale subsequent drawing around (pivotX, pivotY), which stays in place. This is what <a href="../core/element.html#scale"><code>Element.setScale</code></a> uses</td>
+</tr>
+<tr>
+<td><code>pushTransform(x, y, rotation, scaleX, scaleY, originX, originY)</code> / <code>popTransform()</code></td>
+<td>Move (originX, originY) to (x, y), turning by <code>rotation</code> degrees clockwise and scaling around it; a negative scale mirrors. This is what a <a href="../graphics/camera.html"><code>Camera</code></a> uses</td>
+</tr>
+<tr>
+<td><code>pushOpacityLayer(x, y, w, h, opacity)</code> / <code>popOpacityLayer()</code></td>
+<td>Composite everything drawn in between as one unit at that opacity</td>
+</tr>
+<tr>
+<td><code>pushAlpha(alpha)</code> / <code>popAlpha()</code></td>
+<td>Multiply the opacity of everything drawn in between: fills, lines, text, images and shaders. Nested pushes multiply; <code>getAlpha()</code> is the result. Free, unlike an opacity layer, but each thing fades on its own, so where two overlap the lower one shows through</td>
+</tr>
+<tr>
+<td><code>pushEffect(ShaderEffect, x, y, w, h)</code> / <code>popEffect()</code></td>
+<td>Pass everything drawn in between through a <a href="../graphics/shaders.html#post-effects">post effect</a>, cut to the rectangle</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules:</p>
+<ul>
+<li>A <code>null</code> color is a <strong>no-op</strong>, not an error, so you do not need to null-check before drawing. The image calls are
+the exception: there a null color or tint means the image's own colors.</li>
+<li>Every <code>pushClip</code> needs exactly one <code>popClip</code>, every <code>pushOpacityLayer</code> exactly one <code>popOpacityLayer</code>, and the same
+for <code>pushAlpha</code>/<code>popAlpha</code>, <code>pushTranslate</code>/<code>popTranslate</code>, <code>pushScale</code>/<code>popScale</code>, <code>pushTransform</code>/<code>popTransform</code> and <code>pushEffect</code>/<code>popEffect</code>. Pushes nest. An unmatched push corrupts the rest
+of the frame.</li>
+<li><code>drawQuad</code>/<code>drawBorder</code>/<code>drawLine</code>/<code>drawCircle</code> take a solid <a href="../styling/colors-and-paints.html#color"><code>Color</code></a>. <code>drawText</code>, <code>drawGradient</code> and
+<code>drawGradientBorder</code> take gradients. <code>drawQuad</code>, <code>drawBorder</code>, <code>drawLine</code>, <code>drawCircle</code> and <code>drawPolyline</code> also have overloads that take any <code>Paint</code> and pick
+the right call, which is handy for drawing a styling color that may be either.</li>
+</ul>
+<h2 id="drawing-text">Drawing text</h2>
+<p>Text needs a Skia <code>Font</code>. Build it from the cached <code>Typeface</code>, keep it as a field, and close it when done. Do not
+create one per frame.</p>
+<p>The engine's own font cache is also called <code>Font</code> (<code>me.piitex.engine.ui.text.Font</code>), so only one of the two can hold
+the simple name. The engine keeps its own, as it does internally, and writes Skia's out in full.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">import me.piitex.engine.ui.text.Font;
+import me.piitex.engine.ui.text.FontMetricsCompat;
+
+public class Label extends Overlay {
+    private final String text;
+    private org.jetbrains.skia.Font font;
+
+    public Label(String text) {
+        this.text = text;
+        font = new org.jetbrains.skia.Font(Font.getDefault(), 16f);
+        setWidth(font.measureTextWidth(text));
+        setHeight(FontMetricsCompat.of(font).getHeight());
+    }
+
+    @Override
+    public void render(Renderer renderer) {
+        if (!isEnabled()) return;
+        super.render(renderer);
+        renderer.drawText(text, (float) getX(), (float) getY(), font, Color.BLACK);
+    }
+
+    public void dispose() {
+        font.close(); // the shared Typeface is not closed
+    }
+}</code></pre></div>
+<p>For most text needs, use or extend <a href="../overlays/text-overlay.html"><code>TextOverlay</code></a>, which already handles fonts, sizing and theming.</p>
+<h3 id="aligning-wrapping-and-shadowing">Aligning, wrapping and shadowing</h3>
+<p>For text drawn straight from <code>render</code> (a game's HUD or menus), <code>me.piitex.engine.ui.text</code> has the pieces that
+otherwise get written by hand:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">private static final TextShadow SHADOW = new TextShadow(new Color(0f, 0f, 0f, 0.5f), 2f); // 2 points right and down
+private final org.jetbrains.skia.Font font = Font.sized(16f); // the default typeface at 16 points
+private List&lt;String&gt; lines;
+
+// When the text or the width changes: break it into lines no wider than 240 points.
+lines = TextLayout.wrap(description, font, 240f);
+
+// In render:
+renderer.drawText(&quot;GAME OVER&quot;, width / 2f, 80f, bigFont, Color.WHITE, TextAlign.CENTER, SHADOW);
+renderer.drawTextLines(lines, width / 2f, 140f, TextLayout.lineHeight(font), font, Color.WHITE, TextAlign.CENTER);</code></pre></div>
+<p><code>TextLayout.wrap</code> breaks between words and at <code>'\n'</code>, and breaks a word too long for a line on its own between
+characters, the same way <a href="../overlays/text-flow-overlay.html"><code>TextFlowOverlay</code></a> does.</p>
+<h2 id="handling-input">Handling input</h2>
+<ul>
+<li><strong>Clicks:</strong> a widget that reacts to clicks itself registers that with <code>setBuiltInClickListener(...)</code> (protected), as
+the built-in ones do. It is kept apart from <code>onMouseClick</code>, which belongs to whoever uses the widget, so setting one
+does not remove the other. Plain <code>onMouseClick(...)</code> is fine for a widget nobody will configure.</li>
+<li><strong>Hover:</strong> read <code>isHovered()</code> in <code>render</code>.</li>
+<li><strong>Cursor:</strong> <code>setCursorMode(CursorMode.POINTER)</code>.</li>
+<li><strong>Dragging, scrolling and keyboard:</strong> implement <a href="../input/input-and-focus.html#dragging"><code>Draggable</code></a>, <a href="../input/input-and-focus.html#scrolling"><code>Scrollable</code></a> and <a href="../input/input-and-focus.html#keyboard-focus"><code>Focusable</code></a>. See
+<a href="../input/input-and-focus.html">Input and focus</a>.</li>
+<li><strong>Font scaling:</strong> implement <code>FontScalable</code> (<code>getFontSizes()</code> / <code>setFontSizes(float[])</code>, one entry per font the element draws with) so a <a href="../containers/resizable-container.html"><code>ResizableContainer</code></a> can scale its text.</li>
+</ul>
+<h2 id="coordinates-in-a-custom-element">Coordinates in a custom element</h2>
+<ul>
+<li><strong>Draw at your own <code>getX()</code>/<code>getY()</code>.</strong> A container translates the canvas to its own position before drawing its
+children, so those relative values are already in the right space. Do not add the parent's position.</li>
+<li><strong>Mouse positions are window coordinates</strong>: the arguments of <code>onDragStart</code>/<code>onDragUpdate</code>, <code>MouseClickEvent</code>, and
+<code>MouseTracker</code>. To compare one with your own geometry (a thumb, a caret position), convert it with
+<code>toLocalX(x)</code>/<code>toLocalY(y)</code>, or use <code>getAbsoluteX()</code>/<code>getAbsoluteY()</code> in your maths. <code>contains(px, py)</code> also takes a
+window point.</li>
+<li>A floating popup you show with <code>Window.showPopup</code> is a top-level container, so position it in window
+coordinates: use <code>getAbsoluteX()</code>/<code>getAbsoluteY()</code> of the element it belongs to. Pass that element as the
+<a href="../core/window.html#following-an-element">anchor</a> (<code>showPopup(popup, this, onDismiss)</code>) so the popup moves with it.</li>
+<li><strong>Open it through <code>getPopupHost()</code>, not <code>getWindow()</code>.</strong> A <code>PopupHost</code> is a window, or the screen of a 3D scene
+(<code>UiScreen</code>) when the element is shown there, and has <code>showPopup</code>, <code>closePopup</code>, <code>getPopup</code>, <code>requestFocus</code> and
+<code>getPopupArea()</code> (<code>{x, y, width, height}</code> to keep the popup inside). The built-in dropdown, menus, pickers and the
+tree's and table's in-place editors do this. <code>getWindow()</code> is null on a screen.</li>
+<li>Where a custom element reads <code>MouseTracker</code> to find the pointer (a hovered row, say), it gets the pointer on the screen while
+it is drawn there, in the coordinates it was laid out in.</li>
+</ul>
+<h2 id="a-complete-example-a-toggle-switch">A complete example: a toggle switch</h2>
+<p>An animated on/off switch with a themed look, a callback, and a smooth thumb slide driven by delta time.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">public class ToggleSwitchOverlay extends Overlay implements Themeable {
+    private boolean on;
+    private float knob; // 0 = left (off), 1 = right (on); animated
+    private Consumer&lt;Boolean&gt; onToggle;
+
+    private final Overridable&lt;Color&gt; offColor = new Overridable&lt;&gt;(Color.LIGHT_GRAY);
+    private final Overridable&lt;Color&gt; onColor = new Overridable&lt;&gt;(Color.BLUE);
+
+    public ToggleSwitchOverlay() {
+        setWidth(44);
+        setHeight(24);
+        setCursorMode(CursorMode.POINTER);
+        setFocusTraversable(false);
+
+        getStyling().applyThemeBackgroundColor(Color.TRANSPARENT);
+        getStyling().applyThemeHoverColor(Color.TRANSPARENT);
+        getStyling().applyThemeBorderThickness(0f);
+
+        setBuiltInClickListener(event -&gt; toggle());
+        ThemeManager.register(this); // last: applies the current theme
+    }
+
+    public boolean isOn() {
+        return on;
+    }
+
+    /** Silent, like every value setter in the toolkit. */
+    public void setOn(boolean on) {
+        this.on = on;
+        this.knob = on ? 1f : 0f;
+    }
+
+    public void toggle() {
+        on = !on;
+        if (onToggle != null) onToggle.accept(on);
+    }
+
+    public void onToggle(Consumer&lt;Boolean&gt; onToggle) {
+        this.onToggle = onToggle;
+    }
+
+    public void setOnColor(Color color) {
+        onColor.set(color); // pins it against theme switches
+    }
+
+    @Override
+    public void applyTheme(Theme theme) {
+        offColor.applyTheme(theme.getScrollTrack());
+        onColor.applyTheme(theme.getButtonBorder());
+    }
+
+    @Override
+    public void update(float delta) {
+        super.update(delta);
+        float target = on ? 1f : 0f;
+        // Move toward the target at 8 &quot;units&quot; per second, frame-rate independent.
+        float step = 8f * delta;
+        knob = knob &lt; target ? Math.min(target, knob + step) : Math.max(target, knob - step);
+    }
+
+    @Override
+    public void render(Renderer renderer) {
+        if (!isEnabled()) return;
+        super.render(renderer);
+
+        float x = (float) getX(), y = (float) getY();
+        float w = (float) getWidth(), h = (float) getHeight();
+
+        Color track = on ? onColor.get() : offColor.get();
+        renderer.drawQuad(x, y, w, h, track, h / 2f);
+
+        float pad = 3f;
+        float r = h / 2f - pad;
+        float cx = x + pad + r + knob * (w - 2 * (pad + r));
+        renderer.drawCircle(cx, y + h / 2f, r, Color.WHITE);
+    }
+}</code></pre></div>
+<p>Use it like any other widget:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">ToggleSwitchOverlay wifi = new ToggleSwitchOverlay();
+wifi.onToggle(enabled -&gt; System.out.println(&quot;wifi: &quot; + enabled));
+wifi.setTooltip(&quot;Toggle wifi&quot;);
+layout.addElement(wifi);</code></pre></div>
+<p>Things this example does right, and worth copying:</p>
+<ol>
+<li>It keeps its own box transparent, even under a theme, since it draws its own shape.</li>
+<li>It seeds the styling with <code>applyThemeXxx</code>, and stores themed colors in <a href="../styling/theming.html#the-pinning-rule"><code>Overridable</code></a>, so a public setter
+pins and a theme switch respects the pin.</li>
+<li>It registers with <a href="../styling/theming.html"><code>ThemeManager</code></a> <strong>last</strong> in the constructor, after its fields exist.</li>
+<li>Its value setter is silent, and only a user click fires the callback.</li>
+<li>Animation uses <code>update(delta)</code>, not the frame count.</li>
+</ol>
+<h2 id="custom-containers">Custom containers</h2>
+<p>Extend <a href="../containers/container.html"><code>Container</code></a> (or <a href="../layouts/index.html"><code>Layout</code></a> for automatic positioning) when your element has children. For a layout, implement
+<code>layoutChildren()</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">public class DiagonalLayout extends Layout {
+    public DiagonalLayout(double x, double y, double width, double height) {
+        super(x, y, width, height);
+    }
+
+    @Override
+    protected void layoutChildren() {
+        double offset = getPadding();
+        for (Element child : getElements().values()) {
+            child.setX(getX() + offset);
+            child.setY(getY() + offset);
+            offset += 20 + getSpacing();
+        }
+    }
+}</code></pre></div>
+<p><code>Layout</code> calls <code>layoutChildren()</code> on every <code>addElement</code> and once per frame in <code>update</code>.</p>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>[ ] Call <code>super.render(renderer)</code> / <code>super.update(delta)</code>.</li>
+<li>[ ] Keep the element's own box transparent (the default) if you draw the whole shape yourself.</li>
+<li>[ ] Do not allocate in <code>render</code> (fonts, lists, paints). Cache them.</li>
+<li>[ ] Do not change state in <code>render</code>.</li>
+<li>[ ] Register with <a href="../styling/theming.html"><code>ThemeManager</code></a> at the end of the constructor if the widget is themed, and use <a href="../styling/theming.html#the-pinning-rule"><code>Overridable</code></a>.</li>
+<li>[ ] Keep value setters silent and let only user actions fire callbacks.</li>
+<li>[ ] Give any native resource (a <code>Font</code>) a <code>dispose()</code> method.</li>
+<li>[ ] Register the widget's own click handling with <code>setBuiltInClickListener</code>, not <code>onMouseClick</code>, so a user's listener does not replace it.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Reference</a><a class="next" href="utilities.html"><small>Next →</small>Utilities</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/reference/custom-elements.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-minimum">The minimum</a></li><li class="l2"><a href="#the-frame-hooks">The frame hooks</a></li><li class="l2"><a href="#the-renderer">The Renderer</a></li><li class="l2"><a href="#drawing-text">Drawing text</a></li><li class="l3"><a href="#aligning-wrapping-and-shadowing">Aligning, wrapping and shadowing</a></li><li class="l2"><a href="#handling-input">Handling input</a></li><li class="l2"><a href="#coordinates-in-a-custom-element">Coordinates in a custom element</a></li><li class="l2"><a href="#a-complete-example-a-toggle-switch">A complete example: a toggle switch</a></li><li class="l2"><a href="#custom-containers">Custom containers</a></li><li class="l2"><a href="#checklist">Checklist</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

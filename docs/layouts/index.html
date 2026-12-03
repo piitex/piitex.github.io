@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layouts – RenGL docs</title>
+  <meta name="description" content="A layout is a Container that positions its own children automatically, so you do not set each child&#x27;s x/y by hand. Everything else about a container…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec" open><summary>Layouts</summary><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="vertical-layout.html">VerticalLayout</a></li><li><a href="horizontal-layout.html">HorizontalLayout</a></li><li><a href="grid-layout.html">GridLayout</a></li><li><a href="stack-layout.html">StackLayout</a></li><li><a href="flow-layout.html">FlowLayout</a></li><li><a href="dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Layouts</a><i aria-hidden="true">›</i><span>Overview</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#how-positioning-works">How positioning works</a></li><li class="l2"><a href="#sharing-the-space-left-over">Sharing the space left over</a></li><li class="l2"><a href="#shared-settings">Shared settings</a></li><li class="l2"><a href="#sizing-to-content">Sizing to content</a></li><li class="l2"><a href="#styling-a-layout">Styling a layout</a></li><li class="l2"><a href="#a-form-built-from-nested-layouts">A form built from nested layouts</a></li><li class="l2"><a href="#choosing-a-layout">Choosing a layout</a></li></ul></details>
+      <article class="prose">
+<h1 id="layouts">Layouts</h1>
+<p>A <strong>layout</strong> is a <a href="../containers/container.html"><code>Container</code></a> that positions its own children automatically,
+so you do not set each child's <code>x</code>/<code>y</code> by hand. Everything else about a container (styling, theming, click
+and update hooks, transitions, dragging) works exactly as it does on a plain <a href="../containers/container.html"><code>Container</code></a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Arranges children</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="vertical-layout.html"><code>VerticalLayout</code></a></td>
+<td>in a single column, top to bottom</td>
+<td><a href="vertical-layout.html">vertical-layout.md</a></td>
+</tr>
+<tr>
+<td><a href="horizontal-layout.html"><code>HorizontalLayout</code></a></td>
+<td>in a single row, left to right</td>
+<td><a href="horizontal-layout.html">horizontal-layout.md</a></td>
+</tr>
+<tr>
+<td><a href="grid-layout.html"><code>GridLayout</code></a></td>
+<td>in a table with a fixed column count</td>
+<td><a href="grid-layout.html">grid-layout.md</a></td>
+</tr>
+<tr>
+<td><a href="stack-layout.html"><code>StackLayout</code></a></td>
+<td>layered on top of one another</td>
+<td><a href="stack-layout.html">stack-layout.md</a></td>
+</tr>
+<tr>
+<td><a href="flow-layout.html"><code>FlowLayout</code></a></td>
+<td>in rows that wrap when one is full</td>
+<td><a href="flow-layout.html">flow-layout.md</a></td>
+</tr>
+<tr>
+<td><a href="dock-layout.html"><code>DockLayout</code></a></td>
+<td>pinned to the edges of the space that is left, the last one filling it</td>
+<td><a href="dock-layout.html">dock-layout.md</a></td>
+</tr>
+<tr>
+<td><a href="../containers/split-container.html"><code>SplitContainer</code></a></td>
+<td>two resizable panes with a draggable divider</td>
+<td><a href="../containers/split-container.html">split-container.md</a></td>
+</tr>
+<tr>
+<td><a href="../containers/tab-container.html"><code>TabContainer</code></a></td>
+<td>a tab strip that switches between pages of content</td>
+<td><a href="../containers/tab-container.html">tab-container.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>All of them live in <code>me.piitex.engine.ui.layout</code>.</p>
+<h2 id="how-positioning-works">How positioning works</h2>
+<ul>
+<li>A layout sets each child's <code>x</code>/<code>y</code> <strong>every frame</strong>, relative to the layout (in <code>update</code>) and once immediately on every <code>addElement</code>.
+You do not call anything. Positioning a layout child by hand is pointless, because the layout overwrites it,
+and an <a href="../core/element.html#anchoring">anchor</a> set on one is ignored. Anchor the layout itself instead.</li>
+<li><strong>Children keep their own size,</strong> unless you ask otherwise: a <a href="#sharing-the-space-left-over">weight</a> or a
+<a href="../core/element.html#sizing-by-fraction">relative size</a> stretches a child. (<a href="../containers/split-container.html"><code>SplitContainer</code></a>
+and <a href="../containers/tab-container.html"><code>TabContainer</code></a> size their panes to fill the available space.)</li>
+<li><strong>A layout keeps the size you gave it,</strong> unless you turn on sizing to content (below). Children that
+overflow just draw past the layout's box (and are clipped to it, since containers clip by default).</li>
+<li>Layouts nest freely. A <a href="horizontal-layout.html"><code>HorizontalLayout</code></a> inside a <a href="vertical-layout.html"><code>VerticalLayout</code></a> is repositioned along with its
+parent, and repositions its own children.</li>
+<li><code>relayout()</code> recomputes positions immediately. Call it if you change a child's size and need the new
+positions before the next frame.</li>
+</ul>
+<h2 id="sharing-the-space-left-over">Sharing the space left over</h2>
+<p>In a <code>HorizontalLayout</code> or <code>VerticalLayout</code>, <code>child.setLayoutWeight(weight)</code> gives a child a share of what is left along
+the layout's own axis once the children without a weight and the spacing have their sizes. Weights 1 and 2 split it a
+third and two thirds, whatever the children measured before.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">HorizontalLayout bar = new HorizontalLayout(800, 40);
+bar.setSpacing(8);
+bar.addElement(back);                    // keeps its own width
+bar.addElement(title);                   // takes what is left
+title.setLayoutWeight(1);
+title.setRelativeHeight(1);              // and is as tall as the bar, across the layout&#x27;s other axis
+bar.addElement(menu);</code></pre></div>
+<ul>
+<li>The share is worked out every frame, so it follows the layout as it is resized. A child that is a layout is sized
+first, then arranges its own children.</li>
+<li>Across the layout's axis, use a <a href="../core/element.html#sizing-by-fraction">relative size</a>: <code>setRelativeHeight(1)</code> fills a row.</li>
+<li>A weight wins over a relative size along the axis, and does nothing in a layout that sizes itself to its content
+on that axis, which would have no space left over. In a layout file it is <code>weight</code>.</li>
+</ul>
+<h2 id="shared-settings">Shared settings</h2>
+<p>Every layout inherits these from <code>Layout</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setSpacing(float)</code></td>
+<td>Gap between children along the layout's axis</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>setPadding(float)</code></td>
+<td>Inset between the layout's edges and its children</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>setAlignment(Alignment)</code></td>
+<td>Where the children sit within the layout (see below)</td>
+<td><code>TOP_LEFT</code></td>
+</tr>
+<tr>
+<td><code>setSizeToContent(boolean)</code> / <code>setSizeToContent(width, height)</code></td>
+<td>Size the layout to its children (see below)</td>
+<td>off</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Layout.Alignment</code> is one setting with nine positions: <code>TOP_LEFT</code>, <code>TOP_CENTER</code>, <code>TOP_RIGHT</code>, <code>CENTER_LEFT</code>,
+<code>CENTER</code>, <code>CENTER_RIGHT</code>, <code>BOTTOM_LEFT</code>, <code>BOTTOM_CENTER</code>, <code>BOTTOM_RIGHT</code>.</p>
+<ul>
+<li><code>VerticalLayout</code> / <code>HorizontalLayout</code>: places the whole block of children within the padded area.</li>
+<li><code>GridLayout</code>: places each child within its cell.</li>
+<li><code>StackLayout</code>: places each child within the layout.</li>
+<li><code>FlowLayout</code>: places each row within the width, and the block of rows within the height.</li>
+<li><code>DockLayout</code>: not used; each child is pinned to an edge instead.</li>
+</ul>
+<h2 id="sizing-to-content">Sizing to content</h2>
+<p><code>setSizeToContent(true)</code> makes a layout's width and height follow its children: <code>getContentWidth()</code> /
+<code>getContentHeight()</code> (what the children need, spacing included) plus the padding on both sides. It is
+kept up to date every frame, so adding, removing or resizing a child resizes the layout. Pass two flags
+to fit only one axis. The common case is a column with a fixed width and a fitted height:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">VerticalLayout list = new VerticalLayout(280, 0);
+list.setSpacing(6);
+list.setSizeToContent(false, true); // width stays 280, height follows the rows</code></pre></div>
+<ul>
+<li>Nested layouts that also size to content are measured first, so a column of fitted rows is right in one
+pass.</li>
+<li>The constructor size still matters for any axis left off.</li>
+<li><a href="../containers/split-container.html"><code>SplitContainer</code></a> and <a href="../containers/tab-container.html"><code>TabContainer</code></a>
+fill their own size, so sizing them to content changes nothing. Sizing a pane of one to content also changes
+nothing, because the container sets the pane's size.</li>
+<li><code>getContentWidth()</code> / <code>getContentHeight()</code> can be read at any time, whether or not the layout sizes to them.</li>
+</ul>
+<h2 id="styling-a-layout">Styling a layout</h2>
+<p>A layout is an <a href="../core/element.html"><code>Element</code></a>, and a fresh one is <strong>transparent</strong>: it only positions things and draws
+nothing itself. To make it a visible panel, give it a background or opt it into the theme:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">// A themed panel:
+layout.useTheme();
+
+// Or your own colors:
+layout.getStyling().setBackgroundColor(new Color(0.95f, 0.95f, 0.95f, 1f));
+layout.getStyling().setCornerRadius(8f);</code></pre></div>
+<p><code>useTheme()</code> opts the layout into the current <a href="../styling/theming.html">theme</a> (panel background, border,
+radius). This is what the demo does for its main form panel.</p>
+<h2 id="a-form-built-from-nested-layouts">A form built from nested layouts</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">VerticalLayout form = new VerticalLayout(100, 100, 360, 260);
+form.setSpacing(12);
+form.setPadding(16);
+form.useTheme();
+
+HorizontalLayout nameRow = new HorizontalLayout(320, 28);
+nameRow.setSpacing(8);
+nameRow.addElement(new TextFieldOverlay(150, 28));
+nameRow.addElement(new TextFieldOverlay(150, 28));
+
+form.addElement(new TextOverlay(&quot;Name&quot;, 14f, Color.BLACK));
+form.addElement(nameRow);
+form.addElement(new ButtonOverlay(&quot;Save&quot;, 120, 32));
+
+root.addElement(form);</code></pre></div>
+<h2 id="choosing-a-layout">Choosing a layout</h2>
+<ul>
+<li>A list of things, one per line: <a href="vertical-layout.html"><code>VerticalLayout</code></a>.</li>
+<li>A toolbar or a checkbox next to its label: <a href="horizontal-layout.html"><code>HorizontalLayout</code></a>.</li>
+<li>Label/field pairs that must line up in columns: <a href="grid-layout.html"><code>GridLayout</code></a> with two columns.</li>
+<li>A badge on an icon, or a spinner over a button: <a href="stack-layout.html"><code>StackLayout</code></a>.</li>
+<li>Tags, chips or thumbnails that must wrap: <a href="flow-layout.html"><code>FlowLayout</code></a>.</li>
+<li>A header, a side panel and a content area that fills the rest: <a href="dock-layout.html"><code>DockLayout</code></a>.</li>
+<li>Resizable side-by-side or stacked panes: <a href="../containers/split-container.html"><code>SplitContainer</code></a>.</li>
+<li>Several pages of content, one visible at a time: <a href="../containers/tab-container.html"><code>TabContainer</code></a>.</li>
+<li>Content taller than its box: put a layout that sizes to content inside a <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../containers/console-log.html"><small>← Previous</small>ConsoleLog</a><a class="next" href="../containers/layout-files.html"><small>Next →</small>Layout files</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/layouts/README.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#how-positioning-works">How positioning works</a></li><li class="l2"><a href="#sharing-the-space-left-over">Sharing the space left over</a></li><li class="l2"><a href="#shared-settings">Shared settings</a></li><li class="l2"><a href="#sizing-to-content">Sizing to content</a></li><li class="l2"><a href="#styling-a-layout">Styling a layout</a></li><li class="l2"><a href="#a-form-built-from-nested-layouts">A form built from nested layouts</a></li><li class="l2"><a href="#choosing-a-layout">Choosing a layout</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

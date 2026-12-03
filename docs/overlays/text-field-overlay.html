@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TextFieldOverlay – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.overlays.TextFieldOverlay is a single-line editable text box. It clips its content to its box and scrolls horizontally when the text…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec" open><summary>Overlays</summary><ul><li><a href="index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="text-overlay.html">TextOverlay</a></li><li><a href="text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="text-field-overlay.html" aria-current="page">TextFieldOverlay</a></li><li><a href="text-area-overlay.html">TextAreaOverlay</a></li><li><a href="rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="button-overlay.html">ButtonOverlay</a></li><li><a href="link-overlay.html">LinkOverlay</a></li><li><a href="checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="dropdown-overlay.html">DropdownOverlay</a></li><li><a href="slider-overlay.html">SliderOverlay</a></li><li><a href="range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="spinner-overlay.html">SpinnerOverlay</a></li><li><a href="toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="separator-overlay.html">SeparatorOverlay</a></li><li><a href="spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="knob-overlay.html">KnobOverlay</a></li><li><a href="gauge-overlay.html">GaugeOverlay</a></li><li><a href="joystick-overlay.html">JoystickOverlay</a></li><li><a href="minimap-overlay.html">MinimapOverlay</a></li><li><a href="hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="image-overlay.html">ImageOverlay</a></li><li><a href="icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Overlays</a><i aria-hidden="true">›</i><span>TextFieldOverlay</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#text">Text</a></li><li class="l2"><a href="#callbacks">Callbacks</a></li><li class="l2"><a href="#keyboard-and-mouse">Keyboard and mouse</a></li><li class="l2"><a href="#placeholder-prefix-and-alignment">Placeholder, prefix and alignment</a></li><li class="l2"><a href="#password-mode">Password mode</a></li><li class="l2"><a href="#read-only-mode">Read-only mode</a></li><li class="l2"><a href="#undo-and-redo">Undo and redo</a></li><li class="l2"><a href="#selection-and-inspection">Selection and inspection</a></li><li class="l2"><a href="#appearance">Appearance</a></li><li class="l2"><a href="#focus-and-tab-order">Focus and Tab order</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l3"><a href="#a-search-box-with-a-submit-handler">A search box with a submit handler</a></li><li class="l3"><a href="#a-limited-numeric-looking-field">A limited numeric-looking field</a></li><li class="l3"><a href="#a-form-with-several-fields">A form with several fields</a></li><li class="l2"><a href="#cleanup">Cleanup</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="textfieldoverlay">TextFieldOverlay</h1>
+<p><code>me.piitex.engine.ui.overlays.TextFieldOverlay</code> is a <strong>single-line editable text box</strong>. It clips its content to
+its box and scrolls horizontally when the text overflows. It supports selection, clipboard shortcuts,
+placeholder text, a prefix, and right alignment.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TextFieldOverlay name = new TextFieldOverlay(200, 28);
+name.setPlaceholder(&quot;Your name...&quot;);
+name.onTextChanged(text -&gt; System.out.println(&quot;typed: &quot; + text));
+name.onSubmit(text -&gt; System.out.println(&quot;enter pressed: &quot; + text));
+layout.addElement(name);</code></pre></div>
+<h2 id="constructors">Constructors</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constructor</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextFieldOverlay(double width, double height)</code></td>
+<td>At <code>0, 0</code>, 16pt, default font</td>
+</tr>
+<tr>
+<td><code>TextFieldOverlay(double x, double y, double width, double height)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TextFieldOverlay(x, y, width, height, float fontSize, Paint textColor)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TextFieldOverlay(x, y, width, height, File fontFile, float fontSize, Paint textColor)</code></td>
+<td>Custom font</td>
+</tr>
+</tbody>
+</table></div>
+<p>The constructor's <code>textColor</code> is a themed baseline. Call <code>setTextColor(...)</code> to pin a color.</p>
+<h2 id="text">Text</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">field.setText(&quot;hello&quot;); // replaces the text, cursor to the end; does NOT fire onTextChanged
+String s = field.getText();
+field.setMaxLength(20); // codepoints; -1 (default) = unlimited</code></pre></div>
+<p><code>setText</code> is silent, like every value setter in the toolkit. Only edits from the user fire <code>onTextChanged</code>.</p>
+<h2 id="callbacks">Callbacks</h2>
+<p>Each holds one listener. Calling it again replaces the previous one.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onTextChanged(Consumer&lt;String&gt;)</code></td>
+<td>On each user edit (typing, paste, cut, backspace, delete) with the new text</td>
+</tr>
+<tr>
+<td><code>onSubmit(Consumer&lt;String&gt;)</code></td>
+<td>When <strong>Enter</strong> is pressed while focused, with the current text</td>
+</tr>
+<tr>
+<td><code>setKeyFilter(BiPredicate&lt;Integer, Integer&gt;)</code></td>
+<td>Offered each key press first, with the <code>GLFW_KEY_*</code> code and the modifier bits; return true for a key you used, such as Escape to close the box the field is in</td>
+</tr>
+<tr>
+<td><code>onFocusChanged(Consumer&lt;Boolean&gt;)</code></td>
+<td>With <code>true</code>/<code>false</code> when the field gains or loses focus</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>onMouseClick</code> is free for your own use here. Selection uses the drag interface, not the click listener.</p>
+<h2 id="keyboard-and-mouse">Keyboard and mouse</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typing</td>
+<td>Inserts characters (already resolved for keyboard layout and dead keys)</td>
+</tr>
+<tr>
+<td>Backspace / Delete</td>
+<td>Deletes selection, or the character before/after the caret</td>
+</tr>
+<tr>
+<td>Left / Right</td>
+<td>Moves the caret one character; collapses a selection</td>
+</tr>
+<tr>
+<td>Home / End</td>
+<td>Start / end of the text</td>
+</tr>
+<tr>
+<td><strong>Shift</strong> + movement</td>
+<td>Extends the selection</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>A</strong></td>
+<td>Select all</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>C</strong> / <strong>X</strong> / <strong>V</strong></td>
+<td>Copy / cut / paste</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>Z</strong></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td>Ctrl/Cmd + <strong>Shift+Z</strong> or <strong>Y</strong></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Fires <code>onSubmit</code></td>
+</tr>
+<tr>
+<td>Click</td>
+<td>Places the caret</td>
+</tr>
+<tr>
+<td>Click and drag</td>
+<td>Selects a range</td>
+</tr>
+<tr>
+<td>Double-click</td>
+<td>Selects the word (or run of spaces) under the pointer</td>
+</tr>
+<tr>
+<td>Triple-click</td>
+<td>Selects the whole field</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ctrl <strong>or</strong> Cmd works on every platform, so a Ctrl press out of habit on macOS still works. Pasted newlines
+are collapsed to spaces, since this is a single-line field. For multi-line text, use
+<a href="text-area-overlay.html"><code>TextAreaOverlay</code></a>.</p>
+<h2 id="placeholder-prefix-and-alignment">Placeholder, prefix and alignment</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">field.setPlaceholder(&quot;Search...&quot;); // shown in the placeholder color when empty
+field.setPlaceholderColor(Color.GRAY);
+
+// Permanent text at the left edge, visible whether or not there is content.
+field.setPrefix(&quot;$&quot;);
+
+// Text sits against the right edge while it is short enough to fit.
+field.setRightAligned(true);</code></pre></div>
+<p>Combined, a prefix and right alignment give the &quot;label on the left, value on the right&quot; look that
+<code>SpinnerOverlay.setLabel</code> uses. The prefix is drawn in the placeholder color.</p>
+<h2 id="password-mode">Password mode</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">TextFieldOverlay pw = new TextFieldOverlay(200, 28);
+pw.setPassword(true); // false by default</code></pre></div>
+<p>Every character is drawn as <code>*</code>. <code>getText()</code> still returns the real text, and typing, paste, selection and
+caret movement work as normal. Copy and cut are disabled so the text can't be lifted off the clipboard, and
+double-click selects the whole field rather than a word. Characters outside the BMP (e.g. emoji) show as two
+stars.</p>
+<h2 id="read-only-mode">Read-only mode</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">field.setReadOnly(true); // false by default; stored in the shared TextEditingOptions</code></pre></div>
+<p>A read-only field still takes focus, shows a caret, and supports selection, copy, Ctrl/Cmd+A and Enter
+(<code>onSubmit</code>). Typing, paste, cut, backspace/delete and undo/redo do nothing. <code>setText</code> still works, so the
+app can keep updating what is shown.</p>
+<h2 id="undo-and-redo">Undo and redo</h2>
+<p>Ctrl/Cmd+Z undoes and Ctrl/Cmd+Shift+Z (or Ctrl/Cmd+Y) redoes. A run of typing, backspacing or forward-deleting
+is one undo step, as long as the pauses stay under a second and the caret doesn't move. Paste, cut and
+replacing a selection are each their own step. <code>setText</code> discards the history.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">field.setUndoEnabled(false); // on by default; turning it off also clears the history
+field.getOptions().setUndoLimit(500); // default 200 steps
+field.getUndoHistory().clear(); // e.g. after loading a new document</code></pre></div>
+<p><code>field.undo()</code> and <code>field.redo()</code> do the same as the keys. On macOS, an app whose own Undo menu item has Cmd+Z
+takes that key before it reaches the field, so the item should call these while the field has focus.</p>
+<h2 id="selection-and-inspection">Selection and inspection</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">field.hasSelection();
+field.getSelectedText();
+field.selectAll(); // as Ctrl/Cmd+A does
+field.clearSelection();
+field.isFocused();</code></pre></div>
+<h2 id="appearance">Appearance</h2>
+<p>All of the text-editing styling lives in a shared <a href="../text/text-editing-options.html"><code>TextEditingOptions</code></a> object. The convenience methods on
+the field forward to it.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">field.setCaretColor(Color.RED);
+field.setSelectionColor(new Color(1f, 0.8f, 0.2f, 0.5f));
+field.setPadding(10f); // horizontal inset between the box edge and the text
+field.getStyling().setCornerRadius(4f);
+field.getStyling().setBorderColor(Color.BLUE);
+
+TextEditingOptions options = field.getOptions();
+options.setCaretShape(TextEditingOptions.CaretShape.BLOCK);
+options.setPasteEnabled(false); // read-only-ish: block pasting</code></pre></div>
+<p>See <a href="../text/text-editing-options.html">TextEditingOptions</a> for every knob, and how to <strong>share one options
+object across several fields</strong> so one edit restyles all of them.</p>
+<h2 id="focus-and-tab-order">Focus and Tab order</h2>
+<p>A text field takes focus when clicked and is a <strong>Tab stop</strong> by default (<code>setFocusTraversable(true)</code> is set in the
+constructor).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">window.requestFocus(field); // focus it from code
+field.setTabIndex(1); // explicit Tab order</code></pre></div>
+<h2 id="examples">Examples</h2>
+<h3 id="a-search-box-with-a-submit-handler">A search box with a submit handler</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">TextFieldOverlay search = new TextFieldOverlay(260, 30);
+search.setPlaceholder(&quot;Search...&quot;);
+search.setTooltip(&quot;Press Enter to search&quot;);
+search.onSubmit(query -&gt; System.out.println(&quot;Searching for: &quot; + query));</code></pre></div>
+<h3 id="a-limited-numeric-looking-field">A limited numeric-looking field</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">TextFieldOverlay code = new TextFieldOverlay(120, 30);
+code.setMaxLength(6);
+code.setRightAligned(true);
+code.setPrefix(&quot;#&quot;);
+code.onTextChanged(text -&gt; {
+    if (!text.matches(&quot;[0-9]*&quot;)) {
+        code.setText(text.replaceAll(&quot;[^0-9]&quot;, &quot;&quot;));
+    }
+});</code></pre></div>
+<p><code>setText</code> does not fire <code>onTextChanged</code>, so the filter above cannot loop.</p>
+<h3 id="a-form-with-several-fields">A form with several fields</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">VerticalLayout form = new VerticalLayout(40, 40, 320, 200);
+form.setSpacing(10);
+form.useTheme();
+
+TextFieldOverlay first = new TextFieldOverlay(240, 28);
+first.setPlaceholder(&quot;First name&quot;);
+TextFieldOverlay last = new TextFieldOverlay(240, 28);
+last.setPlaceholder(&quot;Last name&quot;);
+form.addElement(first);
+form.addElement(last);
+root.addElement(form);
+// Tab moves first -&gt; last; clicking anywhere else clears focus.</code></pre></div>
+<h2 id="cleanup">Cleanup</h2>
+<p><code>dispose()</code> releases the native font when the field is permanently discarded.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td><code>getText</code>, <code>setText</code>, <code>getMaxLength</code>, <code>setMaxLength</code></td>
+</tr>
+<tr>
+<td>Look</td>
+<td><code>getOptions/setOptions</code>, <code>getTextColor/setTextColor</code>, <code>getPlaceholder/setPlaceholder</code>, <code>getPlaceholderColor/setPlaceholderColor</code>, <code>getCaretColor/setCaretColor</code>, <code>getSelectionColor/setSelectionColor</code>, <code>getPadding/setPadding</code>, <code>getFontSize/setFontSize</code>, <code>setFontFile</code></td>
+</tr>
+<tr>
+<td>Layout</td>
+<td><code>getPrefix/setPrefix</code>, <code>isRightAligned/setRightAligned</code></td>
+</tr>
+<tr>
+<td>Password</td>
+<td><code>isPassword/setPassword</code></td>
+</tr>
+<tr>
+<td>Read-only</td>
+<td><code>isReadOnly/setReadOnly</code></td>
+</tr>
+<tr>
+<td>Undo</td>
+<td><code>isUndoEnabled/setUndoEnabled</code>, <code>getUndoHistory</code></td>
+</tr>
+<tr>
+<td>Selection</td>
+<td><code>hasSelection</code>, <code>getSelectedText</code>, <code>selectAll</code>, <code>clearSelection</code></td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>isFocused</code></td>
+</tr>
+<tr>
+<td>Callbacks</td>
+<td><code>onTextChanged</code>, <code>onSubmit</code>, <code>onFocusChanged</code></td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td><code>dispose</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="text-flow-overlay.html"><small>← Previous</small>TextFlowOverlay</a><a class="next" href="text-area-overlay.html"><small>Next →</small>TextAreaOverlay</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/overlays/text-field-overlay.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#text">Text</a></li><li class="l2"><a href="#callbacks">Callbacks</a></li><li class="l2"><a href="#keyboard-and-mouse">Keyboard and mouse</a></li><li class="l2"><a href="#placeholder-prefix-and-alignment">Placeholder, prefix and alignment</a></li><li class="l2"><a href="#password-mode">Password mode</a></li><li class="l2"><a href="#read-only-mode">Read-only mode</a></li><li class="l2"><a href="#undo-and-redo">Undo and redo</a></li><li class="l2"><a href="#selection-and-inspection">Selection and inspection</a></li><li class="l2"><a href="#appearance">Appearance</a></li><li class="l2"><a href="#focus-and-tab-order">Focus and Tab order</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l3"><a href="#a-search-box-with-a-submit-handler">A search box with a submit handler</a></li><li class="l3"><a href="#a-limited-numeric-looking-field">A limited numeric-looking field</a></li><li class="l3"><a href="#a-form-with-several-fields">A form with several fields</a></li><li class="l2"><a href="#cleanup">Cleanup</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

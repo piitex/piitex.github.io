@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game input – RenGL docs</title>
+  <meta name="description" content="Game code usually asks about input instead of waiting for events: is the jump key held, was fire pressed this step, where is the mouse. Three types in…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec" open><summary>Input</summary><ul><li><a href="index.html">Overview</a></li><li><a href="input-and-focus.html">Input and focus</a></li><li><a href="game-input.html" aria-current="page">Game input</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="gamepad.html">Gamepads</a></li><li><a href="tooltips.html">Tooltips</a></li><li><a href="file-dialogs.html">File dialogs</a></li><li><a href="menus.html">Menus</a></li><li><a href="radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Input</a><i aria-hidden="true">›</i><span>Game input</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#just-pressed-in-steps-and-frames">Just pressed, in steps and frames</a></li><li class="l2"><a href="#actions">Actions</a></li><li class="l2"><a href="#bindings">Bindings</a></li><li class="l2"><a href="#which-context-gets-a-press">Which context gets a press</a></li><li class="l2"><a href="#the-raw-keyboard-and-mouse">The raw keyboard and mouse</a></li><li class="l2"><a href="#locking-the-mouse">Locking the mouse</a></li><li class="l2"><a href="#what-reaches-the-game">What reaches the game</a></li><li class="l2"><a href="#rebindings">Rebindings</a></li><li class="l2"><a href="#saving-bindings">Saving bindings</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="game-input">Game input</h1>
+<p>Game code usually asks about input instead of waiting for events: is the jump key held, was fire pressed this
+step, where is the mouse. Three types in <code>me.piitex.engine.input</code> answer that:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Input</code></td>
+<td>The keyboard, mouse and <a href="gamepad.html">controllers</a> as the game sees them. One per window: <code>window.getInput()</code></td>
+</tr>
+<tr>
+<td><code>InputContext</code></td>
+<td>A set of named actions, such as &quot;jump&quot; or &quot;move_left&quot;, each triggered by one or more bindings. Game code asks about actions, so players can rebind them</td>
+</tr>
+<tr>
+<td><code>Binding</code></td>
+<td>One key, mouse button, wheel direction or <a href="gamepad.html">controller</a> button or stick direction, optionally with modifier keys held: Space, Ctrl+S, Left Mouse, Wheel Up, PAD_A</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">public class Level extends Scene {
+    private final InputContext controls = new InputContext(&quot;gameplay&quot;)
+            .bind(&quot;move_left&quot;, Binding.key(GLFW_KEY_A), Binding.key(GLFW_KEY_LEFT))
+            .bind(&quot;move_right&quot;, Binding.key(GLFW_KEY_D), Binding.key(GLFW_KEY_RIGHT))
+            .bind(&quot;jump&quot;, Binding.key(GLFW_KEY_SPACE), Binding.mouse(GLFW_MOUSE_BUTTON_RIGHT))
+            .bind(&quot;pause&quot;, Binding.key(GLFW_KEY_ESCAPE));
+
+    public Level() {
+        addInputContext(controls); // receives input while this scene runs
+    }
+
+    @Override
+    protected void fixedUpdate(float step) {
+        velocityX = controls.getAxis(&quot;move_left&quot;, &quot;move_right&quot;) * SPEED;
+        if (controls.isJustPressed(&quot;jump&quot;) &amp;&amp; onGround) velocityY = -JUMP_SPEED;
+    }
+
+    @Override
+    protected void update(float delta) {
+        if (controls.isJustPressed(&quot;pause&quot;)) getSceneManager().push(new PauseMenu());
+    }
+}</code></pre></div>
+<p>Scenes can still use <a href="../game/scenes.html#keyboard-input"><code>onKey</code></a> for input as events. Both can be used in the same
+scene.</p>
+<h2 id="just-pressed-in-steps-and-frames">Just pressed, in steps and frames</h2>
+<p>A press lasts an instant, but a game reads input from two places: <code>fixedUpdate</code>, which may run several times in a
+frame or not at all, and <code>update</code>, which runs once a frame. The &quot;just&quot; queries follow where they are called from:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Called from</th>
+<th><code>isJustPressed</code>, <code>isJustReleased</code>, <code>isRepeated</code>, mouse and wheel deltas mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixedUpdate</code></td>
+<td>Since the previous fixed step. A press shows in exactly one step, the first one after it</td>
+</tr>
+<tr>
+<td>Anywhere else: <code>update</code>, <code>render</code>, <code>onKey</code>, an element callback</td>
+<td>During this frame. A press shows in exactly one frame</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a jump read in <code>fixedUpdate</code> is never missed when the frame rate is higher than the tick rate, and never happens
+twice when a slow frame runs several steps. A key pressed and let go within one frame or step is just pressed and
+just released at once, and never down.</p>
+<p>Held time works the same way. <code>getHeldTime</code> counts the current step or frame, in seconds of
+<a href="../game/game-time.html">game time</a>: in <code>fixedUpdate</code> it goes up by exactly one step each step, which keeps charge
+attacks and long jumps the same on every machine. It stands still while game time is paused and is 0 when the key
+isn't held.</p>
+<h2 id="actions">Actions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isDown(action)</code></td>
+<td>True while the action is held by any of its bindings</td>
+</tr>
+<tr>
+<td><code>isJustPressed(action)</code></td>
+<td>True if it was pressed. Holding a second binding while the first is down doesn't press it again</td>
+</tr>
+<tr>
+<td><code>getPressCount(action)</code></td>
+<td>How many times it was pressed in that step or frame: 0 if not pressed, more than 1 for a wheel turned several notches</td>
+</tr>
+<tr>
+<td><code>isJustReleased(action)</code></td>
+<td>True if it was let go, including by the context <a href="#which-context-gets-a-press">stopping being active</a></td>
+</tr>
+<tr>
+<td><code>isRepeated(action)</code></td>
+<td>True if the OS repeated a held key of the action, as it does after a key is held for a moment. For menus, move on <code>isJustPressed(a) || isRepeated(a)</code></td>
+</tr>
+<tr>
+<td><code>getHeldTime(action)</code></td>
+<td>Seconds held, as above</td>
+</tr>
+<tr>
+<td><code>getValue(action)</code></td>
+<td>How strongly it is pressed, 0 to 1. Keys and buttons give 0 or 1; a <a href="gamepad.html#bindings">stick or trigger</a> gives how far it is pushed</td>
+</tr>
+<tr>
+<td><code>getAxis(negative, positive)</code></td>
+<td><code>getValue(positive) - getValue(negative)</code>, from -1 to 1: <code>getAxis(&quot;move_left&quot;, &quot;move_right&quot;)</code></td>
+</tr>
+<tr>
+<td><code>getVector(left, right, up, down)</code></td>
+<td>A <code>Vec2</code> from four actions, with y growing downwards like the screen, and never longer than 1, so diagonals aren't faster</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>bind(action, defaults...)</code> adds an action. Its bindings start as those defaults. Asking about an action the
+context doesn't have throws, with the list of actions it does have, so a typo shows at once.</p>
+<p>Action names use letters, digits, <code>_</code> and <code>-</code>, because they become keys when <a href="#saving-bindings">saved</a>.</p>
+<h2 id="bindings">Bindings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Triggered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Binding.key(GLFW_KEY_SPACE)</code></td>
+<td>The key, whatever modifiers are held. A player holding Shift to run can still jump</td>
+</tr>
+<tr>
+<td><code>Binding.key(GLFW_KEY_S, GLFW_MOD_CONTROL)</code></td>
+<td>The key pressed while the modifiers are held: Ctrl+S</td>
+</tr>
+<tr>
+<td><code>Binding.mouse(GLFW_MOUSE_BUTTON_LEFT)</code>, <code>Binding.mouse(button, mods)</code></td>
+<td>A mouse button, 0 to 7</td>
+</tr>
+<tr>
+<td><code>Binding.wheel(Binding.WHEEL_UP)</code>, <code>wheel(direction, mods)</code></td>
+<td>A wheel direction: <code>WHEEL_UP</code>, <code>WHEEL_DOWN</code>, <code>WHEEL_LEFT</code>, <code>WHEEL_RIGHT</code></td>
+</tr>
+<tr>
+<td><code>Binding.gamepad(Gamepad.Button.A)</code>, <code>gamepadAxis(axis, positive)</code>, <code>gamepadTrigger(axis)</code></td>
+<td>A controller button, a stick pushed one way, a trigger pulled. See <a href="gamepad.html">Gamepads</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>When a press matches several bindings in a context, the ones requiring the most modifiers win. With both S and
+Ctrl+S bound, Ctrl+S triggers only the second. S pressed with Ctrl held, and no Ctrl+S binding, still triggers
+the first. A chord's action is released when its key is, whatever happens to the modifiers.</p>
+<p><strong>Wheel bindings</strong> press and release their action at once, so they only show as just pressed and just released,
+never as held. Wheel travel adds up to whole notches before it counts, so a trackpad triggers them at about the
+rate of a wheel. Several notches in one frame or step are several presses: <code>isJustPressed</code> is still true once, and <code>getPressCount(action)</code> says how many.</p>
+<p><strong>Key codes are positions, not letters.</strong> GLFW names keys by where they are on a US keyboard, so <code>GLFW_KEY_W</code> is
+the key above S on every layout, which keeps WASD in place on a French keyboard, where that key says Z.
+<code>binding.getDisplayName()</code> gives the name to show a player: what the key prints on their own layout (&quot;Z&quot;), and
+modifiers as their platform calls them (&quot;Cmd+S&quot; on macOS, &quot;Ctrl+S&quot; elsewhere). Mouse buttons show as &quot;Left Mouse&quot;,
+&quot;Mouse 4&quot;, and the wheel as &quot;Wheel Up&quot;.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getBindings(action)</code>, <code>getDefaultBindings(action)</code></td>
+<td>The current and the default bindings</td>
+</tr>
+<tr>
+<td><code>setBindings(action, bindings...)</code></td>
+<td>Replaces the bindings. A key held through an old binding still releases the action when let go</td>
+</tr>
+<tr>
+<td><code>addBinding(action, b)</code>, <code>removeBinding(action, b)</code></td>
+<td>Adds or removes one</td>
+</tr>
+<tr>
+<td><code>resetBindings(action)</code>, <code>resetBindings()</code></td>
+<td>Puts the defaults back</td>
+</tr>
+<tr>
+<td><code>getActionsBoundTo(binding)</code></td>
+<td>The actions using a binding, for handling a conflict when a player rebinds</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="which-context-gets-a-press">Which context gets a press</h2>
+<p>A context receives input while it is <strong>active</strong>: it has been added to the window's <code>Input</code> or to a scene that is
+running, and it is enabled. Active contexts are ordered like what they belong to:</p>
+<ol>
+<li>The window's own contexts, from <code>input.addContext(context)</code>, the last added first. Use them for controls that
+work everywhere, such as a screenshot or fullscreen key, or a debug console.</li>
+<li>Then each running scene's contexts, from the top of the stack down. A scene's own contexts go last added first.</li>
+</ol>
+<p>A press goes to the <strong>first active context that binds it</strong>, and to no other. Only that context sees it held until
+it is released. So a menu that binds Enter to &quot;confirm&quot; takes Enter from the game below that binds it to &quot;interact&quot;,
+while keys the menu doesn't bind go on to the game.</p>
+<p>A <strong>blocking</strong> context, <code>setBlocking(true)</code>, takes every press, bound or not, and the contexts below it stop being
+active. Use it for a dialogue box or menu over a game that keeps running
+(<a href="../game/scenes.html"><code>setPausesBelow(false)</code></a>): the game's world keeps moving, but the player can't.</p>
+<p>When a context stops being active, because its scene was paused or removed, it was disabled, or a blocking context
+came above it, everything held in it is released, and its actions report <code>isJustReleased</code>. It doesn't see keys that
+are already down when it becomes active again, until they are pressed anew. This is what stops presses from leaking
+between scenes:</p>
+<ul>
+<li>The Escape that opens a pause menu belongs to the game's context, so the menu doesn't see it and close again.</li>
+<li>The Escape that closes the menu belongs to the menu's context, so the game doesn't see it when it resumes in the
+same frame and open the menu again.</li>
+<li>A key held when a dialogue opens stops moving the player, instead of staying held.</li>
+</ul>
+<p><code>setEnabled(false)</code> turns a context off without removing it, for example during a cutscene. <code>isActive()</code> tells
+whether a context is receiving input, and <code>input.getActiveContexts()</code> lists them in the order a press is offered.</p>
+<p>A context can belong to several scenes, such as shared menu controls. Changes to what is active take effect at the
+next input and at the start of the next frame.</p>
+<h2 id="the-raw-keyboard-and-mouse">The raw keyboard and mouse</h2>
+<p><code>Input</code> also answers for keys and buttons directly, for games that don't need actions and for debugging tools:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isKeyDown(key)</code>, <code>isKeyJustPressed(key)</code>, <code>isKeyJustReleased(key)</code>, <code>isKeyRepeated(key)</code>, <code>getKeyHeldTime(key)</code></td>
+<td>As for actions, for a <code>GLFW_KEY_*</code> code</td>
+</tr>
+<tr>
+<td><code>isMouseDown(button)</code>, <code>isMouseJustPressed(button)</code>, <code>isMouseJustReleased(button)</code>, <code>getMouseHeldTime(button)</code></td>
+<td>As for actions, for a <code>GLFW_MOUSE_BUTTON_*</code></td>
+</tr>
+<tr>
+<td><code>getMouseX()</code>, <code>getMouseY()</code></td>
+<td>The mouse position in window points, the space <a href="../graphics/camera.html"><code>camera.screenToWorld</code></a> takes. It keeps following the mouse outside the window while a button is held, and is -1 before the mouse first comes over the window</td>
+</tr>
+<tr>
+<td><code>getMouseDeltaX()</code>, <code>getMouseDeltaY()</code></td>
+<td>How far the mouse moved in this frame or step. Coming back into the window isn't a movement</td>
+</tr>
+<tr>
+<td><code>getScrollX()</code>, <code>getScrollY()</code></td>
+<td>How far the wheel turned in this frame or step. Up and right are positive</td>
+</tr>
+<tr>
+<td><code>isMouseInWindow()</code></td>
+<td>Whether the mouse is over the window</td>
+</tr>
+<tr>
+<td><code>getTypedText()</code></td>
+<td>The text typed in this frame that no text field or other focused element took, resolved against the keyboard layout (Shift, dead keys, accents, other scripts). Usually empty. For a chat line or console you draw yourself</td>
+</tr>
+<tr>
+<td><code>isAnyJustPressed()</code></td>
+<td>Whether any key or mouse button was pressed, for &quot;press any key&quot;</td>
+</tr>
+<tr>
+<td><code>getModifiers()</code></td>
+<td>The modifier keys held, as <code>GLFW_MOD_*</code> bits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contexts don't affect the raw state: it sees every key and button that reaches the game.</p>
+<h2 id="locking-the-mouse">Locking the mouse</h2>
+<p>A game aimed with the mouse can lock it to the window with <code>window.setCursorLocked(true)</code>, so a click near the edge
+never lands on another application. The OS cursor is hidden and stays in the window however far the mouse moves;
+switching away with the keyboard (Cmd+Tab, Alt+Tab) frees it until the window has focus again. A locked mouse has no
+place on screen, and <code>getMouseX()</code> keeps counting past the edges, so the game draws its own pointer and moves it by
+<code>getMouseDeltaX()</code> and <code>getMouseDeltaY()</code>. Where the platform supports raw mouse motion, the deltas come without the
+OS's pointer acceleration.</p>
+<p>The interface still reacts to the mouse where <code>Input</code> says it is, so free it for menus, and put the OS cursor where
+the game's pointer was:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">window.setCursorLocked(false);
+window.setCursorPosition(pointerX, pointerY);</code></pre></div>
+<p>Pausing when <code>window.isFocused()</code> turns false is a good habit for a locked game: the player has gone elsewhere.</p>
+<h2 id="what-reaches-the-game">What reaches the game</h2>
+<p>The interface gets input first, as it always has, and the game only sees what it leaves:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Reaches the game unless</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key pres or repeat</td>
+<td>A text field or other <a href="input-and-focus.html#keyboard-focus">focused element</a> has the keyboard, or a popup or modal is open. A scene's <code>onKey</code> that consumes the key keeps it from every context, but not from the raw state</td>
+</tr>
+<tr>
+<td>Mouse press</td>
+<td>It lands on an element that listens for clicks (a button, a checkbox, anything with <code>onMouseClick</code>), gives focus to a text field, opens a context menu or starts dragging a panel; or a popup or modal is open</td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>It scrolls something, such as a scroll area or text area; or a popup or modal is open</td>
+</tr>
+<tr>
+<td>Typed text</td>
+<td>No element has <a href="input-and-focus.html#keyboard-focus">keyboard focus</a>, so there is nothing to type into: <code>Input.getTypedText()</code></td>
+</tr>
+<tr>
+<td>Releases</td>
+<td>Always reach it, so nothing is left held down</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mouse presses and wheel turns the interface leaves go to the scenes' <a href="../game/pointer.html">world</a> first: a scene's
+pick layer or <code>onPointerPress</code> that takes a press keeps it from the polled state, so <code>isMouseJustPressed</code> doesn't fire
+for a click on a unit.</p>
+<p>A click on an element that ignores clicks, such as a label, an image or a plain panel, counts as game input, so the
+world can be clicked through text drawn over it. A <a href="../3d/background-3d.html"><code>Background3D</code></a> is driven by exactly this:
+it turns the game input into drag, wheel, pointer and key events for its camera controls. To keep clicks on a HUD panel from the game, give the panel a click
+listener that does nothing: <code>panel.onMouseClick(e -&gt; {})</code>.</p>
+<p><strong>Tab</strong> moves <a href="input-and-focus.html#tab-order">keyboard focus</a> while an element has focus or a popup or modal is
+open. Otherwise the game gets it first, and it moves focus only if no scene's <code>onKey</code> consumed it and no context
+binds it. So a game can bind Tab to its map and still have Tab work in its forms.</p>
+<h2 id="rebindings">Rebindings</h2>
+<p><code>input.listenForBinding(callback)</code> hands the next key, mouse button or wheel turn to the callback as a <code>Binding</code>,
+for the &quot;press a key&quot; prompt of a controls menu:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">bindButton.onAction(() -&gt; {
+    bindButton.setText(&quot;Press a key...&quot;);
+    getWindow().getInput().listenForBinding(binding -&gt; {
+        if (!binding.equals(Binding.key(GLFW_KEY_ESCAPE))) {   // Escape cancels
+            for (String other : controls.getActionsBoundTo(binding)) controls.removeBinding(other, binding);
+            controls.setBindings(&quot;jump&quot;, binding);
+            saveControls();
+        }
+        bindButton.setText(bindingsText(&quot;jump&quot;));
+    });
+});</code></pre></div>
+<ul>
+<li>The prompt gets input before anything else, the interface included, so every key can be bound, Tab and Escape too.
+The press it takes goes nowhere else, and the character that key types is dropped.</li>
+<li>A modifier key waits. Held while another key or a button is pressed, it becomes part of that binding (Ctrl+S).
+Pressed and let go on its own, it is the binding (Left Ctrl).</li>
+<li>A click is a mouse binding too, even on a button. Offer Escape, or a timeout, as the way out.</li>
+<li><code>cancelListening()</code> stops waiting without calling the callback. <code>isListening()</code> tells whether a prompt is waiting.</li>
+</ul>
+<h2 id="saving-bindings">Saving bindings</h2>
+<p><code>context.save(config, path)</code> stores the bindings a player changed in a <a href="../reference/config.html"><code>Config</code></a>, and
+<code>context.load(config, path)</code> reads them back:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Config settings = Config.loadOrEmpty(Path.of(&quot;settings.cfg&quot;));
+controls.load(settings, &quot;controls.gameplay&quot;);   // after the actions are bound, before play
+
+// after a change in the controls menu
+controls.save(settings, &quot;controls.gameplay&quot;);
+settings.save(Path.of(&quot;settings.cfg&quot;));</code></pre></div>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-text">controls:
+  gameplay:
+    jump:
+      - W
+      - MOUSE_RIGHT
+    fire: []
+    zoom_in:
+      - &quot;CTRL+WHEEL_UP&quot;</code></pre></div>
+<ul>
+<li>Only actions whose bindings differ from their defaults are written, and resetting an action removes its entry.
+A game update that changes a default therefore reaches every player who hadn't rebound that action. When nothing
+differs, the section (and any parent it leaves empty) is removed.</li>
+<li>An empty list unbinds the action. An action missing from the file gets its defaults.</li>
+<li>A binding that can't be read is skipped with a warning in the log; entries for actions the context doesn't have
+are left alone. A single value (<code>jump: SPACE</code>) reads as a list of one.</li>
+<li>The text form is <code>Binding.toString()</code>, which <code>Binding.parse</code> reads: modifiers <code>SHIFT</code>, <code>CTRL</code>, <code>ALT</code>, <code>SUPER</code>
+joined with <code>+</code>, then a key name (<code>SPACE</code>, <code>A</code>, <code>F1</code>, <code>LEFT_SHIFT</code>, <code>KP_4</code>, <code>GRAVE_ACCENT</code>: the <code>GLFW_KEY_</code> names),
+<code>MOUSE_LEFT</code>, <code>MOUSE_RIGHT</code>, <code>MOUSE_MIDDLE</code>, <code>MOUSE_4</code> to <code>MOUSE_8</code>, or <code>WHEEL_UP</code>, <code>WHEEL_DOWN</code>, <code>WHEEL_LEFT</code>,
+<code>WHEEL_RIGHT</code>. Case and spaces don't matter, and <code>CONTROL</code>, <code>CMD</code>, <code>META</code> and <code>OPTION</code> are accepted too.</li>
+</ul>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>Render thread only,</strong> like the rest of the game code. Every scene hook and element callback runs there.</li>
+<li><strong>No gamepads yet.</strong> Actions are shaped for them: <code>getValue</code>, <code>getAxis</code> and <code>getVector</code> will take analog sticks and
+triggers when gamepad bindings are added.</li>
+<li><strong>Presses queued in the same frame as a scene change</strong> go to the contexts that were active when they were
+handled. A key pressed in the same frame as the one that opens a menu can still reach the game for that frame.</li>
+<li><strong>While game time is paused</strong> with <code>GameTime.setPaused</code>, no fixed steps run, so a press made during the pause shows
+in the first step after it. Pausing with a scene, such as a pause menu, doesn't have this, since the menu's context
+takes the presses.</li>
+</ul>
+<p><code>InputDemo</code> in <code>me.piitex.examples.demo</code> shows all of this: movement, dash, a charged shot using held time, a
+dialogue box with a blocking context, Tab bound to a grid, a raw input panel on a window context (F1), and a controls
+menu that rebinds any action and saves to <code>saves/input-demo.cfg</code>. <code>SpriteDemo</code> uses a context for its camera and
+movement controls.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="input-and-focus.html"><small>← Previous</small>Input and focus</a><a class="next" href="accessibility.html"><small>Next →</small>Accessibility</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/input/game-input.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#just-pressed-in-steps-and-frames">Just pressed, in steps and frames</a></li><li class="l2"><a href="#actions">Actions</a></li><li class="l2"><a href="#bindings">Bindings</a></li><li class="l2"><a href="#which-context-gets-a-press">Which context gets a press</a></li><li class="l2"><a href="#the-raw-keyboard-and-mouse">The raw keyboard and mouse</a></li><li class="l2"><a href="#locking-the-mouse">Locking the mouse</a></li><li class="l2"><a href="#what-reaches-the-game">What reaches the game</a></li><li class="l2"><a href="#rebindings">Rebindings</a></li><li class="l2"><a href="#saving-bindings">Saving bindings</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

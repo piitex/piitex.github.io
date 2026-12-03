@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debug drawing – RenGL docs</title>
+  <meta name="description" content="DebugDraw (me.piitex.engine.graphics) draws lines, shapes and labels for seeing what the game is doing: hit boxes, rays, paths, velocities, the state of…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec" open><summary>Graphics</summary><ul><li><a href="index.html">Overview</a></li><li><a href="camera.html">Camera</a></li><li><a href="sprites.html">Sprites</a></li><li><a href="atlases.html">Texture atlases</a></li><li><a href="tile-maps.html">Tile maps</a></li><li><a href="sprite-animation.html">Sprite animation</a></li><li><a href="particles.html">Particles</a></li><li><a href="shaders.html">Shaders and post effects</a></li><li><a href="debug-drawing.html" aria-current="page">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Graphics</a><i aria-hidden="true">›</i><span>Debug drawing</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#shapes">Shapes</a></li><li class="l2"><a href="#drawing">Drawing</a></li><li class="l2"><a href="#how-long-a-shape-stays">How long a shape stays</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="debug-drawing">Debug drawing</h1>
+<p><code>DebugDraw</code> (<code>me.piitex.engine.graphics</code>) draws lines, shapes and labels for seeing what the game is doing: hit boxes,
+rays, paths, velocities, the state of an enemy. Queue shapes from anywhere in the game code, in the same coordinates as
+the thing they describe, and draw the queue once a frame:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">private final DebugDraw debug = new DebugDraw();
+
+@Override
+protected void fixedUpdate(float step) {
+    // ... move things ...
+    debug.rect(enemy.getHitBox(), Color.RED);
+    debug.arrow(enemy.x, enemy.y, enemy.x + enemy.vx, enemy.y + enemy.vy, Color.YELLOW);
+    debug.text(enemy.x, enemy.y - 20, enemy.state.name(), Color.WHITE);
+}
+
+@Override
+protected void render(Renderer renderer, float alpha) {
+    camera.begin(renderer);
+    batch.draw(renderer, camera.getVisibleBounds());
+    camera.end(renderer);
+    debug.draw(renderer, camera); // on top, in world coordinates
+}</code></pre></div>
+<h2 id="shapes">Shapes</h2>
+<p>Every shape takes a <code>Color</code>. A null color draws nothing, as elsewhere in the engine.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line(x0, y0, x1, y1, color)</code></td>
+<td>A line</td>
+</tr>
+<tr>
+<td><code>arrow(x0, y0, x1, y1, color)</code></td>
+<td>A line with a head at (x1, y1): a direction, a velocity, a force</td>
+</tr>
+<tr>
+<td><code>rect(x, y, w, h, color)</code>, <code>rect(Rect, color)</code></td>
+<td>A rectangle's outline, such as <code>sprite.getBounds()</code></td>
+</tr>
+<tr>
+<td><code>fillRect(x, y, w, h, color)</code>, <code>fillRect(Rect, color)</code></td>
+<td>A filled rectangle. Give the color some transparency to see what's under it</td>
+</tr>
+<tr>
+<td><code>circle(x, y, radius, color)</code>, <code>fillCircle(...)</code></td>
+<td>A circle's outline, or a filled one, around (x, y)</td>
+</tr>
+<tr>
+<td><code>polygon(points, pointCount, color)</code></td>
+<td>The closed outline through packed <code>x0, y0, x1, y1, ...</code> points: a turned box, a collision shape, a path. The points are copied</td>
+</tr>
+<tr>
+<td><code>shape(shape, color)</code></td>
+<td>The outline of a <a href="../game/geometry.html#shapes"><code>Rect</code>, <code>Circle</code> or <code>Polygon</code></a></td>
+</tr>
+<tr>
+<td><code>point(x, y, color)</code></td>
+<td>A dot</td>
+</tr>
+<tr>
+<td><code>text(x, y, text, color)</code></td>
+<td>A label with its top-left at (x, y), in the <a href="../styling/fonts.html">default font</a>, with a dark shadow so it reads over anything</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="drawing">Drawing</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>draw(renderer, camera)</code></td>
+<td>World coordinates, through the <a href="camera.html">camera</a> and inside its viewport. Call it outside <code>camera.begin</code>/<code>end</code>; it does that itself</td>
+</tr>
+<tr>
+<td><code>draw(renderer)</code></td>
+<td>Screen coordinates, as given</td>
+</tr>
+</tbody>
+</table></div>
+<p>Through a camera, sizes that are only there to be seen stay the same on screen at any zoom: line widths, dots, arrow
+heads and text. Text also stays upright when the camera turns. Everything else scales and turns with the world.</p>
+<p>For shapes in both spaces, use two <code>DebugDraw</code>s, one drawn with the camera and one without.</p>
+<h2 id="how-long-a-shape-stays">How long a shape stays</h2>
+<p>Shapes are meant to be queued afresh each step or frame, like drawing. How long one stays depends on where it was
+queued:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Queued in</th>
+<th>Stays until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fixedUpdate</code></td>
+<td>The next fixed step. It shows on every frame in between, so there's no flicker when the frame rate is above the <a href="../game/game-time.html">tick rate</a>, and it stays while the game is paused</td>
+</tr>
+<tr>
+<td>Anywhere else: <code>update</code>, <code>render</code>, an input handler</td>
+<td>The end of the frame. Every <code>draw</code> in that frame shows it, so a main view and a minimap can draw the same queue</td>
+</tr>
+<tr>
+<td>Anything, through <code>hold(seconds)</code></td>
+<td>At least that many seconds of game time</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>hold</code> is for events too short to see, such as a hit, a pick-up or a raycast that happens once:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">debug.hold(0.5f).circle(hit.x, hit.y, 12, Color.RED);</code></pre></div>
+<p><code>hold</code> returns a view of the same <code>DebugDraw</code>, sharing its queue and settings, and is cheap enough to call inline. Held
+shapes use game time, so they wait while the game is paused and last longer in slow motion.</p>
+<h2 id="settings">Settings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setEnabled(boolean)</code></td>
+<td><code>true</code></td>
+<td>While off, shape calls return at once and <code>draw</code> draws nothing. Turning it off empties the queue</td>
+</tr>
+<tr>
+<td><code>setLineWidth(float)</code></td>
+<td>1</td>
+<td>Line and outline width, in screen points</td>
+</tr>
+<tr>
+<td><code>setPointSize(float)</code></td>
+<td>3</td>
+<td>Dot width, in screen points</td>
+</tr>
+<tr>
+<td><code>setTextSize(float)</code></td>
+<td>12</td>
+<td>Text height, in screen points</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td></td>
+<td>Empties the queue, held shapes included</td>
+</tr>
+</tbody>
+</table></div>
+<p>Since a disabled <code>DebugDraw</code> does nothing, debug calls can stay in the game and be switched on with a key. Building a
+label string still costs something, so guard expensive ones with <code>if (debug.isEnabled())</code>.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>Render thread only,</strong> which includes every <code>Scene</code> hook.</li>
+<li>Shapes are drawn in the order they were queued, filled or not. Text is drawn last, above the rest.</li>
+<li>A shape queued in <code>render</code> after <code>draw</code> shows in the next frame instead.</li>
+<li>There's no global instance. Keep one where the code that queues shapes can reach it, such as a field of the scene or
+a static field of the game.</li>
+</ul>
+<p><code>SpriteDemo</code> in <code>me.piitex.examples.demo</code> has a debug view on F1. It shows each slime's bounds and feet, queued in
+<code>render</code>; the player's pick-up box and heading, queued in <code>fixedUpdate</code>; a ring where a coin was picked up, held for a
+moment; and the coordinates of the tile under the mouse.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="shaders.html"><small>← Previous</small>Shaders and post effects</a><a class="next" href="../3d/index.html"><small>Next →</small>3D</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/graphics/debug-drawing.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#shapes">Shapes</a></li><li class="l2"><a href="#drawing">Drawing</a></li><li class="l2"><a href="#how-long-a-shape-stays">How long a shape stays</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

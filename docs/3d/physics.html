@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics – RenGL docs</title>
+  <meta name="description" content="Rigid bodies for 3D scenes, in me.piitex.engine.render3d.physics: gravity, velocity, mass and inertia, forces and impulses, collisions with friction and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html" aria-current="page">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Physics</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#a-first-world">A first world</a></li><li class="l2"><a href="#units-and-conventions">Units and conventions</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l3"><a href="#fixed-steps">Fixed steps</a></li><li class="l3"><a href="#substeps">Substeps</a></li><li class="l3"><a href="#fast-bodies">Fast bodies</a></li><li class="l2"><a href="#bodies">Bodies</a></li><li class="l3"><a href="#following-the-node">Following the node</a></li><li class="l3"><a href="#shapes">Shapes</a></li><li class="l3"><a href="#meshes-and-hulls">Meshes and hulls</a></li><li class="l3"><a href="#concave-moving-bodies">Concave moving bodies</a></li><li class="l3"><a href="#mass-and-inertia">Mass and inertia</a></li><li class="l3"><a href="#moving-bodies">Moving bodies</a></li><li class="l3"><a href="#friction-and-bounce">Friction and bounce</a></li><li class="l3"><a href="#sleep">Sleep</a></li><li class="l3"><a href="#collision-layers">Collision layers</a></li><li class="l2"><a href="#queries">Queries</a></li><li class="l2"><a href="#contacts-events-and-triggers">Contacts, events and triggers</a></li><li class="l2"><a href="#joints">Joints</a></li><li class="l3"><a href="#cone-and-twist-limits">Cone and twist limits</a></li><li class="l2"><a href="#characters">Characters</a></li><li class="l3"><a href="#walking-on-a-wall">Walking on a wall</a></li><li class="l2"><a href="#scene-files">Scene files</a></li><li class="l2"><a href="#seeing-the-colliders">Seeing the colliders</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></details>
+      <article class="prose">
+<h1 id="physics">Physics</h1>
+<p>Rigid bodies for 3D scenes, in <code>me.piitex.engine.render3d.physics</code>: gravity, velocity, mass and inertia, forces and
+impulses, collisions with friction and bounce, stacking, sleeping, raycasts and trigger zones, with loaded meshes as
+ground and convex hulls for objects of any shape, joints (hinges, ropes, springs, sliders, welds) and a character
+controller that walks a player around, and a view that draws the colliders. It is plain Java with no native library, and like the rest of the 3D
+layer it costs nothing until you use it.</p>
+<p>The same world can be stepped by <strong>NVIDIA PhysX</strong> instead, with one line and the separate <code>rengl-physx</code> module: see
+<a href="physx.html">PhysX</a>.</p>
+<p>A <strong><code>PhysicsWorld</code></strong> holds <strong><code>RigidBody</code></strong> objects. Each body moves a <a href="scenes.html#node3d"><code>Node3D</code></a>: the world works out
+where the body goes and writes the position and rotation into the node, so the scene draws it there.</p>
+<h2 id="a-first-world">A first world</h2>
+<p>Crates dropping onto a floor, and a ball shot at them with a click:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">import me.piitex.engine.Engine;
+import me.piitex.engine.RenderAPI;
+import me.piitex.engine.Window;
+import me.piitex.engine.WindowOptions;
+import me.piitex.engine.render3d.Viewport3D;
+import me.piitex.engine.render3d.math.Ray;
+import me.piitex.engine.render3d.math.Vec3;
+import me.piitex.engine.render3d.physics.BodyType;
+import me.piitex.engine.render3d.physics.BoxShape;
+import me.piitex.engine.render3d.physics.PhysicsWorld;
+import me.piitex.engine.render3d.physics.PlaneShape;
+import me.piitex.engine.render3d.physics.RigidBody;
+import me.piitex.engine.render3d.physics.SphereShape;
+import me.piitex.engine.render3d.scene.Material;
+import me.piitex.engine.render3d.scene.Mesh;
+import me.piitex.engine.render3d.scene.Node3D;
+import me.piitex.engine.render3d.scene.Scene3D;
+import me.piitex.engine.ui.color.Color;
+import me.piitex.engine.ui.containers.Container;
+
+public class FirstPhysics {
+    static void main() {
+        Window window = new Window(new WindowOptions(&quot;Physics&quot;).setDimensions(900, 600).setRenderer(RenderAPI.VULKAN));
+        Container root = new Container(900, 600);
+        window.addContainer(root);
+
+        Scene3D scene = new Scene3D();
+        scene.camera().lookAt(new Vec3(0, 4, 12), new Vec3(0, 1, 0));
+        PhysicsWorld world = new PhysicsWorld();
+        scene.setPhysics(world);                          // runs once per frame from now on
+
+        Node3D floor = new Node3D(&quot;floor&quot;, Mesh.plane(20, 20), new Material(new Color(0.5f, 0.5f, 0.5f, 1f)));
+        scene.add(floor);
+        world.add(new RigidBody(floor, BodyType.STATIC).addShape(new PlaneShape()));
+
+        Mesh cube = Mesh.cube(1f);
+        Material wood = new Material(new Color(0.75f, 0.5f, 0.3f, 1f));
+        for (int i = 0; i &lt; 5; i++) {
+            Node3D crate = new Node3D(&quot;crate&quot;, cube, wood);
+            crate.setPosition(i * 0.2f, 1f + i * 1.5f, 0);   // a wobbly column that will topple
+            scene.add(crate);
+            world.add(new RigidBody(crate).addShape(BoxShape.ofSize(1, 1, 1)).setMass(10f));
+        }
+
+        Mesh ballMesh = Mesh.sphere(0.3f, 32, 16);
+        Material red = new Material(new Color(0.9f, 0.2f, 0.2f, 1f));
+        Viewport3D view = new Viewport3D(900, 600);
+        view.setContent(scene);
+        view.setInputListener(new Viewport3D.InputListener() {
+            @Override
+            public void clicked(double x, double y) {
+                Ray ray = scene.camera().screenRay(x, y, view.getWidth(), view.getHeight());
+                Node3D ball = new Node3D(&quot;ball&quot;, ballMesh, red);
+                ball.setPosition(ray.origin());
+                scene.add(ball);
+                world.add(new RigidBody(ball).addShape(new SphereShape(0.3f)).setMass(5f)
+                        .setVelocity(ray.direction().normalized().mul(25f)));
+            }
+        });
+        root.addElement(view);
+        new Engine().start(window);
+    }
+}</code></pre></div>
+<p><code>me.piitex.examples.demo.PhysicsDemo</code> is a fuller version: a pyramid and a tower of crates, a ramp, balls, and a panel
+that counts the bodies that are awake. <code>me.piitex.examples.demo.DominoDemo</code> is a quick one: a chain of dominoes along a
+curve, a button or a click to push one over, and slow motion. <code>me.piitex.examples.demo.TerrainDemo</code> drops rocks (convex
+hulls) and crates on a hilly terrain (a triangle mesh). <code>me.piitex.examples.demo.PlaygroundDemo</code> walks a character
+around stairs, ramps, a lift, a rope bridge of hinged planks, a door, a seesaw and a wrecking ball on a rope.
+<code>me.piitex.examples.demo.FastBodiesDemo</code> fires thin sheets, planks, balls and cubes at a 2 cm wall, at a speed you choose
+up to 1000 m/s, with <a href="#fast-bodies">continuous collision</a> on or off, and drops L-shaped bodies cut by
+<a href="#concave-moving-bodies"><code>ConvexDecomposition</code></a> on a staircase. With the check box off, about one thin sheet in six at 300 m/s
+ends up on the far side of the wall (measured over 240 sheets); with it on, none does.</p>
+<h2 id="units-and-conventions">Units and conventions</h2>
+<p>Metres, kilograms and seconds; forces in newtons, torques in newton metres, impulses in newton seconds. +Y is up, and
+gravity is (0, -9.81, 0) unless set with <code>world.setGravity(...)</code>. A 1 m crate of wood weighs about 600 kg, so if you
+want crates you can push around easily, give them a smaller mass: what matters for the look is the ratio between bodies.</p>
+<h2 id="the-world">The world</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>PhysicsWorld</code> method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add(RigidBody)</code> / <code>remove(RigidBody)</code> / <code>bodies()</code></td>
+<td>The bodies. A body starts where its node is when added</td>
+</tr>
+<tr>
+<td><code>setGravity(Vec3)</code></td>
+<td>The pull on every body</td>
+</tr>
+<tr>
+<td><code>update(float delta)</code></td>
+<td>Moves the world on by a frame's time. A scene with <code>setPhysics(world)</code> calls it for you, after its animations and before its update handler</td>
+</tr>
+<tr>
+<td><code>step(float dt)</code></td>
+<td>Runs exactly one step of <code>dt</code> seconds, for tests or your own timing</td>
+</tr>
+<tr>
+<td><code>setFixedStep(float)</code></td>
+<td>The length of one step, 1/60 s by default</td>
+</tr>
+<tr>
+<td><code>setMaxSteps(int)</code></td>
+<td>The most steps one <code>update</code> runs (8). After a long stall the world drops the rest instead of trying to catch up</td>
+</tr>
+<tr>
+<td><code>setInterpolation(boolean)</code></td>
+<td>Places the nodes between the last two steps, for smooth motion at any frame rate (on)</td>
+</tr>
+<tr>
+<td><code>setStepHandler(StepHandler)</code></td>
+<td>Runs before every step: the place for forces that act over time</td>
+</tr>
+<tr>
+<td><code>setVelocityIterations(int)</code> / <code>setPositionIterations(int)</code></td>
+<td>How hard the solver works (10 and 4). 10 holds a stack of ten boxes; 20 holds fifteen. Joints get twice the position passes</td>
+</tr>
+<tr>
+<td><code>setSubsteps(int)</code></td>
+<td>Cuts each step into smaller ones (1; up to 32), <a href="#substeps">below</a></td>
+</tr>
+<tr>
+<td><code>RigidBody.setContinuous(boolean)</code></td>
+<td>Whether a body with a long step for how thin it is is <a href="#fast-bodies">swept</a> against static bodies so it can't pass through them (on)</td>
+</tr>
+<tr>
+<td><code>setSolverThreads(int)</code></td>
+<td>Extra threads for collision tests and for solving separate piles of bodies (up to 7, fewer on a smaller CPU; 0 keeps everything on the calling thread). The result is identical whatever the number. Many scattered bodies scale with the cores; one big heap still solves on one thread</td>
+</tr>
+<tr>
+<td><code>setSleeping(boolean)</code></td>
+<td>Whether resting bodies may fall asleep (on)</td>
+</tr>
+<tr>
+<td><code>addJoint(Joint)</code> / <code>removeJoint(Joint)</code> / <code>joints()</code></td>
+<td>The <a href="#joints">joints</a>. Add the bodies first</td>
+</tr>
+<tr>
+<td><code>addCharacter(CharacterController)</code> / <code>removeCharacter(...)</code> / <code>characters()</code></td>
+<td>The <a href="#characters">characters</a></td>
+</tr>
+<tr>
+<td><code>getContacts()</code></td>
+<td>Every pair of shapes touching or about to, with points and normal</td>
+</tr>
+<tr>
+<td><code>raycast</code>, <code>raycastAll</code>, <code>overlap</code>, <code>overlapSphere</code>, <code>overlapBox</code></td>
+<td>Queries, below</td>
+</tr>
+<tr>
+<td><code>addContactListener(ContactListener)</code></td>
+<td>Hears contacts begin and end, and triggers entered and left</td>
+</tr>
+<tr>
+<td><code>setBackend(PhysicsBackend)</code> / <code>getBackend()</code> / <code>PhysicsWorld.setDefaultBackend(...)</code> / <code>close()</code></td>
+<td>Another solver stepping the world, such as <a href="physx.html">PhysX</a>; null is the built-in one. <code>close()</code> frees what a backend holds</td>
+</tr>
+<tr>
+<td><code>getTime()</code> / <code>getStepCount()</code> / <code>getInterpolationAlpha()</code></td>
+<td>Simulated seconds, steps run, and how far the nodes sit between the last two steps</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fixed-steps">Fixed steps</h3>
+<p>The world always moves in steps of the same length, whatever the frame rate, so a game behaves the same on a 60 Hz and
+a 144 Hz screen. A frame runs as many steps as fit in its time, usually zero, one or two. With interpolation on (the
+default), each node is then placed between the last two steps by how far the frame got into the next one. Nodes are
+therefore up to one step behind the bodies, which is invisible; read the body (<code>getPosition()</code>) for the exact place.</p>
+<h3 id="substeps">Substeps</h3>
+<p><code>setSubsteps(4)</code> runs each fixed step as four steps a quarter as long, each with its own collision detection and solving.
+Bodies then move a quarter as far between two looks at them, which is what a tall stack, a heavy weight on a light
+chain (past about 600 to 1; see <a href="#joints">Joints</a>), and a thin stick spinning fast ask for. A stack of twenty boxes
+with a 200 kg one on top falls over with one step and stands with four. Try 2 to 4 before raising the solver's passes;
+it costs about as much more as there are substeps. Forces, the step handler and events still work on the whole step, so nothing else in a game changes.</p>
+<h3 id="fast-bodies">Fast bodies</h3>
+<p>A body that moves more in one step than it is thick (a bullet, a thrown dart, a thin blade or sheet, a long stick spinning
+fast) could be on one side of a thin wall at the start of a step and on the other at the end. Contacts reach a little past
+a body's box, which holds anything that covers a few metres a step, but a bullet covers dozens. So for such a body the
+world also <strong>sweeps</strong> the step's motion: it walks the body along its path, as far as it can without touching anything
+static, and moves it only that far, to within half a centimetre of the surface. There the body is solved against what
+stands still again, as it now lies, and sent on for the rest of the step, up to sixteen times. So a bullet is bounced, stopped or
+slid along the wall in the step it arrives, and a thin sheet that hits a wall on a corner and turns about it is laid flat against
+the wall instead of swinging through it. The check is on by default and only runs for a body whose step is longer than half
+its narrowest width (a ball moving a third of its radius a step costs nothing).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">RigidBody bullet = new RigidBody(BodyType.DYNAMIC).addShape(new SphereShape(0.02f)).setMass(0.01f);
+bullet.setVelocity(0, 0, -600);            // ten metres a step; it stops at the wall, not behind it
+bullet.setContinuous(false);               // or let it through, to save the little the check costs</code></pre></div>
+<p>It sweeps against static bodies, and kinematic ones that are standing still: spheres, capsules, boxes and hulls, planes and the
+triangles of meshes. It leaves out triggers, bodies whose layers and masks don't meet, bodies a joint says not to collide with,
+other dynamic bodies and kinematic platforms that are moving (those still rely on the contacts' reach). A body that
+starts a step touching a surface isn't stopped by that contact, so resting and sliding are as before; but its motion is
+followed through the step, and cut where it would reach into the surface more than half a centimetre (or more than it
+already does), which is what keeps the far edge of a hit sheet from swinging through. One the solver has already brought to
+the surface isn't held back, so landing is as before. A fast body with a joint is cut where the sweep stops it and waits for
+the next step, since joints are solved with the whole world and not alone.</p>
+<h2 id="bodies">Bodies</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">RigidBody body = new RigidBody(node)                  // dynamic by default
+        .addShape(BoxShape.ofSize(1, 1, 1))
+        .setMass(20f)
+        .setMaterial(PhysicsMaterial.WOOD);
+world.add(body);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Moves how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BodyType.DYNAMIC</code></td>
+<td>By the simulation: gravity, forces, impulses and collisions</td>
+</tr>
+<tr>
+<td><code>BodyType.KINEMATIC</code></td>
+<td>Only by its velocity (or by you), never pushed back: lifts, doors, moving platforms. It pushes dynamic bodies, and carries them along by friction</td>
+</tr>
+<tr>
+<td><code>BodyType.STATIC</code></td>
+<td>Never: floors, walls, scenery</td>
+</tr>
+</tbody>
+</table></div>
+<p>A body can also be made without a node, <code>new RigidBody(BodyType.DYNAMIC)</code>, and placed with <code>setPosition</code>.</p>
+<h3 id="following-the-node">Following the node</h3>
+<p>When a body is added, it reads its node's <strong>world</strong> transform: the position and rotation become the body's, and the
+node's <strong>scale stretches the shapes</strong>. Shapes are given in the node's own units, so a <code>BoxShape.ofSize(1, 1, 1)</code> on a
+<code>Mesh.cube(1f)</code> fits it whatever the node's scale. After each update the body writes its position and rotation back
+into the node (through the parent's transform, if the node has a parent); the node's own scale is left alone.</p>
+<p>If you move or turn the node yourself, the body <strong>teleports</strong> there on the next update and keeps its velocity. After
+changing a node's scale, call <code>body.syncFromNode()</code> to rescale the shapes.</p>
+<h3 id="shapes">Shapes</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new SphereShape(radius)</code></td>
+<td>A ball</td>
+</tr>
+<tr>
+<td><code>new BoxShape(halfX, halfY, halfZ)</code> / <code>BoxShape.ofSize(w, h, d)</code></td>
+<td>A box, by half extents or by full size</td>
+</tr>
+<tr>
+<td><code>new CapsuleShape(radius, halfHeight)</code> / <code>CapsuleShape.ofHeight(radius, height)</code></td>
+<td>A cylinder with rounded ends, standing along Y: the usual character shape. <code>halfHeight</code> is half the straight part</td>
+</tr>
+<tr>
+<td><code>new PlaneShape(normal)</code> / <code>new PlaneShape()</code></td>
+<td>An endless floor through the body, facing <code>normal</code> (up by default). Static and kinematic bodies only</td>
+</tr>
+<tr>
+<td><code>ConvexHullShape.of(points)</code> / <code>.of(mesh)</code> / <code>.of(node)</code></td>
+<td>The smallest convex solid around some points, as if shrink-wrapped: rocks, bevelled crates, car bodies. See <a href="#meshes-and-hulls">below</a></td>
+</tr>
+<tr>
+<td><code>MeshShape.of(mesh)</code> / <code>.of(node)</code> / <code>new MeshShape(positions, indices)</code></td>
+<td>A surface of triangles: levels, terrain, caves. Static and kinematic bodies only. See <a href="#meshes-and-hulls">below</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A body can have several shapes, each moved and turned from the body's origin, which makes one solid object:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">RigidBody table = new RigidBody(tableNode)
+        .addShape(new BoxShape(1f, 0.05f, 0.5f), new Vec3(0, 0.75f, 0))      // the top
+        .addShape(new BoxShape(0.05f, 0.35f, 0.05f), new Vec3(-0.9f, 0.35f, -0.4f))
+        .addShape(new BoxShape(0.05f, 0.35f, 0.05f), new Vec3(0.9f, 0.35f, -0.4f))
+        .addShape(new BoxShape(0.05f, 0.35f, 0.05f), new Vec3(-0.9f, 0.35f, 0.4f))
+        .addShape(new BoxShape(0.05f, 0.35f, 0.05f), new Vec3(0.9f, 0.35f, 0.4f));</code></pre></div>
+<h3 id="meshes-and-hulls">Meshes and hulls</h3>
+<p>A <strong><code>MeshShape</code></strong> makes a loaded level or terrain the ground. <code>MeshShape.of(node)</code> takes the triangles of the node's mesh
+and of every mesh under it, in the node's own space, so a body on that node lines up with what is drawn:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Model level = Model.load(Path.of(&quot;assets/level.glb&quot;));
+Node3D root = level.root();
+scene.add(root);
+world.add(new RigidBody(root, BodyType.STATIC).addShape(MeshShape.of(root)));</code></pre></div>
+<p>A mesh has no inside, so it can only be on a static or kinematic body. Things touch its triangles from either side.
+The triangles are kept in a tree, so a large level costs little more per contact than a small one. Corners at the same
+place are joined, which tells the mesh where triangles meet: the edge between two triangles that lie flat or fold
+inward is a seam, and nothing catches on it, so a box slides across a floor of many triangles as across one face.
+Hidden nodes count too, so a level can carry a simple invisible collision mesh beside the detailed one it draws; that
+is also quicker.</p>
+<p>A <strong><code>ConvexHullShape</code></strong> is the shape for a moving object that isn't a box, ball or capsule. Dents and holes are filled
+in (a mug's hull has no hole for coffee), and points inside are dropped, so only the corners remain:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">Node3D rock = rockModel.root().copy();
+scene.add(rock);
+world.add(new RigidBody(rock).addShape(ConvexHullShape.of(rock)).setDensity(2500f));</code></pre></div>
+<p>Like a mesh, a hull stays where its points are rather than being centred on the body, and its mass is spread through
+its volume; <code>centerOfMass()</code> says where its middle is. Every corner costs a little in each contact test, so a hull of a
+few dozen corners is quicker than one of a few hundred (two hulls of 200 corners take about 3 ms to test and two of 400
+about 5 ms; a hull of 30 takes 0.01 ms): build it from a low-detail version of the model when there is one.
+For an object with dents that matter (a chair, an L-shaped beam), give the body several hulls or boxes, or let
+<a href="#concave-moving-bodies"><code>ConvexDecomposition</code></a> cut the model into hulls for you.</p>
+<h3 id="concave-moving-bodies">Concave moving bodies</h3>
+<p>A mesh can't move and a hull fills in every dent, so a moving chair, a bowl, or an L-shaped corridor segment is made of
+several hulls. <code>ConvexDecomposition</code> cuts a model into them:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">RigidBody chair = new RigidBody(chairNode).setMass(8f);
+for (ConvexHullShape piece : ConvexDecomposition.of(chairNode, 12)) chair.addShape(piece);
+world.add(chair);</code></pre></div>
+<p><code>of(mesh, maxHulls)</code>, <code>of(node, maxHulls)</code> and <code>of(positions, indices, maxHulls, tolerance)</code> return the hulls in the model's
+own space, so a body on the model's node lines up with what is drawn. The cutting is by planes along the X, Y and Z axes,
+through the deepest dent in the part with the worst one, until no part's surface is more than <code>tolerance</code> inside its hull
+(a fiftieth of the model's size when you leave it out) or <code>maxHulls</code> is reached. A solid model gives solid pieces, a thin
+sheet gives thin slabs, and a convex model stays one hull. The body then collides with static meshes, planes, boxes and other
+bodies' hulls through the same tests as any hull, so a decomposed chair can fall onto a mesh floor, slide down a mesh ramp and
+hook into another chair's notch. That is how a moving body gets to touch a mesh: through the pieces it is made of.</p>
+<p>Pieces overlap a little along the cuts, so the body is a little heavier than its model: the mass you set is shared by the pieces by
+volume. Every piece costs a contact test, so keep <code>maxHulls</code> low (a chair is 6 to 12) and cut a low-detail copy of the model when
+there is one. A model that is a thin shell around a hollow (a bowl, a mug) comes out right only if the pieces are small enough
+to follow the hollow; use a higher count for those. Cutting is a tool for building the shapes, not something to do each
+frame: do it once when the model loads.</p>
+<h3 id="mass-and-inertia">Mass and inertia</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setMass(float)</code></td>
+<td>Kilograms, 1 by default. Spread through the shapes by their volume</td>
+</tr>
+<tr>
+<td><code>setDensity(float)</code></td>
+<td>Sets the mass from a density (kg/m³) and the shapes' volume: water 1000, wood about 600, steel 7850</td>
+</tr>
+<tr>
+<td><code>getInertia()</code> / <code>setInertia(Vec3)</code></td>
+<td>How hard the body is to spin around each of its own axes, worked out from the shapes. Set your own, or <code>null</code> for the worked-out one</td>
+</tr>
+<tr>
+<td><code>getCenterOfMass()</code> / <code>setCenterOfMass(Vec3)</code></td>
+<td>The point the body spins around: the middle of the shapes by volume, or one you choose (a low one makes a body hard to tip)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inertia is why a long plank spins easily around its length and hardly at all end over end, and why a rolling ball runs
+down a slope at five sevenths of the speed a sliding block would.</p>
+<h3 id="moving-bodies">Moving bodies</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setVelocity(Vec3)</code> / <code>getVelocity()</code></td>
+<td>Metres per second</td>
+</tr>
+<tr>
+<td><code>setAngularVelocity(Vec3)</code> / <code>getAngularVelocity()</code></td>
+<td>The spin: an axis whose length is radians per second</td>
+</tr>
+<tr>
+<td><code>applyForce(Vec3)</code> / <code>applyForceAtPoint(Vec3, Vec3)</code></td>
+<td>A push for the <strong>next step only</strong>. Off the centre of mass it also spins the body</td>
+</tr>
+<tr>
+<td><code>applyTorque(Vec3)</code></td>
+<td>A twist for the next step</td>
+</tr>
+<tr>
+<td><code>applyImpulse(Vec3)</code> / <code>applyImpulseAtPoint(Vec3, Vec3)</code> / <code>applyTorqueImpulse(Vec3)</code></td>
+<td>An instant change of velocity or spin: a jump, a hit, an explosion</td>
+</tr>
+<tr>
+<td><code>getPointVelocity(Vec3)</code></td>
+<td>How fast a point of the body is moving, spin included</td>
+</tr>
+<tr>
+<td><code>setPosition</code> / <code>setRotation</code></td>
+<td>Teleport, keeping the velocity</td>
+</tr>
+<tr>
+<td><code>setLinearDamping(float)</code> / <code>setAngularDamping(float)</code></td>
+<td>Motion dying away by itself, like air resistance (0 and 0.05 by default)</td>
+</tr>
+<tr>
+<td><code>setGravityScale(float)</code></td>
+<td>0 floats, 1 falls normally, negative rises</td>
+</tr>
+<tr>
+<td><code>lockPosition(x, y, z)</code> / <code>lockRotation(x, y, z)</code></td>
+<td>Stop movement or turning along world axes: lock X and Z rotation to keep a character upright, lock Z position for a game on a plane</td>
+</tr>
+<tr>
+<td><code>getKineticEnergy()</code></td>
+<td>Energy of motion, in joules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Forces are cleared after every step, so a steady push belongs in the step handler, which runs before each step:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">world.setStepHandler((w, dt) -&gt; {
+    if (thrusting) rocket.applyForce(rocket.getRotation().rotate(Vec3.UP).mul(4000f));
+    balloon.applyForce(new Vec3(0, 30f, 0));          // buoyancy
+});</code></pre></div>
+<p>Impulses change the velocity at once, so they are safe to apply from anywhere, such as a click or a key press:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">if (onGround &amp;&amp; jumpPressed) player.applyImpulse(new Vec3(0, 5f * player.getMass(), 0));   // +5 m/s upward</code></pre></div>
+<h3 id="friction-and-bounce">Friction and bounce</h3>
+<p>Each body has a <code>PhysicsMaterial(friction, restitution)</code>: <code>setMaterial(...)</code>, or <code>setFriction(float)</code> and
+<code>setRestitution(float)</code> to change one part. <strong>Friction</strong> resists sliding: a box stays on a slope while the friction is
+above the slope's tangent (0.36 for 20°). <strong>Restitution</strong> is the share of the speed that comes back in a bounce: 0 stops
+dead, 1 bounces back as high as it fell. When two bodies touch, their frictions combine as the square root of the
+product and the higher restitution wins.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Friction</th>
+<th>Restitution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PhysicsMaterial.DEFAULT</code></td>
+<td>0.5</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>PhysicsMaterial.ICE</code></td>
+<td>0.02</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td><code>PhysicsMaterial.WOOD</code></td>
+<td>0.5</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td><code>PhysicsMaterial.METAL</code></td>
+<td>0.35</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><code>PhysicsMaterial.RUBBER</code></td>
+<td>0.9</td>
+<td>0.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Collisions slower than 0.5 m/s don't bounce, so resting bodies stay still.</p>
+<h3 id="sleep">Sleep</h3>
+<p>A body that has barely moved for half a second falls <strong>asleep</strong>, together with everything it rests on or against. A
+sleeping body costs almost nothing, so a settled pile of a thousand crates is cheap. It wakes when something hits it,
+when you push, move or change it, or when what it rests on is removed. <code>isSleeping()</code>, <code>wakeUp()</code> and <code>sleep()</code> do what
+they say; <code>setSleepingAllowed(false)</code> keeps a body awake, for a player you move by setting its velocity every frame.</p>
+<h3 id="collision-layers">Collision layers</h3>
+<p>Each body has a <strong>layer</strong> (the groups it is in, as bits, 1 by default) and a <strong>mask</strong> (the groups it collides with,
+all by default). Two bodies collide only if each one's layer shares a bit with the other's mask:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">static final int WORLD = 1, PLAYERS = 2, PICKUPS = 4;
+player.setCollisionLayer(PLAYERS).setCollisionMask(WORLD | PICKUPS);   // players walk through each other</code></pre></div>
+<h2 id="queries">Queries</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">// What was clicked:
+Ray ray = scene.camera().screenRay(x, y, view.getWidth(), view.getHeight());
+RaycastHit hit = world.raycast(ray, 100f);
+if (hit != null) hit.body().applyImpulseAtPoint(ray.direction().mul(50f), hit.point());
+
+// Is the player standing on something? A short ray down from the feet:
+boolean onGround = world.raycast(new Ray(player.getPosition(), new Vec3(0, -1, 0)), 1.0f, WORLD) != null;
+
+// Who an explosion reaches:
+for (RigidBody body : world.overlapSphere(center, 5f)) { ... }</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raycast(Ray, maxDistance)</code> / <code>raycast(Ray, maxDistance, mask)</code></td>
+<td>The nearest hit, or null: the <code>RaycastHit</code> has the body, the shape, the point, the surface normal, the distance and, for a mesh, which triangle</td>
+</tr>
+<tr>
+<td><code>raycastAll(Ray, maxDistance, mask)</code></td>
+<td>Every body hit, nearest first</td>
+</tr>
+<tr>
+<td><code>overlapSphere(center, radius)</code> / <code>overlapBox(center, halfExtents, rotation)</code> / <code>overlap(shape, position, rotation, mask)</code></td>
+<td>The bodies a shape overlaps</td>
+</tr>
+<tr>
+<td><code>setQueriesHitTriggers(boolean)</code></td>
+<td>Whether queries see triggers (off by default)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A ray that starts inside a body doesn't hit that body, so a ray from a character's centre finds the ground, not the
+character. Distances are in units of the ray direction's length, so give it a direction of length 1 (<code>Ray.of</code>) to
+measure in metres. The world keeps its bodies in a tree of boxes, so a query only visits the branches it passes
+through and then tests those shapes exactly: a raycast in a level of 20,000 bodies takes about a microsecond.</p>
+<h2 id="contacts-events-and-triggers">Contacts, events and triggers</h2>
+<p><code>world.getContacts()</code> lists the pairs of shapes touching, or about to: each <code>Contact</code> has its two bodies and shapes, the
+normal from body A to body B, up to four <code>ContactPoint</code>s (position, depth, impulse) and <code>getImpulse()</code>, how hard the
+bodies pushed on each other in the last step. Against a mesh, the triangles facing the same way make one contact, and
+<code>getTriangle()</code> names one of them; a body on a bumpy mesh can have a contact for each slope it rests on.</p>
+<p>A <code>ContactListener</code> hears changes. Give one to the world for every body, or to a body (<code>setContactListener</code>) for its own:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">world.addContactListener(new ContactListener() {
+    @Override
+    public void contactBegin(Contact contact) {
+        if (contact.getImpulse() &gt; 20f) playThud(contact.getPoints().getFirst().position());
+    }
+
+    @Override
+    public void triggerEnter(RigidBody trigger, RigidBody other) {
+        if (trigger == finishLine &amp;&amp; other == player) win();
+    }
+});</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contactBegin(Contact)</code></td>
+<td>Two bodies started touching</td>
+</tr>
+<tr>
+<td><code>contactStay(Contact)</code></td>
+<td>Every later step while they touch</td>
+</tr>
+<tr>
+<td><code>contactEnd(RigidBody, RigidBody)</code></td>
+<td>They stopped touching, or one left the world</td>
+</tr>
+<tr>
+<td><code>triggerEnter(trigger, other)</code> / <code>triggerExit(trigger, other)</code></td>
+<td>A body entered or left a trigger</td>
+</tr>
+</tbody>
+</table></div>
+<p>Events come once per pair of bodies, after each step, and only for real touches. Sleeping bodies keep touching, so a
+crate resting on the floor doesn't end its contact when it falls asleep. It is safe to add or remove bodies from a
+listener.</p>
+<p>A <strong>trigger</strong> (<code>body.setTrigger(true)</code>) reports who enters and leaves but pushes nothing: a finish line, a pickup, a
+zone of water. A static trigger is a fixed zone; a kinematic one can move. Dynamic and kinematic bodies set triggers
+off, characters included, and a kinematic body standing still in a trigger stays in it.</p>
+<h2 id="joints">Joints</h2>
+<p>A joint holds two bodies together, or one body to a point in the world (pass <code>null</code> for the second body):</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">world.add(door);
+world.addJoint(new HingeJoint(door, null, hingePoint, Vec3.UP).setLimits(0f, (float) Math.PI / 2));
+
+world.add(lamp);
+world.addJoint(new BallJoint(lamp, null, ceilingPoint));                 // swings freely from the ceiling
+
+world.addJoint(new DistanceJoint(bucket, handle, null, hook).setMinLength(0f));  // a rope: slack, never stretches</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Joint</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BallJoint(a, b, anchor)</code></td>
+<td>Pins the bodies together at a point; they turn freely around it. Chains, pendulums, hitches</td>
+</tr>
+<tr>
+<td><code>BallJoint(a, b, anchor, axis)</code></td>
+<td>The same with an axis along the limb, for <a href="#cone-and-twist-limits">limits</a>: a shoulder, a hip or a neck</td>
+</tr>
+<tr>
+<td><code>HingeJoint(a, b, anchor, axis)</code></td>
+<td>Turns around one axis only. Doors, wheels, levers. <code>setLimits(lower, upper)</code> in radians stops it, <code>setMotor(speed, maxTorque)</code> drives it; <code>getAngle()</code>, <code>getAngularSpeed()</code></td>
+</tr>
+<tr>
+<td><code>SliderJoint(a, b, anchor, axis)</code></td>
+<td>Slides along one axis without turning. Drawers, pistons, lifts. <code>setLimits</code> in metres, <code>setMotor(speed, maxForce)</code>; <code>getTranslation()</code>, <code>getSpeed()</code></td>
+</tr>
+<tr>
+<td><code>DistanceJoint(a, anchorA, b, anchorB)</code></td>
+<td>Keeps two points apart by a length: a rod by default, a rope with <code>setMinLength(0)</code>, a spring with <code>setSpring(frequency, damping)</code>, a bungee with both and <code>setMaxLength</code></td>
+</tr>
+<tr>
+<td><code>FixedJoint(a, b)</code></td>
+<td>Welds the bodies as they are. For parts that never come apart one body with several shapes is cheaper; a weld suits parts that should break off</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anchors and axes are in world space and are read against where the bodies are when the joint is added, so add and place
+the bodies first. Angles and translations count from there: a hinge starts at angle 0. For a body held to the world,
+angles, speeds and the reaction force are that body's own.</p>
+<h3 id="cone-and-twist-limits">Cone and twist limits</h3>
+<p>A ball joint turns freely unless it is given limits, which make it a shoulder, a hip or a neck. Give it the direction of
+the limb (the joint's <strong>axis</strong>, pointing from the joint along body B) and two limits:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">BallJoint shoulder = new BallJoint(arm, torso, shoulderPoint, armDirection)
+        .setSwingLimit((float) Math.toRadians(80))                       // the arm leans at most 80 degrees from where it was
+        .setTwistLimit((float) Math.toRadians(-30), (float) Math.toRadians(45));  // and turns around its own length -30 to 45
+world.addJoint(shoulder);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setSwingLimit(radians)</code></td>
+<td>How far body B's axis may lean from body A's, in a cone around it (0 to pi)</td>
+</tr>
+<tr>
+<td><code>setTwistLimit(lower, upper)</code></td>
+<td>How far B may turn around its axis, against where it started</td>
+</tr>
+<tr>
+<td><code>clearLimits()</code></td>
+<td>Frees the joint again</td>
+</tr>
+<tr>
+<td><code>getSwing()</code>, <code>getTwist()</code></td>
+<td>Where it is now</td>
+</tr>
+</tbody>
+</table></div>
+<p>The stops act around the pivot, so a limb meets its limit without bouncing. An elbow or a knee is a hinge, not a ball
+joint with a narrow cone: use <code>HingeJoint</code> with limits. A ragdoll is bodies for the bones, ball joints with limits at the
+shoulders, hips and neck, and hinges with limits at the elbows and knees.</p>
+<p>Every joint has:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setCollideConnected(boolean)</code></td>
+<td>Whether the two joined bodies collide with each other (off: joined parts usually overlap where they meet)</td>
+</tr>
+<tr>
+<td><code>setBreakForce(newtons)</code> / <code>setBreakTorque(newtonMetres)</code></td>
+<td>Breaks the joint when it is pulled or twisted harder; the world drops it. A 10 kg lamp pulls with about 100 N</td>
+</tr>
+<tr>
+<td><code>setBreakHandler(Consumer&lt;Joint&gt;)</code> / <code>isBroken()</code></td>
+<td>Hears the break, after the world has dropped the joint</td>
+</tr>
+<tr>
+<td><code>getReactionForce()</code> / <code>getReactionTorque()</code></td>
+<td>What holding the bodies together took in the last step, on body B</td>
+</tr>
+</tbody>
+</table></div>
+<p>A motor with a speed of 0 holds the joint still against whatever pushes it, up to its torque or force: a stiff hinge, a
+brake. A spring's frequency is how many times a second it bounces, whatever the masses, and its damping ratio how quickly
+it stops (0 bounces forever, 1 settles without overshooting).</p>
+<p>Joined bodies sleep and wake together, like a stack. Ball joints, hinges, sliders and fixed joints (the pivot, the hinge's axis,
+the slider's rail, the weld, and the stops and motors) are solved exactly, all the joints of a connected tree at once, so a
+chain, a ragdoll or a door on a heavy block doesn't stretch whatever the masses: a 100 kg weight on six 0.5 kg links
+(200 to 1) holds the chain at its length, a hinge stop or motor holds a 400 kg load on a 0.2 kg arm, and the time grows in
+proportion to the number of joints (a stop or motor that is being hit or let go of costs a few more solves that step; a
+60-link whip with stops and a motor takes about twice as long as one without). Joints that close
+a loop of bodies, ropes and springs are solved a pass at a time with
+the contacts, so keep the masses behind those within about 10 to 1, or use <a href="#substeps">substeps</a>. Past about 600 to 1 even a tree needs them: a taut chain whips faster than a
+step can follow (2 substeps hold 2000 to 1, 4 hold 10000 to 1). Links should also be about as long as the gap they span; a small ball with joints far from it acts much
+lighter at them than its mass.</p>
+<h2 id="characters">Characters</h2>
+<p>A <code>CharacterController</code> walks a character around: a standing capsule that goes where it's told rather than where it's
+pushed. It slides along walls, walks up slopes and steps, stays on the ground going down them, falls, jumps, rides
+moving platforms and pushes loose objects out of its way.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">CharacterController player = new CharacterController(playerNode, 0.35f, 1.8f);  // radius, height
+world.addCharacter(player);
+
+// Every frame, from the input:
+player.setWalkVelocity(forward.mul(ahead).add(right.mul(side)).mul(running ? 7f : 3.5f));
+if (input.isKeyJustPressed(GLFW_KEY_SPACE)) player.jump(5f);</code></pre></div>
+<p>The node's origin is the character's feet and the capsule stands on it along the node's own +Y axis, which is the world's
+unless you change it. Turn a child node (the model) to face where it walks rather than the node itself, which the
+character moves. The walk velocity keeps applying until changed, so set it every frame; only the part across up counts
+(X and Z, for the usual up).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setWalkVelocity(Vec3)</code></td>
+<td>Where to walk, in metres per second</td>
+</tr>
+<tr>
+<td><code>setUp(Vec3)</code> / <code>getUp()</code></td>
+<td>Which way is up for it, <a href="#walking-on-a-wall">below</a></td>
+</tr>
+<tr>
+<td><code>jump(speed)</code></td>
+<td>Jumps if on the ground; returns whether it did. 5 m/s rises about 1.3 m</td>
+</tr>
+<tr>
+<td><code>setVelocity(Vec3)</code></td>
+<td>A knock back: carries on in the air until it lands</td>
+</tr>
+<tr>
+<td><code>setPosition(Vec3)</code> / <code>getPosition()</code></td>
+<td>Teleports the feet / where they are</td>
+</tr>
+<tr>
+<td><code>isGrounded()</code>, <code>getGroundNormal()</code>, <code>getGroundBody()</code></td>
+<td>What it stands on after the last step</td>
+</tr>
+<tr>
+<td><code>isTouchingWall()</code>, <code>isTouchingCeiling()</code></td>
+<td>Whether it walked into something too steep, or bumped its head</td>
+</tr>
+<tr>
+<td><code>getVelocity()</code></td>
+<td>How fast it actually went in the last step</td>
+</tr>
+<tr>
+<td><code>setSlopeLimit(degrees)</code></td>
+<td>The steepest slope it walks up (45); steeper ground is a wall it slides down</td>
+</tr>
+<tr>
+<td><code>setStepHeight(metres)</code></td>
+<td>The tallest step it walks up, and the furthest it drops to stay on the ground going down (0.3)</td>
+</tr>
+<tr>
+<td><code>setAirAcceleration(m/s²)</code></td>
+<td>How quickly walking steers it in the air (instant by default). With no walk velocity it keeps going as it was</td>
+</tr>
+<tr>
+<td><code>setMass(kilograms)</code></td>
+<td>How hard it pushes loose bodies and weighs on what it stands on (80)</td>
+</tr>
+<tr>
+<td><code>setGravityScale(float)</code></td>
+<td>How much of the world's gravity pulls it (1)</td>
+</tr>
+<tr>
+<td><code>getBody()</code></td>
+<td>Its kinematic body, for collision layers, a contact listener or user data</td>
+</tr>
+</tbody>
+</table></div>
+<p>It moves in the world's fixed steps, before the bodies, and its node is placed between steps like theirs. Walking into a
+crate shoves it as an 80 kg character would: a 20 kg crate moves off almost at walking speed, a 2000 kg one hardly
+moves. Standing on a loose body puts the character's weight on it, so a rope bridge sags and a seesaw tips. Platforms
+carry it, kinematic or dynamic, and jumping off one keeps the platform's speed.</p>
+<p>Inside it is a kinematic body, so rays and triggers find it and objects falling on it land on it. A loose body that hits
+it knocks it sideways: what the kinematic body took from the collision, divided by the character's mass, becomes speed
+for the character, which fades in about an eighth of a second on the ground (and slowly in the air). A thrown crate pushes
+it back; a crate pressed against it by a steady force drives it along at a speed that falls as its mass rises. Landing on
+it, or standing under it, is not a knock. A mass of 0 takes no knocks (and pushes nothing).</p>
+<h3 id="walking-on-a-wall">Walking on a wall</h3>
+<p>Up is wherever the character's node's +Y axis points. <code>player.setUp(direction)</code> turns the character by the shortest turn
+to stand along <code>direction</code>, keeping the way it faces:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c16">Copy</button></div><pre><code id="c16" class="language-java">world.setGravity(new Vec3(9.81f, 0f, 0f));        // pulls towards +X
+player.setUp(new Vec3(-1f, 0f, 0f));              // so up is -X: it stands on a wall at x = 5</code></pre></div>
+<p>Everything is measured against up: the slope limit, steps, jumping and the walk velocity. Gravity pulls it by as much of
+the world's gravity as points opposite to up, so match the two, or scale the character's gravity. To walk round a small
+planet, call <code>setUp</code> each frame with the direction away from its centre (and set the gravity the same way, in a step
+handler). Turn the node itself and the character's up follows it.</p>
+<h2 id="scene-files">Scene files</h2>
+<p>A <a href="scene-files.html#physics">scene file</a> can say which nodes are bodies or characters, with their colliders and settings,
+and which joints join them. <code>Scene3DFile.load</code> builds the world and gives it to the scene, and <code>findBody</code>,
+<code>findCharacter</code> and <code>findJoint</code> find the parts by name, so a level made in the editor runs as it was set up.</p>
+<h2 id="seeing-the-colliders">Seeing the colliders</h2>
+<p>A <strong><code>ColliderView</code></strong> draws what the world collides with, as faint see-through surfaces outlined with real lines, where
+they really are: the way to find a collider that doesn't fit its mesh, a body that sleeps when it shouldn't, or a trigger
+in the wrong place.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c17">Copy</button></div><pre><code id="c17" class="language-java">ColliderView colliders = new ColliderView(world);
+scene.add(colliders.getNode());
+colliders.setVisible(false);             // and true again from a key or a check box
+colliders.setShowStatic(false);          // hide the level&#x27;s own colliders</code></pre></div>
+<p>The colour says what a body is: green for an awake dynamic body, grey-blue for a sleeping one, blue for kinematic, light
+grey for static, yellow for a trigger and pink for a character. The outlines are line segments (a <a href="scenes.html#mesh">line mesh</a>, one pixel wide): the twelve edges of a box, three
+circles round a ball, the rings and rods of a capsule, every edge of a hull, the real edges of a mesh (not the seams
+between its flat triangles) and a grid for a plane. Red dots mark where bodies touch, with a short line along the push (<code>setShowContacts</code>); orange dots
+mark where joints hold their bodies, with a line between them for a rope or spring and along a hinge's or slider's axis
+(<code>setShowJoints</code>). The view follows the world each time it updates, smoothed between steps like the bodies' nodes;
+<code>refresh()</code> follows it while the world is paused, and <code>dispose()</code> takes it out of the scene. An endless plane is drawn
+as a 100 m square around its body. A hidden view costs nothing, and the view's nodes are never picked or shadowed.</p>
+<p>The Physics, Terrain and Playground demos have it on a check box (or the V key).</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Each step: the step handler runs; the <strong>broadphase</strong> asks the world's tree of boxes what each moving body might touch
+(bodies at rest don't ask, so a big level with a few things moving costs a few small queries); the <strong>narrowphase</strong> tests each pair of shapes exactly (separating axes and face clipping
+for boxes and hulls, closest points for spheres and capsules, found by GJK against hulls and triangles; a mesh's tree
+gives the triangles near each shape), giving up to four contact points; gravity and forces change the
+velocities; the <strong>solver</strong> makes ten passes over the joints and contacts, applying impulses so joined bodies don't
+move apart, touching bodies don't move into each other and friction resists sliding; bounces are added; overlaps are
+pushed apart without adding speed; the velocities move the bodies; and the joints pull their bodies back together, since
+turning in a straight-line step moves an anchor a little off. Contacts and joints remember last step's impulses, which
+is what lets stacks settle and chains hang still. Characters move first, each step: they push out of whatever they
+walk into, in pieces no longer than half their radius, so they can't pass through thin walls.</p>
+<p>Shapes a little apart already get a contact, sized by how far the bodies could move in the step. That stops falling
+bodies at the surface and keeps a ball from passing through a thin wall. For a body that moves more in a step than it is
+thick, the end of the step is also checked by a sweep (see <a href="#fast-bodies">fast bodies</a>): conservative advancement, which
+asks GJK for the gap and divides it by the fastest the body's points can close it. A body that already touches
+something has its real motion placed at eight points along the step instead, with the narrow phase, and cut where it digs in.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Meshes can't move freely: a dynamic body needs hulls (or boxes, spheres and capsules) instead, which
+<a href="#concave-moving-bodies"><code>ConvexDecomposition</code></a> makes from a mesh.</li>
+<li>A mesh joins its corners only where they are at exactly the same place unless you give it a weld distance
+(<code>new MeshShape(positions, indices, 0.002f)</code>, <code>MeshShape.of(node, 0.002f)</code>, or the collider's Weld in a scene file);
+a level whose pieces merely nearly meet keeps real edges along the gaps, which a sliding box can catch on, until welded.</li>
+<li>Joints that close a loop of bodies, ropes and springs are solved a pass
+at a time with the contacts, so the masses behind them should stay within about 10 to 1 at one step (<a href="#substeps">substeps</a>
+take that further). Trees of ball joints, hinges, sliders and fixed joints, stops and motors included, are solved exactly, up to about 600 to 1 in one step.</li>
+<li>A character isn't turned by a turning platform (it is carried round, facing the same way).</li>
+<li>A fast body is <a href="#fast-bodies">swept</a> against what stands still, stopped at the surface and solved there again for the
+rest of the step. Bodies moving at each other are not swept, only the moving one against the still, and the solve that
+follows a stop counts the static bodies only. A sheet 80 cm across and 2 cm thick was thrown at a 2 cm wall at 60 to 600 m/s
+at every turn, and 600 bodies of four shapes at random angles, spins and step lengths from 1/30 to 1/120 s: none got through.</li>
+<li>A mesh can't be on a dynamic body, so mesh against mesh and mesh against plane are never tested: neither moves.
+A moving body that is concave is <a href="#concave-moving-bodies">cut into hulls</a>, which do meet meshes and planes.</li>
+<li>Gyroscopic effects are left out: a spinning body keeps its angular velocity rather than its angular momentum, which
+only differs for an unevenly shaped body spinning freely.</li>
+<li>One thread.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="animation.html"><small>← Previous</small>Animation</a><a class="next" href="instancing.html"><small>Next →</small>Instancing</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/physics.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#a-first-world">A first world</a></li><li class="l2"><a href="#units-and-conventions">Units and conventions</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l3"><a href="#fixed-steps">Fixed steps</a></li><li class="l3"><a href="#substeps">Substeps</a></li><li class="l3"><a href="#fast-bodies">Fast bodies</a></li><li class="l2"><a href="#bodies">Bodies</a></li><li class="l3"><a href="#following-the-node">Following the node</a></li><li class="l3"><a href="#shapes">Shapes</a></li><li class="l3"><a href="#meshes-and-hulls">Meshes and hulls</a></li><li class="l3"><a href="#concave-moving-bodies">Concave moving bodies</a></li><li class="l3"><a href="#mass-and-inertia">Mass and inertia</a></li><li class="l3"><a href="#moving-bodies">Moving bodies</a></li><li class="l3"><a href="#friction-and-bounce">Friction and bounce</a></li><li class="l3"><a href="#sleep">Sleep</a></li><li class="l3"><a href="#collision-layers">Collision layers</a></li><li class="l2"><a href="#queries">Queries</a></li><li class="l2"><a href="#contacts-events-and-triggers">Contacts, events and triggers</a></li><li class="l2"><a href="#joints">Joints</a></li><li class="l3"><a href="#cone-and-twist-limits">Cone and twist limits</a></li><li class="l2"><a href="#characters">Characters</a></li><li class="l3"><a href="#walking-on-a-wall">Walking on a wall</a></li><li class="l2"><a href="#scene-files">Scene files</a></li><li class="l2"><a href="#seeing-the-colliders">Seeing the colliders</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

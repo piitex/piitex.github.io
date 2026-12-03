@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation and transitions – RenGL docs</title>
+  <meta name="description" content="RenGL animates elements through transitions: small self-contained objects you attach to any element with playTransition. The engine drives each one every…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec" open><summary>Animation</summary><ul><li><a href="transitions.html" aria-current="page">Animation and transitions</a></li><li><a href="tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="transitions.html">Animation</a><i aria-hidden="true">›</i><span>Animation and transitions</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-transition-interface">The Transition interface</a></li><li class="l3"><a href="#stopping-one-early">Stopping one early</a></li><li class="l3"><a href="#finishing-one-early">Finishing one early</a></li><li class="l3"><a href="#locking-the-game">Locking the game</a></li><li class="l2"><a href="#fades">Fades</a></li><li class="l3"><a href="#chaining">Chaining</a></li><li class="l2"><a href="#scaletransition">ScaleTransition</a></li><li class="l2"><a href="#easing">Easing</a></li><li class="l2"><a href="#built-in-transitions-used-by-widgets">Built-in transitions used by widgets</a></li><li class="l2"><a href="#writing-a-custom-transition">Writing a custom transition</a></li><li class="l3"><a href="#a-slide-in">A slide-in</a></li><li class="l3"><a href="#a-pulse-drawn-on-top">A pulse drawn on top</a></li><li class="l2"><a href="#animation-without-transitions">Animation without transitions</a></li><li class="l2"><a href="#animated-paints-and-backgrounds">Animated paints and backgrounds</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="animation-and-transitions">Animation and transitions</h1>
+<p>RenGL animates elements through <strong>transitions</strong>: small self-contained objects you attach to any element with
+<code>playTransition</code>. The engine drives each one every frame until it says it is finished, then drops it. To animate
+anything else, such as a camera, a sprite or a number your game draws, use a
+<a href="tweens-and-sequences.html">tween or a sequence</a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">element.fadeIn(0.3f); // built-in convenience
+element.playTransition(new FadeTransition(0.5f, FadeTransition.Direction.IN)); // any Transition</code></pre></div>
+<p>Everything time-based in RenGL is driven by <strong>delta time</strong>: the seconds since the previous frame (capped at
+0.25 s). Multiply speeds by it and your animation runs at the same real-world speed on every machine.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">double x = 0, speedPerSecond = 200;
+float delta = 1f / 60f; // seconds since the last frame (from the update event)
+x += speedPerSecond * delta; // correct at 30, 60, or 240 fps</code></pre></div>
+<h2 id="the-transition-interface">The Transition interface</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">public interface Transition {
+    void update(Element target, float delta); // advance and apply the effect
+    default void renderBackground(Renderer r, Element target) {} // draw BEHIND the element
+    void render(Renderer r, Element target); // draw ON TOP of the element
+    boolean isFinished(); // done? then it is dropped
+    default boolean stop() { return false; } // stop early; true if it was running
+    default boolean isLocking() { return false; } // lock the game while it plays?
+    default boolean isSkippable() { return false; } // may a key press or click end it?
+    default boolean finish(Element target) { return false; } // end it now, in its final state
+}</code></pre></div>
+<p>Each frame, for every running transition:</p>
+<ol>
+<li><code>update(target, delta)</code> runs during the update pass.</li>
+<li><code>renderBackground</code> runs before the element draws.</li>
+<li>The element draws.</li>
+<li><code>render</code> runs after the element draws, outside any opacity layer.</li>
+</ol>
+<p>When <code>isFinished()</code> returns <code>true</code>, the transition still gets <strong>one more <code>render</code> call</strong> at its final state and is
+then removed. Transitions are updated only while the element is enabled and the engine is updating it.</p>
+<h3 id="stopping-one-early">Stopping one early</h3>
+<p><code>transition.stop()</code> ends a transition where it is, leaving the element as it currently is and skipping any completion
+callback. It returns <code>true</code> if the transition was running and is now stopped, and <code>false</code> if it could not be stopped
+(already finished or stopped, or a custom transition that does not override <code>stop()</code>). It never throws.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">FadeTransition fade = panel.fadeOut(2f);
+boolean stopped = fade.stop(); // panel stays at whatever opacity it had reached</code></pre></div>
+<h3 id="finishing-one-early">Finishing one early</h3>
+<p><code>transition.finish(target)</code> ends a transition <strong>as if its time were up</strong>: the element is left in the final state and
+the completion callback fires. It returns <code>true</code> if it was running, and <code>false</code> if it had already ended or the
+transition cannot be finished (the default, and <code>SweepTransition</code>, <code>StripeTransition</code> and <code>SpinTransition</code>, which never
+end). <code>stop()</code> and <code>finish()</code> differ in where the element is left:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>stop()</code></th>
+<th><code>finish(target)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Element is left</td>
+<td>Where it had got to</td>
+<td>In the final state</td>
+</tr>
+<tr>
+<td><code>onComplete</code></td>
+<td>Skipped</td>
+<td>Fires</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>element.finishTransitions()</code> finishes every running transition on one element, and <code>element.hasLockingTransition()</code>
+says whether any of them locks the game.</p>
+<h3 id="locking-the-game">Locking the game</h3>
+<p>A transition can hold the game still until it ends, for a title card, a level intro or a fade to black. This is
+<strong>off by default</strong>; a transition only locks if you ask. <code>FadeTransition</code>, <code>ScaleTransition</code> and <code>ProgressTransition</code>
+have the switches, which chain off the constructor or off <code>fadeIn</code>/<code>fadeOut</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">title.fadeIn(2f).lock();               // frozen until the fade is over
+title.fadeIn(2f).lock().skippable();   // ...unless the player presses a key or clicks
+card.playTransition(new ScaleTransition(0.5f, 1f, 0.4f, Easing.EASE_OUT, null).lock());</code></pre></div>
+<p>While a locking transition is playing on an enabled element, the window:</p>
+<ul>
+<li>Does not update the <a href="../game/scenes.html">scenes</a>: no <code>fixedUpdate</code>, <code>update</code> or timers. Elements still animate, and
+so does the <code>Scheduler</code>, so the picture keeps moving.</li>
+<li>Ignores key presses and repeats, typed characters, mouse button presses, the wheel and hover. Key and button
+<strong>releases</strong> still get through, so nothing is left stuck down.</li>
+<li>With <code>skippable()</code>, ends the transition on a fresh key press or mouse button press (not a held key's repeat and not
+the wheel), as <code>finish</code> does. That press is used up skipping; it does not also reach the game.</li>
+</ul>
+<p><code>window.isInputLocked()</code> says whether anything is locking, a <a href="../game/transitions.html#locking-the-game-and-skipping">scene transition</a>
+or an element one. Things to know:</p>
+<ul>
+<li>The window looks for locking transitions once a frame, so one is noticed on the frame after it starts.</li>
+<li>A disabled element, or one inside a disabled container, does not lock, because its transitions do not advance.</li>
+<li><code>skippable()</code> does nothing without <code>lock()</code>. A transition that is not locking never blocks or skips anything.</li>
+<li>A locking transition has to end, or the window stays locked. Give it a finite duration, and do not lock a looping
+one. Make anything that locks skippable unless it is short.</li>
+<li>Your own <code>Transition</code> opts in by overriding <code>isLocking()</code>, <code>isSkippable()</code> and <code>finish(target)</code>. Extend
+<code>LockableTransition&lt;T&gt;</code> to get the <code>lock()</code> and <code>skippable()</code> switches and a <code>finish</code> built on one method,
+<code>jumpToEnd()</code>, which sets the transition to its last moment.</li>
+</ul>
+<p>Prefer a transition to an <code>onUpdate</code> hook for animation. An element holds only <strong>one</strong> <code>onUpdate</code> listener
+(registering a second replaces the first), while it can run any number of transitions at once.</p>
+<h2 id="fades">Fades</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">element.fadeIn(0.3f); // transparent -&gt; opaque
+element.fadeIn(0.3f, () -&gt; System.out.println(&quot;shown&quot;)); // with a completion callback
+element.fadeOut(0.3f); // opaque -&gt; transparent
+element.fadeOut(0.3f, () -&gt; element.setEnabled(false));
+
+element.fadeIn(Color.BLACK, 1f); // dissolve out of a solid color
+element.fadeOut(Color.WHITE, 1f); // dissolve into a solid color</code></pre></div>
+<p>All eight overloads return the <code>FadeTransition</code>, so you can read <code>getProgress()</code> (0 to 1, regardless of
+direction), <code>getDirection()</code> (<code>FadeTransition.Direction.IN</code> or <code>OUT</code>) and <code>getColor()</code>.</p>
+<p>Things to know:</p>
+<ul>
+<li>A fade changes the element's <strong>overall opacity</strong>. The entire element, including background, border, content and
+all children, fades <strong>together as one unit</strong> (it is composited in an offscreen layer, so overlapping parts do not
+double-blend).</li>
+<li>A fully transparent element is <strong>not drawn, but is still enabled and clickable.</strong> Disable it in the completion
+callback if it should stop interacting.</li>
+<li>Starting a fade while another is running <strong>replaces</strong> the running one. Clicking mid-fade is safe.</li>
+<li>The color versions crossfade with a solid color instead of plain transparency.</li>
+<li>Layers are skipped at full opacity, so a normal, non-fading element pays nothing.</li>
+</ul>
+<p>You can also set a static opacity: <code>element.setOpacity(0.5f)</code>.</p>
+<h3 id="chaining">Chaining</h3>
+<p>The completion callback runs on the frame the fade finishes, so chaining is just nesting:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">panel.fadeOut(0.25f, () -&gt; {
+    panel.setEnabled(false);
+    next.setEnabled(true);
+    next.fadeIn(0.25f);
+});</code></pre></div>
+<h4 id="running-something-after-any-transition">Running something after any transition</h4>
+<p>A transition built ahead of time, such as a scene's end and start transitions, has no callback of its own. Give <code>playTransition</code> a second argument and it runs once the transition is done, whatever its type:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">// End transition first, then swap scenes and play the start transition.
+Runnable show = () -&gt; {
+    scene.render(window, true, events);
+    scene.getContainer().playTransition(scene.getStartTransition());
+};
+if (current != null &amp;&amp; current.getEndTransition() != null) {
+    current.getContainer().playTransition(current.getEndTransition(), show);
+} else {
+    show.run();
+}</code></pre></div>
+<p>It runs when the transition runs out or is ended early (a skip, <code>finishTransitions()</code>). It does not run if the transition is <code>stop()</code>ped or the element is dropped first, and it runs at once for a transition that is already finished. Without it, both transitions start in the same frame, since <code>playTransition</code> returns immediately.</p>
+<h2 id="scaletransition">ScaleTransition</h2>
+<p><code>ScaleTransition</code> animates an element's <a href="../core/element.html#scale">scale</a> from one value to another, shaped by an
+<code>Easing</code>. The element and all of its children are drawn scaled around the element's scale origin, which is its
+center unless you set one with <code>setScaleOrigin</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">// Pop in: grow from 80% to full size while fading in.
+card.playTransition(new ScaleTransition(0.8f, 1f, 0.2f, Easing.EASE_OUT, null));
+card.fadeIn(0.2f);
+
+// Shrink into the top-left corner, then hide.
+card.setScaleOrigin(card.getX(), card.getY());
+card.playTransition(new ScaleTransition(1f, 0f, 0.3f, Easing.EASE_IN, () -&gt; card.setEnabled(false)));</code></pre></div>
+<ul>
+<li>Constructor: <code>ScaleTransition(from, to, durationSeconds, easing, onComplete)</code>. A <code>null</code> easing is <code>LINEAR</code>, and
+<code>onComplete</code> is optional (<code>null</code> for none). It runs once, on the frame the transition finishes.</li>
+<li>Scaling only changes how the element is drawn. Hit-testing, layout and the element's size stay the same.</li>
+<li>It runs next to a fade, since scale and opacity are separate properties. Unlike fades, starting a second
+<code>ScaleTransition</code> does not replace the first, so <code>stop()</code> the old one if you retarget mid-animation.</li>
+<li><code>stop()</code> leaves the element at the scale it had reached and skips <code>onComplete</code>.</li>
+<li><a href="../containers/modal-container.html#close-animations"><code>ModalContainer</code></a>'s <code>shrink</code> close animation is built on it.</li>
+</ul>
+<h2 id="easing">Easing</h2>
+<p><code>Easing</code> reshapes a linear 0-1 time into an eased 0-1 progress curve.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">Easing linear = Easing.LINEAR; // constant speed
+Easing easeIn = Easing.EASE_IN; // slow start, fast end (t * t)
+Easing easeOut = Easing.EASE_OUT; // fast start, slow settle
+Easing easeInOut = Easing.EASE_IN_OUT; // slow at both ends
+
+Easing custom = t -&gt; t * t * t; // any lambda; should map 0 to 0 and 1 to 1
+float y = Easing.EASE_OUT.apply(0.5f);</code></pre></div>
+<p>More curves:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EASE_IN_CUBIC</code>, <code>EASE_OUT_CUBIC</code>, <code>EASE_IN_OUT_CUBIC</code></td>
+<td>As the plain ones, more strongly</td>
+</tr>
+<tr>
+<td><code>EASE_OUT_BACK</code></td>
+<td>Shoots about 10% past the end, then settles back: a pop</td>
+</tr>
+<tr>
+<td><code>EASE_OUT_ELASTIC</code></td>
+<td>Wobbles past the end and back before it settles, like a spring</td>
+</tr>
+<tr>
+<td><code>EASE_OUT_BOUNCE</code></td>
+<td>Lands and bounces a few times, each lower</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>EASE_OUT_BACK</code> and <code>EASE_OUT_ELASTIC</code> go outside 0-1 on the way, so a value eased with them overshoots its target.</p>
+<p>It is a functional interface (<code>float apply(float t)</code>). <code>ProgressBarOverlay.animateTo</code>, <a href="tweens-and-sequences.html"><code>Tween</code></a>
+and <a href="../game/transitions.html">scene transitions</a> take one. Your own transitions can use it the same way, and
+<a href="../game/geometry.html#mathutil"><code>MathUtil.progress(time, delay, duration, easing)</code></a> eases a value worked out from a
+clock.</p>
+<h2 id="built-in-transitions-used-by-widgets">Built-in transitions used by widgets</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Used by</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FadeTransition</code></td>
+<td><code>Element.fadeIn/fadeOut</code></td>
+<td>Fades opacity, optionally through a solid color</td>
+</tr>
+<tr>
+<td><code>ScaleTransition</code></td>
+<td><code>ModalContainer.CloseAnimation.shrink</code>, and your own code</td>
+<td>Tweens <code>Element.setScale</code> with an <code>Easing</code>; see <a href="#scaletransition">above</a></td>
+</tr>
+<tr>
+<td><code>ProgressTransition</code></td>
+<td><code>ProgressBarOverlay.animateTo</code></td>
+<td>Tweens a bar's progress with an <code>Easing</code>; <code>stop()</code> (or <code>cancel()</code>) stops it without firing its callback</td>
+</tr>
+<tr>
+<td><code>SweepTransition</code></td>
+<td><code>ProgressBarOverlay.setIndeterminate</code></td>
+<td>Looping bouncing segment; <code>stop()</code> ends it</td>
+</tr>
+<tr>
+<td><code>StripeTransition</code></td>
+<td><code>ProgressBarOverlay.setStripes</code></td>
+<td>Advances the stripe offset; the bar draws the stripes. <code>stop()</code> ends it</td>
+</tr>
+<tr>
+<td><code>SpinTransition</code></td>
+<td><a href="../overlays/loading-spinner-overlay.html"><code>LoadingSpinnerOverlay</code></a></td>
+<td>Looping ring of dots with a fading trail; <code>stop()</code> ends it</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SweepTransition</code> and <code>SpinTransition</code> never finish on their own. They draw from <code>render</code> rather than changing a
+property, which is the seam any custom &quot;draw something animated over this element&quot; effect uses.</p>
+<h2 id="writing-a-custom-transition">Writing a custom transition</h2>
+<p>Implement <code>Transition</code>, do the work in <code>update</code>, and return <code>true</code> from <code>isFinished()</code> when done.</p>
+<h3 id="a-slide-in">A slide-in</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">public class SlideIn implements Transition {
+    private final double fromX;
+    private final double toX;
+    private final float duration;
+    private final Easing easing;
+    private float elapsed;
+
+    public SlideIn(double fromX, double toX, float duration, Easing easing) {
+        this.fromX = fromX;
+        this.toX = toX;
+        this.duration = duration;
+        this.easing = easing;
+    }
+
+    @Override
+    public void update(Element target, float delta) {
+        elapsed = Math.min(duration, elapsed + delta);
+        double t = easing.apply(elapsed / duration);
+        double x = fromX + (toX - fromX) * t;
+        if (target instanceof Container container) {
+            container.moveTo(x, container.getY()); // respects drag bounds and collision
+        } else {
+            target.setX(x);
+        }
+    }
+
+    @Override
+    public void render(Renderer renderer, Element target) {
+        // nothing to draw; the effect is the movement
+    }
+
+    @Override
+    public boolean isFinished() {
+        return elapsed &gt;= duration;
+    }
+}</code></pre></div>
+<p>Play it:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">panel.playTransition(new SlideIn(-300, 40, 0.4f, Easing.EASE_OUT));</code></pre></div>
+<p>Children are positioned relative to their container, so <code>setX</code> moves a container's contents too. <code>Container.moveTo</code> additionally applies drag bounds and collision.</p>
+<h3 id="a-pulse-drawn-on-top">A pulse drawn on top</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">public class Pulse implements Transition {
+    private float time;
+
+    @Override
+    public void update(Element target, float delta) {
+        time += delta;
+    }
+
+    @Override
+    public void render(Renderer renderer, Element target) {
+        float a = 0.25f + 0.25f * (float) Math.sin(time * 5f);
+        renderer.drawBorder((float) target.getX(), (float) target.getY(),
+                (float) target.getWidth(), (float) target.getHeight(),
+                new Color(1f, 1f, 0.3f, a), 3f, target.getStyling().getCornerRadius());
+    }
+
+    @Override
+    public boolean isFinished() {
+        return false; // loops until the program ends
+    }
+}</code></pre></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">button.playTransition(new Pulse());</code></pre></div>
+<h2 id="animation-without-transitions">Animation without transitions</h2>
+<p>For a one-off, an <code>onUpdate</code> hook and delta time is enough:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">container.onUpdate(event -&gt; {
+    double x = container.getX() + 250 * event.getDelta();
+    if (x &gt; window.getWindowOptions().getWidth() - container.getWidth()) x = 0;
+    container.moveTo(x, container.getY());
+});</code></pre></div>
+<h2 id="animated-paints-and-backgrounds">Animated paints and backgrounds</h2>
+<p>Two other kinds of motion do not use transitions:</p>
+<ul>
+<li><a href="../styling/colors-and-paints.html#scrolling-animated-gradients"><code>ScrollingGradient</code></a> and other <a href="../styling/colors-and-paints.html#animatedpaint"><code>AnimatedPaint</code></a>s advance once per frame automatically. See
+<a href="../styling/colors-and-paints.html">Colors and paints</a>. <a href="../styling/colors-and-paints.html#rainbowcolor-rgb-cycling"><code>RainbowColor</code></a>
+cycles its hue from a clock instead, so it needs no advancing and can be shared.</li>
+<li><a href="../styling/backgrounds.html"><code>Background</code></a> effects have their own <code>update</code> and their own <code>fadeIn</code>/<code>fadeOut</code>. See
+<a href="../styling/backgrounds.html">Backgrounds</a>.</li>
+</ul>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Element.playTransition(Transition)</code></td>
+<td>Attach a transition</td>
+</tr>
+<tr>
+<td><code>Element.playTransition(Transition, Runnable)</code></td>
+<td>Attach it and run the callback once it finishes, including when skipped</td>
+</tr>
+<tr>
+<td><code>Element.isTransitioning()</code></td>
+<td>Whether any transition is running</td>
+</tr>
+<tr>
+<td><code>Element.hasLockingTransition()</code></td>
+<td>Whether a running transition locks the game</td>
+</tr>
+<tr>
+<td><code>Element.finishTransitions()</code> / <code>skipLockingTransitions()</code></td>
+<td>Finish every running transition, or only the locking skippable ones</td>
+</tr>
+<tr>
+<td><code>Transition.isLocking()</code>, <code>isSkippable()</code>, <code>finish(target)</code></td>
+<td>Lock the game, allow a press to end it, end it in its final state (all off or unsupported by default)</td>
+</tr>
+<tr>
+<td><code>LockableTransition&lt;T&gt;</code></td>
+<td>Base of the fade, scale and progress transitions: <code>lock()</code>, <code>skippable()</code> and <code>finish</code></td>
+</tr>
+<tr>
+<td><code>Window.isInputLocked()</code></td>
+<td>Whether a scene or element transition is locking</td>
+</tr>
+<tr>
+<td><code>Element.fadeIn/fadeOut(...)</code></td>
+<td>Convenience fades (8 overloads)</td>
+</tr>
+<tr>
+<td><code>Element.getOpacity/setOpacity</code></td>
+<td>Whole-element opacity (0..1)</td>
+</tr>
+<tr>
+<td><code>Element.getScale/setScale</code>, <code>setScaleOrigin</code>, <code>clearScaleOrigin</code></td>
+<td>Whole-element drawing scale (default 1) and the point it scales around</td>
+</tr>
+<tr>
+<td><code>ScaleTransition(from, to, seconds, easing, onComplete)</code></td>
+<td>Animates the scale</td>
+</tr>
+<tr>
+<td><code>Transition</code></td>
+<td><code>update</code>, <code>renderBackground</code> (default no-op), <code>render</code>, <code>isFinished</code>, <code>stop</code> (default returns <code>false</code>)</td>
+</tr>
+<tr>
+<td><code>Easing</code></td>
+<td><code>LINEAR</code>, <code>EASE_IN</code>, <code>EASE_OUT</code>, <code>EASE_IN_OUT</code>, the <code>_CUBIC</code> variants, <code>EASE_OUT_BACK</code>, <code>EASE_OUT_ELASTIC</code>, <code>EASE_OUT_BOUNCE</code>, <code>apply(float)</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../styling/images-and-icons.html"><small>← Previous</small>Images and icons</a><a class="next" href="tweens-and-sequences.html"><small>Next →</small>Tweens and sequences</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/animation/transitions.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-transition-interface">The Transition interface</a></li><li class="l3"><a href="#stopping-one-early">Stopping one early</a></li><li class="l3"><a href="#finishing-one-early">Finishing one early</a></li><li class="l3"><a href="#locking-the-game">Locking the game</a></li><li class="l2"><a href="#fades">Fades</a></li><li class="l3"><a href="#chaining">Chaining</a></li><li class="l2"><a href="#scaletransition">ScaleTransition</a></li><li class="l2"><a href="#easing">Easing</a></li><li class="l2"><a href="#built-in-transitions-used-by-widgets">Built-in transitions used by widgets</a></li><li class="l2"><a href="#writing-a-custom-transition">Writing a custom transition</a></li><li class="l3"><a href="#a-slide-in">A slide-in</a></li><li class="l3"><a href="#a-pulse-drawn-on-top">A pulse drawn on top</a></li><li class="l2"><a href="#animation-without-transitions">Animation without transitions</a></li><li class="l2"><a href="#animated-paints-and-backgrounds">Animated paints and backgrounds</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

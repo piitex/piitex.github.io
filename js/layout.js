@@ -4,36 +4,40 @@
 */
 (function () {
   var GITHUB = 'https://github.com/piitex/RenGL';
+  // Pages in a subfolder (docs/) say how to get back to the top: <script src="../js/layout.js" data-root="../">
+  var ROOT = (document.currentScript && document.currentScript.getAttribute('data-root')) || '';
+  var IN_DOCS = document.currentScript && document.currentScript.hasAttribute('data-root');
 
   // [label, file]. The page you are on is highlighted automatically.
   var PAGES = [
     ['Features', 'features.html'],
     ['Editor', 'editor.html'],
     ['Code', 'code.html'],
+    ['Docs', 'docs/index.html'],
     ['Products', 'products.html'],
     ['Get started', 'index.html#start']
   ];
 
   var FOOTER_LINKS = [
     ['GitHub', GITHUB],
-    ['Documentation', GITHUB + '/tree/main/docs'],
+    ['Documentation', 'docs/index.html'],
     ['Maven Central', 'https://central.sonatype.com/artifact/io.github.piitex/RenGL'],
     ['License', GITHUB + '/blob/main/LICENSE'],
     ['Report an issue', GITHUB + '/issues']
   ];
 
-  var here = location.pathname.split('/').pop() || 'index.html';
+  var here = IN_DOCS ? 'docs/index.html' : location.pathname.split('/').pop() || 'index.html';
 
   var links = PAGES.map(function (p) {
     var current = p[1] === here ? ' aria-current="page"' : '';
-    return '<a href="' + p[1] + '"' + current + '>' + p[0] + '</a>';
+    return '<a href="' + ROOT + p[1] + '"' + current + '>' + p[0] + '</a>';
   }).join('');
 
   var header =
     '<header class="nav" id="top">' +
       '<div class="wrap nav-inner">' +
-        '<a href="index.html" class="brand" aria-label="RenGL home">' +
-          '<img src="assets/favicon.svg" alt="" width="28" height="28"><span>RenGL</span>' +
+        '<a href="' + ROOT + 'index.html" class="brand" aria-label="RenGL home">' +
+          '<img src="' + ROOT + 'assets/favicon.svg" alt="" width="28" height="28"><span>RenGL</span>' +
         '</a>' +
         '<button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>' +
         '<nav id="nav-links" class="nav-links">' + links +
@@ -43,17 +47,20 @@
     '</header>';
 
   var footerLinks = FOOTER_LINKS.map(function (l) {
-    return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
+    var outside = /^https?:/.test(l[1]);
+    return '<a href="' + (outside ? l[1] + '" target="_blank" rel="noopener' : ROOT + l[1]) + '">' + l[0] + '</a>';
   }).join('');
 
   var footer =
     '<div class="wrap footer-inner">' +
       '<div>' +
-        '<a href="index.html" class="brand"><img src="assets/favicon.svg" alt="" width="24" height="24"><span>RenGL</span></a>' +
+        '<a href="' + ROOT + 'index.html" class="brand"><img src="' + ROOT + 'assets/favicon.svg" alt="" width="24" height="24"><span>RenGL</span></a>' +
         '<p class="small">Built on Java.</p>' +
       '</div>' +
       '<nav class="footer-links" aria-label="Footer">' +
-        '<a href="features.html">Features</a><a href="editor.html">Editor</a><a href="code.html">Code</a><a href="products.html">Products</a>' + footerLinks +
+        ['features', 'editor', 'code', 'products'].map(function (n) {
+          return '<a href="' + ROOT + n + '.html">' + n.charAt(0).toUpperCase() + n.slice(1) + '</a>';
+        }).join('') + footerLinks +
       '</nav>' +
     '</div>';
 

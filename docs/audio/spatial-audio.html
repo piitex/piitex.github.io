@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D audio – RenGL docs</title>
+  <meta name="description" content="A sound with a position in the world is heard from that direction and gets quieter with distance, relative to a listener that stands for the player. It…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec" open><summary>Audio</summary><ul><li><a href="index.html">Overview</a></li><li><a href="sound.html">Sound</a></li><li><a href="music.html">Music</a></li><li><a href="playback.html">Playback</a></li><li><a href="spatial-audio.html" aria-current="page">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Audio</a><i aria-hidden="true">›</i><span>3D audio</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-listener">The listener</a></li><li class="l2"><a href="#placing-sounds">Placing sounds</a></li><li class="l2"><a href="#distance-falloff">Distance falloff</a></li><li class="l2"><a href="#2d-games">2D games</a></li><li class="l2"><a href="#doppler">Doppler</a></li><li class="l2"><a href="#cones">Cones</a></li><li class="l2"><a href="#occlusion">Occlusion</a></li><li class="l2"><a href="#reverb">Reverb</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="3d-audio">3D audio</h1>
+<p>A sound with a position in the world is heard from that direction and gets quieter with distance, relative to a
+<strong>listener</strong> that stands for the player. It works for 3D games and, using the plane <code>z = 0</code>, for 2D ones.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Audio.listener().setPosition(player.x, player.y);   // every frame
+Audio.playAt(&quot;sfx/growl.ogg&quot;, enemy.x, enemy.y);    // heard from the enemy&#x27;s direction</code></pre></div>
+<h2 id="the-listener">The listener</h2>
+<p><code>Audio.listener()</code> returns the one listener. Move it each frame to follow the camera or player, for example from an
+<code>onUpdate</code> hook.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">AudioListener ears = Audio.listener();
+ears.setPosition(camera.x, camera.y, camera.z);
+ears.setOrientation(fx, fy, fz,   // the direction it faces
+                    0, 1, 0);      // which way is up
+ears.setVelocity(vx, vy, vz);      // only for the Doppler effect</code></pre></div>
+<p>The defaults are the OpenGL camera convention: the listener is at the origin facing down <strong>-z</strong>, with <strong>+y up</strong>
+and <strong>+x to the right</strong>. Values set before audio starts are applied when it does.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setPosition(x, y)</code> / <code>setPosition(x, y, z)</code></td>
+<td>Where it is</td>
+</tr>
+<tr>
+<td><code>setOrientation(fx, fy, fz, ux, uy, uz)</code></td>
+<td>Facing direction and up direction. They must not be parallel</td>
+</tr>
+<tr>
+<td><code>setVelocity(x, y, z)</code></td>
+<td>Speed in world units per second, for Doppler</td>
+</tr>
+<tr>
+<td><code>getX()</code>, <code>getY()</code>, <code>getZ()</code></td>
+<td>Current position</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="placing-sounds">Placing sounds</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">Sound.load(&quot;sfx/growl.ogg&quot;).playAt(x, y, z);   // Sound.playAt / loopAt
+Audio.playAt(&quot;sfx/growl.ogg&quot;, x, y);           // cached, 2D
+Audio.play(&quot;sfx/steps.ogg&quot;).position(x, y, z); // or on any Playback</code></pre></div>
+<p><code>playAt</code> and <code>loopAt</code> start the sound already in place. Calling <code>.position(...)</code> on a playback that has already
+started works too, but the sound plays for a moment at the listener before it moves, which can be audible on short
+sounds. Prefer <code>playAt</code>.</p>
+<p>A positioned sound can keep moving: call <code>playback.position(x, y, z)</code> again each frame.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Playback engine = Sound.load(&quot;sfx/engine.ogg&quot;).loopAt(car.x, car.y, car.z);
+Scheduler.every(1f / 30f, () -&gt; engine.position(car.x, car.y, car.z));</code></pre></div>
+<p>A playback is either <strong>positioned</strong> or <strong>panned</strong>, never both. <code>pan</code> on a positioned playback removes its position.
+Use <code>pan</code> for interface sounds and <code>position</code> for things in the world.</p>
+<h2 id="distance-falloff">Distance falloff</h2>
+<p>By default a positioned sound is at full volume at 1 unit from the listener and falls off like real sound (1/distance).
+<code>OpenAL</code> has no idea what your units mean, so tune it to your world:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Playback p = Sound.load(&quot;sfx/campfire.ogg&quot;).loopAt(x, y, z)
+        .attenuation(2f, 30f, 1f);   // full volume within 2 units, silent by 30</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>attenuation</code> argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>referenceDistance</code></td>
+<td>Full volume at and inside this distance. Default 1</td>
+</tr>
+<tr>
+<td><code>maxDistance</code></td>
+<td>The distance where fading stops (and, for the linear models, reaches silence). Default unlimited</td>
+</tr>
+<tr>
+<td><code>rolloff</code></td>
+<td>How fast it fades: 1 is the natural rate, 0 disables fading, 2 is twice as fast. Default 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Audio.setDistanceModel</code> picks the curve for the whole world:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>DistanceModel</code></th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INVERSE_CLAMPED</code></td>
+<td>Realistic falloff. <strong>Default</strong></td>
+</tr>
+<tr>
+<td><code>LINEAR_CLAMPED</code></td>
+<td>A straight line from full volume at the reference distance to silence at the max distance. The easiest to tune</td>
+</tr>
+<tr>
+<td><code>EXPONENT_CLAMPED</code></td>
+<td>A power curve set by the rolloff</td>
+</tr>
+<tr>
+<td><code>INVERSE</code>, <code>LINEAR</code>, <code>EXPONENT</code></td>
+<td>The same without clamping (louder than full volume closer than the reference distance)</td>
+</tr>
+<tr>
+<td><code>NONE</code></td>
+<td>No fading, direction only</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Audio.setDefaultAttenuation(ref, max, rolloff)</code> sets the attenuation every positioned playback starts with, so it
+needn't be set on each one. Playbacks already playing keep theirs.</p>
+<h2 id="2d-games">2D games</h2>
+<p>Units matter: with the default falloff and positions in pixels, a sound 300 px away is at 1/300 of its volume, which
+is nearly silent. And with the listener on the plane, a sound a few pixels to the right comes entirely out of the
+right speaker. <code>Audio.hearIn2D</code> sets up both in one call:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">Audio.hearIn2D(150f, 1500f);                                  // once: full volume within 150 units, silent at 1500
+
+Audio.listener().setPosition(camera.getX(), camera.getY());   // each frame: the ears follow the view
+explosion.playAt(x, y);                                       // where it happens
+hit.playAt(x, y, 0f, 0.5f);                                   // at half volume</code></pre></div>
+<p>It does three things:</p>
+<ul>
+<li><strong>Linear falloff.</strong> The distance model becomes <code>LINEAR_CLAMPED</code> and the default attenuation is set, so a sound is at
+full volume within the first distance of the listener and fades evenly to silence at the second.</li>
+<li><strong>Gentle panning.</strong> The listener hovers half the silent distance in front of the plane, facing it with y down the
+screen, so a sound a little to one side comes a little from that side, and one far to the side mostly from it.</li>
+<li><strong>Far sounds are skipped.</strong> A one-shot started beyond the silent distance doesn't play at all, costs no audio source,
+and doesn't count towards the sound's <a href="sound.html#variety-and-limits"><code>minGap</code></a>. Loops still start, to be heard when
+the listener comes near.</li>
+</ul>
+<p>Distances are in whatever units the positions are in: world units if you pass world positions, pixels if pixels.</p>
+<h2 id="doppler">Doppler</h2>
+<p>Moving sources change pitch as they pass the listener. Give sources and the listener a velocity, and the effect is
+automatic:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">Playback siren = Sound.load(&quot;sfx/siren.ogg&quot;).loopAt(x, y, z);
+siren.velocity(vx, vy, vz);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Audio.setDopplerFactor(f)</code></td>
+<td>Scales the effect. 1 is realistic (the default), 0 turns it off</td>
+</tr>
+<tr>
+<td><code>Audio.setSpeedOfSound(v)</code></td>
+<td>The speed of sound in your world units per second. The default, 343.3, suits metres</td>
+</tr>
+</tbody>
+</table></div>
+<p>It only acts when a velocity is set, so it costs nothing otherwise. In a pixel-based game either leave velocities
+unset, set the factor to 0, or set the speed of sound to a pixel value such as 34330.</p>
+<h2 id="cones">Cones</h2>
+<p>A sound that faces somewhere, such as a speaker, a siren or a person shouting, is louder in front than behind. Give
+the playback a direction and a cone:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">Playback horn = Sound.load(&quot;sfx/horn.ogg&quot;).loopAt(x, y, z)
+        .direction(0, 0, -1)       // which way it faces
+        .cone(60f, 200f, 0.2f);    // full volume inside 60 degrees, 20% outside 200, fading between</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>direction(x, y, z)</code> / <code>direction(x, y)</code></td>
+<td>The way it faces, as a vector. Its length doesn't matter. The zero vector, the default, sounds the same all round</td>
+</tr>
+<tr>
+<td><code>cone(inner, outer, outerGain)</code></td>
+<td>Whole-cone widths in degrees (360 is all round) and the volume outside the outer cone, 0 to 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The cone does nothing until a direction is set, and only a positioned playback has one. Update the direction as the
+thing turns, as you do the position.</p>
+<h2 id="occlusion">Occlusion</h2>
+<p><code>playback.occlusion(amount)</code> muffles a sound as if something solid stood between it and the listener: 0 is a clear
+path, 1 is behind a thick wall, where it is quiet and dull.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">boolean blocked = world.raycastBlocked(listenerPos, growlPos);   // your own line-of-sight test
+growl.occlusion(blocked ? 0.8f : 0f);</code></pre></div>
+<p>The engine has no idea what your walls are, so you decide the amount, from a ray test or from the room the two are
+in, and set it when it changes. It cuts the volume and the high frequencies of the direct sound, and dulls the
+sound's <a href="#reverb">reverb</a> less than that, since a room still rings behind a wall.</p>
+<h2 id="reverb">Reverb</h2>
+<p>A world reverb gives every sound the echo of a room:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">Audio.setReverb(Reverb.cave());        // from now on, sounds in the world ring like a cave
+Audio.setReverb(null);                 // dry again</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Reverb.room()</code></td>
+<td>A medium room, the effect's own default</td>
+</tr>
+<tr>
+<td><code>Reverb.bathroom()</code></td>
+<td>Hard and bright, ringing quickly</td>
+</tr>
+<tr>
+<td><code>Reverb.hall()</code></td>
+<td>A big hall with a long, smooth tail</td>
+</tr>
+<tr>
+<td><code>Reverb.cave()</code></td>
+<td>Stone all round: a long, dark echo</td>
+</tr>
+<tr>
+<td><code>Reverb.outdoors()</code></td>
+<td>Open space: a thin, quiet tail</td>
+</tr>
+<tr>
+<td><code>Reverb.padded()</code></td>
+<td>A dead room: the tail dies almost at once</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adjust a preset with its setters, which chain: <code>Reverb.cave().decayTime(5f).gain(0.5f)</code>. They are <code>density</code>,
+<code>diffusion</code>, <code>gain</code>, <code>gainHF</code>, <code>decayTime</code>, <code>decayHFRatio</code>, <code>reflections(gain, delay)</code>, <code>late(gain, delay)</code>,
+<code>airAbsorption</code> and <code>roomRolloff</code>, each clamped to the range OpenAL allows. A <code>Reverb</code> is a plain value: changing one
+after it was set does nothing until it is set again.</p>
+<p>There is <strong>one</strong> reverb at a time for the whole world, so moving between rooms means calling <code>setReverb</code> with another
+preset. Each playback chooses how much of itself goes in:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">growl.reverb(0.5f);   // half as wet
+ui.reverb(0f);        // dry</code></pre></div>
+<p>By default a positioned playback sends everything and a flat or panned one (interface sounds, music) sends nothing, so
+the menu doesn't echo. <code>Audio.isReverbSupported()</code> says whether the sound system has the effects extension; OpenAL
+Soft, which the engine ships, does. Without it <code>setReverb</code> and <code>occlusion</code> do nothing.</p>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>Mono files position best.</strong> A stereo file is placed as a stereo pair around the point.</li>
+<li><strong>Only the listener and positioned playbacks use these units.</strong> Panned and flat playbacks never fade with distance.</li>
+<li><strong>Positions are not tracked for you.</strong> A playback stays where you last put it. Update it as the thing moves.</li>
+<li><strong>Occlusion is not worked out for you.</strong> Nothing in the engine knows where your walls are; <code>occlusion</code> only applies
+the amount you give it.</li>
+<li><strong>One reverb for the world.</strong> It is not tied to the listener's position. Switch it as the player changes room.</li>
+<li><strong><code>hearIn2D</code> turns the listener</strong> to face the plane with y down the screen. Calling <code>setOrientation</code> afterwards
+undoes that, so a 2D game shouldn't need to.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="playback.html"><small>← Previous</small>Playback</a><a class="next" href="../video/index.html"><small>Next →</small>Video</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/audio/spatial-audio.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-listener">The listener</a></li><li class="l2"><a href="#placing-sounds">Placing sounds</a></li><li class="l2"><a href="#distance-falloff">Distance falloff</a></li><li class="l2"><a href="#2d-games">2D games</a></li><li class="l2"><a href="#doppler">Doppler</a></li><li class="l2"><a href="#cones">Cones</a></li><li class="l2"><a href="#occlusion">Occlusion</a></li><li class="l2"><a href="#reverb">Reverb</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

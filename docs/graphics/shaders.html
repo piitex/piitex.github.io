@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaders and post effects – RenGL docs</title>
+  <meta name="description" content="A ShaderEffect (me.piitex.engine.graphics) is a shader written in SkSL, Skia&#x27;s shading language, with the values of its uniforms. It runs the same on…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec" open><summary>Graphics</summary><ul><li><a href="index.html">Overview</a></li><li><a href="camera.html">Camera</a></li><li><a href="sprites.html">Sprites</a></li><li><a href="atlases.html">Texture atlases</a></li><li><a href="tile-maps.html">Tile maps</a></li><li><a href="sprite-animation.html">Sprite animation</a></li><li><a href="particles.html">Particles</a></li><li><a href="shaders.html" aria-current="page">Shaders and post effects</a></li><li><a href="debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Graphics</a><i aria-hidden="true">›</i><span>Shaders and post effects</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#writing-a-shader">Writing a shader</a></li><li class="l2"><a href="#uniforms">Uniforms</a></li><li class="l2"><a href="#textures">Textures</a></li><li class="l2"><a href="#post-effects">Post effects</a></li><li class="l3"><a href="#on-an-element">On an element</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="shaders-and-post-effects">Shaders and post effects</h1>
+<p>A <code>ShaderEffect</code> (<code>me.piitex.engine.graphics</code>) is a shader written in SkSL, Skia's shading language, with the values of
+its uniforms. It runs the same on every backend: Metal, OpenGL, Vulkan, and the CPU renderer that
+<a href="../core/snapshots.html">snapshots</a> use. The engine only runs shaders; the effects themselves are yours to write.</p>
+<p>These are 2D, Skia-side effects. Shaders for the optional <a href="../3d/index.html">3D layer</a> are a different thing: GLSL 450,
+run on the GPU by OpenGL or Vulkan, see <a href="../3d/custom-rendering.html#shaders">Custom rendering</a>.</p>
+<p>There are two ways to use one:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Use</th>
+<th>How</th>
+<th>The shader's <code>coord</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fill a rectangle with it: procedural backgrounds, water, glows, bars</td>
+<td><code>renderer.drawShader(effect, x, y, w, h, cornerRadius)</code></td>
+<td>From (0, 0) at the rectangle's top-left to (w, h)</td>
+</tr>
+<tr>
+<td>Pass drawing through it: post-processing, such as a color grade, a distortion, a CRT look</td>
+<td><code>renderer.pushEffect(effect, x, y, w, h)</code> … <code>renderer.popEffect()</code>, or <code>element.setEffect(effect)</code></td>
+<td>Where the drawing is, in the space it was drawn in</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="writing-a-shader">Writing a shader</h2>
+<p>SkSL is close to GLSL. A shader is a <code>main</code> function that returns the color of one point, with <code>half4</code> for colors and
+<code>float2</code> for positions:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">ShaderEffect stripes = ShaderEffect.compile(&quot;&quot;&quot;
+        uniform float time;
+        uniform half4 color;
+        half4 main(float2 coord) {
+            float band = step(0.5, fract((coord.x + coord.y + time * 40) / 24));
+            return color * (0.6 + 0.4 * band);
+        }
+        &quot;&quot;&quot;);
+stripes.set(&quot;color&quot;, Color.ORANGE);
+
+// every frame
+stripes.set(&quot;time&quot;, (float) GameTime.getTime());
+renderer.drawShader(stripes, 20, 20, 300, 16, 8f); // a rounded bar</code></pre></div>
+<p><code>ShaderEffect.load(path)</code> reads a shader from a file; <code>.sksl</code> is the usual extension. A shader that doesn't compile
+throws <code>IllegalArgumentException</code> with the compiler's message, which gives the line and marks the mistake.</p>
+<p>Colors are <strong>premultiplied</strong>: red, green and blue are already multiplied by alpha. Return <code>half4(rgb * a, a)</code> for a
+translucent color. <code>content.eval</code> and textures return premultiplied colors too, so scaling all four channels, or only
+the first three of an opaque color, is always safe.</p>
+<h2 id="uniforms">Uniforms</h2>
+<p>Set uniforms with <code>set(name, values...)</code>. Values stay set until changed, so set a time uniform every frame and the
+rest once. <code>set</code> returns the effect, so calls chain.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>SkSL type</th>
+<th>Set with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>float</code>, <code>float2</code>, <code>float3</code>, <code>float4</code> (and <code>half</code> types)</td>
+<td><code>set(name, floats...)</code>, as many values as the type holds</td>
+</tr>
+<tr>
+<td><code>float2x2</code>, <code>float3x3</code>, <code>float4x4</code></td>
+<td><code>set(name, floats...)</code>, column by column</td>
+</tr>
+<tr>
+<td><code>float weights[4]</code>, arrays of any of the above</td>
+<td><code>set(name, floats...)</code>, every element in order</td>
+</tr>
+<tr>
+<td><code>int</code> to <code>int4</code></td>
+<td><code>set(name, ints...)</code></td>
+</tr>
+<tr>
+<td><code>half4</code> or <code>float4</code> used as a color</td>
+<td><code>set(name, Color)</code>: red, green, blue, alpha, not premultiplied</td>
+</tr>
+<tr>
+<td><code>shader</code></td>
+<td><code>set(name, Texture)</code>; see below</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>set</code> checks the name and the number of values against the shader's declarations. A mistake throws an exception listing
+the uniforms the shader declares, since Skia itself would ignore it. <code>has(name)</code> tells whether a uniform is declared,
+so one piece of code can feed several shaders. <code>getUniforms()</code> lists them all.</p>
+<h2 id="textures">Textures</h2>
+<p>A <code>uniform shader</code> other than <code>content</code> reads a <a href="sprites.html#textures"><code>Texture</code></a>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">ShaderEffect dissolve = ShaderEffect.compile(&quot;&quot;&quot;
+        uniform shader picture;
+        uniform shader noise;
+        uniform float amount;
+        half4 main(float2 coord) {
+            half4 color = picture.eval(coord);
+            return noise.eval(coord).r &lt; amount ? half4(0) : color;
+        }
+        &quot;&quot;&quot;);
+dissolve.set(&quot;picture&quot;, heroTexture).set(&quot;noise&quot;, noiseTexture).set(&quot;amount&quot;, 0.3f);
+renderer.drawShader(dissolve, x, y, heroTexture.getWidth(), heroTexture.getHeight(), 0f);</code></pre></div>
+<ul>
+<li><code>eval(p)</code> takes <code>p</code> in the texture's own pixels. Scale <code>coord</code> to stretch a texture over a rectangle of another size.</li>
+<li>Past the texture's edge it repeats the edge pixels.</li>
+<li>It blends neighbouring pixels or keeps hard pixel edges, as <code>Texture.isSmooth()</code> says when <code>set</code> is called. Set it
+again after changing that.</li>
+<li><code>set(name, (Texture) null)</code> unsets it. An unset texture reads as transparent.</li>
+</ul>
+<h2 id="post-effects">Post effects</h2>
+<p><code>pushEffect</code> collects everything drawn until the matching <code>popEffect</code> in an offscreen layer. The shader then receives
+that layer as <code>uniform shader content</code>, which it must declare. <code>content.eval(coord)</code> reads the drawing at the point
+being colored:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">ShaderEffect vignette = ShaderEffect.compile(&quot;&quot;&quot;
+        uniform shader content;
+        uniform float2 size;
+        half4 main(float2 coord) {
+            half4 color = content.eval(coord);
+            float edge = distance(coord / size, float2(0.5));
+            return half4(color.rgb * (1 - edge * edge * 1.4), color.a);
+        }
+        &quot;&quot;&quot;);
+
+// Scene.render
+vignette.set(&quot;size&quot;, width, height);
+renderer.pushEffect(vignette, 0, 0, width, height);
+camera.begin(renderer);
+batch.draw(renderer, camera.getVisibleBounds());
+camera.end(renderer);
+renderer.popEffect();          // what comes after, like a HUD or a minimap, is drawn normally</code></pre></div>
+<ul>
+<li><strong>Coordinates:</strong> <code>coord</code> is in the space <code>pushEffect</code> was called in: window points for the call above, even on a
+retina screen. Inside a <a href="camera.html"><code>Camera</code></a>'s <code>begin</code>/<code>end</code>, it is world coordinates.</li>
+<li><strong>Distortion:</strong> read <code>content</code> at another point to move pixels, for heat haze, waves or a lens. Outside the pushed
+rectangle, <code>content</code> is transparent. Clamp the point to stay inside: <code>content.eval(clamp(p, float2(0.5), size - 0.5))</code>.</li>
+<li><strong>Clipping:</strong> the result is drawn only inside the rectangle. Drawing outside it between push and pop is cut off.</li>
+<li><strong>Nesting:</strong> effects nest, and each is applied to what the inner ones produced.</li>
+<li><strong>Cost:</strong> each effect is an extra offscreen pass over its rectangle. A few full-window effects a frame are fine on
+any GPU; the CPU renderer is slower with them.</li>
+<li>An effect that is null, closed or has no <code>content</code> leaves the drawing as it is.</li>
+</ul>
+<h3 id="on-an-element">On an element</h3>
+<p><code>Element.setEffect(effect)</code> does the same for an element and its children. Given to a
+<a href="../game/scenes.html">scene</a>'s container, it covers the scene's world and its UI together:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">getContainer().setEffect(crt); // the whole scene, HUD included</code></pre></div>
+<p>See <a href="../core/element.html#shader-effect">Element › Shader effect</a>.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>Render thread only,</strong> like the rest of drawing. Set uniforms in <code>update</code> or <code>render</code>.</li>
+<li><strong>Patterns fixed in the world:</strong> <code>drawShader</code>'s <code>coord</code> starts at the rectangle's corner, wherever that is. A fill
+that covers the camera's view moves with the view, so a pattern that should stay put in the world takes the corner
+as a uniform and adds it: <code>coord + origin</code>, with <code>set(&quot;origin&quot;, view.x(), view.y())</code>, as <code>SpriteDemo</code>'s sea does.</li>
+<li><strong>Closing:</strong> a renderer never closes an effect. <code>close()</code> it when the scene that uses it exits, or leave it to the
+garbage collector.</li>
+<li><strong>Custom renderers:</strong> a <code>Renderer</code> that doesn't override <code>drawShader</code>, <code>pushEffect</code> and <code>popEffect</code> draws nothing for
+<code>drawShader</code> and leaves post effects out, so it keeps working.</li>
+<li><strong>SkSL reference:</strong> Skia's documentation covers the language, its built-in functions, and what it doesn't have
+compared to GLSL: no texture2D (use <code>eval</code>), no loops with a bound unknown when compiling, and no discard (return
+<code>half4(0)</code>).</li>
+</ul>
+<p><code>SpriteDemo</code> in <code>me.piitex.examples.demo</code> uses both. The sea around its map is drawn with <code>drawShader</code> inside the camera,
+so the waves turn and zoom with the world, and F2 switches between three post effects: night, underwater and an old
+monitor. The shaders are the <code>.sksl</code> files in <code>src/main/resources/demo/shaders</code>.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="particles.html"><small>← Previous</small>Particles</a><a class="next" href="debug-drawing.html"><small>Next →</small>Debug drawing</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/graphics/shaders.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#writing-a-shader">Writing a shader</a></li><li class="l2"><a href="#uniforms">Uniforms</a></li><li class="l2"><a href="#textures">Textures</a></li><li class="l2"><a href="#post-effects">Post effects</a></li><li class="l3"><a href="#on-an-element">On an element</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

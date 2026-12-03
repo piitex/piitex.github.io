@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProgressBarOverlay – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.overlays.ProgressBarOverlay is a horizontal bar that fills left to right as a task progresses, or sweeps continuously when the amount…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec" open><summary>Overlays</summary><ul><li><a href="index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="text-overlay.html">TextOverlay</a></li><li><a href="text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="text-field-overlay.html">TextFieldOverlay</a></li><li><a href="text-area-overlay.html">TextAreaOverlay</a></li><li><a href="rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="button-overlay.html">ButtonOverlay</a></li><li><a href="link-overlay.html">LinkOverlay</a></li><li><a href="checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="dropdown-overlay.html">DropdownOverlay</a></li><li><a href="slider-overlay.html">SliderOverlay</a></li><li><a href="range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="spinner-overlay.html">SpinnerOverlay</a></li><li><a href="toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="progress-bar-overlay.html" aria-current="page">ProgressBarOverlay</a></li><li><a href="loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="separator-overlay.html">SeparatorOverlay</a></li><li><a href="spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="knob-overlay.html">KnobOverlay</a></li><li><a href="gauge-overlay.html">GaugeOverlay</a></li><li><a href="joystick-overlay.html">JoystickOverlay</a></li><li><a href="minimap-overlay.html">MinimapOverlay</a></li><li><a href="hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="image-overlay.html">ImageOverlay</a></li><li><a href="icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Overlays</a><i aria-hidden="true">›</i><span>ProgressBarOverlay</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#progress">Progress</a></li><li class="l2"><a href="#indeterminate-mode">Indeterminate mode</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#striped-fill">Striped fill</a></li><li class="l2"><a href="#custom-effects">Custom effects</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="progressbaroverlay">ProgressBarOverlay</h1>
+<p><code>me.piitex.engine.ui.overlays.ProgressBarOverlay</code> is a horizontal bar that <strong>fills left to right</strong> as a task
+progresses, or <strong>sweeps continuously</strong> when the amount of work is unknown.</p>
+<p>The bar itself does very little. It holds a progress value in <code>[0, 1]</code> and draws a track plus a fill.
+Every moving part is a <a href="../animation/transitions.html"><code>Transition</code></a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">ProgressBarOverlay bar = new ProgressBarOverlay(300, 10);
+bar.setFillColor(Color.BLUE); // or a gradient: bar.setFillColor(new LinearGradient(Color.BLUE, Color.CYAN))
+layout.addElement(bar);
+
+bar.setProgress(0.25); // jump to 25%</code></pre></div>
+<h2 id="constructors">Constructors</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constructor</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProgressBarOverlay()</code></td>
+<td>200 × 10 bar at 0%</td>
+</tr>
+<tr>
+<td><code>ProgressBarOverlay(double width, double height)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="progress">Progress</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">bar.setProgress(0.6); // jump; clamped to [0, 1]; cancels a running animateTo
+double p = bar.getProgress(); // the value being drawn (mid-tween: the in-between value)
+
+bar.animateTo(1.0, 3f); // ease to 100% over 3 seconds (EASE_IN_OUT)
+bar.animateTo(1.0, 3f, Easing.EASE_OUT, () -&gt; System.out.println(&quot;done&quot;));</code></pre></div>
+<ul>
+<li><code>animateTo</code> replaces any tween already running. It starts from wherever the bar currently is, so it is safe to
+call repeatedly (for example on every incoming update).</li>
+<li>Any <a href="../animation/transitions.html#easing"><code>Easing</code></a>: a constant such as <code>EASE_OUT</code>, or any lambda <code>t -&gt; ...</code>.</li>
+<li>The completion callback fires when the tween reaches its target, not when it is cancelled.</li>
+</ul>
+<h2 id="indeterminate-mode">Indeterminate mode</h2>
+<p>When you do not know how long something will take, run the looping sweep:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">bar.setIndeterminate(true); // a segment bounces back and forth across the track
+bar.setIndeterminate(false); // back to the determinate fill
+boolean loading = bar.isIndeterminate();</code></pre></div>
+<p><code>setProgress</code> and <code>animateTo</code> both leave indeterminate mode.</p>
+<p>A common pattern is to fill up and then hand over to the sweep:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">bar.animateTo(1.0, 3f, Easing.EASE_OUT, () -&gt; bar.setIndeterminate(true));</code></pre></div>
+<h2 id="look">Look</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">bar.setFillColor(Color.GREEN); // pins the fill color
+bar.getStyling().setCornerRadius(5f); // ends round to this, capped at half the bar&#x27;s height
+bar.getStyling().setBackgroundColor(Color.DARK_GRAY); // the track</code></pre></div>
+<p>The track uses the theme's scroll-track color, and the fill the theme's <a href="../styling/theming.html#the-accent">accent</a>.</p>
+<h2 id="striped-fill">Striped fill</h2>
+<p>A moving diagonal-stripe (&quot;barber pole&quot;) fill: the fill color and the stripe color alternate.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">bar.setFillColor(new Color(0.2f, 0.7f, 0.3f, 1f));
+bar.setStripes(Color.LIGHT_GRAY); // default width and speed
+bar.setStripes(Color.LIGHT_GRAY, 12f, -20f); // stripe width, speed (negative moves left)
+bar.clearStripes(); // back to a solid fill</code></pre></div>
+<p>For full control, pass a <a href="../styling/colors-and-paints.html"><code>StripeStyle</code></a>. The bar reads it every frame, so edits apply live:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">StripeStyle stripes = new StripeStyle()
+        .setColor(Color.LIGHT_GRAY)
+        .setWidth(10f) // points per stripe (the gap is the same)
+        .setSpeed(40f); // points per second; negative moves left
+bar.setStripes(stripes);
+
+stripes.setAnimated(false); // freeze the stripes where they are (they resume from there)
+stripes.setEnabled(false); // hide them but keep every setting; setEnabled(true) brings them back</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StripeStyle.setEnabled(boolean)</code></td>
+<td>Draw the stripes or not</td>
+</tr>
+<tr>
+<td><code>StripeStyle.setAnimated(boolean)</code></td>
+<td>Move them or hold them still</td>
+</tr>
+<tr>
+<td><code>bar.clearStripes()</code></td>
+<td>Remove the style entirely</td>
+</tr>
+</tbody>
+</table></div>
+<p>The stripes appear only over the filled part, so they work at any progress. The rounded ends stay in the plain fill
+color. It is driven by a <a href="../animation/transitions.html"><code>StripeTransition</code></a>, and it is hidden while the bar is indeterminate.</p>
+<h2 id="custom-effects">Custom effects</h2>
+<p>Any extra effect (a shimmer, a pulse, a glow at the leading edge) is your own <a href="../animation/transitions.html"><code>Transition</code></a>, started with
+<code>playTransition</code>. It can read <code>getProgress()</code> and <code>getFillWidth()</code> to line itself up with the fill.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">bar.playTransition(new Transition() {
+    private float time;
+
+    @Override
+    public void update(Element element, float delta) {
+        time += delta;
+    }
+
+    @Override
+    public void render(Renderer renderer, Element element) {
+        // A small bright dot riding the leading edge of the fill.
+        float x = (float) (element.getX() + bar.getFillWidth());
+        float y = (float) (element.getY() + element.getHeight() / 2);
+        float pulse = 0.5f + 0.5f * (float) Math.sin(time * 6);
+        renderer.drawCircle(x, y, 3f + 2f * pulse, Color.WHITE);
+    }
+
+    @Override
+    public boolean isFinished() {
+        return false; // never finishes on its own
+    }
+});</code></pre></div>
+<p>There is no method to remove a running transition from outside. Return <code>true</code> from <code>isFinished()</code> (for example, when a flag you set becomes true) when you want it to stop.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getProgress()</code> / <code>setProgress(double)</code></td>
+<td>Current value in <code>[0, 1]</code></td>
+</tr>
+<tr>
+<td><code>animateTo(double, float)</code></td>
+<td>Eased tween with default easing</td>
+</tr>
+<tr>
+<td><code>animateTo(double, float, Easing, Runnable)</code></td>
+<td>Tween with easing and completion callback</td>
+</tr>
+<tr>
+<td><code>isIndeterminate()</code> / <code>setIndeterminate(boolean)</code></td>
+<td>Looping sweep</td>
+</tr>
+<tr>
+<td><code>setStripes(Color)</code> / <code>setStripes(Color, float, float)</code> / <code>setStripes(StripeStyle)</code></td>
+<td>Moving stripes over the fill</td>
+</tr>
+<tr>
+<td><code>getStripes()</code> / <code>clearStripes()</code> / <code>isStriped()</code></td>
+<td>The live style, removal, and whether stripes are showing</td>
+</tr>
+<tr>
+<td><code>getFillWidth()</code></td>
+<td>Width in points of the fill as drawn</td>
+</tr>
+<tr>
+<td><code>getFillColor()</code> / <code>setFillColor(Paint)</code></td>
+<td>Fill color or gradient; setting pins it</td>
+</tr>
+<tr>
+<td><code>applyAnimatedProgress(double)</code></td>
+<td>Used by <a href="../animation/transitions.html#built-in-transitions-used-by-widgets"><code>ProgressTransition</code></a>; prefer <code>setProgress</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="date-time-picker-overlay.html"><small>← Previous</small>DateTimePickerOverlay</a><a class="next" href="loading-spinner-overlay.html"><small>Next →</small>LoadingSpinnerOverlay</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/overlays/progress-bar-overlay.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#constructors">Constructors</a></li><li class="l2"><a href="#progress">Progress</a></li><li class="l2"><a href="#indeterminate-mode">Indeterminate mode</a></li><li class="l2"><a href="#look">Look</a></li><li class="l2"><a href="#striped-fill">Striped fill</a></li><li class="l2"><a href="#custom-effects">Custom effects</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

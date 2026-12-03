@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenes – RenGL docs</title>
+  <meta name="description" content="A Scene (me.piitex.engine.game) is one screen or state of a game: the main menu, a level, the pause menu, a loading screen. The window keeps its scenes in…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec" open><summary>Game</summary><ul><li><a href="index.html">Overview</a></li><li><a href="scenes.html" aria-current="page">Scenes</a></li><li><a href="pointer.html">The pointer in the world</a></li><li><a href="entities.html">Entities and scene files</a></li><li><a href="game-time.html">Game time</a></li><li><a href="transitions.html">Scene transitions</a></li><li><a href="geometry.html">Geometry and raycasts</a></li><li><a href="spatial-grid.html">Spatial grid</a></li><li><a href="random.html">Random numbers</a></li><li><a href="events.html">Events</a></li><li><a href="pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Game</a><i aria-hidden="true">›</i><span>Scenes</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#writing-a-scene">Writing a scene</a></li><li class="l2"><a href="#the-scenes-container">The scene&#x27;s container</a></li><li class="l2"><a href="#stacking-overlays-and-pausing">Stacking: overlays and pausing</a></li><li class="l2"><a href="#popup-scenes">Popup scenes</a></li><li class="l2"><a href="#changing-scenes">Changing scenes</a></li><li class="l2"><a href="#keyboard-input">Keyboard input</a></li><li class="l2"><a href="#the-mouse-in-the-world">The mouse in the world</a></li><li class="l3"><a href="#polling-instead">Polling instead</a></li><li class="l2"><a href="#timers-tweens-and-sequences">Timers, tweens and sequences</a></li><li class="l2"><a href="#events">Events</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></details>
+      <article class="prose">
+<h1 id="scenes">Scenes</h1>
+<p>A <code>Scene</code> (<code>me.piitex.engine.game</code>) is one screen or state of a game: the main menu, a level, the pause menu, a
+loading screen. The window keeps its scenes in a stack, the <code>SceneManager</code> from <code>window.getSceneManager()</code>. The top
+scene is the one being played. The ones below wait until it is removed.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">SceneManager scenes = window.getSceneManager();
+scenes.set(new MainMenu());     // remove every scene, then show this one
+scenes.push(new PauseMenu());   // on top of the game, which pauses
+scenes.pop();                   // remove the top scene; the game resumes</code></pre></div>
+<h2 id="writing-a-scene">Writing a scene</h2>
+<p>Extend <code>Scene</code> and override the hooks you need. All of them run on the render thread.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">public class Level extends Scene {
+    private float x, prevX;
+
+    @Override
+    protected void onEnter() {
+        // Build the UI here. The container already fills the window.
+        getContainer().addElement(new TextOverlay(&quot;Level 1&quot;, 20f, Color.WHITE));
+        every(2f, this::spawnEnemy); // a timer on game time, stopped while the scene is paused
+    }
+
+    @Override
+    protected void fixedUpdate(float step) {
+        prevX = x;
+        x += 200 * step; // 200 points per second, the same on every machine
+    }
+
+    @Override
+    protected void render(Renderer renderer, float alpha) {
+        float drawX = prevX + (x - prevX) * alpha; // smooth between fixed steps
+        renderer.drawQuad(drawX, 300, 32, 32, Color.WHITE, 4f);
+    }
+
+    @Override
+    protected boolean onKey(int key, int action, int mods) {
+        if (key == GLFW.GLFW_KEY_ESCAPE &amp;&amp; action == GLFW.GLFW_PRESS) {
+            getSceneManager().push(new PauseMenu());
+            return true;
+        }
+        return false;
+    }
+}</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onEnter()</code></td>
+<td>The scene was added to the stack. Build its UI here.</td>
+</tr>
+<tr>
+<td><code>onExit()</code></td>
+<td>The scene was removed. Its container is already off the window, and its timers, tweens, sequences and event subscriptions are cancelled. With a <a href="transitions.html">transition</a>, this comes when the transition ends.</td>
+</tr>
+<tr>
+<td><code>onPause()</code> / <code>onResume()</code></td>
+<td>A scene above started or stopped pausing this one.</td>
+</tr>
+<tr>
+<td><code>fixedUpdate(step)</code></td>
+<td>At the fixed tick rate (60 per second by default), while the scene is running. For game logic and physics. See <a href="game-time.html">Game time</a>.</td>
+</tr>
+<tr>
+<td><code>update(delta)</code></td>
+<td>Once per frame after the fixed steps, while the scene is running. <code>delta</code> is game time.</td>
+</tr>
+<tr>
+<td><code>render(renderer, alpha)</code></td>
+<td>Every frame the scene is visible, paused or not, and while a transition draws it going out. Draws below the scene's elements. Draw only; don't change state.</td>
+</tr>
+<tr>
+<td><code>onKey(key, action, mods)</code></td>
+<td>A key no text field, popup or modal took. Return true to consume it. For controls, polling an <a href="../input/game-input.html">input context</a> is usually simpler.</td>
+</tr>
+<tr>
+<td><code>onResize(width, height)</code></td>
+<td>The window changed size. The container has already been resized. To keep elements in place, <a href="../core/element.html#anchoring">anchor</a> them rather than moving them here.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>onExit</code> is not called when the application closes. Save the game from <a href="../core/window.html"><code>window.onClose</code></a> instead.</p>
+<h2 id="the-scenes-container">The scene's container</h2>
+<p><code>getContainer()</code> is an ordinary <a href="../containers/container.html"><code>Container</code></a> that covers the whole window and follows its
+size. Add buttons, text and other elements to it. They are drawn above what <code>render</code> draws, get mouse input as usual,
+and run on real time, so they keep animating while the scene is paused. It has no background unless you give it one.
+<a href="../core/element.html#anchoring">Anchor</a> them, as the pause menu below does, to keep them in place when the window is
+resized.</p>
+<p>Scenes are drawn <strong>below</strong> every container added to the window with <code>addContainer</code>. A container added directly (an
+FPS counter, a debug panel) stays on top of whatever scene is showing, and so do popups, modals and tooltips.</p>
+<h2 id="stacking-overlays-and-pausing">Stacking: overlays and pausing</h2>
+<p>Two settings on the scene that is on top decide what happens to the scenes below it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Effect on the scenes below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setOverlay(boolean)</code></td>
+<td><code>false</code></td>
+<td><code>true</code>: they stay visible behind this scene. <code>false</code>: they are hidden.</td>
+</tr>
+<tr>
+<td><code>setPausesBelow(boolean)</code></td>
+<td><code>true</code></td>
+<td><code>true</code>: they are paused (no <code>update</code>, <code>fixedUpdate</code> or timers). <code>false</code>: they keep running.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A pause menu is an overlay that pauses: the frozen game shows through, dimmed by a translucent background.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">public class PauseMenu extends Scene {
+    public PauseMenu() {
+        setOverlay(true);
+    }
+
+    @Override
+    protected void onEnter() {
+        getContainer().getStyling().setBackgroundColor(new Color(0f, 0f, 0f, 0.55f));
+        ButtonOverlay resume = new ButtonOverlay(&quot;Resume&quot;, 180, 40);
+        resume.setAnchor(Anchor.CENTER); // stays centered when the window is resized
+        resume.onAction(() -&gt; getSceneManager().pop());
+        getContainer().addElement(resume);
+    }
+}</code></pre></div>
+<p>A HUD or chat box that should run alongside the game is an overlay that doesn't pause: <code>setOverlay(true)</code> and
+<code>setPausesBelow(false)</code>.</p>
+<p><code>isVisible()</code> and <code>isRunning()</code> tell you where a scene stands, and <code>isActive()</code> whether it is on a stack at all.</p>
+<h2 id="popup-scenes">Popup scenes</h2>
+<p>A popup scene, such as a level-up choice, an &quot;are you sure?&quot; box or a tutorial tip, is an overlay that pauses the game.
+(It is a scene, not one of the window's own popups, such as a dropdown's list.) A few settings save writing the same
+code in each one.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setBackdrop(color[, fadeInSeconds])</code></td>
+<td>Fills the window with <code>color</code> behind the scene's drawing, to dim the game below. It fades in from clear over <code>fadeInSeconds</code> after the scene enters. Null for none, the default</td>
+</tr>
+<tr>
+<td><code>setInputDelay(seconds)</code></td>
+<td>For that long after it enters, the scene takes no input, so a click or key meant for the game doesn't pick something in it. See below. 0, the default, for none</td>
+</tr>
+<tr>
+<td><code>isReady()</code></td>
+<td>Whether the input delay is over</td>
+</tr>
+<tr>
+<td><code>getAge()</code></td>
+<td>Real seconds since the scene entered, counting on while it is paused or game time is slowed. For animating it as it opens. Starts from 0 each time it is pushed</td>
+</tr>
+<tr>
+<td><code>dismiss()</code> / <code>dismiss(transition)</code></td>
+<td>Removes the scene from its stack. Returns <code>false</code> and does nothing if it isn't on one, so a close button and Escape can both call it</td>
+</tr>
+<tr>
+<td><code>queue(scene[, transition])</code></td>
+<td>Pushes <code>scene</code> above this one once this one is on top and no transition is playing. See below</td>
+</tr>
+<tr>
+<td><code>hasQueued()</code></td>
+<td>Whether scenes this one queued are still waiting</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">public class LevelUpPopup extends Scene {
+    public LevelUpPopup() {
+        setOverlay(true);
+        setBackdrop(new Color(0f, 0f, 0f, 0.5f), 0.25f);
+        setInputDelay(0.4f);
+    }
+
+    @Override
+    protected void onEnter() {
+        ButtonOverlay ok = new ButtonOverlay(&quot;OK&quot;, 180, 40);
+        ok.setPosition(390, 300);
+        ok.onAction(this::dismiss);
+        getContainer().addElement(ok);
+    }
+
+    @Override
+    protected void render(Renderer renderer, float alpha) {
+        renderer.pushAlpha(Math.min(1f, getAge() * 4f)); // fade in over a quarter of a second
+        renderer.drawText(&quot;LEVEL UP&quot;, 480, 200, font, Color.WHITE, TextAlign.CENTER);
+        renderer.popAlpha();
+    }
+}</code></pre></div>
+<p><strong>The input delay.</strong> Until it is over, key presses skip the scene's <code>onKey</code>, presses its
+<a href="../input/game-input.html">input contexts</a> bind are dropped (they don't go on to the scenes below), and its elements take
+no clicks and show no hover. A key or button held from before counts only once it is pressed again, as with any context
+that has just become active.</p>
+<p><strong>The queue.</strong> A game scene calls <code>queue(popup)</code> instead of pushing it. The popup is pushed at the end of the frame,
+unless something is above the game scene (a pause menu, another popup) or a transition is playing, in which case it
+waits until they are gone. Several queued popups show one after another, in order, each once the one before has been
+dismissed. Scenes queued but not yet pushed are dropped when the scene that queued them is removed.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">// In the game scene:
+queue(new LevelUpPopup());   // over the game at the end of this frame, or once the pause menu closes
+queue(new NewWeaponPopup()); // after the level-up popup is dismissed</code></pre></div>
+<p>Queuing a popup from <code>onEnter</code> of a scene that comes in with a transition shows it once the transition is over.</p>
+<h2 id="changing-scenes">Changing scenes</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push(scene)</code></td>
+<td>Adds <code>scene</code> on top.</td>
+</tr>
+<tr>
+<td><code>pop()</code></td>
+<td>Removes the top scene and returns it. The one below resumes.</td>
+</tr>
+<tr>
+<td><code>replace(scene)</code></td>
+<td>Swaps the top scene for <code>scene</code>. The scenes below are not resumed in between.</td>
+</tr>
+<tr>
+<td><code>set(scene)</code></td>
+<td>Removes every scene, then shows <code>scene</code>. If <code>scene</code> is already on the stack it stays and the others go.</td>
+</tr>
+<tr>
+<td><code>remove(scene)</code></td>
+<td>Removes <code>scene</code> from anywhere in the stack.</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>Removes every scene.</td>
+</tr>
+<tr>
+<td><code>getTop()</code>, <code>getScenes()</code>, <code>size()</code>, <code>isEmpty()</code></td>
+<td>Inspect the stack.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changes apply at once: after <code>push</code> returns, the new scene has entered and is <code>getTop()</code>. They are safe from any hook,
+button handler or timer, including one belonging to the scene being removed. Call them on the render thread, or
+before <code>Engine.start</code>. From another thread, use <a href="../core/scheduler.html"><code>Scheduler.runLater</code></a>.</p>
+<p>The order of calls is: on <code>push</code>, the scene below gets <code>onPause</code>, then the new one gets <code>onEnter</code>. On <code>pop</code>, the old
+scene gets <code>onExit</code>, then the one below gets <code>onResume</code>.</p>
+<p><code>push</code>, <code>pop</code>, <code>replace</code>, <code>set</code>, <code>remove</code> and <code>clear</code> also take a <a href="transitions.html"><code>SceneTransition</code></a>, which shows the change
+with a fade, slide or wipe:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">scenes.set(new Level(), SceneTransition.fadeThrough(Color.BLACK, 0.6f));
+scenes.push(new PauseMenu(), SceneTransition.fade(0.2f));</code></pre></div>
+<p>The stack still changes at once. Scenes that leave get <code>onExit</code> only when the transition ends, and
+<code>isTransitioning()</code> tells you whether one is playing. See <a href="transitions.html">Scene transitions</a>.</p>
+<h2 id="keyboard-input">Keyboard input</h2>
+<p>Key presses reach a scene's <code>onKey</code> when nothing in the UI wants them: no text field or other element has keyboard
+focus, and no popup or modal is open. They go to the running scenes top first, until one returns <code>true</code>, skipping any
+scene whose <a href="#popup-scenes">input delay</a> isn't over.</p>
+<p>Key releases are always delivered to every scene on the stack, paused or not, even while a text field has focus. A
+scene that tracks which keys are held therefore never misses one being let go, for example when the player opens
+the pause menu while holding an arrow key.</p>
+<p>Tab moves focus between elements while an element has focus or a popup or modal is open. Otherwise it comes to
+the scenes first, and moves focus only if no scene consumes it and no <a href="../input/game-input.html">input context</a> binds it.</p>
+<h2 id="the-mouse-in-the-world">The mouse in the world</h2>
+<p>A scene's world gets the mouse wherever the interface leaves it: <code>onPointerPress</code>, <code>onPointerDrag</code>,
+<code>onPointerRelease</code>, <code>onPointerMove</code>, <code>onPointerExit</code> and <code>onPointerScroll</code>, in world coordinates once the scene has a
+camera (<code>setCamera</code>), and a pick layer (<code>getPickLayer()</code>) that hit tests the things in the world for it. Elements can
+live in the world too, panning and zooming with it: put them in <code>getWorldContainer()</code>. See
+<a href="pointer.html">The pointer in the world</a>.</p>
+<h3 id="polling-instead">Polling instead</h3>
+<p>Most game controls are easier to poll than to track from events. Give the scene an
+<a href="../input/game-input.html"><code>InputContext</code></a> with <code>addInputContext(context)</code>: it receives input while the scene is running,
+before the contexts of the scenes below, and game code asks it in <code>fixedUpdate</code> or <code>update</code> whether an action is held
+or was just pressed. Presses a scene's <code>onKey</code> consumes don't reach any context.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addInputContext(context)</code></td>
+<td>The context receives input while this scene runs. The last added gets presses first</td>
+</tr>
+<tr>
+<td><code>removeInputContext(context)</code></td>
+<td>Removes it</td>
+</tr>
+<tr>
+<td><code>getInputContexts()</code></td>
+<td>The scene's contexts, in the order they were added</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="timers-tweens-and-sequences">Timers, tweens and sequences</h2>
+<p><code>after</code>, <code>every</code> and <code>every(initialDelay, interval, ...)</code> on a scene work like the <a href="../core/scheduler.html"><code>Scheduler</code></a>
+ones but run on the scene's game time. So does <code>play</code>, which runs a <a href="../animation/tweens-and-sequences.html">tween or a sequence</a>.
+They slow down with the <a href="game-time.html">time scale</a>, stop while the scene is paused, and are cancelled when it is
+removed. They run each frame just before the scene's <code>update</code>. Use <code>Scheduler</code> for ones that should keep real time.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">play(new Sequence()
+        .run(() -&gt; banner.setText(&quot;Wave 2&quot;))
+        .delay(2f)
+        .run(this::spawnWave));</code></pre></div>
+<h2 id="events">Events</h2>
+<p><code>subscribe(bus, type, listener)</code> listens on an <a href="events.html"><code>EventBus</code></a> until the scene is removed, so a scene that
+subscribes in <code>onEnter</code> needs no clean-up.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li>A scene can be on one stack at a time. Pushing one that is already on a stack throws <code>IllegalStateException</code>.
+Once removed, it can be pushed again.</li>
+<li>An exception thrown by <code>onEnter</code>, <code>onExit</code>, <code>onPause</code>, <code>onResume</code>, <code>onKey</code> or <code>onResize</code> is logged and the stack
+change still completes.</li>
+<li>A scene on top lets a click through wherever its root container is <a href="../containers/container.html#draw-order">empty and transparent</a>,
+so the elements of a scene below it can be clicked. Give its root a background (a dim, say) and it takes every
+click over its whole area instead.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Game</a><a class="next" href="pointer.html"><small>Next →</small>The pointer in the world</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/game/scenes.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#writing-a-scene">Writing a scene</a></li><li class="l2"><a href="#the-scenes-container">The scene&#x27;s container</a></li><li class="l2"><a href="#stacking-overlays-and-pausing">Stacking: overlays and pausing</a></li><li class="l2"><a href="#popup-scenes">Popup scenes</a></li><li class="l2"><a href="#changing-scenes">Changing scenes</a></li><li class="l2"><a href="#keyboard-input">Keyboard input</a></li><li class="l2"><a href="#the-mouse-in-the-world">The mouse in the world</a></li><li class="l3"><a href="#polling-instead">Polling instead</a></li><li class="l2"><a href="#timers-tweens-and-sequences">Timers, tweens and sequences</a></li><li class="l2"><a href="#events">Events</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upscaling – RenGL docs</title>
+  <meta name="description" content="A scene can be drawn at a fraction of the size it is shown at and enlarged, which is the cheapest way to make a heavy scene run faster. Render scale does…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html" aria-current="page">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Upscaling</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#the-upscalers">The upscalers</a></li><li class="l2"><a href="#metalfx">MetalFX</a></li><li class="l2"><a href="#fsr">FSR</a></li><li class="l2"><a href="#fsr-frame-generation">FSR frame generation</a></li><li class="l2"><a href="#dlss">DLSS</a></li><li class="l2"><a href="#dlss-frame-generation">DLSS frame generation</a></li><li class="l2"><a href="#dlss-ray-reconstruction">DLSS Ray Reconstruction</a></li><li class="l2"><a href="#licenses-and-names">Licenses and names</a></li><li class="l2"><a href="#the-demo">The demo</a></li><li class="l2"><a href="#extensions-for-libraries">Extensions for libraries</a></li><li class="l2"><a href="#vulkan-work-of-your-own">Vulkan work of your own</a></li><li class="l2"><a href="#what-drawing-for-an-upscaler-changes">What drawing for an upscaler changes</a></li><li class="l3"><a href="#limits">Limits</a></li><li class="l2"><a href="#writing-an-upscaler">Writing an upscaler</a></li></ul></details>
+      <article class="prose">
+<h1 id="upscaling">Upscaling</h1>
+<p>A scene can be drawn at a fraction of the size it is shown at and enlarged, which is the cheapest way to make a heavy
+scene run faster. <strong>Render scale</strong> does the drawing smaller; an <strong>upscaler</strong> does the enlarging, and a <em>temporal</em> one
+does it from several frames at once, so the picture comes out sharper than any single smaller frame could be and its
+edges are smooth without multisampling.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">scene.setRenderScale(0.67f);                  // draw 67% of the width and height: 45% of the pixels
+scene.setUpscaler(Upscalers.builtIn());       // enlarge with the temporal upscaler that comes with the 3D layer</code></pre></div>
+<p>Both are off by default. With a render scale below 1 and no upscaler the scene is enlarged smoothly, which is soft.
+With an upscaler and a render scale of 1 the upscaler works as anti-aliasing alone.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setRenderScale(float)</code></td>
+<td>The share of the viewport's width and height the scene is drawn at, 0.25 to 1</td>
+</tr>
+<tr>
+<td><code>setUpscaler(UpscalerProvider)</code></td>
+<td>What enlarges the picture and builds it from frames before; <code>null</code> for none</td>
+</tr>
+<tr>
+<td><code>resetTemporalHistory()</code></td>
+<td>Forget the frames before: call it when the camera cuts or jumps to another place</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bloom, ambient occlusion and colour grade work at the size the picture is shown at, after the enlargement, so they
+stay crisp whatever the render scale is.</p>
+<h2 id="the-upscalers">The upscalers</h2>
+<p><code>Upscalers</code> lists what there is.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>builtIn()</code></td>
+<td>The temporal upscaler of the 3D layer. It needs no library and works on every GPU and both APIs</td>
+</tr>
+<tr>
+<td><code>available(device)</code></td>
+<td>The providers that work on a device, best first</td>
+</tr>
+<tr>
+<td><code>best(device)</code></td>
+<td>The best of them</td>
+</tr>
+<tr>
+<td><code>register(provider)</code></td>
+<td>Add your own; a provider is also found if it is listed in <code>META-INF/services/me.piitex.engine.render3d.upscale.UpscalerProvider</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The built-in upscaler is the reference for what the others are given, and the fallback. It rebuilds each pixel from the
+smaller samples around it (weighted by how close each was taken to the pixel, since the camera moves a fraction of a
+pixel every frame), blends in the last picture along the motion vectors, and clamps what it keeps to the colours around
+the pixel so that what changed does not leave a ghost. It is clearly sharper than a smooth enlargement of the same scene,
+but it is a simple one: vendor upscalers do better on thin lines and fast motion.</p>
+<p>Vendor upscalers (AMD FidelityFX, NVIDIA DLSS, Apple MetalFX, Intel XeSS) come from a module of their own, so that nothing in
+the 3D layer depends on their libraries or licences. Today those are <a href="#fsr">FSR</a> and <a href="#dlss">DLSS</a> on Windows and
+<a href="#metalfx">MetalFX</a> on a Mac.</p>
+<h2 id="metalfx">MetalFX</h2>
+<p>On a Mac the <code>rengl-upscale</code> module offers Apple's <strong>MetalFX temporal upscaler</strong>. It is part of macOS (13 or newer), so there is
+nothing to download and no library to point at: add the module and <code>Upscalers.available(device)</code> lists it, or use it directly:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">scene.setRenderScale(0.5f);
+scene.setUpscaler(new MetalFxProvider());     // me.piitex.engine.upscale.metalfx</code></pre></div>
+<p>The 3D layer draws with Vulkan there, through MoltenVK, and MetalFX works on Metal textures. The two meet through
+<code>VK_EXT_metal_objects</code>: the module asks for the extension when the window's device is made, and each frame asks MoltenVK for the
+Metal texture behind the scene's colour, depth and motion images and behind the output. The Vulkan work before the upscale is
+submitted, a Metal command buffer made from MoltenVK's own command queue encodes the scaler and is committed, and the Vulkan work
+after it goes on; a queue runs its command buffers in the order they were committed. The Objective-C calls go through the
+Objective-C runtime with the same foreign function API the other vendors use, so there is no native code to build. Run with
+<code>--enable-native-access=ALL-UNNAMED</code>.</p>
+<p><code>MetalFxProvider.unavailableReason(device)</code> says why it is not available: not a Mac, a MoltenVK without <code>VK_EXT_metal_objects</code>,
+a macOS without MetalFX, or a GPU that does not take it. It needs a 32-bit float depth buffer and takes render scales down to a
+third. The scaler estimates the exposure itself, since the scene is linear light that has none applied. MetalFX keeps its own history,
+so <code>previousOutput</code> is not used. Frame generation (macOS 26) and the denoising scaler are not used, so path tracing is
+denoised by the engine's own filter.</p>
+<p>Apple does not state two conventions plainly, and they are the first thing to try if the picture trails behind moving things or
+shimmers: <code>-Drengl.metalfx.flip=motion,jitterx,jittery</code> (any of the three) reverses the sign of the motion vectors and of the
+camera's jitter on that axis.</p>
+<p><strong>Run on an Apple M5</strong> (MoltenVK, Vulkan 1.3), where it upscales the scene. Getting there took one fix: MoltenVK's
+<code>vkExportMetalObjectsEXT</code> fills in only the first structure of a chain, so the Metal device, the command queue and each
+texture are asked for in calls of their own. It drew at the same speed as the built-in upscaler at the same render scale, as
+expected, since both draw the same number of pixels. <strong>Not checked:</strong> the signs above (the picture was not compared against a
+moving reference, so a trail or shimmer is still worth trying the flips on), the picture quality against the built-in upscaler,
+and the speed of each preset. <code>Upscalers.available</code> does not offer MetalFX when its first check fails, and the log says what
+failed.</p>
+<h2 id="fsr">FSR</h2>
+<p>The <code>rengl-upscale</code> module has AMD FidelityFX Super Resolution on Vulkan: <strong>FSR 4</strong> on the GPUs that run it and <strong>FSR 3</strong> on any
+other Vulkan GPU. Add the module and it is found by <code>Upscalers.available(device)</code>, or use it directly:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">scene.setRenderScale(0.67f);
+scene.setUpscaler(new FsrProvider());         // me.piitex.engine.upscale.fsr</code></pre></div>
+<p>The module is only the binding: it carries none of AMD's code. The libraries come from the
+<a href="https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK" target="_blank" rel="noopener" class="ext">FidelityFX SDK</a> (<code>Kits/FidelityFX/signedbin</code>): copy
+<code>amd_fidelityfx_loader_vk.dll</code> and <code>amd_fidelityfx_upscaler_vk.dll</code> into one folder and name it with
+<code>-Drengl.fsr.dir=&lt;folder&gt;</code> (or <code>RENGL_FSR_DIR</code>). Without them <code>FsrProvider.isAvailable</code> is false and
+<code>FsrProvider.unavailableReason()</code> says why. The libraries are Windows-only.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>System property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rengl.fsr.dir</code></td>
+<td>The folder of the two libraries (also searched: the working directory, <code>natives</code>, <code>lib</code>, <code>java.library.path</code>)</td>
+</tr>
+<tr>
+<td><code>rengl.fsr.version</code></td>
+<td>Use only the version whose name contains this text, such as <code>3.1</code>; unset, the library picks its newest and the others are the fallback</td>
+</tr>
+<tr>
+<td><code>rengl.fsr.debug</code></td>
+<td>Turn on the SDK's checks of what it is given; its messages go to the log</td>
+</tr>
+</tbody>
+</table></div>
+<p>It works on the colour, depth and motion pictures the 3D layer already makes, as <code>UpscaleInputs</code> describes them, and needs a
+GPU whose depth buffer is 32-bit float. FSR keeps its own history, so <code>previousOutput</code> is not used.</p>
+<p>Which version runs is the SDK's decision: it lists what the GPU can run, newest first, and the module takes the first that
+makes a context. It has been run with SDK 2.x on an NVIDIA RTX 4090, where the library offers FSR 3.1.6 and 2.3.4, and
+FSR 3.1.6 ran. FSR 4 is offered on the GPUs that support it; the module asks for it the same way, but it has not been run
+on one. With <code>-Drengl.vulkan.validation=true</code> the SDK's own storage images draw warnings about their format (the library's
+shaders declare 32-bit formats for images it makes 16-bit); they come from inside the library. The window's Vulkan device
+turns on <code>VK_KHR_compute_shader_derivatives</code> where the GPU has it, which the library's shaders use.</p>
+<h2 id="fsr-frame-generation">FSR frame generation</h2>
+<p>AMD's <strong>frame generation</strong> (FSR 3, and FSR 4 on the GPUs that have it) shows a second frame between each two the engine draws,
+made from the scene's depth and motion and the two pictures. Unlike NVIDIA's it runs on any Vulkan GPU, and it is only started
+when asked for:</p>
+<ul>
+<li>Run with <code>-Drengl.fsr.framegen=true</code> and copy <code>amd_fidelityfx_framegeneration_vk.dll</code> from the FidelityFX SDK's
+<code>Kits/FidelityFX/signedbin</code> next to the other two. Without it (or without the property) nothing changes.</li>
+<li>The scene is drawn through the FSR upscaler (<code>FsrProvider</code>; at render scale 1 it is anti-aliasing), which hands over its depth
+and motion; the 3D layer also gives it the camera's position and axes. The 3D viewport has to fill the window, since the
+generated frame is made from the finished window picture: the library puts the depth and motion at the top left of it. A view
+of another size is not given to frame generation (the log says so once) and frames are shown as drawn. Whatever else is drawn in
+the window is interpolated along with the scene.</li>
+<li>The library paces the presents itself, with threads of its own. It has been run with vsync off; vsync on (which holds the scene to
+half the display's rate) was not tried.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">scene.setUpscaler(new FsrProvider());
+FsrFrameGeneration.setEnabled(true);                      // on by default once the swapchain is the library&#x27;s
+FsrFrameGeneration.State state = FsrFrameGeneration.state();   // frames shown since the swapchain was made, frames drawn</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>System property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rengl.fsr.framegen</code></td>
+<td><code>true</code> turns frame generation on for the window</td>
+</tr>
+<tr>
+<td><code>rengl.fsr.framegen.on</code></td>
+<td><code>false</code> starts with it switched off</td>
+</tr>
+<tr>
+<td><code>rengl.fsr.framegen.debug</code></td>
+<td>The library marks the frames it generates with coloured bars at the sides</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the engine does for it, with no work from the application: the window's device is made with three more queues (the library
+generates, presents and acquires images on queues of its own) and with timeline semaphores; the window's swapchain is the
+library's, which gives the engine images of its own to draw into and copies each to the real swapchain, so the engine leaves the
+window's image in <code>SHADER_READ_ONLY_OPTIMAL</code> and not <code>PRESENT_SRC_KHR</code> before presenting
+(<code>SwapchainHooks.presentLayout()</code>); after the upscaler has run the depth, motion, jitter and camera are handed over, and the
+swapchain calls back during the present to have the generated frame recorded. When a frame did not draw the scene it is
+presented as it is. Frame generation is taken down while the swapchain is rebuilt (the window was resized or vsync changed) and
+made again for the next frame. Where the library will not make its swapchain the window falls back to Vulkan's own and
+<code>FsrFrameGeneration.unavailableReason()</code> says why. It is meant for one window.</p>
+<p><code>FsrFrameGenGpuTest</code> runs it on an RTX 4090 in a visible window (it skips elsewhere): with frame generation on, the library
+presented two frames for each one drawn; turned off, one for one; turned on again, and after the window was resized, two for one. With the
+debug bars on, frames captured from the window showed the bars on some and not on others, and the ones with bars were a clean,
+plausible picture between the drawn ones. The validation layer reports a few things from inside the library: its composition
+shader writes three components to a four-component storage image, and at device destruction it has not freed its composition pipeline, some descriptor sets and
+the semaphores of its real swapchain's images (13 objects, with or without frame generation switched on). <strong>Not tried:</strong> FSR 4's
+frame generation (it needs an AMD Radeon RX 9000), generating with the DLSS upscaler or the built-in one, a view that
+does not fill the window, HDR, more than one window.</p>
+<h2 id="dlss">DLSS</h2>
+<p>The same module has NVIDIA <strong>DLSS</strong> super resolution on Vulkan, for GeForce RTX cards, through NVIDIA's
+<a href="https://github.com/NVIDIA-RTX/Streamline" target="_blank" rel="noopener" class="ext">Streamline</a> libraries (Windows only). It is found by <code>Upscalers.available(device)</code>,
+ahead of FSR, or used directly:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">scene.setRenderScale(0.67f);
+scene.setUpscaler(new DlssProvider());        // me.piitex.engine.upscale.dlss</code></pre></div>
+<p>The module carries none of NVIDIA's code. From the Streamline SDK's <code>bin/x64</code> folder copy <code>sl.interposer.dll</code>, <code>sl.common.dll</code>,
+<code>sl.dlss.dll</code> and <code>nvngx_dlss.dll</code> (and <code>NvLowLatencyVk.dll</code>, which Streamline loads and logs an error without) into one folder and
+name it with <code>-Drengl.dlss.dir=&lt;folder&gt;</code> (or <code>RENGL_DLSS_DIR</code>). Without them <code>DlssProvider.isAvailable</code> is false and
+<code>DlssProvider.unavailableReason()</code> says why; nothing is started and nothing is slowed.
+Frame generation, below, wants four more libraries, and Ray Reconstruction two.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>System property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rengl.dlss.dir</code></td>
+<td>The folder of the libraries (also searched: the working directory, <code>natives</code>, <code>lib</code>, <code>java.library.path</code>)</td>
+</tr>
+<tr>
+<td><code>rengl.dlss</code></td>
+<td><code>false</code> turns DLSS off</td>
+</tr>
+<tr>
+<td><code>rengl.dlss.log</code></td>
+<td>Show Streamline's own log (otherwise it is at debug level)</td>
+</tr>
+<tr>
+<td><code>rengl.dlss.framegen</code></td>
+<td><code>true</code> starts Streamline with frame generation (see below)</td>
+</tr>
+<tr>
+<td><code>rengl.dlss.framegen.on</code></td>
+<td><code>false</code> starts with frame generation loaded but switched off</td>
+</tr>
+<tr>
+<td><code>rengl.dlss.rr</code></td>
+<td><code>false</code> does not load Ray Reconstruction even where its libraries are there (see below)</td>
+</tr>
+</tbody>
+</table></div>
+<p>DLSS has to be known when the window's Vulkan device is made, because it wants extensions and features on it
+(<code>VK_NVX_binary_import</code>, <code>VK_NVX_image_view_handle</code>, <code>VK_KHR_push_descriptor</code>, and the Vulkan 1.2 features
+<code>timelineSemaphore</code>, <code>descriptorIndexing</code> and <code>bufferDeviceAddress</code>). Streamline is started at that moment, only if its libraries
+are there, and the device is made with what it reports (<a href="#extensions-for-libraries">Extensions for libraries</a> below). It is stopped
+again just before the device is destroyed.</p>
+<p>It reads the same colour, depth and motion pictures as FSR and writes a storage image. The render size picks DLSS's mode (DLAA at
+full size, then Quality, Balanced, Performance and Ultra Performance at about 67%, 58%, 50% and 33%); a size in between is given
+the nearest mode. DLSS does not take every size, though: Ultra Performance takes one width (a third of the display's) and the other
+modes 50% to 100%, and anything between comes back as a black picture. So <code>DlssProvider.supportedRenderScale</code> moves the scale to the
+nearest width DLSS says it takes (<code>slDLSSGetOptimalSettings</code>), and the scene draws at that: 40% of a 1280 x 720 display is drawn at
+427 x 240, 45% at 640 x 360. A settings screen can ask the provider for the size that will be drawn. It has been run on an RTX 4090
+with Streamline 2.14.16, in a still scene and with a panning camera, at render
+scales from 25% to 100% (no black picture at any whole percent), with the jitter and motion conventions of the table below, and was closer to the full-size picture than a
+smooth enlargement each time. Validation draws one notice at the first frame about the layout of DLSS's own
+images; it comes from inside the library.</p>
+<h2 id="dlss-frame-generation">DLSS frame generation</h2>
+<p>NVIDIA <strong>frame generation</strong> (DLSS 3 and up) shows a second frame between each two the engine draws: the GPU makes it from the
+scene's depth and motion, so the picture updates about twice as often as the scene is drawn. It needs more than DLSS
+super resolution does, so it is only started when asked for:</p>
+<ul>
+<li>Run with <code>-Drengl.dlss.framegen=true</code> and copy <code>sl.dlss_g.dll</code>, <code>nvngx_dlssg.dll</code>, <code>sl.reflex.dll</code> and <code>sl.pcl.dll</code> from the
+Streamline SDK's <code>bin/x64</code> into the folder of the DLSS libraries. Without them (or without the property) nothing changes.</li>
+<li>The GPU has to be a GeForce RTX 40 or newer (RTX 50 can make more than one frame, see <code>State.maxFramesToGenerate()</code>), and on
+Windows hardware-accelerated GPU scheduling has to be on. <code>DlssFrameGeneration.unavailableReason()</code> says what is missing.</li>
+<li>The scene is drawn through a DLSS upscaler (<code>DlssProvider</code>; at render scale 1 that is DLAA), which hands over its depth and
+motion. The 3D viewport should fill the window: everything drawn around it is interpolated along with it.</li>
+<li>Turn vsync off: Streamline does not support it with frame generation on Vulkan.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">scene.setUpscaler(new DlssProvider());
+DlssFrameGeneration.setEnabled(true);                    // on by default once the libraries are loaded
+DlssFrameGeneration.State state = DlssFrameGeneration.state();   // active? how many frames were shown for the last one drawn?</code></pre></div>
+<p>What the engine does for it, with no work from the application: the window's device is made with the extra queues Streamline
+asks for and the extensions it lists (low latency needs <code>VK_KHR_present_id</code> as well); the window's surface and swapchain are made
+through Streamline's <code>sl.interposer.dll</code>, which then presents the real and the generated frames from its own queue; every frame is
+bracketed with Reflex's sleep and latency markers (frame generation refuses to run without Reflex); the back buffer is told to
+Streamline in its layout before each present; and frame generation is switched off while the swapchain is rebuilt (the window
+was resized). It is meant for one window.</p>
+<p><code>DlssFrameGenGpuTest</code> runs it on an RTX 4090 in a visible window (it skips elsewhere): with frame generation on, Streamline
+reported two frames shown for each drawn one with status ok; turned off, one for one; turned on again, and again after the
+window was resized, two for one. <strong>Not checked by eye:</strong> that the generated frames look right (the test counts them), and only
+the single generated frame of an RTX 40 card was tried. Streamline's own first-use notices from the validation layer (layouts of
+its internal images, a semaphore it reuses, Reflex's sleep against its present thread) are not ours.</p>
+<h2 id="dlss-ray-reconstruction">DLSS Ray Reconstruction</h2>
+<p><strong>Ray Reconstruction</strong> is NVIDIA's denoiser for <a href="ray-tracing.html#path-tracing">path tracing</a>, trained on the noisy light of a few
+paths per pixel and running in the place of DLSS super resolution: one pass cleans up the noise and enlarges the picture. Copy
+<code>sl.dlss_d.dll</code> and <code>nvngx_dlssd.dll</code> from the Streamline SDK's <code>bin/x64</code> into the folder of the DLSS libraries; they are loaded
+with Streamline whenever they are there (<code>-Drengl.dlss.rr=false</code> leaves them out), and cost nothing until a path traced scene is
+drawn through DLSS. Without them, or on a GPU that does not support it, <code>Upscaler.denoisesPathTracing()</code> is false and a path traced
+scene uses its own filter, with DLSS only enlarging.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">scene.setRenderScale(0.5f);
+scene.setUpscaler(new DlssProvider());
+scene.setPathTracing(true).setPathTracingBounces(3);     // setRayReconstruction(true) is the default
+// scene.isUsingRayReconstruction() is true once a frame was cleaned by DLSS</code></pre></div>
+<p>What the scene hands to DLSS is described with <a href="ray-tracing.html#dlss-ray-reconstruction">path tracing</a>: the noisy light, the diffuse
+and specular albedo and the normals with roughness. DLSS is told the camera's view matrix (so it can turn the world-space normals
+into the view's) and uses the same depth, motion and jitter as for super resolution, at the same render sizes and with the same
+mode picked from the ratio of the sizes. When a frame is path traced and cleaned by DLSS, Streamline's resources for super
+resolution are released and Ray Reconstruction's made, and back again when the scene stops; each switch drops the history.</p>
+<p><code>DlssRayReconstructionGpuTest</code> runs it on an RTX 4090 with Streamline 2.14.16 at half size: the picture shows the red wall's light
+on the floor beside it, is as bright as the scene's own filter's, follows a panning camera, and the scene reports what it did.
+<code>RayReconstructionGuidesGpuTest</code> checks the guide pictures without DLSS (a floor is white, dull and faces up, a wall red, a smooth
+metal ball has almost no diffuse colour and a strong specular one, the sky none). <strong>Not checked:</strong> a long run, a scene full of
+textures and normal maps, and the image quality by eye beyond a simple scene. The specular hit distance and the reflection motion
+vectors that Ray Reconstruction can use for mirrors are not given, so a reflection that moves differently from its surface may smear.</p>
+<h2 id="licenses-and-names">Licenses and names</h2>
+<p>RenGL contains none of the vendors' code or libraries, and it does not download them. <code>rengl-upscale</code> is RenGL's own
+code that calls the libraries, written against the headers that NVIDIA (Streamline) and AMD (FidelityFX) publish. The
+libraries are yours to get from the vendors, under the license each vendor gives with them, and <strong>RenGL's license does
+not cover them and does not give you any right to them</strong>. Read those licenses before you ship a program that uses one.</p>
+<p>Points to look for, as the licenses read when this was written (the text can change, so check the current one):</p>
+<ul>
+<li><strong>NVIDIA Streamline.</strong> Streamline's own files (its headers and <code>sl.*.dll</code> libraries) are under an
+<a href="https://github.com/NVIDIAGameWorks/Streamline/blob/main/license.txt" target="_blank" rel="noopener" class="ext">MIT-style license</a>, except
+<code>sl_nvperf.h</code> and <code>sl_nvperf.dll</code>, which are under the Nsight Perf SDK license. RenGL does not use those two.</li>
+<li><strong>NVIDIA DLSS.</strong> The DLSS libraries (<code>nvngx_dlss*.dll</code>) are licensed through the
+<a href="https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt" target="_blank" rel="noopener" class="ext">NVIDIA RTX SDKs license</a> and its RTX supplement (the version of
+March 14, 2024, which is the text this was checked against). If you ship them with a program:
+<ul>
+<li>They go only inside an application that has material additional functionality of its own, never on their own, under
+terms at least as protective as NVIDIA's, and not in a way that puts them under an open-source license.</li>
+<li>Use is limited to systems with NVIDIA GPUs, and cloud use to services that run on NVIDIA vGPU software.</li>
+<li>Tell NVIDIA before a commercial release, at <a href="https://developer.nvidia.com/sw-notification" target="_blank" rel="noopener" class="ext">https://developer.nvidia.com/sw-notification</a>.</li>
+<li>Credit the SDK and show the NVIDIA marks on the splash screen, in the about box and in the credits. Naming NVIDIA in
+your marketing, and each use of its marks, needs NVIDIA's approval first.</li>
+<li>You indemnify NVIDIA for use outside the license. NVIDIA may update the libraries over the air and, as a last
+resort, switch off the DLSS integration of a program that has serious problems with it.</li>
+</ul>
+</li>
+<li><strong>AMD FSR and FidelityFX.</strong> The <a href="https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK" target="_blank" rel="noopener" class="ext">FidelityFX SDK</a>'s
+license file has two parts. The first (redistribution in binary form only, no reverse engineering, notices
+reproduced) applies to all files except the ones the file lists. The second, the MIT license, applies to the files it
+lists, and in the version we read that list includes the headers and the compiled libraries in
+<code>Kits/FidelityFX/signedbin</code> (<code>amd_fidelityfx_*.dll</code>). So those libraries are under the MIT license: keep AMD's copyright
+and permission notice with them (ship the SDK's license file). Check the license file of the SDK version you ship,
+since the list can change, and treat any file it does not list as covered by the first part. AMD's
+<a href="https://gpuopen.com/amd-fsr-naming-guidelines/" target="_blank" rel="noopener" class="ext">naming guidelines</a> for options screens and logos are
+recommendations, not requirements.</li>
+<li><strong>Apple MetalFX</strong> is part of macOS. You do not ship it.</li>
+</ul>
+<p>If you ship the libraries with your program, you ship them yourself (RenGL's packager does not add them for you), with
+the license files that came with them.</p>
+<p>NVIDIA, DLSS, RTX and GeForce are trademarks of NVIDIA Corporation. AMD, FidelityFX and FSR are trademarks of Advanced
+Micro Devices, Inc. Apple, macOS and MetalFX are trademarks of Apple Inc. RenGL uses the names only to say which
+libraries it works with. It is not made, approved or endorsed by any of them.</p>
+<h2 id="the-demo">The demo</h2>
+<p><code>me.piitex.examples.demo.UpscalingDemo</code> (in <code>rengl-examples</code>) flies a camera through a yard that is hard on a smaller picture
+(thin fences, a ground of hard-edged tiles, spinning rotors, glowing orbs) with a panel to choose the upscaler (smooth
+enlargement, built-in, FSR, DLSS; on a Mac, MetalFX in place of the last two), the render scale (the vendors' presets or any size),
+the number of shadow-casting crates, the camera (fly-through or orbit), and to freeze the motion. The numbers show the size drawn
+and shown, the frames drawn and the frames shown. The vendors' libraries are not in the repository: it lists the ones it cannot
+find, and which of them to name.</p>
+<p>Run it from the repository folder with the folders of the libraries, and for frame generation say which one to start (it is
+started with the window, so it is chosen at launch; each wants its own upscaler, which the demo begins with):</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8">--enable-native-access=ALL-UNNAMED
+-Drengl.dlss.dir=C:/path/to/dlss          (sl.*.dll, nvngx_*.dll, NvLowLatencyVk.dll)
+-Drengl.fsr.dir=C:/path/to/fsr            (amd_fidelityfx_*_vk.dll)
+-Drengl.demo.framegen=dlss                (or fsr, or leave it out)</code></pre></div>
+<p>The window draws with Vulkan without vsync, and its 3D view fills it. DLSS frame generation only runs while the window has
+focus.</p>
+<p><code>RayTracingDemo</code> has the same upscaler and render scale controls over a <a href="ray-tracing.html#the-demo">ray traced and path traced room</a>,
+where the upscaler also decides who cleans up the noise (with DLSS, Ray Reconstruction; otherwise the engine's own filter).</p>
+<h2 id="extensions-for-libraries">Extensions for libraries</h2>
+<p>A library that has to be told about the Vulkan device when it is made (DLSS is one) lists a <code>VulkanExtensionProvider</code> in
+<code>META-INF/services/me.piitex.engine.gl.renderer.vulkan.VulkanExtensionProvider</code>. When the window's instance and device are made, each
+provider is asked for instance extensions, device extensions and features of Vulkan 1.2 and 1.3 (by name, such as <code>timelineSemaphore</code>);
+those the GPU has are turned on and the others left out. <code>deviceCreated()</code> and <code>deviceDestroying()</code> tell it when to start and
+to let go of what it made on the device. A provider that is missing or throws is skipped.</p>
+<p>A library that sits in the swapchain (frame generation does) can also ask for queues of the engine's family besides the engine's
+(<code>extraQueues()</code>; the library gets queues 1 and up, as <code>DeviceInfo.queueCount()</code> says), make the window's surface itself
+(<code>createWindowSurface</code>, Windows), take over the five swapchain calls (<code>swapchainHooks()</code>), hear the back buffer before each present
+(<code>beforePresent</code>) and be told at each point of a window frame (<code>frameEvent</code>: the frame starts, drawing starts and ends, the present
+starts and ends, the swapchain is about to be rebuilt). A swapchain made of the library's own images may want them left in another
+layout than <code>PRESENT_SRC_KHR</code> (<code>SwapchainHooks.presentLayout()</code>). Only one provider's swapchain is used, so one frame generation at a time.</p>
+<h2 id="vulkan-work-of-your-own">Vulkan work of your own</h2>
+<p>An upscaler that calls a library on the GPU needs the device's raw handles and a command buffer to record into. <code>VkGpuDevice</code>
+has them:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vkInstance()</code>, <code>vkPhysicalDevice()</code>, <code>vkDevice()</code>, <code>deviceProcAddr()</code></td>
+<td>The window's Vulkan objects, shared with Skia</td>
+</tr>
+<tr>
+<td><code>imageOf(GpuTexture)</code></td>
+<td>A <code>VkImageInfo</code>: the <code>VkImage</code>, its view, format, aspect, size, usage, and the layout a pass leaves it in</td>
+</tr>
+<tr>
+<td><code>record(commands)</code></td>
+<td>Records into a command buffer of your own and submits it in order with the passes before and after</td>
+</tr>
+<tr>
+<td><code>createStorageTarget(w, h)</code></td>
+<td>A 16-bit float target a compute shader can write; an upscaler asks for it with <code>writesStorageImage()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>UpscaleInputs.color()</code>, <code>depth()</code> and <code>motion()</code> are textures of that device, and <code>imageOf</code> gives the handles behind them.
+<code>VulkanInteropGpuTest</code> is a small example that writes the output this way.</p>
+<h2 id="what-drawing-for-an-upscaler-changes">What drawing for an upscaler changes</h2>
+<p>A temporal upscaler needs the scene to be drawn a particular way, and the 3D layer does it when one is set:</p>
+<ul>
+<li><strong>The camera is jittered.</strong> Every frame the projection is moved by a fraction of a pixel along a Halton sequence
+(<code>JitterSequence</code>), so each frame samples the scene at a slightly different place.
+Culling, shadows and the light grid use the camera without the jitter.</li>
+<li><strong>Multisampling is not used</strong> for the scene. The viewport's <code>setSamples</code> has no effect while a temporal upscaler is on.</li>
+<li><strong>A second pass draws the solid objects</strong> into a <em>velocity</em> picture: how far each pixel moved since the last frame, and
+its depth.</li>
+<li><strong>Textures are sharpened</strong> by a negative level-of-detail bias, so they are sampled as finely as the picture will be shown
+and not as the smaller one is drawn.</li>
+</ul>
+<p>The cost is the second pass over the solid objects and the upscale itself.</p>
+<h3 id="limits">Limits</h3>
+<ul>
+<li>Skinned meshes and meshes with blend shapes show the camera's motion and not their own: a fast-moving character can
+ghost. An object's own motion is known for ordinary nodes and for instanced ones that move as a whole.</li>
+<li>The sky is drawn without the jitter; its own motion is the camera's turning.</li>
+<li>Blended (see-through) surfaces are not in the velocity picture, so they take the motion of what is behind them.</li>
+<li>An upscaler runs once for every place a scene is drawn; a scene shown by two viewports has two histories.</li>
+</ul>
+<h2 id="writing-an-upscaler">Writing an upscaler</h2>
+<p>An <code>Upscaler</code> is made by an <code>UpscalerProvider</code> and gets an <code>UpscaleInputs</code> every frame: the colour (linear light, at the
+render size), the depth and motion (null for a spatial upscaler), the output to write (the display size, 16-bit
+floating point), last frame's output, and the jitter, the sizes, the camera's planes and field of view, and whether to drop
+the history.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">public final class MyUpscaler implements Upscaler {
+    public String name() { return &quot;Mine&quot;; }
+    public boolean isTemporal() { return true; }                      // false: colour only, no jitter, depth or motion
+    public void upscale(UpscaleInputs in) {
+        // read in.color(), in.depth(), in.motion(); draw into in.output() with in.device()
+    }
+    public void close() { }
+}</code></pre></div>
+<p>The conventions, which are the ones FidelityFX and DLSS expect, for an image whose row 0 is the top (Vulkan; on OpenGL
+<code>bottomLeftOrigin()</code> is true and the rows run up):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth</td>
+<td><code>depth().red</code>: 0 at the near plane, 1 at the far plane, not reversed; a hair under 1 where the sky is</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>motion().rg</code> in render pixels: the previous position minus this one, +x right and +y toward higher rows</td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td><code>jitterX</code>, <code>jitterY</code> in render pixels, -0.5 to 0.5, +x right and +y down the picture. A pixel holds the scene at its centre <em>minus</em> the jitter</td>
+</tr>
+<tr>
+<td>Colour</td>
+<td>Linear, unclamped (a sun is far above 1), 16-bit float</td>
+</tr>
+</tbody>
+</table></div>
+<p>An upscaler that can also denoise <a href="ray-tracing.html#dlss-ray-reconstruction">path tracing</a> returns true from <code>denoisesPathTracing()</code>
+(it may change from frame to frame). A path traced frame then arrives with <code>hasGuides()</code> true: <code>color()</code> holds one noisy path per
+pixel, nothing filtered, and <code>diffuseAlbedo()</code>, <code>specularAlbedo()</code> (linear, 0 to 1) and <code>normalRoughness()</code> (a world normal in
+red, green and blue, the roughness in alpha) go with it, at the render size, drawn with the same jitter, and <code>worldToView()</code> is the
+camera's view matrix. The guides are null otherwise.</p>
+<p><code>jitterPhases(renderWidth, displayWidth)</code> says how long the jitter sequence is; the default is the <code>8 × (display ÷ render)²</code>
+that AMD recommends. An upscaler is closed when the scene's upscaler is changed or the scene is disposed.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="ray-tracing.html"><small>← Previous</small>Ray tracing</a><a class="next" href="../audio/index.html"><small>Next →</small>Audio</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/upscaling.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#the-upscalers">The upscalers</a></li><li class="l2"><a href="#metalfx">MetalFX</a></li><li class="l2"><a href="#fsr">FSR</a></li><li class="l2"><a href="#fsr-frame-generation">FSR frame generation</a></li><li class="l2"><a href="#dlss">DLSS</a></li><li class="l2"><a href="#dlss-frame-generation">DLSS frame generation</a></li><li class="l2"><a href="#dlss-ray-reconstruction">DLSS Ray Reconstruction</a></li><li class="l2"><a href="#licenses-and-names">Licenses and names</a></li><li class="l2"><a href="#the-demo">The demo</a></li><li class="l2"><a href="#extensions-for-libraries">Extensions for libraries</a></li><li class="l2"><a href="#vulkan-work-of-your-own">Vulkan work of your own</a></li><li class="l2"><a href="#what-drawing-for-an-upscaler-changes">What drawing for an upscaler changes</a></li><li class="l3"><a href="#limits">Limits</a></li><li class="l2"><a href="#writing-an-upscaler">Writing an upscaler</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

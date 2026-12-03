@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Config – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.config.Config reads and writes settings files. One file can mix flat properties (engine-vsync=true) and nested blocks, and everything is…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec" open><summary>Reference</summary><ul><li><a href="index.html">Overview</a></li><li><a href="custom-elements.html">Writing custom elements</a></li><li><a href="utilities.html">Utilities</a></li><li><a href="browser.html">Browser</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="app-environment.html">AppEnvironment</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="config.html" aria-current="page">Config</a></li><li><a href="known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Reference</a><i aria-hidden="true">›</i><span>Config</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#file-format">File format</a></li><li class="l3"><a href="#values">Values</a></li><li class="l3"><a href="#comments">Comments</a></li><li class="l3"><a href="#nesting-rules">Nesting rules</a></li><li class="l2"><a href="#reading">Reading</a></li><li class="l2"><a href="#writing">Writing</a></li><li class="l2"><a href="#loading-and-saving">Loading and saving</a></li><li class="l3"><a href="#first-run">First run</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="config">Config</h1>
+<p><code>me.piitex.engine.config.Config</code> reads and writes settings files. One file can mix flat properties
+(<code>engine-vsync=true</code>) and nested blocks, and everything is read by dotted path. It has no dependencies.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Config cfg = Config.loadOrEmpty(Path.of(&quot;engine.cfg&quot;));
+
+cfg.setDefault(&quot;engine-vsync&quot;, true); // seed anything that is missing
+boolean vsync = cfg.getBoolean(&quot;engine-vsync&quot;, true);
+String item = cfg.getString(&quot;entry.item&quot;); // nested value, dotted path
+int max = cfg.getInt(&quot;entry.limits.max&quot;, 5); // 5 if missing or not a number
+
+cfg.set(&quot;window.width&quot;, 1920);
+cfg.save(Path.of(&quot;engine.cfg&quot;));</code></pre></div>
+<h2 id="file-format">File format</h2>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-text"># A comment
+engine-vsync=true            # flat key=value
+window.width=1280            # a dotted key is the same as a &quot;window:&quot; block holding &quot;width&quot;
+
+entry:                       # nested block, indented with spaces
+  item: &quot;value&quot;
+  limits:
+    max: 10
+    ratio: 1.5
+
+tags:                        # list
+  - one
+  - &quot;two words&quot;
+sizes: [1, 2, 3]             # inline list</code></pre></div>
+<p>Both separators work on any line: <code>key=value</code> and <code>key: value</code>. The first <code>=</code> or <code>:</code> on the line splits key from
+value, so later ones belong to the value (<code>url=http://host:80</code> is fine).</p>
+<h3 id="values">Values</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Written as</th>
+<th>Read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code> / <code>false</code> (any case)</td>
+<td><code>Boolean</code></td>
+</tr>
+<tr>
+<td><code>42</code>, <code>-7</code></td>
+<td><code>Long</code></td>
+</tr>
+<tr>
+<td><code>1.5</code>, <code>2e3</code></td>
+<td><code>Double</code></td>
+</tr>
+<tr>
+<td><code>&quot;text&quot;</code></td>
+<td>String. Escapes: <code>\n</code> <code>\t</code> <code>\r</code> <code>\&quot;</code> <code>\\</code></td>
+</tr>
+<tr>
+<td><code>'text'</code></td>
+<td>String, literal (write <code>''</code> for a single quote)</td>
+</tr>
+<tr>
+<td>anything else</td>
+<td>String, trimmed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quote a value when it would otherwise be read as another type or contains a <code>#</code> after whitespace:
+<code>version: &quot;1.0&quot;</code> stays text, <code>version: 1.0</code> is a number.</p>
+<h3 id="comments">Comments</h3>
+<p>A full-line <code>#</code> is a comment. Inside a line, <code>#</code> starts a comment only when whitespace comes before it, so
+<code>color=#ff0000</code> keeps its value. After a colon, <code>key: #fff</code> is a comment, so write <code>key: &quot;#fff&quot;</code>.</p>
+<h3 id="nesting-rules">Nesting rules</h3>
+<ul>
+<li>Indent with <strong>spaces</strong>. Tabs are rejected.</li>
+<li>Every line in a block must use the same indent. A line that matches no open block is an error.</li>
+<li>A <code>key:</code> with nothing after it opens a block: a section if indented keys follow, a list if <code>- item</code> lines follow.
+With nothing indented under it, it is an empty section.</li>
+<li>Lists hold scalars only (strings, booleans, numbers). Lists of blocks and lists inside lists are not supported and
+throw a <code>ConfigException</code>.</li>
+</ul>
+<h2 id="reading">Reading</h2>
+<p>Every getter takes a dotted path. Typed getters take an optional default that is returned when the key is missing or cannot be
+converted (a string such as <code>&quot;12&quot;</code> still converts with <code>getInt</code>).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get(path)</code></td>
+<td>Raw value (<code>String</code>, <code>Boolean</code>, <code>Long</code>, <code>Double</code>, <code>List</code>, or a section map), or <code>null</code></td>
+</tr>
+<tr>
+<td><code>has(path)</code></td>
+<td>Whether a value exists</td>
+</tr>
+<tr>
+<td><code>getString(path)</code> / <code>getString(path, def)</code></td>
+<td>Text. The one-argument form returns <code>null</code> if missing</td>
+</tr>
+<tr>
+<td><code>getInt</code> / <code>getLong</code> / <code>getDouble</code> / <code>getBoolean</code> <code>(path, def)</code></td>
+<td>Typed value or the default</td>
+</tr>
+<tr>
+<td><code>getInt</code> / <code>getLong</code> / <code>getDouble</code> / <code>getBoolean</code> <code>(path)</code></td>
+<td>Boxed value (<code>Integer</code>, <code>Long</code>, <code>Double</code>, <code>Boolean</code>), or <code>null</code> if missing or not convertible</td>
+</tr>
+<tr>
+<td><code>getList(path)</code></td>
+<td>List of values. A single scalar becomes a one-element list, a missing key an empty list</td>
+</tr>
+<tr>
+<td><code>getStringList(path)</code></td>
+<td>Same list with every element as text</td>
+</tr>
+<tr>
+<td><code>getSection(path)</code></td>
+<td><code>Optional&lt;Config&gt;</code>: a <strong>live view</strong> of a nested block. Writes through it change the parent</td>
+</tr>
+<tr>
+<td><code>getKeys(deep)</code></td>
+<td>Top-level key names, or with <code>true</code> the dotted path of every value</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paths cannot be empty and cannot start or end with <code>.</code> or contain <code>..</code>. An invalid path throws
+<code>IllegalArgumentException</code>.</p>
+<h2 id="writing">Writing</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set(path, value)</code></td>
+<td>Sets a value and creates the sections on the way. Takes <code>String</code>, <code>Boolean</code>, <code>Number</code> or a <code>List</code> of those. <code>null</code> removes the entry. Returns the config, so calls chain</td>
+</tr>
+<tr>
+<td><code>setDefault(path, value)</code></td>
+<td>Same, but only when nothing exists at <code>path</code></td>
+</tr>
+<tr>
+<td><code>createSection(path)</code></td>
+<td>Ensures a section exists and returns a live view of it</td>
+</tr>
+<tr>
+<td><code>remove(path)</code></td>
+<td>Deletes a value or a whole section</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">Config window = cfg.createSection(&quot;window&quot;);
+window.set(&quot;width&quot;, 1280).set(&quot;height&quot;, 720); // writes window.width / window.height</code></pre></div>
+<h2 id="loading-and-saving">Loading and saving</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Config.parse(String)</code></td>
+<td>Parses text. Throws <code>ConfigException</code> on a syntax error</td>
+</tr>
+<tr>
+<td><code>Config.load(Path)</code></td>
+<td>Reads a file. Throws <code>NoSuchFileException</code> if it does not exist</td>
+</tr>
+<tr>
+<td><code>Config.loadOrEmpty(Path)</code></td>
+<td>Reads a file, or gives an empty config when it does not exist yet</td>
+</tr>
+<tr>
+<td><code>Config.loadOrCreate(Path, defaults)</code></td>
+<td>First-run helper: loads (or starts empty), lets the <code>defaults</code> lambda fill in what is missing, and saves if the file was absent or something was added</td>
+</tr>
+<tr>
+<td><code>isEmpty()</code></td>
+<td>True if nothing is set (for example after <code>loadOrEmpty</code> on a missing file)</td>
+</tr>
+<tr>
+<td><code>save()</code></td>
+<td>Saves to the file the config was loaded from or last saved to. Throws <code>IllegalStateException</code> for a config with no file (<code>new Config()</code>)</td>
+</tr>
+<tr>
+<td><code>getSourcePath()</code> / <code>setSourcePath(Path)</code></td>
+<td>The file <code>save()</code> writes to</td>
+</tr>
+<tr>
+<td><code>save(Path)</code></td>
+<td>Writes the file, and makes it the target of later <code>save()</code> calls. It writes a temporary file first and swaps it in, so a crash cannot leave a half-written config. Parent directories are created</td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td>The text <code>save</code> would write</td>
+</tr>
+</tbody>
+</table></div>
+<p>To load from mounted <code>.pak</code> files as well as loose files, use <code>AssetManager.loadConfig</code> / <code>saveConfig</code>. See
+<a href="utilities.html#assetmanager">AssetManager</a>.</p>
+<h3 id="first-run">First run</h3>
+<p>To tell whether a config exists, check <code>Files.exists(path)</code> before loading, or call <code>isEmpty()</code> after <code>loadOrEmpty</code>.
+Most of the time you do not need to: <code>loadOrCreate</code> handles both a first run and a later version that adds settings.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Config cfg = Config.loadOrCreate(Path.of(&quot;engine.cfg&quot;), c -&gt; {
+    c.setDefault(&quot;engine-vsync&quot;, true); // only applied where the key is missing
+    c.setDefault(&quot;window.width&quot;, 1280);
+});</code></pre></div>
+<p>On a first run the file is written with the defaults. On later runs the user's values are kept, and only keys they do
+not have yet are added.</p>
+<p><code>ConfigException</code> is unchecked and its message names the line: <code>Config line 3: inconsistent indentation</code>.</p>
+<p><strong>Saving rewrites the file from the tree.</strong> Comments, blank lines and the original layout are not kept. Top-level
+values are written as <code>key=value</code>, nested ones as <code>key: value</code>, and dotted keys come back as blocks. A typical
+pattern is to keep hand-written defaults in code with <code>setDefault</code> and let <code>save</code> produce the file.</p>
+<p><code>Config</code> is not thread-safe. Load and save it from one thread, or synchronize access yourself.</p>
+<p>Key bindings are stored in a config by <a href="../input/game-input.html#saving-bindings"><code>InputContext.save</code> and <code>load</code></a>.</p>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>Stringly-typed round trips are safe:</strong> <code>set(&quot;v&quot;, &quot;true&quot;)</code> is written as <code>&quot;true&quot;</code> in quotes, so it reads back as
+text, not a boolean.</li>
+<li><strong><code>Integer</code> becomes <code>Long</code>:</strong> <code>set(&quot;n&quot;, 5)</code> reads back as a <code>Long</code>. <code>getInt</code> narrows it for you.</li>
+<li><strong>Section views are live:</strong> the <code>Config</code> from <code>getSection</code> shares data with its parent, so edits show up in both.
+Call <code>save</code> on the root to write the whole file. Saving a view writes only that section.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="downloads.html"><small>← Previous</small>Downloads</a><a class="next" href="known-limitations.html"><small>Next →</small>Known limitations</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/reference/config.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#file-format">File format</a></li><li class="l3"><a href="#values">Values</a></li><li class="l3"><a href="#comments">Comments</a></li><li class="l3"><a href="#nesting-rules">Nesting rules</a></li><li class="l2"><a href="#reading">Reading</a></li><li class="l2"><a href="#writing">Writing</a></li><li class="l2"><a href="#loading-and-saving">Loading and saving</a></li><li class="l3"><a href="#first-run">First run</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

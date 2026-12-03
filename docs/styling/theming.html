@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theming – RenGL docs</title>
+  <meta name="description" content="The theme system lets you switch the whole UI between looks (light, dark, or your own) at runtime. Type Role Theme An interface of design tokens (colors,…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec" open><summary>Styling</summary><ul><li><a href="index.html">Overview</a></li><li><a href="colors-and-paints.html">Colors and paints</a></li><li><a href="styling.html">Styling</a></li><li><a href="theming.html" aria-current="page">Theming</a></li><li><a href="backgrounds.html">Backgrounds</a></li><li><a href="fonts.html">Fonts</a></li><li><a href="images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Styling</a><i aria-hidden="true">›</i><span>Theming</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#switching-themes">Switching themes</a></li><li class="l2"><a href="#what-follows-the-theme">What follows the theme</a></li><li class="l2"><a href="#the-pinning-rule">The pinning rule</a></li><li class="l3"><a href="#restyling-a-hand-styled-element">Restyling a hand-styled element</a></li><li class="l2"><a href="#the-tokens">The tokens</a></li><li class="l3"><a href="#the-accent">The accent</a></li><li class="l2"><a href="#making-your-own-theme">Making your own theme</a></li><li class="l2"><a href="#effects-and-gradients-in-a-theme">Effects and gradients in a theme</a></li><li class="l2"><a href="#theme-files">Theme files</a></li><li class="l2"><a href="#making-your-own-widget-themeable">Making your own widget themeable</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="theming">Theming</h1>
+<p>The theme system lets you switch the whole UI between looks (light, dark, or your own) at runtime.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Theme</code></td>
+<td>An interface of design tokens (colors, corner radius, border thickness)</td>
+</tr>
+<tr>
+<td><code>BaseTheme</code></td>
+<td>A mutable <code>Theme</code> implementation. Defaults are the light theme</td>
+</tr>
+<tr>
+<td><code>LightTheme</code>, <code>DarkTheme</code>, <code>CrimsonTheme</code></td>
+<td>The built-in themes (<code>CrimsonTheme</code> is black and red)</td>
+</tr>
+<tr>
+<td><code>ThemeManager</code></td>
+<td>The global registry. <code>setCurrent(theme)</code> re-styles everything on screen</td>
+</tr>
+<tr>
+<td><code>Themeable</code></td>
+<td>Implemented by anything that takes its look from a theme</td>
+</tr>
+<tr>
+<td><code>Overridable&lt;T&gt;</code></td>
+<td>The &quot;pinning&quot; primitive behind every themed property</td>
+</tr>
+</tbody>
+</table></div>
+<p>All are in <code>me.piitex.engine.ui.theme</code>.</p>
+<h2 id="switching-themes">Switching themes</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">ThemeManager.setCurrent(new DarkTheme()); // everything registered restyles immediately
+ThemeManager.setCurrent(new LightTheme());
+ThemeManager.setCurrent(null); // resets to a fresh LightTheme
+
+Theme active = ThemeManager.getCurrent();</code></pre></div>
+<p>Call it before building your UI to start dark, or any time afterwards (for example from a button) to switch live.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">ButtonOverlay toggle = new ButtonOverlay(&quot;Toggle theme&quot;, 150, 36);
+toggle.onAction(() -&gt; {
+    boolean dark = ThemeManager.getCurrent().getButtonBackground().getR() &lt; 0.5f;
+    ThemeManager.setCurrent(dark ? new LightTheme() : new DarkTheme());
+});</code></pre></div>
+<h2 id="what-follows-the-theme">What follows the theme</h2>
+<ul>
+<li>
+<p><strong>Widgets</strong> register themselves in their constructor: <a href="../overlays/text-overlay.html"><code>TextOverlay</code></a>, <a href="../overlays/button-overlay.html"><code>ButtonOverlay</code></a>, <a href="../overlays/text-field-overlay.html"><code>TextFieldOverlay</code></a>,
+<a href="../overlays/text-area-overlay.html"><code>TextAreaOverlay</code></a>, <a href="../overlays/checkbox-overlay.html"><code>CheckBoxOverlay</code></a>, <a href="../overlays/radio-button-overlay.html"><code>RadioButtonOverlay</code></a>, <a href="../overlays/dropdown-overlay.html"><code>DropdownOverlay</code></a>, <a href="../overlays/slider-overlay.html"><code>SliderOverlay</code></a>,
+<a href="../overlays/progress-bar-overlay.html"><code>ProgressBarOverlay</code></a>, <a href="../overlays/loading-spinner-overlay.html"><code>LoadingSpinnerOverlay</code></a>, <a href="../overlays/separator-overlay.html"><code>SeparatorOverlay</code></a>, <a href="../overlays/spinner-overlay.html"><code>SpinnerOverlay</code></a> (through its parts),
+and the divider in <a href="../containers/split-container.html"><code>SplitContainer</code></a>. <a href="../overlays/image-overlay.html"><code>ImageOverlay</code></a> and <a href="../overlays/icon-overlay.html"><code>IconOverlay</code></a> do not.</p>
+</li>
+<li>
+<p><strong><a href="../core/window.html"><code>Window</code></a></strong> registers itself, so its background follows <code>Theme.getWindowBackground()</code>.</p>
+</li>
+<li>
+<p><strong>Containers do not register on their own.</strong> Opt in on the ones that should look like themed panels:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">panel.useTheme();</code></pre></div>
+<p>Most containers only group children and stay transparent or whatever you set. Layouts, <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>
+(which also themes its scrollbar) and <a href="../containers/modal-container.html"><code>ModalContainer</code></a> panels are containers, so the same rule applies.
+<code>panel.useTheme(false)</code> goes back: the container returns to the plain look it had before and later theme changes pass it
+by, and <code>panel.isUsingTheme()</code> says which it is. In a <a href="../containers/layout-files.html">layout file</a> this is the <code>panel</code>
+property, <code>&quot;panel&quot;: true</code>.</p>
+</li>
+<li>
+<p>A themed panel takes the theme's panel <strong>effect</strong> too (<code>Theme.getContainerEffect()</code>), each panel making its own.</p>
+</li>
+<li>
+<p>Tooltips read the tooltip tokens from the current theme every time they draw.</p>
+</li>
+</ul>
+<h2 id="the-pinning-rule">The pinning rule</h2>
+<blockquote>
+<p><strong>A theme is a baseline, never the champion.</strong> Anything you set explicitly is pinned and a theme switch
+will not overwrite it.</p>
+</blockquote>
+<p>Each themed property is an <code>Overridable</code>:</p>
+<ul>
+<li><code>set(...)</code>, which is what every public setter calls, <strong>always applies and pins</strong> the value.</li>
+<li><code>applyTheme(...)</code>, which is what the theme system calls, applies only if nothing has pinned the value.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">ButtonOverlay a = new ButtonOverlay(&quot;A&quot;, 100, 30);
+ButtonOverlay b = new ButtonOverlay(&quot;B&quot;, 100, 30);
+
+b.getStyling().setBackgroundColor(Color.RED); // pinned
+
+ThemeManager.setCurrent(new DarkTheme());
+// a: dark button background (followed the theme)
+// b: still red (pinned)</code></pre></div>
+<p>Practical consequences:</p>
+<ol>
+<li><strong>Constructor colors are baselines.</strong> <code>new TextOverlay(&quot;x&quot;, 16f, Color.RED)</code> is themed to the theme's text
+color immediately. Call <code>setTextColor(Color.RED)</code> to pin red.</li>
+<li><strong>Call <code>useTheme()</code> before customizing.</strong> A property you customize afterwards is pinned. That is the intent.</li>
+<li><strong>Pins can be undone.</strong> <code>element.followTheme()</code> releases every pin on an element, its <code>Styling</code> and its own
+colors (text, fill, caret, ...), and applies the current theme at once. <code>getStyling().resetBackgroundColor()</code>
+and the other <code>resetXxx</code> methods undo one property. In your own widgets, <code>Overridable.clearExplicit()</code> releases
+a pin and puts back the last value the theme gave. Override <code>followTheme()</code> to clear your own properties, and
+call <code>super.followTheme()</code>.</li>
+<li><strong>The window background follows the same rule.</strong> <code>Window</code> registers itself, so its background tracks
+<code>Theme.getWindowBackground()</code> by default, and <code>Window.setBackgroundColor</code> pins it just like any other themed
+property. A pinned window background survives later theme switches. <code>Window.followThemeBackground()</code> unpins it
+and applies the current theme at once.</li>
+</ol>
+<h3 id="restyling-a-hand-styled-element">Restyling a hand-styled element</h3>
+<p>A color given through a setter is pinned, so a theme switch leaves it alone. For an element styled by hand (a badge,
+a toolbar band, a colored label), <code>element.onTheme(callback)</code> runs the callback now and again on every
+<code>ThemeManager.setCurrent</code>, so it sets its colors for the new theme and nothing needs rebuilding:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">badge.onTheme(theme -&gt; {
+    badge.getStyling().setBackgroundColor(theme.getAccentTint());
+    badge.setTextColor(theme.getText());
+});</code></pre></div>
+<p>Callbacks run in the order they were added, live as long as the element does, and do not stop the element's own themed
+look. For a plain panel, <a href="../containers/container.html"><code>useTheme()</code></a> already does this with the container tokens.</p>
+<h2 id="the-tokens">The tokens</h2>
+<p>Every token is a getter on <code>Theme</code>. A widget picks the tokens it needs.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getText()</code></td>
+<td>Text and labels of themed widgets</td>
+</tr>
+<tr>
+<td><code>getFieldBackground()</code></td>
+<td>Text field/area, dropdown, checkbox and radio box background</td>
+</tr>
+<tr>
+<td><code>getFieldHoverBackground()</code></td>
+<td>Same, while hovered</td>
+</tr>
+<tr>
+<td><code>getFieldBorder()</code></td>
+<td>Same, border; also slider ticks</td>
+</tr>
+<tr>
+<td><code>getPlaceholderText()</code></td>
+<td>Placeholder and prefix text, slider tick labels</td>
+</tr>
+<tr>
+<td><code>getCaret()</code></td>
+<td>Text caret</td>
+</tr>
+<tr>
+<td><code>getSelection()</code></td>
+<td>Text selection highlight, selected dropdown row</td>
+</tr>
+<tr>
+<td><code>getAccent()</code></td>
+<td>The app's accent: the fill and thumb of a slider, a progress bar's fill, a checkbox's tick, a radio's dot, the on side of a toggle</td>
+</tr>
+<tr>
+<td><code>getAccentTint()</code></td>
+<td>The accent as a faint wash: the selected row of a <a href="../containers/tree-view.html"><code>TreeView</code></a> and a <a href="../containers/table-view.html"><code>TableView</code></a></td>
+</tr>
+<tr>
+<td><code>getButtonBackground()</code> / <code>getButtonHoverBackground()</code> / <code>getButtonBorder()</code></td>
+<td><a href="../overlays/button-overlay.html"><code>ButtonOverlay</code></a></td>
+</tr>
+<tr>
+<td><code>getContainerBackground()</code> (<a href="colors-and-paints.html"><code>Paint</code></a>) / <code>getContainerBorder()</code></td>
+<td>A container that called <code>useTheme()</code>; separator lines. The background may be a gradient</td>
+</tr>
+<tr>
+<td><code>getContainerEffect()</code></td>
+<td>An <a href="backgrounds.html#backgrounds-in-files">effect</a> behind a themed container, as settings (a <code>Map</code>), or <code>null</code></td>
+</tr>
+<tr>
+<td><code>getScrollThumb()</code> / <code>getScrollTrack()</code></td>
+<td>Scrollbars; slider and progress track; split divider; spinner dots</td>
+</tr>
+<tr>
+<td><code>getWindowBackground()</code> (<a href="colors-and-paints.html"><code>Paint</code></a>)</td>
+<td>The window backdrop. May be a gradient, a scrolling one or a rainbow</td>
+</tr>
+<tr>
+<td><code>getWindowEffect()</code></td>
+<td>An <a href="backgrounds.html#backgrounds-in-files">effect</a> drawn over the backdrop, as settings (a <code>Map</code>), or <code>null</code></td>
+</tr>
+<tr>
+<td><code>getCornerRadius()</code></td>
+<td>Box rounding for themed controls (default <code>6</code>)</td>
+</tr>
+<tr>
+<td><code>getBorderThickness()</code></td>
+<td>Box border width for themed controls (default <code>1</code>)</td>
+</tr>
+<tr>
+<td><code>getTooltipBackground()</code> / <code>getTooltipBorder()</code> / <code>getTooltipText()</code> (<a href="colors-and-paints.html"><code>Paint</code></a>)</td>
+<td>Tooltip bubble. Each may be a gradient, a scrolling one or a rainbow</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-accent">The accent</h3>
+<p><code>getAccent()</code> is one place to set the color of everything that shows &quot;on&quot;, &quot;filled&quot; or &quot;chosen&quot;. Change it and the
+sliders, progress bars, check marks, radio dots, toggles and the selected row of a tree or a table all follow, unless
+one was given a color of its own with its setter (that one stays).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">BaseTheme brand = new DarkTheme();
+brand.setAccent(new Color(0.20f, 0.70f, 0.35f, 1f));      // slider fill, progress, tick, dot, toggle
+brand.setAccentTint(new Color(0.20f, 0.70f, 0.35f, 0.25f)); // the selected row
+ThemeManager.setCurrent(brand);</code></pre></div>
+<p>The light theme's accent is a medium blue and the dark theme's a lighter one; the crimson theme's is its red. A <code>Theme</code>
+written before the accent existed does not need to change: <code>getAccent()</code> and <code>getAccentTint()</code> are default methods that
+give the selection color, at full opacity for the accent.</p>
+<p>In a theme file they are <code>&quot;accent&quot;</code> and <code>&quot;accentTint&quot;</code>. To use the accent in a widget of your own, apply
+<code>theme.getAccent()</code> as its baseline in <code>applyTheme</code>, as the example below does.</p>
+<h2 id="making-your-own-theme">Making your own theme</h2>
+<p>Extend <code>BaseTheme</code> and set only the tokens you want to differ from the light defaults. That is how <code>DarkTheme</code>
+is built.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">public class OceanTheme extends BaseTheme {
+    public OceanTheme() {
+        setText(Color.WHITE);
+        setWindowBackground(new LinearGradient(new Color(0.02f, 0.10f, 0.22f, 1f), new Color(0.0f, 0.02f, 0.08f, 1f)));
+        setContainerBackground(new Color(0.05f, 0.16f, 0.30f, 1f));
+        setContainerBorder(new Color(0.20f, 0.45f, 0.70f, 1f));
+        setFieldBackground(new Color(0.08f, 0.22f, 0.40f, 1f));
+        setFieldHoverBackground(new Color(0.11f, 0.28f, 0.48f, 1f));
+        setFieldBorder(new Color(0.25f, 0.55f, 0.85f, 1f));
+        setButtonBackground(new Color(0.15f, 0.45f, 0.80f, 1f));
+        setButtonHoverBackground(new Color(0.20f, 0.55f, 0.92f, 1f));
+        setButtonBorder(new Color(0.40f, 0.70f, 1f, 1f));
+        setCaret(Color.WHITE);
+        setCornerRadius(10f);
+    }
+}</code></pre></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">ThemeManager.setCurrent(new OceanTheme());</code></pre></div>
+<p>You can also tweak an instance without subclassing:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">BaseTheme compact = new BaseTheme();
+compact.setCornerRadius(2f);
+compact.setBorderThickness(2f);
+ThemeManager.setCurrent(compact);</code></pre></div>
+<p><code>Theme</code> is a pure read interface. If you need tokens computed at runtime (from a config file, the OS, time of
+day), implement <code>Theme</code> directly instead of extending <code>BaseTheme</code>.</p>
+<h2 id="effects-and-gradients-in-a-theme">Effects and gradients in a theme</h2>
+<p>The window and panels can have more than a flat color. <code>setWindowBackground</code> and <code>setContainerBackground</code> take any
+<a href="colors-and-paints.html"><code>Paint</code></a>: a gradient, a scrolling one, a rainbow. <code>setWindowEffect</code> and <code>setContainerEffect</code> take the
+settings of a <a href="backgrounds.html#backgrounds-in-files">background effect</a>, which is a <code>Map</code> so a theme stays plain data:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">BaseTheme night = new DarkTheme();
+night.setWindowBackground(new ScrollingGradient(
+        List.of(new Color(0.04f, 0.04f, 0.12f, 1f), new Color(0.16f, 0.06f, 0.28f, 1f)), 90f, 40f));
+night.setWindowEffect(Map.of(&quot;type&quot;, &quot;constellation&quot;, &quot;particleCount&quot;, 90));
+night.setContainerBackground(new LinearGradient(new Color(0.12f, 0.12f, 0.2f, 1f), new Color(0.08f, 0.08f, 0.14f, 1f), 90f));
+ThemeManager.setCurrent(night);</code></pre></div>
+<p>An effect is made for each window or panel from the settings, as it has state of its own, and a later <code>setCurrent</code> changes
+the one that is showing instead of starting it over. An effect an app sets itself (<code>window.setBackground</code>,
+<code>element.setBackground</code>) is pinned and a theme leaves it alone. A picture an effect names is looked for in
+<code>Theme.assetBase()</code>: the working folder, or for <code>ThemeFile.load</code> the folder of the file.</p>
+<p>A theme that implements <code>Theme</code> itself gets <code>null</code> effects and the working folder from the defaults.</p>
+<h2 id="theme-files">Theme files</h2>
+<p><code>ThemeFile</code> reads and writes a theme as JSON, so an app's look is data. <code>ThemeManager.setCurrent(ThemeFile.load(&quot;theme.json&quot;))</code>
+before the window is made is all an app needs. The <a href="https://github.com/piitex/RenGL/blob/v0.2.0/README.md" target="_blank" rel="noopener" class="ext">RenGL Editor</a> edits this file.</p>
+<div class="code"><div class="code-bar"><span>json</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;base&quot;: &quot;dark&quot;,
+  &quot;buttonBackground&quot;: &quot;#9E1221&quot;,
+  &quot;cornerRadius&quot;: 4,
+  &quot;windowBackground&quot;: { &quot;type&quot;: &quot;gradient&quot;, &quot;colors&quot;: [&quot;#101020&quot;, &quot;#2A1040&quot;], &quot;angle&quot;: 90, &quot;scroll&quot;: 30 },
+  &quot;windowEffect&quot;: { &quot;type&quot;: &quot;constellation&quot;, &quot;particleCount&quot;: 90 },
+  &quot;containerBackground&quot;: &quot;#1B1B24&quot;
+}</code></pre></div>
+<p>A file need only say what differs from its <code>base</code>, <code>&quot;light&quot;</code>, <code>&quot;dark&quot;</code> or <code>&quot;crimson&quot;</code>. Colors are <code>&quot;#RRGGBB&quot;</code>, <code>&quot;#RRGGBBAA&quot;</code> or
+<code>[r, g, b, a]</code>. <code>windowBackground</code>, <code>containerBackground</code>, <code>tooltipBackground</code>, <code>tooltipBorder</code> and <code>tooltipText</code> are <a href="colors-and-paints.html#paints-in-files">paints</a>; <code>windowEffect</code>
+and <code>containerEffect</code> are effect settings, or <code>null</code> for none. <code>ThemeFile.save</code> writes every setting, so a saved file stands
+on its own, and <code>ThemeFile.tokens()</code> lists the settings with their labels, groups, types and a tooltip that says what each changes, for a tool.</p>
+<h2 id="making-your-own-widget-themeable">Making your own widget themeable</h2>
+<p>Implement <code>Themeable</code>, route every themed property through <code>Overridable</code> (or <a href="styling.html"><code>Styling</code></a>'s <code>applyThemeXxx</code>), and
+register <strong>at the end of your constructor</strong>, after your fields exist:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">public class Badge extends Overlay implements Themeable {
+    private final Overridable&lt;Color&gt; accent = new Overridable&lt;&gt;(Color.BLUE);
+
+    public Badge(double width, double height) {
+        setWidth(width);
+        setHeight(height);
+        ThemeManager.register(this); // applies the current theme immediately, so do this last
+    }
+
+    public void setAccent(Color color) {
+        accent.set(color); // explicit: pins it
+    }
+
+    @Override
+    public void applyTheme(Theme theme) {
+        getStyling().applyThemeBackgroundColor(theme.getButtonBackground()); // baseline, not pinned
+        accent.applyTheme(theme.getAccent()); // baseline, not pinned
+    }
+
+    @Override
+    public void render(Renderer renderer) {
+        super.render(renderer);
+        renderer.drawCircle((float) (getX() + getWidth() / 2), (float) (getY() + getHeight() / 2),
+                (float) Math.min(getWidth(), getHeight()) / 4f, accent.get());
+    }
+}</code></pre></div>
+<p><strong>Do not</strong> call the public setters (for example <code>getStyling().setBackgroundColor</code>) from inside <code>applyTheme</code>, or from a
+constructor that seeds a default. That would pin the value and permanently block the theme. Use the <code>applyThemeXxx</code>
+methods.</p>
+<p><strong>Beware subclassing a themed widget and adding fields.</strong> <a href="../overlays/text-overlay.html"><code>TextOverlay</code></a>'s constructor registers <code>this</code>, and the
+theme is applied immediately, calling your overridden <code>applyTheme</code> <em>before</em> your subclass's own fields have been
+initialized. Guard against <code>null</code> fields inside <code>applyTheme</code>, or extend <a href="../core/overlay.html"><code>Overlay</code></a> as above.</p>
+<p><code>ThemeManager</code> holds only weak references, so an unreferenced element is collected normally. <code>ThemeManager.unregister</code>
+stops a themeable being re-themed, which is what <code>Container.useTheme(false)</code> does.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ThemeManager</code></td>
+<td><code>getCurrent()</code>, <code>setCurrent(Theme)</code>, <code>register(Themeable)</code>, <code>unregister(Themeable)</code>, <code>using(Theme, Supplier)</code></td>
+</tr>
+<tr>
+<td><code>Themeable</code></td>
+<td><code>applyTheme(Theme)</code></td>
+</tr>
+<tr>
+<td><code>Overridable&lt;T&gt;</code></td>
+<td><code>get()</code>, <code>set(T)</code> (pins), <code>applyTheme(T)</code> (respects pin), <code>clearExplicit()</code> (unpins), <code>isExplicit()</code></td>
+</tr>
+<tr>
+<td><a href="../containers/container.html"><code>Container</code></a></td>
+<td><code>useTheme()</code>, <code>useTheme(boolean)</code>, <code>isUsingTheme()</code></td>
+</tr>
+<tr>
+<td><a href="../core/element.html"><code>Element</code></a></td>
+<td><code>applyThemeBackground</code>, <code>applyThemeEffect</code>, <code>resetBackground</code>, <code>isBackgroundSet</code></td>
+</tr>
+<tr>
+<td><code>ThemeFile</code></td>
+<td><code>load</code>, <code>parse</code>, <code>save</code>, <code>toJson</code>, <code>tokens()</code>, <code>builtIn(id)</code>, <code>builtIns()</code>, <code>copy(Theme)</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="styling.html"><small>← Previous</small>Styling</a><a class="next" href="backgrounds.html"><small>Next →</small>Backgrounds</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/styling/theming.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#switching-themes">Switching themes</a></li><li class="l2"><a href="#what-follows-the-theme">What follows the theme</a></li><li class="l2"><a href="#the-pinning-rule">The pinning rule</a></li><li class="l3"><a href="#restyling-a-hand-styled-element">Restyling a hand-styled element</a></li><li class="l2"><a href="#the-tokens">The tokens</a></li><li class="l3"><a href="#the-accent">The accent</a></li><li class="l2"><a href="#making-your-own-theme">Making your own theme</a></li><li class="l2"><a href="#effects-and-gradients-in-a-theme">Effects and gradients in a theme</a></li><li class="l2"><a href="#theme-files">Theme files</a></li><li class="l2"><a href="#making-your-own-widget-themeable">Making your own widget themeable</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

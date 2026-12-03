@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenes – RenGL docs</title>
+  <meta name="description" content="The scene layer (me.piitex.engine.render3d.scene) is a small ready-made renderer: a tree of nodes with meshes and materials, a camera, some lights, and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html" aria-current="page">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Scenes</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#scene3d">Scene3D</a></li><li class="l3"><a href="#preloading">Preloading</a></li><li class="l3"><a href="#the-update-handler">The update handler</a></li><li class="l2"><a href="#node3d">Node3D</a></li><li class="l2"><a href="#mesh">Mesh</a></li><li class="l2"><a href="#material">Material</a></li><li class="l2"><a href="#texturedata">TextureData</a></li><li class="l3"><a href="#animated-screens">Animated screens</a></li><li class="l3"><a href="#clicking-on-a-screen">Clicking on a screen</a></li><li class="l3"><a href="#an-interface-on-a-screen">An interface on a screen</a></li><li class="l2"><a href="#light">Light</a></li><li class="l2"><a href="#camera">Camera</a></li><li class="l2"><a href="#orbit-controls">Orbit controls</a></li><li class="l2"><a href="#picking">Picking</a></li><li class="l3"><a href="#hit">Hit</a></li><li class="l3"><a href="#how-it-decides">How it decides</a></li><li class="l2"><a href="#math-types">Math types</a></li><li class="l2"><a href="#under-the-hood">Under the hood</a></li><li class="l2"><a href="#frustum-culling">Frustum culling</a></li><li class="l2"><a href="#occlusion-culling">Occlusion culling</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="scenes">Scenes</h1>
+<p>The scene layer (<code>me.piitex.engine.render3d.scene</code>) is a small ready-made renderer: a tree of nodes with meshes and
+materials, a camera, some lights, and one forward pass that shades them. <code>Scene3D</code> is a
+<a href="viewport-3d.html#content"><code>Viewport3D.Content</code></a>, so a <a href="viewport-3d.html"><code>Viewport3D</code></a> or a
+<a href="background-3d.html"><code>Background3D</code></a> shows it directly.</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-text">Scene3D ──┬── root Node3D ──┬── Node3D (mesh + material)
+          │                 └── Node3D ── Node3D ...   children move with their parent
+          ├── Camera
+          ├── lights (up to 64 shaded at once), up to 8 of them can cast shadows
+          ├── skybox, background colour, ambient light
+          └── animation players, update handler</code></pre></div>
+<p>Everything is drawn by one forward renderer: classic (Lambert and Blinn-Phong) or <a href="#material">physically based</a>
+shading with normal, metallic-roughness, occlusion and emissive maps, <a href="lighting.html#shadows">shadows</a> from directional, spot
+and point lights (several at once, with cascades for the sun), a <a href="lighting.html#skybox">skybox</a> that can <a href="lighting.html#light-from-the-sky">light the scene and be reflected</a>,
+mipmapped and anisotropically filtered textures, alpha blending, <a href="instancing.html">instanced</a> drawing, <a href="animation.html">skinned meshes and
+animation</a>, depth testing, back-face culling and <a href="#frustum-culling">frustum culling</a>. For models from
+files see <a href="models.html">Models</a>; for your own shaders see <a href="custom-rendering.html">Custom rendering</a>.</p>
+<h2 id="scene3d">Scene3D</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">Scene3D scene = new Scene3D();
+scene.add(new Node3D(&quot;box&quot;, Mesh.cube(1f), new Material(Color.RED)));
+scene.setBackground(new Color(0.08f, 0.1f, 0.17f, 1f));
+scene.setAmbient(Color.WHITE, 0.15f);</code></pre></div>
+<p>A new scene already has a soft ambient light and one white directional light, so the first thing you add is visible.
+Call <code>scene.lights().clear()</code> for different lighting.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root()</code></td>
+<td>The top of the node tree. Everything under it is drawn</td>
+</tr>
+<tr>
+<td><code>add(Node3D)</code></td>
+<td>Shorthand for <code>root().add(node)</code>. Returns the scene, so calls chain</td>
+</tr>
+<tr>
+<td><code>camera()</code></td>
+<td>The scene's <a href="#camera"><code>Camera</code></a></td>
+</tr>
+<tr>
+<td><code>lights()</code></td>
+<td>The live <code>List&lt;Light&gt;</code>: add and remove directly. Up to <code>Scene3D.MAX_LIGHTS</code> (64) are shaded in a frame; with more, the ones that matter are chosen, see <a href="lighting.html#gotchas">Lighting</a></td>
+</tr>
+<tr>
+<td><code>setBackground(Color)</code> / <code>getBackground()</code></td>
+<td>The colour the picture is cleared to. Default dark blue-grey</td>
+</tr>
+<tr>
+<td><code>setAmbient(Color, float intensity)</code></td>
+<td>Light that reaches every surface from every side, so nothing is pitch black. Intensity <code>0</code> turns it off</td>
+</tr>
+<tr>
+<td><code>getAmbient()</code> / <code>getAmbientIntensity()</code></td>
+<td>Read them back</td>
+</tr>
+<tr>
+<td><code>setSkybox(Skybox)</code> / <code>getSkybox()</code></td>
+<td>The sky drawn behind everything, see <a href="lighting.html#skybox">Skybox</a></td>
+</tr>
+<tr>
+<td><code>setFog(Color, float density)</code> / <code>setFog(Color, density, heightFalloff)</code></td>
+<td>Fades distant things into a colour, see <a href="lighting.html#fog">Fog</a>. Off by default</td>
+</tr>
+<tr>
+<td><code>setShadowMapSize(int)</code>, <code>setShadowDistance(float)</code>, <code>setShadowBias(float)</code>, <code>setShadowSoftness(float)</code></td>
+<td>The default quality of <a href="lighting.html#shadows">shadows</a>, for lights that don't set their own with <code>Light.setShadows</code></td>
+</tr>
+<tr>
+<td><code>setShadowAtlasSize(int)</code></td>
+<td>The largest width and height of the picture all shadows share (<code>4096</code>), see <a href="lighting.html#which-lights-get-shadows">Which lights get shadows</a></td>
+</tr>
+<tr>
+<td><code>setToneMapping(ToneMapping)</code> / <code>setExposure(float)</code></td>
+<td>Bends light brighter than white into the screen's range (<code>NONE</code>, <code>REINHARD</code>, <code>ACES</code>), after scaling it by the exposure; see <a href="lighting.html#tone-mapping-and-exposure">Tone mapping</a>. <code>NONE</code> and <code>1</code> by default, which change nothing</td>
+</tr>
+<tr>
+<td><code>setEnvironmentLighting(float)</code> / <code>getEnvironmentLighting()</code></td>
+<td>Light and reflections from the skybox, <code>0</code> (off, the default) or more, see <a href="lighting.html#light-from-the-sky">Light from the sky</a></td>
+</tr>
+<tr>
+<td><code>getStats()</code></td>
+<td>A <code>Scene3D.Stats(nodes, culled, instances, drawCalls, shadowViews, shadowAtlasWidth, shadowAtlasHeight, clusteredLights, occluded, glowLights)</code> for the last time the scene was drawn, see <a href="#frustum-culling">Frustum culling</a>, <a href="#occlusion-culling">Occlusion culling</a>, <a href="lighting.html#many-lights">Many lights</a> and <a href="lighting.html#which-lights-get-shadows">Which lights get shadows</a></td>
+</tr>
+<tr>
+<td><code>setLightMode(LightMode)</code> / <code>getLightMode()</code></td>
+<td><code>AUTO</code> (the default), <code>DIRECT</code> or <code>CLUSTERED</code>: whether point and spot lights are sorted into a grid, see <a href="lighting.html#many-lights">Many lights</a></td>
+</tr>
+<tr>
+<td><code>setOcclusionCulling(boolean)</code> / <code>isOcclusionCulling()</code></td>
+<td>Leaves out what is hidden behind nodes marked with <code>setOccluder</code>, see <a href="#occlusion-culling">Occlusion culling</a>. Off by default</td>
+</tr>
+<tr>
+<td><code>animate(AnimationPlayer)</code> / <code>stopAnimating(AnimationPlayer)</code></td>
+<td>Registers a player that advances once per frame, see <a href="animation.html">Animation</a></td>
+</tr>
+<tr>
+<td><code>animate(LightAnimation)</code> / <code>stopAnimating(LightAnimation)</code></td>
+<td>Registers a blinking-light animation that advances once per frame, see <a href="lighting.html#blinking-lights">Blinking lights</a></td>
+</tr>
+<tr>
+<td><code>setUpdateHandler(UpdateHandler)</code></td>
+<td>Runs once per frame before the scene is drawn, see below</td>
+</tr>
+<tr>
+<td><code>preload(Node3D)</code> / <code>preload(Skybox)</code></td>
+<td>Uploads meshes and textures ahead of the frame that shows them, see <a href="#preloading">Preloading</a></td>
+</tr>
+<tr>
+<td><code>setPreloadBudget(float)</code> / <code>getPreloadBudget()</code></td>
+<td>Milliseconds per frame spent on preloading, 4 by default</td>
+</tr>
+<tr>
+<td><code>pick(x, y, width, height)</code></td>
+<td>The nearest <a href="#picking"><code>Hit</code></a> under a point of the picture, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>pick(Ray)</code> / <code>pickAll(Ray)</code></td>
+<td>The nearest hit along a ray, or all of them nearest first. See <a href="#picking">Picking</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="preloading">Preloading</h3>
+<p>A mesh or texture goes to the GPU the first time a frame draws it, so a big model added to a running scene stalls
+that frame while its buffers and textures upload. <code>preload</code> does the same work a little each frame instead:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">model.root().setVisible(false);          // hidden nodes are uploaded too
+scene.add(model.root());
+Preload loading = scene.preload(model.root());
+loading.onDone(() -&gt; model.root().setVisible(true));
+bar.setProgress(loading.getProgress());  // 0 to 1, from the render thread</code></pre></div>
+<p>Each frame uploads items until the budget (<code>setPreloadBudget</code>, 4 ms) is spent, and always at least one, so a single
+huge texture still takes its whole time in one frame. A mesh or texture shared by several nodes counts once.
+<code>preload(Skybox)</code> does the same for a sky's pictures, and also works out its light when
+<a href="lighting.html#light-from-the-sky">environment lighting</a> is on. A <a href="viewport-3d.html#drawing-only-when-needed">viewport that is not continuous</a>
+keeps drawing frames until the preload is done.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>Preload</code></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isDone()</code></td>
+<td>True once everything is uploaded (also true when there was nothing to upload)</td>
+</tr>
+<tr>
+<td><code>getProgress()</code> / <code>getTotal()</code></td>
+<td>A fraction from 0 to 1, and the number of meshes and textures</td>
+</tr>
+<tr>
+<td><code>onDone(Runnable)</code></td>
+<td>Runs on the render thread when it finishes, or at once if it already has</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shaders are a separate cost: a feature the scene has not used yet, such as the first shadow or a new custom filter,
+compiles its program on the frame that first needs it. Pipelines for the plain scene are built when it starts.</p>
+<h3 id="the-update-handler">The update handler</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">scene.setUpdateHandler((s, delta) -&gt; cube.rotate(Vec3.UP, delta * 0.6f));</code></pre></div>
+<p>The handler is where scene logic goes: it runs on the render thread right before the scene draws, <strong>once per frame</strong>,
+with <code>delta</code> in seconds, after the <a href="animation.html">animation players</a> have advanced.
+Changing nodes, lights or the camera there is safe. The scene's data is plain Java, so it can be built on any thread,
+but change it <em>while it is drawn</em> only from the render thread.</p>
+<blockquote>
+<p><strong>Several viewports:</strong> a scene shown by more than one viewport still runs its update handler once per frame, before
+the first of them draws, so animation by <code>delta</code> runs at the right speed. The other viewports draw the updated scene.
+A viewport that is <a href="viewport-3d.html#drawing-only-when-needed">not continuous</a> only runs the handler when it draws.</p>
+</blockquote>
+<h2 id="node3d">Node3D</h2>
+<p>A thing in the scene: a position, rotation and scale relative to its parent, optionally a mesh drawn with a material,
+and any number of children that move with it. A node with no mesh is a handle for grouping and moving things together.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Node3D arm = new Node3D(&quot;arm&quot;);                 // a group
+Node3D hand = new Node3D(&quot;hand&quot;, Mesh.sphere(0.2f, 24, 12), new Material(Color.ORANGE));
+hand.setPosition(0, 0, 1.5f);
+arm.add(hand);
+scene.add(arm);
+arm.rotate(Vec3.UP, 0.5f);                      // the hand swings with it</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new Node3D(name)</code> / <code>new Node3D(name, mesh, material)</code></td>
+<td>A group, or a drawable node</td>
+</tr>
+<tr>
+<td><code>getName()</code> / <code>setName(String)</code></td>
+<td>Names are for <code>find</code>; they need not be unique</td>
+</tr>
+<tr>
+<td><code>add(Node3D)</code> / <code>remove(Node3D)</code></td>
+<td>Adding takes the child from its previous parent. A node can't be added under itself or its descendants</td>
+</tr>
+<tr>
+<td><code>getParent()</code> / <code>getChildren()</code></td>
+<td>Read-only view of the children</td>
+</tr>
+<tr>
+<td><code>setMesh</code> / <code>getMesh</code>, <code>setMaterial</code> / <code>getMaterial</code></td>
+<td>The drawable part. A node with a mesh and no material is drawn with a plain default material</td>
+</tr>
+<tr>
+<td><code>setVisible(boolean)</code> / <code>isVisible()</code></td>
+<td>A node that isn't visible hides itself and everything under it</td>
+</tr>
+<tr>
+<td><code>setPickable(boolean)</code> / <code>isPickable()</code></td>
+<td>Whether <a href="#picking">picking</a> can hit this node's own mesh. On by default; its children are tested either way</td>
+</tr>
+<tr>
+<td><code>setCastShadow(boolean)</code> / <code>setReceiveShadow(boolean)</code></td>
+<td>Whether the mesh throws a <a href="lighting.html#shadows">shadow</a> and whether shadows fall on it. Both on by default</td>
+</tr>
+<tr>
+<td><code>setInstances(Instances)</code> / <code>getInstances()</code></td>
+<td>Draws the mesh once per <a href="instancing.html">instance</a>, in one call</td>
+</tr>
+<tr>
+<td><code>setSkin(Skin)</code> / <code>getSkin()</code></td>
+<td>Makes the mesh follow the joints of a <a href="animation.html">skin</a></td>
+</tr>
+<tr>
+<td><code>setMorphWeights(float...)</code> / <code>setMorphWeight(i, w)</code> / <code>getMorphWeights()</code></td>
+<td>Mixes the mesh's <a href="animation.html#morph-targets">blend shapes</a></td>
+</tr>
+<tr>
+<td><code>setFrustumCulled(boolean)</code></td>
+<td>Whether the node is skipped when outside the view (on by default), see <a href="#frustum-culling">Frustum culling</a></td>
+</tr>
+<tr>
+<td><code>setOccluder(boolean)</code></td>
+<td>Lets the node hide what is behind it when the scene has <a href="#occlusion-culling">occlusion culling</a> on. Off by default</td>
+</tr>
+<tr>
+<td><code>setSortTriangles(boolean)</code></td>
+<td>Draws the triangles of a see-through mesh far to near each frame, for shapes that fold over themselves. Off by default; see <a href="#material">Material</a></td>
+</tr>
+<tr>
+<td><code>setPosition(Vec3)</code> / <code>setPosition(x, y, z)</code></td>
+<td>Position in the parent's space</td>
+</tr>
+<tr>
+<td><code>setRotation(Quat)</code></td>
+<td>Rotation in the parent's space</td>
+</tr>
+<tr>
+<td><code>rotate(Vec3 axis, float radians)</code></td>
+<td>Turns by that much on top of the current rotation</td>
+</tr>
+<tr>
+<td><code>setScale(Vec3)</code> / <code>setScale(float)</code></td>
+<td>Non-uniform or uniform</td>
+</tr>
+<tr>
+<td><code>setLocalMatrix(Mat4)</code></td>
+<td>Sets position, rotation and scale from a matrix; shear is dropped</td>
+</tr>
+<tr>
+<td><code>localMatrix()</code> / <code>worldMatrix()</code></td>
+<td>The transform relative to the parent, and in the scene</td>
+</tr>
+<tr>
+<td><code>find(String name)</code></td>
+<td>The first node with that name in this node and its descendants, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>traverse(Consumer&lt;Node3D&gt;)</code></td>
+<td>Visits this node and everything under it</td>
+</tr>
+<tr>
+<td><code>bounds()</code></td>
+<td>The box around this node's meshes and its descendants', in scene space; <code>null</code> when there is no mesh</td>
+</tr>
+<tr>
+<td><code>copy()</code></td>
+<td>A copy of the node and its descendants. Meshes, materials and textures are shared, so copying a loaded model costs no GPU memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nodes are not thread-safe. Change them from the render thread, or while the scene isn't drawing.</p>
+<h2 id="mesh">Mesh</h2>
+<p>Triangle geometry held in ordinary memory: positions, normals and texture coordinates with 32-bit indices. A mesh knows
+nothing about the GPU. The scene uploads it the first time it draws it and keeps it there while it is in use, so one mesh
+can be shared by any number of nodes, viewports and windows, and can be built on any thread. A mesh's geometry is
+immutable; what moves it is a node's transform, a skin or morph weights.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">Mesh cube = Mesh.cube(1.2f);              // size; flat faces, the whole texture on each
+Mesh ball = Mesh.sphere(0.75f, 48, 24);   // radius, segments around, rings pole to pole
+Mesh floor = Mesh.plane(14, 14);          // width (X), depth (Z); on the XZ plane facing +Y</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mesh.cube(size)</code></td>
+<td>Centred on the origin</td>
+</tr>
+<tr>
+<td><code>Mesh.sphere(radius, segments, rings)</code></td>
+<td>Centred on the origin; the texture wraps like a world map. At least 3 segments and 2 rings</td>
+</tr>
+<tr>
+<td><code>Mesh.plane(width, depth)</code></td>
+<td>Centred on the origin; the texture's top edge is at -Z</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your own geometry:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">Mesh quad = new Mesh(
+        new float[]{-1, 0, 0,  1, 0, 0,  1, 2, 0,  -1, 2, 0},   // x, y, z per vertex
+        null,                                                    // normals: null computes smooth ones
+        new float[]{0, 1,  1, 1,  1, 0,  0, 0},                  // u, v per vertex, or null
+        new int[]{0, 1, 2,  0, 2, 3});                           // three indices per triangle</code></pre></div>
+<p><strong>Lines.</strong> <code>Mesh.lines(positions, segments)</code> makes a mesh of line segments, two indices each, drawn one pixel wide: an
+outline, a path, a grid, a debug shape (the <a href="physics.html#seeing-the-colliders">collider view</a> is made of them).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">Mesh cross = Mesh.lines(new float[]{-1, 0, 0,  1, 0, 0,  0, -1, 0,  0, 1, 0}, new int[]{0, 1, 2, 3});
+scene.add(new Node3D(&quot;cross&quot;, cross, new Material(Color.RED).setUnlit(true)));</code></pre></div>
+<p>A node with a line mesh is drawn unlit in its material's colour whatever the material says, casts no shadow, and can't be
+picked or turned into a physics shape. <code>mesh.isLines()</code> tells the two kinds apart.</p>
+<p><strong>A second set of texture coordinates</strong> (<code>setUvs2</code>) is for a texture laid out apart from the colour texture, usually a
+baked light or occlusion map: give the textures that read it <code>Material.setTexCoordSet(slot, 1)</code>.</p>
+<p>A mesh can also carry <a href="animation.html#morph-targets">morph targets</a> (<code>setMorphTargets</code>) and <a href="animation.html#skins">skinning</a>
+(<code>setSkinning</code>). Set skinning before the mesh is first drawn, as the scene reads it once when it uploads the mesh; morph
+targets can be added at any time.</p>
+<p>The constructor checks its arrays and throws <code>IllegalArgumentException</code> for a mismatch or an index out of range.
+<code>bounds()</code>, <code>vertexCount()</code> and <code>indexCount()</code> read the result. Triangles that are counter-clockwise seen from outside
+are front faces, and texture coordinates start at the top-left of the image.</p>
+<h2 id="material">Material</h2>
+<p>How a surface looks: a colour, an optional texture, and how it reacts to light. The final colour is the <strong>texture times
+the colour</strong>, so a white colour shows the texture as it is. Every setter returns the material, so calls chain.</p>
+<p>There are two ways to shade a surface:</p>
+<ul>
+<li><strong>Classic</strong> (the default) is a Lambert diffuse term plus a Blinn-Phong highlight, controlled by <code>setSpecular</code> and
+<code>setShininess</code>. It is simple and cheap, and good for flat-coloured shapes.</li>
+<li><strong>Physically based (PBR)</strong> is the metallic-roughness model glTF uses: a surface has a <em>metallic</em> amount and a
+<em>roughness</em>, and the maps below can vary them across it. It looks right under any light, and is what glTF models load
+as. Setting any PBR property (<code>setMetallic</code>, <code>setRoughness</code>, a map, or an emissive colour) switches the material to
+PBR; <code>setPbr(true)</code> switches to it with the defaults, <code>setPbr(false)</code> goes back.</li>
+</ul>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">Material blue = new Material(new Color(0.25f, 0.6f, 0.95f, 1f)).setSpecular(0.5f);                // classic
+Material gold = new Material(new Color(1f, 0.78f, 0.34f, 1f)).setMetallic(1f).setRoughness(0.25f);   // PBR
+Material brick = new Material(TextureData.load(Path.of(&quot;brick_color.png&quot;)))
+        .setNormalTexture(TextureData.load(Path.of(&quot;brick_normal.png&quot;)))
+        .setRoughness(0.9f);
+Material lamp = new Material(Color.BLACK).setEmissive(Color.WHITE, 3f);                           // glows
+Material glass = new Material(new Color(0.6f, 0.8f, 1f, 0.35f)).setBlend(true).setDoubleSided(true);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new Material()</code> / <code>new Material(Color)</code> / <code>new Material(TextureData)</code></td>
+<td>white</td>
+<td>The colour, or the texture to start from</td>
+</tr>
+<tr>
+<td><code>setColor(Color)</code> / <code>setColor(r, g, b, a)</code></td>
+<td>white</td>
+<td>Colours are written like the UI's, what you see on screen</td>
+</tr>
+<tr>
+<td><code>setTexture(TextureData)</code></td>
+<td>none</td>
+<td>The base colour picture, see <a href="#texturedata">TextureData</a></td>
+</tr>
+<tr>
+<td><code>setSpecular(float)</code></td>
+<td><code>0.3</code></td>
+<td>Classic: highlight strength, <code>0</code> matte to <code>1</code></td>
+</tr>
+<tr>
+<td><code>setShininess(float)</code></td>
+<td><code>32</code></td>
+<td>Classic: highlight tightness, a few for a broad glow, a few hundred for a pin-point shine</td>
+</tr>
+<tr>
+<td><code>setUnlit(boolean)</code></td>
+<td><code>false</code></td>
+<td>Skips lighting; the surface is drawn in its plain colour</td>
+</tr>
+<tr>
+<td><code>setDoubleSided(boolean)</code></td>
+<td><code>false</code></td>
+<td>Draws the back of triangles too, lit from the side that faces the camera. Off skips them</td>
+</tr>
+<tr>
+<td><code>setAdditive(boolean)</code></td>
+<td><code>false</code></td>
+<td>Adds the colour, times its alpha, to what is behind instead of mixing: for light-like things (flames, sparks, glows). Turns blending on; drawn with the blended nodes, casts no shadow, and fades out in fog</td>
+</tr>
+<tr>
+<td><code>setBlend(boolean)</code></td>
+<td><code>false</code></td>
+<td>Mixes the surface with what is behind it by its alpha. Blended nodes are drawn after the solid ones, farthest first, <strong>ordered by the middle of each one's mesh</strong> (and each copy of an <a href="instancing.html">instanced</a> node on its own), so overlapping see-through nodes can still look wrong where they interpenetrate. A single mesh whose own triangles fold over each other is drawn right with <code>node.setSortTriangles(true)</code>, which sorts them every frame on the CPU. They test against the depth buffer but don't write to it. Blended surfaces do not cast shadows</td>
+</tr>
+<tr>
+<td><code>setUvTransform(offsetU, offsetV, scaleU, scaleV, rotation)</code> / <code>setUvScale(float)</code></td>
+<td>none</td>
+<td>Moves, turns and stretches all of the material's textures over the surface (glTF's <code>KHR_texture_transform</code>): scale, then turn by the rotation in radians, then offset. A scale above 1 tiles the texture; changing the offset every frame scrolls it (water, a screen, a conveyor belt)</td>
+</tr>
+<tr>
+<td><code>setTexCoordSet(Slot, 0 or 1)</code></td>
+<td><code>0</code></td>
+<td>Makes one texture (<code>BASE_COLOR</code>, <code>NORMAL</code>, <code>METALLIC_ROUGHNESS</code>, <code>OCCLUSION</code>, <code>EMISSIVE</code> or <code>HEIGHT</code>) read the mesh's second set of texture coordinates (<code>Mesh.setUvs2</code>), for a baked light or occlusion map laid out apart from the colour texture. A mesh without a second set gives set 1 the first</td>
+</tr>
+<tr>
+<td><code>setAlphaCutoff(float)</code></td>
+<td><code>0</code></td>
+<td>Pixels whose alpha (texture times colour) is below this are not drawn at all: a cut-out for leaves and fences that needs no sorting. <code>0</code> draws everything. Cut-outs cast shadows with their holes</td>
+</tr>
+<tr>
+<td><code>setPbr(boolean)</code></td>
+<td><code>false</code></td>
+<td>Physically based shading, see above</td>
+</tr>
+<tr>
+<td><code>setMetallic(float)</code></td>
+<td><code>0</code></td>
+<td>PBR: <code>0</code> for plastic, wood and stone, <code>1</code> for bare metal, which tints its reflections with the colour. Multiplied with the blue channel of the metallic-roughness map</td>
+</tr>
+<tr>
+<td><code>setRoughness(float)</code></td>
+<td><code>0.5</code></td>
+<td>PBR: <code>0</code> for a mirror-sharp highlight to <code>1</code> for fully matte. Multiplied with the green channel of the metallic-roughness map</td>
+</tr>
+<tr>
+<td><code>setNormalTexture(TextureData)</code></td>
+<td>none</td>
+<td>PBR: a tangent-space normal map, for bumps and dents on a flat surface. Needs the mesh's texture coordinates. Green is up (the glTF and OpenGL convention)</td>
+</tr>
+<tr>
+<td><code>setNormalScale(float)</code></td>
+<td><code>1</code></td>
+<td>How strongly the normal map bends the surface, <code>0</code> for flat</td>
+</tr>
+<tr>
+<td><code>setMetallicRoughnessTexture(TextureData)</code></td>
+<td>none</td>
+<td>PBR: roughness in green, metallic in blue (the glTF layout)</td>
+</tr>
+<tr>
+<td><code>setOcclusionTexture(TextureData)</code></td>
+<td>none</td>
+<td>PBR: baked shadowing in creases, in the red channel. It dims the ambient light</td>
+</tr>
+<tr>
+<td><code>setEmissive(Color, strength)</code> / <code>setEmissive(r, g, b)</code></td>
+<td>black</td>
+<td>PBR: light the surface gives off whatever the lights do. The <code>Color</code> form takes a screen colour; the <code>float</code> form is linear light, like glTF</td>
+</tr>
+<tr>
+<td><code>setEmissiveTexture(TextureData)</code></td>
+<td>none</td>
+<td>PBR: a picture of that glow, times the emissive colour</td>
+</tr>
+<tr>
+<td><code>setHeightTexture(TextureData)</code></td>
+<td>none</td>
+<td>PBR: how high each point of the surface is, white high and black low, read from the red channel. The surface is drawn as if it had that relief (parallax occlusion mapping): what is lower moves behind what is higher as the camera moves. The geometry is not changed, so the outline, shadows and collision stay flat. Reads the first set of texture coordinates unless <code>setTexCoordSet(HEIGHT, 1)</code> says otherwise; the moved coordinates are used by every texture of the material</td>
+</tr>
+<tr>
+<td><code>setHeightScale(float)</code></td>
+<td><code>0.05</code></td>
+<td>How far down the black parts of the height map are from the white, in world units, from <code>0</code> (flat) to <code>Material.MAX_HEIGHT_SCALE</code> (<code>0.5</code>). It costs more the more of the screen it covers, and shows its steps if it is deep on a picture of low resolution. Not seen by shadows, reflections or the picture ray tracing makes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Emissive surfaces are bright but do not light their surroundings. The normal, metallic-roughness and occlusion maps hold
+data, not colours, and are read as they are; the base colour and emissive pictures are sRGB colours. Materials can be
+shared by any number of nodes.</p>
+<h2 id="texturedata">TextureData</h2>
+<p>A picture for a material, held in ordinary memory as RGBA8, top row first. Like <code>Mesh</code> it is uploaded when first drawn,
+so it can be loaded on any thread and shared freely. Colours are sRGB, as in any image file.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextureData.load(Path)</code></td>
+<td>PNG, JPEG, BMP, TGA or GIF. Throws <code>IOException</code> if it can't be decoded</td>
+</tr>
+<tr>
+<td><code>TextureData.decode(byte[] encoded, String name)</code></td>
+<td>The same from memory, for an image bundled in the jar</td>
+</tr>
+<tr>
+<td><code>TextureData.solid(r, g, b, a)</code></td>
+<td>One colour, <code>0</code> to <code>1</code> per channel</td>
+</tr>
+<tr>
+<td><code>TextureData.checker(size, cells, colorA, colorB)</code></td>
+<td>A checkerboard, handy for seeing how a mesh is mapped. Colours are <code>{r, g, b}</code></td>
+</tr>
+<tr>
+<td><code>new TextureData(width, height, byte[] rgba)</code></td>
+<td>From raw pixels, copied</td>
+</tr>
+<tr>
+<td><code>width()</code> / <code>height()</code></td>
+<td>Its size</td>
+</tr>
+<tr>
+<td><code>update(byte[] rgba)</code></td>
+<td>Replaces every pixel with a copy of the array, which must be <code>width * height * 4</code> bytes. See <a href="#animated-screens">animated screens</a></td>
+</tr>
+<tr>
+<td><code>edit(Consumer&lt;byte[]&gt;)</code></td>
+<td>Changes the pixels in place, with no array made per frame. The consumer gets the live RGBA8 array and must not keep it</td>
+</tr>
+<tr>
+<td><code>version()</code></td>
+<td>How many times it has been changed with <code>update</code> or <code>edit</code>, <code>0</code> for a texture never changed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Textures are sampled with linear filtering and repeat wrapping. The scene makes <strong>mipmaps</strong> for them when it uploads
+them (smaller copies of the picture that are blended between by distance), so a detailed texture stays smooth on a
+floor that runs off into the distance instead of shimmering. That costs a third more GPU memory per texture. They are also
+<strong>anisotropically filtered</strong> where the GPU can (up to 8x), which keeps a floor seen at a slant sharp instead of blurring it;
+the system property <code>rengl.3d.anisotropy</code> changes the level, and <code>1</code> turns it off.</p>
+<h3 id="animated-screens">Animated screens</h3>
+<p>A <code>TextureData</code> can change while it is on screen. Change it with <code>update</code> or <code>edit</code>, and every scene that draws it sends
+the new picture to the GPU before its next frame, mipmaps included. A computer screen is one texture on a material, an
+emissive one so it glows with <a href="lighting.html">bloom</a> and shows in the dark, rewritten whenever the picture should change:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">TextureData screen = new TextureData(256, 128, new byte[256 * 128 * 4]);
+Material glass = new Material(Color.BLACK).setEmissiveTexture(screen).setEmissive(Color.WHITE, 2f);
+terminal.setMaterial(glass);
+
+scene.setUpdateHandler((s, delta) -&gt; screen.edit(px -&gt; drawNextFrame(px, 256, 128)));</code></pre></div>
+<p>The size is fixed when the texture is made. Changing a texture costs one copy of the whole picture to the GPU plus
+rebuilding its mipmaps, so a few screens of a few hundred pixels updating every frame are cheap, and a texture that
+only changes now and then costs nothing in between. Nothing is uploaded for a frame in which it did not change, so
+update it only when the picture really changed. Cube-map and sky textures can not be changed this way.</p>
+<p>To show a RenGL <code>Container</code> (buttons, text, lists) on a screen, with hover and clicks, use
+<a href="#an-interface-on-a-screen"><code>UiScreen</code></a>. To produce the pixels yourself, with your own drawing code, an image decoder or a
+video frame, pass them to <code>update</code> or <code>edit</code>.</p>
+<h3 id="clicking-on-a-screen">Clicking on a screen</h3>
+<p>A <a href="#hit"><code>Hit</code></a> carries <code>uv()</code>, the spot on the mesh's texture that was under the pointer, so a click on a screen can be
+turned into a click on the picture drawn there: multiply <code>uv().x()</code> and <code>uv().y()</code> by the texture's width and height.
+(For a picture drawn by a <code>Container</code>, <code>UiScreen</code> does this for you.)</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">view.setInputListener(new Viewport3D.InputListener() {
+    @Override
+    public void clicked(double x, double y) {
+        Hit hit = scene.pick((float) x, (float) y, view.getWidth(), view.getHeight());
+        if (hit != null &amp;&amp; hit.node() == terminal) {
+            int px = (int) (hit.uv().x() * screen.width());
+            int py = (int) (hit.uv().y() * screen.height());
+            terminalUi.click(px, py);   // your own code: which button of the picture is at that pixel
+        }
+    }
+});</code></pre></div>
+<h3 id="an-interface-on-a-screen">An interface on a screen</h3>
+<p><code>UiScreen</code> puts a <a href="../containers/container.html"><code>Container</code></a> on a surface in the scene: anything a window can show,
+buttons, text, lists, animated backgrounds. It draws the container into a <code>TextureData</code>, and the player hovers and clicks
+it by aiming at the surface. The drawing is done on the CPU by the renderer that takes a
+<a href="../core/snapshots.html">snapshot</a>, so it needs no window and works the same on every graphics API.
+<code>me.piitex.examples.demo.WorldScreenDemo</code> is a control panel on a screen standing in a room: a slider that is dragged (and held when the
+pointer leaves the screen), a dropdown and a colour picker that open their popups on the screen, and a check box.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">Container ui = new Container(320, 200);                       // give it its size first
+ui.getStyling().setBackgroundColor(new Color(0.02f, 0.05f, 0.09f, 1f));
+ButtonOverlay open = new ButtonOverlay(&quot;Open the door&quot;, 200, 40);
+open.setX(60);
+open.setY(80);
+open.onMouseClick(e -&gt; unlockDoor());                           // your own code
+ui.addElement(open);
+
+UiScreen screen = new UiScreen(ui, 2f);                         // a 640 x 400 texture
+terminal.setMaterial(new Material(Color.BLACK).setEmissiveTexture(screen.texture()).setEmissive(Color.WHITE, 2f));
+
+scene.setUpdateHandler((s, delta) -&gt; screen.refresh(delta));    // draw it as it looks now
+
+view.setInputListener(new Viewport3D.InputListener() {
+    @Override
+    public void pointerMoved(double x, double y) {
+        screen.pointAt(scene.pick(x, y, view.getWidth(), view.getHeight()), terminal);   // hovers the button
+    }
+
+    @Override
+    public void pointerExited() {
+        screen.pointAway();
+    }
+
+    @Override
+    public void clicked(double x, double y) {
+        screen.click(scene.pick(x, y, view.getWidth(), view.getHeight()), terminal);
+    }
+
+    @Override
+    public void scrolled(double dx, double dy, double x, double y) {
+        screen.scroll(dx, dy);
+    }
+});</code></pre></div>
+<h4 id="typing-on-a-screen">Typing on a screen</h4>
+<p>A text field on a screen works like one in a window. Pressing it gives it the keyboard, with the caret where it was
+pressed, and holding and moving the pointer selects text. Your game then has to send it the keys: while
+<code>screen.hasFocus()</code> is true, typed characters and keys go to the screen instead of moving the player.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">ui.addElement(new TextFieldOverlay(20, 20, 280, 30));          // a field on the screen
+
+// in the same InputListener:
+@Override
+public void charTyped(int codepoint) {
+    if (screen.typeChar(codepoint)) screen.refresh();            // false when no field has the keyboard
+}
+
+@Override
+public void keyPressed(int key, int action, int mods) {
+    if (screen.key(key, action, mods)) {
+        screen.refresh();                                        // the field took the key
+    } else {
+        movePlayer(key, action);                                 // not a field&#x27;s: the game&#x27;s
+    }
+}</code></pre></div>
+<p><code>key</code> returns true only for a press or repeat that a field used, so a movement key the player had already
+pressed still comes up for the game. Arrows, Home, End, Backspace, Delete, Enter (a field's <code>onSubmit</code> runs), select all,
+copy, cut, paste, undo and redo all work, as in a window. Tab and Shift+Tab move to the next and previous field on the
+screen (in the order a window uses, <code>setTabIndex</code> first, a disabled field skipped), and Escape lets go of the keyboard.
+Pressing anywhere else on the screen, or away from it, also lets go.</p>
+<h4 id="dragging-and-popups">Dragging and popups</h4>
+<p>A press that lands on something that drags is a drag until <code>release()</code>: a slider's thumb, a scrollbar, a split container's
+divider, a resizable or draggable container, a table's column edge. Every <code>pointAt</code> in between moves it, and the same rules as
+a window decide which element takes the drag (the nearest draggable at or above the one pressed; a button keeps its press;
+a clickable element that drags its container waits for the pointer to move 4 points first).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">// in the InputListener, a held button instead of clicked(): the viewport&#x27;s own drag, passed on
+private boolean onScreen;
+
+@Override
+public void dragStarted(double x, double y) {
+    screen.pointAt(scene.pick(x, y, view.getWidth(), view.getHeight()), terminal);
+    onScreen = screen.press();        // true when the press was the screen&#x27;s, not the camera&#x27;s
+}
+
+@Override
+public void dragged(double x, double y, double dx, double dy) {
+    if (onScreen) screen.pointAt(scene.pick(x, y, view.getWidth(), view.getHeight()), terminal);   // moves the slider
+    else orbit(dx, dy);
+}
+
+@Override
+public void dragEnded(double x, double y) {
+    if (onScreen) screen.release();   // ends the drag, wherever the pointer is
+    onScreen = false;
+}</code></pre></div>
+<p>A drag that goes off the screen <strong>holds at the last place on it</strong> and ends at the release: the pointer is away, but the
+slider stays where it was dragged to. The screen does not project the ray onto the surface's plane, so a drag does not
+carry on past the edge.</p>
+<p>A <strong>dropdown's list</strong>, a <strong>context menu</strong> (a right <code>press(button)</code> on an element with <code>setContextMenu</code>), a <strong>color or date
+picker</strong> and a rich text area's spelling suggestions open on the screen, over everything else on it, and are drawn into the
+texture. The screen is their <code>PopupHost</code>, the same job a window does for the elements on it:</p>
+<ul>
+<li>While one is open, pointing, pressing, the wheel and keys go to it first. <strong>A press outside it closes it, and is used up</strong>
+(<code>press</code> returns true), so it does not also press a button underneath. <strong>Escape</strong> closes it.</li>
+<li>A menu takes the arrow keys and Enter, so <code>hasFocus()</code> is true while one is open: send keys to <code>key</code> as you do for a text
+field. When the menu is gone the keys are the game's again.</li>
+<li>A popup is kept <strong>inside the container</strong>: a list near the bottom opens above its box, a menu at the edge is moved back, a long
+list scrolls with the wheel. It follows the element that opened it, and closes if that element is removed.</li>
+<li>Only one popup is open at a time, as in a window. Closing the screen closes it.</li>
+<li>Call <code>refresh</code> after the press that opens one, and while it is open, as for anything that changes the picture.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getPopup()</code></td>
+<td>The open popup (a <code>Container</code>), or null. Same as a window's</td>
+</tr>
+<tr>
+<td><code>closePopup()</code></td>
+<td>Closes it, as Escape or an outside press does</td>
+</tr>
+</tbody>
+</table></div>
+<p>A custom element opens its own floating panel through <code>getPopupHost()</code> rather than <code>getWindow()</code>, so it works on a screen too:
+see <a href="../reference/custom-elements.html">Custom elements</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hasFocus()</code> / <code>focused()</code></td>
+<td>Whether a field has the keyboard (or a menu is open), and which one. A field disabled while it has it loses it</td>
+</tr>
+<tr>
+<td><code>typeChar(codepoint)</code></td>
+<td>Types a character into the focused field. Returns whether a field had the keyboard</td>
+</tr>
+<tr>
+<td><code>key(key, action, mods)</code></td>
+<td>Sends a key (<code>GLFW_PRESS</code>, <code>GLFW_REPEAT</code> or <code>GLFW_RELEASE</code>). Returns whether a field used it; a release is passed on but never reported as used</td>
+</tr>
+<tr>
+<td><code>focus(Element)</code> / <code>clearFocus()</code></td>
+<td>Gives the keyboard to a field in code, for example to start typing when the player walks up to the terminal, or takes it away when they walk off</td>
+</tr>
+<tr>
+<td><code>focusNext()</code> / <code>focusPrevious()</code></td>
+<td>Moves to the next or previous field in Tab order. With none focused, the first or the last</td>
+</tr>
+</tbody>
+</table></div>
+<p>Things to know about typing:</p>
+<ul>
+<li><strong>Call <code>refresh</code> after a key or character</strong> (as above), and a few times a second while a field is focused, so the caret
+blinks: <code>refresh(delta)</code> advances the blink.</li>
+<li><strong>Tab with nothing focused is left to the game</strong>, so Tab does not steal the keyboard from your controls. Use
+<code>focusNext()</code> or <code>focus(field)</code> to start typing from code.</li>
+<li><strong>Paste uses the window's clipboard</strong>, so it works in a game running on the engine's main loop, as a field in a window does.</li>
+<li>The text field is drawn flat on the surface: there is no input-method (IME) window for composing text, and no on-screen keyboard.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new UiScreen(container)</code> / <code>new UiScreen(container, scale)</code></td>
+<td>Shows the container. The texture is its size times <code>scale</code> (texture pixels per point, <code>1</code> if left out): <code>2</code> for a screen seen from close up, <code>0.5</code> for a cheap one</td>
+</tr>
+<tr>
+<td><code>texture()</code></td>
+<td>The <code>TextureData</code> to put on a material. The same object for the life of the screen</td>
+</tr>
+<tr>
+<td><code>root()</code></td>
+<td>The container</td>
+</tr>
+<tr>
+<td><code>setBackground(Color)</code></td>
+<td>What fills the texture behind the container. Opaque black by default, so a container with no background of its own is a dark screen, not a see-through one</td>
+</tr>
+<tr>
+<td><code>refresh()</code></td>
+<td>Draws the container into the texture as it looks now</td>
+</tr>
+<tr>
+<td><code>refresh(delta)</code></td>
+<td>The same, first advancing the container's own animations (hover fades, animated backgrounds) by <code>delta</code> seconds, as a window does every frame</td>
+</tr>
+<tr>
+<td><code>pointAt(Hit, Node3D)</code></td>
+<td>Aims the pointer where a pick landed if it landed on that node, and hovers what is there. A hit on anything else, or none, takes the pointer away</td>
+</tr>
+<tr>
+<td><code>pointAt(Vec2 uv)</code> / <code>pointAway()</code></td>
+<td>The same from a spot on the texture (top-left origin, 0 to 1), or taking the pointer away</td>
+</tr>
+<tr>
+<td><code>click(Hit, Node3D)</code></td>
+<td><code>pointAt</code>, then a left press and release. Returns whether it landed on something that takes clicks</td>
+</tr>
+<tr>
+<td><code>press()</code> / <code>release()</code> (and <code>press(button)</code>, <code>release(button)</code>)</td>
+<td>A press and a release apart, for a button that is held. <code>press</code> returns whether the press was used, so you know it was not the game's</td>
+</tr>
+<tr>
+<td><code>scroll(dx, dy)</code></td>
+<td>Turns the wheel over whatever scrolls under the pointer. Returns whether something did</td>
+</tr>
+<tr>
+<td><code>hovered()</code> / <code>isPointing()</code></td>
+<td>The element under the pointer, and whether the pointer is on the screen</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Frees the drawing surface. The texture stays valid</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hover, clicks, the disabled state and scrolling follow the window's rules, because they are found by the same code
+(<code>UiHitTest</code>): a click goes to the nearest element at or above the one pointed at that listens for it, a button clicks when
+it is let go over, and letting go somewhere else cancels the click.</p>
+<p>Things to know:</p>
+<ul>
+<li><strong>It costs a CPU draw and a texture upload each time you call <code>refresh</code>.</strong> A screen with a clock or a scrolling list can
+be refreshed a few times a second, not every frame. A screen that only changes when the player clicks needs a refresh
+after the click and no more.</li>
+<li><strong>The size is taken when the screen is made.</strong> A container resized later is still drawn into the old texture size.</li>
+<li><strong>A drag that leaves the screen holds at its last place on it</strong> rather than carrying on past the edge; see
+<a href="#dragging-and-popups">Dragging and popups</a>. Hover colors inside a popup follow the pointer on the screen, not the mouse on the
+desktop, because <code>MouseTracker</code> is told where the pointer is while the screen draws.</li>
+<li><strong>Use it from one thread</strong>, as a window's interface is used: the render thread, in the handlers above.</li>
+<li>The mesh needs texture coordinates covering the whole texture, and the surface must be pickable (the default). A hit on
+a mesh without them gives no spot, so the pointer goes away.</li>
+</ul>
+<h2 id="light">Light</h2>
+<p>A scene shades up to 64 lights at once: directional, point or spot. They are made with factory methods, and the setters
+return the light.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">Light sun = Light.directional(new Vec3(-0.4f, -1f, -0.6f), Color.WHITE, 0.9f);   // the way it travels
+Light lamp = Light.point(new Vec3(-2.5f, 2.2f, 2f), new Color(1f, 0.65f, 0.3f, 1f), 1.5f, 9f); // position, colour, intensity, range
+scene.lights().clear();
+scene.lights().add(sun);
+scene.lights().add(lamp);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Light.directional(direction, color, intensity)</code></td>
+<td>Like the sun. <code>direction</code> is the way the light <em>travels</em>, so <code>(0, -1, 0)</code> shines straight down</td>
+</tr>
+<tr>
+<td><code>Light.point(position, color, intensity, range)</code></td>
+<td>Fades to nothing at <code>range</code>, the distance where it is gone</td>
+</tr>
+<tr>
+<td><code>Light.spot(position, direction, color, intensity, range, innerDegrees, outerDegrees)</code></td>
+<td>A point light that shines only inside a cone: full strength inside the inner half-angle, gone at the outer one (at most 85)</td>
+</tr>
+<tr>
+<td><code>getType()</code></td>
+<td><code>Light.Type.DIRECTIONAL</code>, <code>POINT</code> or <code>SPOT</code></td>
+</tr>
+<tr>
+<td><code>setVector(Vec3)</code> / <code>getVector()</code></td>
+<td>The direction of a directional light, or the position of a point or spot light. Move a light every frame from the update handler</td>
+</tr>
+<tr>
+<td><code>setDirection(Vec3)</code>, <code>setCone(inner, outer)</code></td>
+<td>Where a spot light points and how wide it is</td>
+</tr>
+<tr>
+<td><code>setEdgeCurve(float)</code></td>
+<td>How a spot light fades between the two angles: 1 is a straight ramp, more a tight bright middle, less a harder edge. See <a href="lighting.html#shaping-the-cone">shaping the cone</a></td>
+</tr>
+<tr>
+<td><code>setConeShape(aspect, squareness, rollDegrees)</code></td>
+<td>Makes the cone an oval or a rectangle, tall or wide, and turns it</td>
+</tr>
+<tr>
+<td><code>setColor(Color)</code>, <code>setIntensity(float)</code>, <code>setRange(float)</code></td>
+<td>Change it later</td>
+</tr>
+<tr>
+<td><code>setShadows(Shadows)</code> / <code>setShadows(ShadowQuality)</code></td>
+<td>Any light can cast <a href="lighting.html#shadows">shadows</a>: pick a preset (<code>LOW</code> to <code>ULTRA</code>) and override the size, bias, softness, distance, cascades or filter</td>
+</tr>
+<tr>
+<td><code>setCastShadow(boolean)</code></td>
+<td><code>true</code> is the same as <code>setShadows(Shadows.SCENE)</code>: shadows with the scene's settings (<code>false</code> turns them off)</td>
+</tr>
+<tr>
+<td><code>setFalloff(LightFalloff)</code></td>
+<td>How a point or spot light fades with distance: <code>WINDOWED_INVERSE_SQUARE</code> (default), <code>LINEAR</code>, <code>NONE</code> or a <a href="lighting.html#custom-filters-and-falloffs">custom GLSL one</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="lighting.html">Lighting</a> covers shadows, the skybox and how the lights add up.</p>
+<h2 id="camera">Camera</h2>
+<p>A perspective camera, owned by the scene (<code>scene.camera()</code>). The viewport sets the aspect ratio from its own size.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c16">Copy</button></div><pre><code id="c16" class="language-java">scene.camera().lookAt(new Vec3(0, 2, 6), new Vec3(0, 0.5f, 0)).setFovYDegrees(50);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lookAt(position, target)</code></td>
+<td>position <code>(0, 1.5, 4)</code>, target the origin</td>
+<td>Moves the camera and points it</td>
+</tr>
+<tr>
+<td><code>setPosition(Vec3)</code>, <code>setTarget(Vec3)</code>, <code>setUp(Vec3)</code></td>
+<td>up <code>+Y</code></td>
+<td>One at a time</td>
+</tr>
+<tr>
+<td><code>setFovYDegrees(float)</code></td>
+<td><code>60</code></td>
+<td>The vertical field of view, kept between 1 and 170</td>
+</tr>
+<tr>
+<td><code>setClip(near, far)</code></td>
+<td><code>0.1</code>, <code>200</code></td>
+<td>What the camera sees lies between these distances. Needs <code>0 &lt; near &lt; far</code>. Keep the ratio modest: depth precision goes with it</td>
+</tr>
+<tr>
+<td><code>view()</code> / <code>projection(aspect)</code></td>
+<td></td>
+<td>The matrices, if you are doing your own drawing</td>
+</tr>
+<tr>
+<td><code>screenRay(x, y, width, height)</code></td>
+<td></td>
+<td>The <code>Ray</code> from the camera through a point of the picture. See <a href="#picking">Picking</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="orbit-controls">Orbit controls</h2>
+<p><code>OrbitControls</code> is an <a href="viewport-3d.html#input"><code>InputListener</code></a> that turns a camera around a point: <strong>drag to orbit,
+scroll to zoom</strong>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c17">Copy</button></div><pre><code id="c17" class="language-java">OrbitControls orbit = new OrbitControls(scene.camera());     // starts from the camera&#x27;s position and target
+orbit.setTarget(new Vec3(0, 0.7f, 0)).setDistance(7f).setAngles(0.5f, 0.35f);
+view.setInputListener(orbit);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setTarget(Vec3)</code></td>
+<td>The point the camera circles</td>
+</tr>
+<tr>
+<td><code>setDistance(float)</code></td>
+<td>Distance from the target, within the limits</td>
+</tr>
+<tr>
+<td><code>setAngles(yaw, pitch)</code></td>
+<td>In radians. Yaw <code>0</code> looks from +Z, pitch <code>0</code> from the horizon, positive pitch from above. Pitch is kept below 89 degrees</td>
+</tr>
+<tr>
+<td><code>frame(Bounds)</code></td>
+<td>Points at the middle of the box from far enough to see all of it, and moves the clip planes to suit its size. <code>orbit.frame(node.bounds())</code> is the usual way to show a loaded model</td>
+</tr>
+<tr>
+<td><code>setRotateSpeed(float)</code></td>
+<td>Radians per point dragged. Default <code>0.01</code></td>
+</tr>
+<tr>
+<td><code>setZoomSpeed(float)</code></td>
+<td>Each wheel step of 1 scales the distance by <code>e^-zoomSpeed</code>. Default <code>0.1</code></td>
+</tr>
+<tr>
+<td><code>setDistanceLimits(min, max)</code></td>
+<td>Default <code>0.05</code> to <code>1000</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The controls <strong>own the camera's position</strong> once attached: they move it whenever the mouse does, so a position set
+directly on the camera is overwritten then. Steer from code with the setters above. The camera's up must stay +Y.</p>
+<p>For another control scheme, write your own <code>InputListener</code> and move the camera in it (a first-person camera is a
+few lines of <code>Camera.lookAt</code>).</p>
+<h2 id="picking">Picking</h2>
+<p>To find what is under the mouse, cast a ray from the camera through the picture and see what it meets.
+<code>Scene3D.pick</code> does both, given a position and the picture's size, which for a viewport are the mouse position it hands
+its <a href="viewport-3d.html#input">listener</a> (points from the top-left corner) and its own size:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c18">Copy</button></div><pre><code id="c18" class="language-java">import me.piitex.engine.render3d.Viewport3D;
+import me.piitex.engine.render3d.scene.Hit;
+import me.piitex.engine.render3d.scene.Material;
+import me.piitex.engine.render3d.scene.Mesh;
+import me.piitex.engine.render3d.scene.Node3D;
+import me.piitex.engine.render3d.scene.OrbitControls;
+import me.piitex.engine.render3d.scene.Scene3D;
+import me.piitex.engine.ui.color.Color;
+
+public class ClickToSelect {
+    static Viewport3D build(Scene3D scene) {
+        Node3D cube = new Node3D(&quot;cube&quot;, Mesh.cube(1f), new Material(Color.CORNFLOWER_BLUE));
+        scene.add(cube);
+
+        Viewport3D view = new Viewport3D(640, 360);
+        view.setContent(scene);
+
+        OrbitControls orbit = new OrbitControls(scene.camera());
+        view.setInputListener(new Viewport3D.InputListener() {
+            @Override
+            public void dragged(double x, double y, double dx, double dy) {
+                orbit.dragged(x, y, dx, dy);
+            }
+
+            @Override
+            public void scrolled(double dx, double dy, double x, double y) {
+                orbit.scrolled(dx, dy, x, y);
+            }
+
+            @Override
+            public void clicked(double x, double y) {
+                Hit hit = scene.pick(x, y, view.getWidth(), view.getHeight());
+                if (hit != null) {
+                    hit.node().getMaterial().setColor(Color.ORANGE);   // highlight what was clicked
+                    System.out.println(&quot;Clicked &quot; + hit.node().getName() + &quot; at &quot; + hit.point()
+                            + &quot;, &quot; + hit.distance() + &quot; away&quot;);
+                }
+            }
+        });
+        return view;
+    }
+}</code></pre></div>
+<p>Use <code>clicked</code> rather than <code>dragStarted</code> for this: a press can be the start of an orbit, and <code>clicked</code> only fires when
+the mouse hardly moved between press and release. For hover, call <code>pick</code> from <code>pointerMoved</code>.</p>
+<p>A <a href="#hit"><code>Hit</code></a> holds the node, how far away it is, and where and which way the surface faces. <code>pick(x, y, w, h)</code> only
+finds what the camera can see (between its near and far planes); <code>pick(Ray)</code> has no limit, and <code>pickAll(Ray)</code> lists
+everything the ray crosses, one hit per node, nearest first, for picking through glass or listing what is stacked.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scene.pick(x, y, width, height)</code></td>
+<td>The nearest hit under a point of the picture, or <code>null</code>. Uses the scene's camera</td>
+</tr>
+<tr>
+<td><code>scene.pick(Ray)</code></td>
+<td>The nearest hit along a ray with no distance limit, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>scene.pickAll(Ray)</code></td>
+<td>Every node the ray hits, nearest first</td>
+</tr>
+<tr>
+<td><code>camera.screenRay(x, y, width, height)</code></td>
+<td>The ray itself, if you want to test it against something else</td>
+</tr>
+<tr>
+<td><code>node.setPickable(false)</code></td>
+<td>Takes a node's own mesh out of picking, so clicks go through a floor, a glass dome or a decoration</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hit">Hit</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node()</code></td>
+<td>The node whose mesh was hit</td>
+</tr>
+<tr>
+<td><code>distance()</code></td>
+<td>How far along the ray. In scene units for a ray from <code>screenRay</code></td>
+</tr>
+<tr>
+<td><code>point()</code></td>
+<td>The hit position in scene space</td>
+</tr>
+<tr>
+<td><code>normal()</code></td>
+<td>The unit normal of the triangle in scene space, on the side the ray came from. It is the flat face normal, not the smoothed one lighting uses</td>
+</tr>
+<tr>
+<td><code>triangle()</code></td>
+<td>The triangle's index in the mesh, three entries of <code>Mesh.indices()</code> each</td>
+</tr>
+<tr>
+<td><code>instance()</code></td>
+<td>Which of the node's <a href="instancing.html">instances</a> was hit, or <code>-1</code> for a node that is not instanced</td>
+</tr>
+<tr>
+<td><code>uv()</code></td>
+<td>The mesh's texture coordinates at the hit (a <code>Vec2</code>, origin at the top-left of the image, <code>0</code> to <code>1</code> across it): the spot of a texture that was under the pointer, see <a href="#clicking-on-a-screen">clicking on a screen</a>. It is the mesh's raw coordinate, before the material's UV transform. <code>null</code> for a triangle with no area; <code>(0, 0)</code> for a mesh with no texture coordinates</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-it-decides">How it decides</h3>
+<ul>
+<li>Only <strong>visible</strong> nodes with a mesh and <code>isPickable()</code> are tested. A node under an invisible parent is skipped.</li>
+<li>Picking matches what is drawn: a triangle facing away from the ray is skipped, like back-face culling, unless the
+node's material is <a href="#material">double-sided</a>. From inside a closed shape you hit nothing.</li>
+<li>A mesh's box in scene space is tested first, then its triangles through a hierarchy of boxes that the mesh builds the
+first time it is picked, so a ray only tests the triangles near its path. Even a model with hundreds of thousands of
+triangles answers a click at once. An <a href="instancing.html">instanced</a> node is tested once per instance.</li>
+<li>A <a href="animation.html">skinned</a> mesh has no stored hierarchy, because its shape changes with every pose. It is posed on the
+CPU and searched afresh, so it follows the animation exactly but costs a pass over its vertices per pick: fine for a
+click, not for thousands of rays per frame.</li>
+<li>It reads the mesh in memory, not the GPU, so it works on any thread while the scene isn't changing, and it hits
+exactly the triangles that are drawn, scaled, rotated and moved by their nodes (a non-uniform scale is fine).</li>
+<li>Alpha is ignored: a see-through material is hit like a solid one. Give it <code>setPickable(false)</code> or use <code>pickAll</code> to
+look behind it.</li>
+</ul>
+<h2 id="math-types">Math types</h2>
+<p>In <code>me.piitex.engine.render3d.math</code>. They are small immutable value classes; every operation returns a new one.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vec3</code></td>
+<td>A record <code>(x, y, z)</code> with <code>add</code>, <code>sub</code>, <code>mul(float)</code>, <code>negate</code>, <code>dot</code>, <code>cross</code>, <code>length</code>, <code>normalized</code>, <code>lerp</code>, and the constants <code>ZERO</code>, <code>ONE</code>, <code>UP</code>, <code>X</code>, <code>Z</code></td>
+</tr>
+<tr>
+<td><code>Quat</code></td>
+<td>A unit quaternion: <code>fromAxisAngle(axis, radians)</code>, <code>fromEuler(pitch, yaw, roll)</code>, <code>mul</code>, <code>slerp(other, t)</code>, <code>rotate(Vec3)</code>, <code>normalized</code>, <code>toMatrix</code>, and <code>IDENTITY</code>. <code>a.mul(b)</code> applies <code>b</code> first, then <code>a</code></td>
+</tr>
+<tr>
+<td><code>Mat4</code></td>
+<td>A column-major 4x4: <code>identity</code>, <code>translation</code>, <code>scale</code>, <code>compose(position, rotation, scale)</code>, <code>perspective</code>, <code>orthographic</code>, <code>lookAt</code>, <code>mul</code>, <code>inverse</code> (null when it can't be undone), <code>transformPoint</code>, <code>transformDirection</code>, <code>normalMatrix</code>, <code>decompose</code>, <code>toArray</code>, <code>put(ByteBuffer)</code></td>
+</tr>
+<tr>
+<td><code>Bounds</code></td>
+<td>An axis-aligned box <code>(min, max)</code> with <code>center</code>, <code>radius</code>, <code>union</code>, and <code>transform(Mat4)</code></td>
+</tr>
+<tr>
+<td><code>Ray</code></td>
+<td>A record <code>(origin, direction)</code> with <code>at(distance)</code> and <code>distanceTo(Bounds)</code> (-1 for a miss). <code>Ray.of(origin, direction)</code> normalizes the direction, so distances are in scene units</td>
+</tr>
+</tbody>
+</table></div>
+<p>Projection matrices are Vulkan-style on both APIs (+Y up in clip space, depth <code>0</code> to <code>1</code>); see
+<a href="custom-rendering.html#conventions">Custom rendering</a>.</p>
+<h2 id="under-the-hood">Under the hood</h2>
+<p>A scene makes one <code>SceneRenderer</code> per GPU device it is shown on, shared by that scene's viewports. Each frame it
+collects the visible nodes, sorts the solid ones by material and mesh, and writes one record per node (or per
+<a href="instancing.html">instance</a>) into a single vertex buffer that the GPU reads once per instance: the transform, tint and
+material parameters. Nodes that share a mesh and a material become <strong>one instanced draw</strong>, so the cost is the mesh and the
+material's textures, not a descriptor set per node. Shadow-casting lights add a depth pass first (one picture per cascade, spot light or side of a point light, all into one shared atlas); the skybox is drawn
+before the solid nodes, and the blended ones last, far to near. GPU meshes and textures are cached and freed after 600
+frames without being drawn. You never touch it directly; it is how the scene follows its <code>Content</code> lifecycle: <code>init</code>
+makes the renderer, <code>render</code> advances the animation players and runs the update handler (once per frame) and draws,
+<code>dispose</code> frees it when the last viewport lets go.</p>
+<h2 id="frustum-culling">Frustum culling</h2>
+<p>A node whose mesh is wholly outside the camera's view is not drawn, so a big world with the camera in a corner of it costs
+what is in front of the camera. The test is cheap and conservative: a sphere around the mesh against the six sides of the
+view volume, so a node just outside may still be drawn, and one inside is never dropped.</p>
+<ul>
+<li>A node with <a href="instancing.html"><code>Instances</code></a> is tested as a whole first (one sphere around all of its copies), then copy by
+copy: a copy out of view is not drawn.</li>
+<li><strong>Shadows don't care.</strong> A node out of view that casts a shadow into the view is still drawn into the shadow picture.</li>
+<li>A skinned mesh is bounded by its <strong>joints</strong>: each joint is the middle of a sphere as big as the farthest vertex it moves
+(worked out once from the bind pose), so the mesh is culled when every one of them is out of view, whatever the
+animation does. <code>node.setFrustumCulled(false)</code> turns culling off for a node whose picture is not where its mesh's box
+is (a mesh bent by a shader of your own, say).</li>
+<li><code>scene.getStats()</code> says what the last frame did: nodes drawn, nodes culled, instance records and draw calls. It is the
+quickest way to see that culling and batching are working.</li>
+</ul>
+<h2 id="occlusion-culling">Occlusion culling</h2>
+<p><a href="#frustum-culling">Frustum culling</a> leaves out what is beside or behind the camera. In a built-up scene most of what is in
+front of it is behind a wall, a floor or a building, and is drawn only to be covered up. Occlusion culling leaves that out too.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c19">Copy</button></div><pre><code id="c19" class="language-java">scene.setOcclusionCulling(true);
+wall.setOccluder(true);       // big solid things
+floor.setOccluder(true);</code></pre></div>
+<ul>
+<li><strong>You say what hides things.</strong> Each frame the triangles of the nodes marked <code>setOccluder(true)</code> are drawn into a small depth
+picture (256 by 144) on the CPU, and every other node is asked whether its box is wholly behind it. So mark walls, floors,
+buildings and hills: shapes that are solid and have few triangles. Drawing 50,000 triangles a frame is the limit.</li>
+<li><strong>It only says hidden when it is sure.</strong> A triangle marks a pixel of the small picture only if it covers the whole pixel, with
+the farthest depth it has there, so a gap between two walls, the edge of a wall and anything that sticks out past it all
+count as visible. The picture is the same with it on and off, which a test checks by pixel on Vulkan and OpenGL.</li>
+<li><strong>A hidden node still casts its shadow.</strong> It is left out of the main picture the way a node outside the view is, and still
+drawn into the shadow maps.</li>
+<li><strong>Instances are tested one by one</strong>, so a field of crates behind a wall is dropped crate by crate.</li>
+<li><strong>What does not count as an occluder:</strong> a node with a see-through or cut-out material (<code>blend</code>, <code>alphaCutoff</code>), lines, a skin or
+blend shapes. What is not tested for being hidden: skinned or blend-shape nodes and nodes with <code>setFrustumCulled(false)</code>.</li>
+<li><strong>Not hidden by their own near plane.</strong> A floor under the camera is cut at the near plane first, so it still hides what is
+below it. A box with a corner behind the camera is never reported hidden.</li>
+<li><code>scene.getStats().occluded()</code> counts the nodes and copies it left out; they are also counted in <code>culled</code>.</li>
+<li>It is off by default and costs a CPU pass over the occluders every frame, so turn it on for scenes that gain from it.</li>
+</ul>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>A node needs a mesh to draw anything.</strong> A node with no mesh is only a group.</li>
+<li><strong>Mirrored nodes work.</strong> A negative scale (a model exported with a flipped axis) turns the triangles inside out, and the scene turns the culling around for it, so the model looks as it should.</li>
+<li><strong>Loading and building never need the GPU</strong>, so it is safe to build a big scene on a worker thread with
+<a href="../core/scheduler.html"><code>Scheduler.async</code></a> and add it from the result callback. The first frame that draws it will pause
+while it uploads, unless you <a href="#preloading">preload</a> it first.</li>
+<li><strong>Colours are not linear.</strong> Pick them as you would for the UI. Lights multiply in linear light internally.</li>
+<li><strong>Many nodes are fine, many distinct materials cost more.</strong> Nodes that share a mesh and a material draw together;
+each change of material binds its textures again. Use <a href="instancing.html"><code>Instances</code></a> for thousands of copies.</li>
+<li><strong>Skinned meshes ignore their node's transform.</strong> The joints place them, as in glTF; move the skeleton's nodes instead.</li>
+<li><strong>A scene shades at most 64 lights at once,</strong> the ones nearest the camera when it has more. Up to 8 of them can cast
+shadows, at a pass each.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="background-3d.html"><small>← Previous</small>Background3D</a><a class="next" href="scene-files.html"><small>Next →</small>Scene files</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/scenes.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#scene3d">Scene3D</a></li><li class="l3"><a href="#preloading">Preloading</a></li><li class="l3"><a href="#the-update-handler">The update handler</a></li><li class="l2"><a href="#node3d">Node3D</a></li><li class="l2"><a href="#mesh">Mesh</a></li><li class="l2"><a href="#material">Material</a></li><li class="l2"><a href="#texturedata">TextureData</a></li><li class="l3"><a href="#animated-screens">Animated screens</a></li><li class="l3"><a href="#clicking-on-a-screen">Clicking on a screen</a></li><li class="l3"><a href="#an-interface-on-a-screen">An interface on a screen</a></li><li class="l2"><a href="#light">Light</a></li><li class="l2"><a href="#camera">Camera</a></li><li class="l2"><a href="#orbit-controls">Orbit controls</a></li><li class="l2"><a href="#picking">Picking</a></li><li class="l3"><a href="#hit">Hit</a></li><li class="l3"><a href="#how-it-decides">How it decides</a></li><li class="l2"><a href="#math-types">Math types</a></li><li class="l2"><a href="#under-the-hood">Under the hood</a></li><li class="l2"><a href="#frustum-culling">Frustum culling</a></li><li class="l2"><a href="#occlusion-culling">Occlusion culling</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

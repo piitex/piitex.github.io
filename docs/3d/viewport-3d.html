@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewport3D – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.render3d.Viewport3D is an Element that shows 3D. Add it to a container like any other element and give it a Content, which is the thing…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec" open><summary>3D</summary><ul><li><a href="index.html">Overview</a></li><li><a href="viewport-3d.html" aria-current="page">Viewport3D</a></li><li><a href="background-3d.html">Background3D</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="scene-files.html">Scene files</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="models.html">Models</a></li><li><a href="animation.html">Animation</a></li><li><a href="physics.html">Physics</a></li><li><a href="instancing.html">Instancing</a></li><li><a href="custom-rendering.html">Custom rendering</a></li><li><a href="lod.html">Levels of detail</a></li><li><a href="physx.html">PhysX</a></li><li><a href="ray-tracing.html">Ray tracing</a></li><li><a href="upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">3D</a><i aria-hidden="true">›</i><span>Viewport3D</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#how-it-draws">How it draws</a></li><li class="l2"><a href="#setting-the-content">Setting the content</a></li><li class="l2"><a href="#content">Content</a></li><li class="l2"><a href="#input">Input</a></li><li class="l2"><a href="#resolution">Resolution</a></li><li class="l2"><a href="#anti-aliasing">Anti-aliasing</a></li><li class="l2"><a href="#several-viewports-and-several-windows">Several viewports and several windows</a></li><li class="l2"><a href="#drawing-only-when-needed">Drawing only when needed</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="viewport3d">Viewport3D</h1>
+<p><code>me.piitex.engine.render3d.Viewport3D</code> is an <a href="../core/element.html"><code>Element</code></a> that shows 3D. Add it to a container
+like any other element and give it a <code>Content</code>, which is the thing that draws the picture. A <a href="scenes.html"><code>Scene3D</code></a> is a
+ready-made <code>Content</code>; for your own drawing see <a href="custom-rendering.html">Custom rendering</a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Viewport3D view = new Viewport3D(640, 360);
+view.setPosition(20, 20);
+view.setContent(scene);
+container.addElement(view);</code></pre></div>
+<p>It needs a window on OpenGL or Vulkan, see <a href="index.html#what-you-need">What you need</a>.</p>
+<h2 id="how-it-draws">How it draws</h2>
+<p>Each frame the content renders into an offscreen target the size of the viewport <strong>in pixels</strong> (its size in points
+times the display's pixel scale times the <a href="#resolution">resolution scale</a>). The UI layer then draws that target as an
+image, so everything else in the UI draws around and over the viewport normally: a <a href="../overlays/text-overlay.html"><code>TextOverlay</code></a>
+on top of it, a rounded corner, a border.</p>
+<ul>
+<li>The target is made again whenever the viewport is resized, so the picture stays sharp. <code>Content.resize</code> tells the
+content.</li>
+<li>The picture is opaque. Whatever alpha the content leaves in the target is drawn as premultiplied alpha.</li>
+<li>The 3D device is made the first time a viewport draws, and <strong>shared by every viewport in the window</strong>. A window with
+no viewport never starts it.</li>
+<li>When the window closes, every viewport's content is disposed and the device freed.</li>
+</ul>
+<p>Like any element it has a position, size, <a href="../core/element.html#anchoring">anchor</a>, opacity and enabled state.
+<code>getStyling().setCornerRadius(12f)</code> rounds the picture's corners. A disabled viewport (<code>setEnabled(false)</code>) is hidden,
+does not render and costs nothing.</p>
+<h2 id="setting-the-content">Setting the content</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setContent(Content)</code></td>
+<td>What the viewport shows. Takes effect on the next frame, when the previous content is disposed and the new one initialised. Also clears an earlier failure</td>
+</tr>
+<tr>
+<td><code>getContent()</code></td>
+<td>The current content</td>
+</tr>
+<tr>
+<td><code>setInputListener(InputListener)</code></td>
+<td>Where <a href="#input">input</a> goes. <code>null</code> (the default) means the content itself, if it implements <code>InputListener</code></td>
+</tr>
+<tr>
+<td><code>setResolutionScale(float)</code> / <code>getResolutionScale()</code></td>
+<td>See <a href="#resolution">Resolution</a></td>
+</tr>
+<tr>
+<td><code>setSamples(int)</code> / <code>getSamples()</code></td>
+<td>Anti-aliasing, <code>4</code> by default. See <a href="#anti-aliasing">Anti-aliasing</a></td>
+</tr>
+<tr>
+<td><code>setContinuous(boolean)</code> / <code>isContinuous()</code></td>
+<td><code>true</code> (the default) draws every frame. See <a href="#drawing-only-when-needed">Drawing only when needed</a></td>
+</tr>
+<tr>
+<td><code>requestRender()</code></td>
+<td>Asks for a redraw on the next frame, for a viewport that is not continuous. Safe from any thread</td>
+</tr>
+<tr>
+<td><code>getPixelWidth()</code> / <code>getPixelHeight()</code></td>
+<td>The target's size in pixels, <code>0</code> before the first frame</td>
+</tr>
+<tr>
+<td><code>getDevice()</code></td>
+<td>The <a href="custom-rendering.html#the-gpu-device"><code>GpuDevice</code></a> the content draws with, <code>null</code> before the first frame</td>
+</tr>
+<tr>
+<td><code>warmUp()</code></td>
+<td>A <a href="../core/engine.html#loading-under-the-splash"><code>WarmUp</code></a> for <code>WindowOptions.addWarmUp</code>: makes the window's 3D device, initialises the content and draws it a frame or more under the splash screen, so pipelines, acceleration structures and an <a href="upscaling.html">upscaler</a> (a vendor's library, for DLSS) are loaded before the application appears and not in its first frame. Draws more frames while the content <code>needsFrames()</code>, such as a <code>Scene3D</code> preload. The device, the content and the first frame are separate steps, so the splash is drawn between them. If the application shows the scene in a different view, close this viewport in <code>WarmUp.onApplicationStarted</code> and not before, or the scene's pipelines and upscaler are freed and built again</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Frees the content and target now, for a viewport you remove before the window closes. It can draw again afterwards, starting afresh</td>
+</tr>
+</tbody>
+</table></div>
+<p>One <code>Content</code> can be shown by several viewports, in the same window or in different ones. <code>init</code> and <code>dispose</code> are
+called once per viewport that uses it.</p>
+<h2 id="content">Content</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">public interface Content {
+    default void init(GpuDevice device) {}
+    default void resize(GpuDevice device, int width, int height) {}
+    void render(GpuDevice device, RenderTarget target, float delta);
+    default void dispose(GpuDevice device) {}
+}</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init</code></td>
+<td>Once before the first <code>render</code>, and again if the content moves to another window's viewport</td>
+<td>Create buffers, textures and pipelines</td>
+</tr>
+<tr>
+<td><code>resize</code></td>
+<td>After the target is created: before the first frame, and after every resize</td>
+<td>Update a camera's aspect ratio. <code>width</code> and <code>height</code> are in pixels</td>
+</tr>
+<tr>
+<td><code>render</code></td>
+<td>Every frame. <code>delta</code> is the seconds since the previous frame</td>
+<td>Begin a pass on <code>target</code>, draw, end it. The device's frame is already begun and ends after you return</td>
+</tr>
+<tr>
+<td><code>dispose</code></td>
+<td>When the content is replaced, the viewport is closed, or the window closes</td>
+<td>Free what <code>init</code> made</td>
+</tr>
+</tbody>
+</table></div>
+<p>All four run on the render thread with the window's graphics context current.</p>
+<p>If a content's method throws, the viewport switches itself off, logs the error and stays off until you call
+<code>setContent</code> again. The rest of the UI keeps working.</p>
+<h2 id="input">Input</h2>
+<p>A content (or a separate object) that implements <code>Viewport3D.InputListener</code> receives the mouse and keyboard. Every
+method has an empty default, so implement only what you use. Positions are <strong>points from the viewport's top-left
+corner</strong>, the same space as <code>getWidth()</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Called when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pointerMoved(x, y)</code></td>
+<td>The mouse moves over the viewport with no drag going on</td>
+</tr>
+<tr>
+<td><code>pointerExited()</code></td>
+<td>The mouse leaves it</td>
+</tr>
+<tr>
+<td><code>dragStarted(x, y)</code> · <code>dragged(x, y, dx, dy)</code> · <code>dragEnded(x, y)</code></td>
+<td>A left-button drag. <code>dx</code>/<code>dy</code> is the movement since the last call</td>
+</tr>
+<tr>
+<td><code>clicked(x, y)</code></td>
+<td>A left-button click: the button came up without the mouse ever moving more than <code>Viewport3D.CLICK_SLOP</code> (4 points) from where it went down. It follows <code>dragEnded</code>. The place to <a href="scenes.html#picking">pick</a> what was clicked</td>
+</tr>
+<tr>
+<td><code>scrolled(dx, dy, x, y)</code></td>
+<td>The wheel or trackpad scrolls over it. <code>dy</code> is the usual zoom axis</td>
+</tr>
+<tr>
+<td><code>keyPressed(key, action, mods)</code></td>
+<td>A key goes down, repeats or comes up while the viewport has focus. <code>action</code> is GLFW's <code>GLFW_PRESS</code>, <code>GLFW_REPEAT</code> or <code>GLFW_RELEASE</code></td>
+</tr>
+<tr>
+<td><code>charTyped(codepoint)</code></td>
+<td>A character is typed while it has focus</td>
+</tr>
+<tr>
+<td><code>focusChanged(focused)</code></td>
+<td>The viewport gains or loses <a href="../input/input-and-focus.html#keyboard-focus">keyboard focus</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>How it fits the UI's input rules:</p>
+<ul>
+<li>A viewport is <a href="../input/input-and-focus.html"><code>Focusable</code>, <code>Draggable</code> and <code>Scrollable</code></a>. A press on it focuses it and
+starts a drag; a click elsewhere takes the focus away.</li>
+<li><strong>Only the left button drags.</strong> For the other buttons, set an <a href="../core/element.html#onmouseclick"><code>onMouseClick</code></a>
+listener on the viewport.</li>
+<li>Keys go to the focused viewport and <strong>not</strong> to the game behind the UI.</li>
+<li>The viewport only takes the wheel when it has a listener. With none, the wheel passes on to whatever is under it,
+such as a <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>.</li>
+</ul>
+<p><a href="scenes.html#orbit-controls"><code>OrbitControls</code></a> is a ready-made listener for a scene. Your own is a few lines:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">view.setInputListener(new Viewport3D.InputListener() {
+    @Override
+    public void dragged(double x, double y, double dx, double dy) {
+        yaw += (float) dx * 0.01f;
+    }
+
+    @Override
+    public void keyPressed(int key, int action, int mods) {
+        if (key == GLFW.GLFW_KEY_R &amp;&amp; action == GLFW.GLFW_PRESS) yaw = 0;
+    }
+});</code></pre></div>
+<h2 id="resolution">Resolution</h2>
+<p><code>setResolutionScale(scale)</code> sets the picture's pixels relative to the viewport's pixels, clamped to <code>0.1</code> to <code>4</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Scale</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> (default)</td>
+<td>One rendered pixel per screen pixel</td>
+</tr>
+<tr>
+<td><code>0.5</code></td>
+<td>A quarter as many pixels. The UI layer scales the picture up, so it is softer but cheaper</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Four times as many pixels: supersampling, the most thorough and the most expensive way to hide jagged edges. <a href="#anti-aliasing">Anti-aliasing</a> is usually enough</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anti-aliasing">Anti-aliasing</h2>
+<p><code>setSamples(n)</code> sets how many samples per pixel the content is drawn with. It is <strong>4 by default</strong>, so edges are smooth
+without you asking.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Samples</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>Off. Jagged edges, the least memory and the fastest</td>
+</tr>
+<tr>
+<td><code>2</code>, <code>4</code> (default), <code>8</code></td>
+<td>Smoother edges. Memory and fill time grow with the number</td>
+</tr>
+</tbody>
+</table></div>
+<p>The GPU's limit applies and any other number rounds down to a power of two, so <code>setSamples(16)</code> on a GPU that tops out
+at 8 gives 8 (<code>getDevice().maxSamples()</code> tells you). The content draws into a multisampled target and the layer
+resolves it into an ordinary picture when the pass ends, so a <a href="#content"><code>Content</code></a> needs no changes and the UI sees one
+sample per pixel. Changing it remakes the target on the next frame.</p>
+<p>A content that makes its own <a href="custom-rendering.html#the-gpu-device">render targets</a> chooses their samples when it creates
+them; only the target the viewport hands you follows <code>setSamples</code>.</p>
+<h2 id="several-viewports-and-several-windows">Several viewports and several windows</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Viewport3D main = new Viewport3D(640, 480);
+main.setContent(sceneA);
+
+Viewport3D thumbnail = new Viewport3D(200, 150);
+thumbnail.setContent(sceneB);          // its own scene...
+thumbnail.getStyling().setCornerRadius(10f);</code></pre></div>
+<p>Viewports in one window share a device, so scenes and their GPU meshes are shared too. A scene shown in several
+viewports is drawn once per viewport per frame, and runs its <a href="scenes.html#the-update-handler">update handler</a> once per
+frame, before the first of them draws.</p>
+<h2 id="drawing-only-when-needed">Drawing only when needed</h2>
+<p>A viewport redraws its content every frame by default, which a moving scene needs. A viewport that shows something
+still, such as a model viewer or a preview, can skip that work:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">view.setContinuous(false);   // draw on request
+// ... later, after changing the scene from code:
+view.requestRender();</code></pre></div>
+<p>A viewport that is not continuous draws when:</p>
+<ul>
+<li>it draws for the first time, is resized, or gets new content;</li>
+<li>the <a href="#input"><code>InputListener</code></a> receives anything (drag, scroll, a key, the mouse moving), so an
+<a href="scenes.html#orbit-controls"><code>OrbitControls</code></a> camera still redraws as you turn it;</li>
+<li><code>requestRender()</code> is called, which is what you do after changing a node, light or camera yourself;</li>
+<li>the content's <code>needsFrames()</code> returns true, which a <code>Scene3D</code> does while a <a href="scenes.html#preloading">preload</a> is
+running. It is a <code>default</code> method of <code>Content</code> that returns false.</li>
+</ul>
+<p>Between those frames it shows the last picture again, which costs no 3D work and no GPU copy. A scene with an
+<a href="scenes.html#the-update-handler">update handler</a> that animates it needs a continuous viewport, because the handler only
+runs when the scene draws.</p>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><strong>Metal windows draw nothing.</strong> The first time a viewport draws on a Metal window it logs
+<code>A Viewport3D can only draw in a window running on OpenGL or Vulkan</code> once and leaves the rectangle empty.</li>
+<li><strong><a href="../core/snapshots.html#3d">Snapshots</a> include the viewport</strong>: <code>viewport.takeSnapshot(scale)</code>, or a snapshot of a
+container or the window holding it, draws the picture the viewport last showed, copied back from the GPU (upscaled,
+anti-aliased and tone mapped, as on screen). A viewport not drawn in a window yet is left out.</li>
+<li><strong>Anti-aliasing costs memory.</strong> 4 samples of a 4K viewport hold about four times the colour and depth memory of 1. For a background that fills a large window, or a weak GPU, lower it with <code>setSamples(2)</code> or <code>setSamples(1)</code>.</li>
+<li><strong>It re-renders every frame by default,</strong> even when nothing changed. For a still picture, use
+<a href="#drawing-only-when-needed"><code>setContinuous(false)</code></a>.</li>
+<li><strong>Don't keep the <code>GpuDevice</code> or its objects past <code>dispose</code>.</strong> The device belongs to the window.</li>
+<li>A viewport removed from its container without <code>close()</code> keeps its GPU objects until the window closes.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>3D</a><a class="next" href="background-3d.html"><small>Next →</small>Background3D</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/3d/viewport-3d.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#how-it-draws">How it draws</a></li><li class="l2"><a href="#setting-the-content">Setting the content</a></li><li class="l2"><a href="#content">Content</a></li><li class="l2"><a href="#input">Input</a></li><li class="l2"><a href="#resolution">Resolution</a></li><li class="l2"><a href="#anti-aliasing">Anti-aliasing</a></li><li class="l2"><a href="#several-viewports-and-several-windows">Several viewports and several windows</a></li><li class="l2"><a href="#drawing-only-when-needed">Drawing only when needed</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

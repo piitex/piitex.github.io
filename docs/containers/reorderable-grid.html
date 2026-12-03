@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReorderableGrid – RenGL docs</title>
+  <meta name="description" content="me.piitex.engine.ui.containers.ReorderableGrid is a scrolling grid of equally sized items that the user can rearrange by dragging. Pressing an item and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec" open><summary>Containers</summary><ul><li><a href="index.html">Overview</a></li><li><a href="container.html">Container</a></li><li><a href="scroll-container.html">ScrollContainer</a></li><li><a href="resizable-container.html">ResizableContainer</a></li><li><a href="modal-container.html">ModalContainer</a></li><li><a href="reorderable-grid.html" aria-current="page">ReorderableGrid</a></li><li><a href="tree-view.html">TreeView</a></li><li><a href="table-view.html">TableView</a></li><li><a href="list-box.html">ListBox</a></li><li><a href="accordion-container.html">AccordionContainer</a></li><li><a href="toast-manager.html">ToastManager</a></li><li><a href="message-box.html">MessageBox</a></li><li><a href="tool-bar.html">ToolBar</a></li><li><a href="status-bar.html">StatusBar</a></li><li><a href="console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="split-container.html">SplitContainer</a></li><li><a href="tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Containers</a><i aria-hidden="true">›</i><span>ReorderableGrid</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#items-and-layout">Items and layout</a></li><li class="l2"><a href="#free-placement">Free placement</a></li><li class="l2"><a href="#clicks-and-drags">Clicks and drags</a></li><li class="l2"><a href="#dropping-onto-other-items">Dropping onto other items</a></li><li class="l2"><a href="#dropping-outside-the-grid">Dropping outside the grid</a></li><li class="l2"><a href="#callbacks">Callbacks</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></details>
+      <article class="prose">
+<h1 id="reorderablegrid">ReorderableGrid</h1>
+<p><code>me.piitex.engine.ui.containers.ReorderableGrid</code> is a scrolling grid of equally sized items that the user can
+<strong>rearrange by dragging</strong>. Pressing an item and moving the mouse a few points lifts it; it then follows the cursor
+while the other items slide aside to open a slot where it would land, and letting go drops it there. Holding a
+lifted item near the top or bottom edge scrolls the grid.</p>
+<p>It is a <a href="scroll-container.html"><code>ScrollContainer</code></a>, so scrolling, the scrollbar and its styling work the same way.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">ReorderableGrid grid = new ReorderableGrid(620, 400, 140, 100, 12); // width, height, item width, item height, gap
+grid.setPosition(20, 20);
+grid.useTheme();
+
+List&lt;Container&gt; cards = new ArrayList&lt;&gt;();
+for (String name : List.of(&quot;Alpha&quot;, &quot;Beta&quot;, &quot;Gamma&quot;, &quot;Delta&quot;, &quot;Epsilon&quot;)) {
+    Container card = new Container(140, 100);
+    card.useTheme();
+    TextOverlay label = new TextOverlay(name, 16f, Color.BLACK);
+    label.setPosition(12, 10);
+    card.addElement(label);
+    cards.add(card);
+}
+grid.setItems(cards);
+
+grid.onReorder(order -&gt; saveOrder(order)); // once per drag that changed the order
+grid.onItemClick(card -&gt; open(card)); // press and release without dragging
+root.addElement(grid);</code></pre></div>
+<p>Constructor: <code>ReorderableGrid(width, height, itemWidth, itemHeight, gap)</code>, positioned at <code>0, 0</code>. Every item is
+<code>itemWidth</code> by <code>itemHeight</code>, and <code>gap</code> is the space between them in both directions.</p>
+<h2 id="items-and-layout">Items and layout</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">grid.setItems(cards); // replaces every item and lays them out at once, in this order
+List&lt;Container&gt; order = grid.getItems(); // current order, a drag in progress included
+boolean dragging = grid.isReordering();
+int slot = grid.slotIndexAt(mouseX, mouseY); // slot under a window point, or -1 with no items</code></pre></div>
+<ul>
+<li>Items are <code>Container</code>s. They are laid out <strong>left to right</strong>, wrapping to as many columns as fit the grid's width.</li>
+<li>The grid <strong>owns their position.</strong> It moves each item to its slot itself, so an item's own <code>x</code>/<code>y</code> is ignored.</li>
+<li>Add and remove items with <code>setItems</code>, not <code>addElement</code>/<code>removeElement</code>. To change the order from code, call
+<code>setItems</code> with the new order.</li>
+<li>The grid only reports a new order. <strong>Persisting it is up to you.</strong></li>
+</ul>
+<h2 id="free-placement">Free placement</h2>
+<p>By default the items are a packed list: drop one and the others shift along, so there are never gaps. Turn on free
+placement and the grid becomes a set of fixed <strong>slots</strong>, some empty, and an item can go in whichever slot the user
+likes.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">grid.setFreePlacement(true);
+grid.setSlotCount(24);               // at least 24 slots, in whole rows. Default: enough to fill the visible area
+grid.setItems(Arrays.asList(sword, null, null, shield)); // a list index is a slot, null is an empty slot
+grid.onReorder(slots -&gt; save(slots)); // every slot in order, null for an empty one</code></pre></div>
+<ul>
+<li>Dropping on an <strong>empty slot</strong> moves the item there and leaves a gap behind.</li>
+<li>Dropping on an <strong>occupied slot</strong> swaps the two items. The item under the carried one drifts to the carried one's
+old slot while you hover, so the swap shows before you let go. Nothing else moves while an item is carried.</li>
+<li><code>getSlots()</code> lists every slot with <code>null</code> for empty ones, <code>getItems()</code> only the items, and <code>slotOf(item)</code> is an
+item's slot.</li>
+<li>Drop targets, <code>onDropOnto</code> and <code>onDropOutside</code> work as they do without free placement.</li>
+<li>Set it before <code>setItems</code> if the list passed in has empty slots. Turning it off packs the items together in slot
+order. The grid scrolls over every slot, empty ones included.</li>
+</ul>
+<h2 id="clicks-and-drags">Clicks and drags</h2>
+<p>A press that never moves is a click, reported through <code>onItemClick</code>. It fires on <strong>release</strong>, not on press as
+<a href="../core/element.html#onmouseclick"><code>onMouseClick</code></a> does, since a press might still turn into a drag. So do not give an
+item its own click listener for its main action.</p>
+<p>A child <em>inside</em> an item that has a click listener of its own (a delete button, a toggle) keeps its press: pressing
+it never starts a drag or an item click. Pressing the scrollbar thumb scrolls as usual.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">grid.onLift((card, lifted) -&gt; card.getStyling().setBorderThickness(lifted ? 2f : 1f)); // picked up / dropped</code></pre></div>
+<p>While an item is lifted it is drawn above the others and the cursor is <code>RESIZE_ALL</code>.</p>
+<h2 id="dropping-onto-other-items">Dropping onto other items</h2>
+<p>Some items can be <strong>drop targets</strong>, like a folder that other items can be dropped into.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">grid.setDropTargets((lifted, target) -&gt; isFolder(target) &amp;&amp; lifted != target);
+grid.onTargetHighlight((target, armed) -&gt; target.getStyling().setBorderColor(armed ? Color.BLUE : Color.LIGHT_GRAY));
+grid.onDropOnto((item, folder) -&gt; {
+    moveIntoFolder(item, folder);
+    grid.setItems(currentItems()); // the item stays in its slot until you rebuild
+});</code></pre></div>
+<ul>
+<li>Holding a lifted item over the <strong>middle</strong> of a target for a moment (a quarter of a second) <em>arms</em> it, and
+<code>onTargetHighlight(target, true)</code> fires. Releasing then calls <code>onDropOnto</code> instead of reordering.</li>
+<li>Over a target's <strong>edges</strong> the item reorders as usual: at once when carried past the target's center, or after a
+short pause if it lingers before reaching it, so approaching a target does not shove it aside.</li>
+<li>Moving away disarms it with <code>onTargetHighlight(target, false)</code>.</li>
+<li>Without <code>setDropTargets</code>, no item is a target.</li>
+</ul>
+<h2 id="dropping-outside-the-grid">Dropping outside the grid</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">grid.onOutsideChanged(outside -&gt; trashZone.getStyling().setBackgroundColor(outside ? Color.RED : Color.GRAY));
+grid.onDropOutside(item -&gt; delete(item)); // released with the pointer outside; no reorder is reported
+grid.setDropBounds(sidePanel); // judge &quot;outside&quot; against this element instead of the grid; null = the grid</code></pre></div>
+<ul>
+<li><code>onOutsideChanged(true)</code> fires when a lifted item's pointer leaves the bounds, and <code>false</code> when it comes back or
+the item is dropped.</li>
+<li>While outside with an <code>onDropOutside</code> listener set, the items inside stop shuffling.</li>
+<li><code>setDropBounds</code> is for a grid that is only part of a larger panel, so that leaving the <em>panel</em> is what counts.</li>
+</ul>
+<p>A lifted item stays clipped inside the grid. To show it carrying on with the pointer outside, draw a stand-in from
+<code>onFollow</code>, which reports where the item's top-left corner would be in the window:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">grid.onFollow((item, x, y) -&gt; ghost.setPosition(x, y));</code></pre></div>
+<h2 id="callbacks">Callbacks</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onReorder(Consumer&lt;List&lt;Container&gt;&gt;)</code></td>
+<td>Once, when a drag ends with the item in a different slot. Receives the new order (with free placement, every slot, <code>null</code> for empty)</td>
+</tr>
+<tr>
+<td><code>onItemClick(Consumer&lt;Container&gt;)</code></td>
+<td>An item was pressed and released without being dragged</td>
+</tr>
+<tr>
+<td><code>onLift(BiConsumer&lt;Container, Boolean&gt;)</code></td>
+<td><code>true</code> when an item is picked up, <code>false</code> when it is dropped</td>
+</tr>
+<tr>
+<td><code>setDropTargets(BiPredicate&lt;Container, Container&gt;)</code></td>
+<td>Asked with (lifted item, candidate) whether the candidate accepts the drop</td>
+</tr>
+<tr>
+<td><code>onTargetHighlight(BiConsumer&lt;Container, Boolean&gt;)</code></td>
+<td>A target was armed (<code>true</code>) or disarmed (<code>false</code>)</td>
+</tr>
+<tr>
+<td><code>onDropOnto(BiConsumer&lt;Container, Container&gt;)</code></td>
+<td>Released over an armed target, with (item, target)</td>
+</tr>
+<tr>
+<td><code>onOutsideChanged(Consumer&lt;Boolean&gt;)</code></td>
+<td>The lifted item's pointer left (<code>true</code>) or re-entered (<code>false</code>) the drop bounds</td>
+</tr>
+<tr>
+<td><code>onDropOutside(Consumer&lt;Container&gt;)</code></td>
+<td>Released outside the drop bounds</td>
+</tr>
+<tr>
+<td><code>onFollow(Follower)</code></td>
+<td>Every time the lifted item follows the pointer, with (item, windowX, windowY)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each holds one listener. Setting it again replaces the previous one.</p>
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li>All items share one size. Items of a different size overlap or leave gaps.</li>
+<li>Holding a lifted item near the top or bottom edge scrolls the grid. The grid wraps to its width, so it never scrolls sideways.</li>
+<li>The column count comes from the grid's width, so a grid resized narrower rewraps its items.</li>
+<li>Only the left mouse button drags.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="modal-container.html"><small>← Previous</small>ModalContainer</a><a class="next" href="tree-view.html"><small>Next →</small>TreeView</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/containers/reorderable-grid.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#items-and-layout">Items and layout</a></li><li class="l2"><a href="#free-placement">Free placement</a></li><li class="l2"><a href="#clicks-and-drags">Clicks and drags</a></li><li class="l2"><a href="#dropping-onto-other-items">Dropping onto other items</a></li><li class="l2"><a href="#dropping-outside-the-grid">Dropping outside the grid</a></li><li class="l2"><a href="#callbacks">Callbacks</a></li><li class="l2"><a href="#gotchas">Gotchas</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

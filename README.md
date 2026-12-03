@@ -1,6 +1,6 @@
 # RenGL website
 
-A small static site for RenGL and the products built with it. Five pages, no build step, no dependencies.
+A small static site for RenGL and the products built with it. Five pages and the documentation, with no build step to publish.
 
 ```
 index.html      home: hero, what's new, showcase tabs, links to the other pages, modules, get started, license
@@ -8,6 +8,10 @@ features.html   the ten feature areas
 editor.html     the RenGL Editor: what it does, screenshots, how to run it
 code.html       detailed Java examples, in the same order as the features
 products.html   OpenZip, CCA, SketchGL, Phorg
+docs/           the documentation, generated from the engine's Markdown (don't edit by hand)
+tools/          build_docs.py, which makes docs/
+css/docs.css    styling for the documentation pages
+js/docs.js      documentation search, sidebar and "On this page"
 css/style.css   all the styling (colors are variables at the top)
 js/layout.js    the top bar and footer, shared by every page
 js/main.js      tabs, copy buttons, code colouring, scroll animations, mobile menu
@@ -43,6 +47,20 @@ The Java examples on `code.html` were compiled against the engine's source when 
 API changes, re-check them against its documentation. Mark features that are on the engine's `main` branch but not in
 the latest Maven Central release as "Next release". For a new release, remove those marks, update the version numbers
 on `index.html` and `code.html`, and rewrite the "New in" section of `index.html`.
+
+## Documentation
+
+`docs/` is made from the Markdown in the engine's `docs/` folder, read from git at the tag or commit you name, so
+unreleased work in the engine's folder stays off the site. For a new release:
+
+```bash
+pip install markdown-it-py                  # once
+git -C ../RenGL fetch --tags
+python tools/build_docs.py v0.2.0           # the new release's tag
+```
+
+It replaces everything in `docs/` and warns about links to headings that don't exist. Fix text in the engine's
+Markdown, not here. The sidebar follows the table in the engine's `docs/README.md`.
 
 ## Publishing
 

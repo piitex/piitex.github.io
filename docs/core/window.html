@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Window and WindowOptions – RenGL docs</title>
+  <meta name="description" content="A Window is the top level of your UI. It holds the list of top-level containers, the window background, and the state for keyboard focus, popups and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec" open><summary>Core</summary><ul><li><a href="index.html">Overview</a></li><li><a href="engine.html">Engine</a></li><li><a href="window.html" aria-current="page">Window</a></li><li><a href="element.html">Element</a></li><li><a href="overlay.html">Overlay</a></li><li><a href="snapshots.html">Snapshots</a></li><li><a href="rendering-apis.html">Rendering APIs</a></li><li><a href="scheduler.html">Scheduler</a></li><li><a href="loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Core</a><i aria-hidden="true">›</i><span>Window</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#windowoptions">WindowOptions</a></li><li class="l2"><a href="#switching-the-renderer">Switching the renderer</a></li><li class="l2"><a href="#fullscreen">Fullscreen</a></li><li class="l2"><a href="#window-styles-at-runtime">Window styles at runtime</a></li><li class="l2"><a href="#frame-rate">Frame rate</a></li><li class="l2"><a href="#minimize-and-maximize-events">Minimize and maximize events</a></li><li class="l2"><a href="#dragging-files-to-and-from-the-window">Dragging files to and from the window</a></li><li class="l3"><a href="#files-dropped-on-the-window">Files dropped on the window</a></li><li class="l3"><a href="#hover-feedback-windows">Hover feedback (Windows)</a></li><li class="l3"><a href="#dragging-files-out-of-the-window-windows">Dragging files out of the window (Windows)</a></li><li class="l2"><a href="#resize-event">Resize event</a></li><li class="l2"><a href="#close-event">Close event</a></li><li class="l3"><a href="#asking-before-closing">Asking before closing</a></li><li class="l2"><a href="#hiding-the-window">Hiding the window</a></li><li class="l2"><a href="#icons">Icons</a></li><li class="l2"><a href="#top-level-containers">Top-level containers</a></li><li class="l2"><a href="#background">Background</a></li><li class="l3"><a href="#background-effects">Background effects</a></li><li class="l2"><a href="#focus">Focus</a></li><li class="l2"><a href="#popups">Popups</a></li><li class="l3"><a href="#following-an-element">Following an element</a></li><li class="l2"><a href="#modals">Modals</a></li><li class="l2"><a href="#input-manager">Input manager</a></li></ul></details>
+      <article class="prose">
+<h1 id="window-and-windowoptions">Window and WindowOptions</h1>
+<p>A <code>Window</code> is the top level of your UI. It holds the list of top-level containers, the window background, and
+the state for keyboard focus, popups and modals. You create exactly one and pass it to
+<a href="engine.html"><code>Engine.start</code></a>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">Window window = new Window(new WindowOptions(&quot;My App&quot;).setDimensions(1280, 720));</code></pre></div>
+<h2 id="windowoptions">WindowOptions</h2>
+<p>The settings of a window, in one place. Every setter returns the same <code>WindowOptions</code>, so calls chain. Build it
+before the window opens and the window opens with those settings.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">WindowOptions options = new WindowOptions(&quot;My App&quot;)
+        .setDimensions(1280, 720)
+        .setResizable(true);</code></pre></div>
+<p>The options stay connected to their window. Call a setter on a running window and the window changes, from any
+thread:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">window.getWindowOptions().setWidth(1280);           // resizes the window
+window.getWindowOptions().setTitle(&quot;My App - Level 2&quot;);
+window.getWindowOptions().setFullscreen(true);</code></pre></div>
+<p>The <a href="#window-styles-at-runtime"><code>Window</code> methods</a> (<code>setSize</code>, <code>setTitle</code>, ...) do the same thing. One <code>WindowOptions</code>
+drives one <code>Window</code>: passing the same instance to a second window throws.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setter</th>
+<th>Default</th>
+<th>Currently honored by the engine?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new WindowOptions(title)</code> / <code>setTitle(String)</code></td>
+<td>none</td>
+<td>The OS window title. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setDimensions(width, height)</code>, <code>setWidth(int)</code>, <code>setHeight(int)</code></td>
+<td><code>0, 0</code></td>
+<td>The size of the window. Set this, or you get a zero-size window. <strong>Live:</strong> resizes the window, and <code>onResize</code> fires</td>
+</tr>
+<tr>
+<td><code>setFullscreen(boolean)</code></td>
+<td><code>false</code></td>
+<td>Covers the monitor the window is mostly on, the way <code>setFullscreenMode</code> says. <strong>Live:</strong> leaving restores the earlier position, size, frame and maximized state</td>
+</tr>
+<tr>
+<td><code>setFullscreenMode(FullscreenMode)</code></td>
+<td>follows the style</td>
+<td><code>BORDERLESS</code>: a frameless window the size of the monitor, with no display mode switch, whatever the window's style. <code>EXCLUSIVE</code>: takes the monitor at its current video mode. Until set, a <code>BORDERLESS</code> style gives <code>BORDERLESS</code> and a <code>STANDARD</code> one <code>EXCLUSIVE</code>; <code>null</code> goes back to that. macOS always uses the frameless window. <strong>Live:</strong> a fullscreen window switches to the new mode at once</td>
+</tr>
+<tr>
+<td><code>setMaximized(boolean)</code></td>
+<td><code>false</code></td>
+<td>Starts maximized, or maximizes and restores the live window. Ignored by a window that isn't resizable. During fullscreen the request waits until fullscreen ends. <code>isMaximized()</code> also follows the user's own title bar clicks. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setStyle(WindowStyle)</code></td>
+<td><code>STANDARD</code></td>
+<td><code>BORDERLESS</code> removes the title bar, title and close/minimize/maximize controls. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setWindowed(boolean)</code></td>
+<td><code>true</code></td>
+<td><code>false</code> is <code>BORDERLESS</code>, <code>true</code> is <code>STANDARD</code>. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setAlwaysOnTop(boolean)</code></td>
+<td><code>false</code></td>
+<td>Keeps the window above others. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setVsync(boolean)</code></td>
+<td><code>true</code></td>
+<td>On: frames follow the display refresh and <code>maxFPS</code> is ignored. Off: the loop runs at <code>maxFPS</code>. <strong>Live,</strong> picked up next frame</td>
+</tr>
+<tr>
+<td><code>setShowCursor(boolean)</code></td>
+<td><code>true</code></td>
+<td><code>false</code> hides the OS cursor over the window (it still moves freely). <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setMaxFPS(int)</code></td>
+<td><code>60</code></td>
+<td>Only used while vsync is off. <code>0</code> or less means unlimited. <strong>Live,</strong> picked up next frame</td>
+</tr>
+<tr>
+<td><code>setHandleFocus(boolean)</code></td>
+<td><code>false</code></td>
+<td>Clears keyboard focus when the OS window loses focus. <strong>Live,</strong> checked every frame</td>
+</tr>
+<tr>
+<td><code>setRenderer(RenderAPI)</code></td>
+<td><code>AUTO</code></td>
+<td><strong>Live, but the window is rebuilt:</strong> a window is made for one API, so on a running window the engine closes the OS window and opens it again with the new one (see <a href="#switching-the-renderer">Switching the renderer</a>). <code>AUTO</code> is Metal on macOS and OpenGL elsewhere (or the <code>rengl.backend</code> system property); <code>METAL</code> and <code>VULKAN</code> ask for that API and fall back to the default, with a warning, where it can't be had. <strong><code>OPENGL</code> on macOS is a fatal error</strong> (<code>IllegalStateException</code>) that says to use <code>VULKAN</code>, because macOS windows have no OpenGL context. <code>Window.getRenderer()</code> reports what was used. <a href="../3d/index.html">3D</a> needs <code>OPENGL</code> or <code>VULKAN</code>. See <a href="rendering-apis.html">Rendering APIs</a></td>
+</tr>
+<tr>
+<td><code>setResizable(boolean)</code></td>
+<td><code>true</code></td>
+<td><code>false</code> locks the window size (<code>setDimensions</code> still works). <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setIcon(Image)</code></td>
+<td><code>null</code></td>
+<td>An image from <code>ImageLoader.load(...)</code>. Wins over <code>setIconPath</code>. On macOS it sets the Dock icon. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setIconPath(String)</code></td>
+<td><code>null</code></td>
+<td>File path or classpath resource. Same platform behavior as <code>setIcon</code>. <strong>Live</strong></td>
+</tr>
+<tr>
+<td><code>setSplashEnabled(boolean)</code></td>
+<td><code>true</code></td>
+<td>Whether a <a href="engine.html#the-splash-screen">splash screen</a> plays over the first window before the application appears. <code>false</code> opts out. Read once when <code>Engine.start</code> opens the window, so it is <strong>not live</strong>; windows opened later have no splash</td>
+</tr>
+<tr>
+<td><code>setSplashSoundEnabled(boolean)</code></td>
+<td><code>true</code></td>
+<td>Whether the RenGL splash plays <a href="engine.html#the-splashs-sound">its sound</a>. Needs <code>rengl-audio</code> on the classpath. <strong>Not live</strong></td>
+</tr>
+<tr>
+<td><code>setSplash(Splash)</code></td>
+<td><code>null</code></td>
+<td>Your own <code>Splash</code> instead of the RenGL one (see <a href="engine.html#your-own-splash">your own splash</a>). <code>null</code> is the RenGL splash. Plays only while the splash is enabled. <strong>Not live</strong></td>
+</tr>
+<tr>
+<td><code>addWarmUp(WarmUp)</code></td>
+<td>none</td>
+<td>Work to finish under the splash, such as preparing a 3D viewport, so the application's first frame does not stall (see <a href="engine.html#loading-under-the-splash">warm-ups</a>). Runs only while there is a splash. <strong>Not live</strong></td>
+</tr>
+<tr>
+<td><code>setWarmUpTimeLimit(float)</code></td>
+<td><code>30</code></td>
+<td>Seconds all the warm-ups may take together before the rest are abandoned and the application starts</td>
+</tr>
+<tr>
+<td><code>setWarmUpDelay(float)</code></td>
+<td><code>2</code></td>
+<td>Seconds the splash plays before the warm-ups' render-thread steps begin, so a stall lands on a settled picture. Their background <code>prepare</code> work is not held back. <code>0</code> starts the steps at once</td>
+</tr>
+</tbody>
+</table></div>
+<p>The getters (<code>getTitle</code>, <code>getWidth</code>, <code>getHeight</code>, <code>isFullscreen</code>, ...) return the current state. The
+engine uses <code>getWidth()</code>/<code>getHeight()</code> for the window background, for clamping the mouse position, and for
+<a href="../containers/modal-container.html"><code>ModalContainer</code></a> centering. <code>getWidth()</code>/<code>getHeight()</code> follow the real
+window size, including after a user resize or a fullscreen switch.</p>
+<p>A live setter asks the OS for the change, and the OS can adjust it: a window can't be bigger than the screen allows,
+for example. <code>getWidth()</code>/<code>getHeight()</code> then report the size the window really has.</p>
+<h2 id="switching-the-renderer">Switching the renderer</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">window.getWindowOptions().setRenderer(RenderAPI.VULKAN); // on a running window</code></pre></div>
+<p>A window is made for one graphics API, so the engine does not change it in place. It closes the OS window and opens a
+new one with the API asked for, at the same size and position. The <code>Window</code> itself carries on: its containers,
+<a href="../game/scenes.html">scenes</a>, focus and settings are kept, and <code>onClose</code> does <strong>not</strong> run. Safe from any thread.</p>
+<ul>
+<li>The window <strong>flickers</strong>: it disappears for a few frames and comes back once the new renderer has drawn.</li>
+<li><a href="../3d/index.html">3D viewports</a> free their GPU objects with the old renderer and start afresh on the new one. On
+Metal they draw nothing.</li>
+<li>It works on the first window too; the engine keeps running.</li>
+<li><code>Window.getRenderer()</code> reports the old API until the new window is up.</li>
+<li>If the new API can't start, the old one is restored and an error is logged. Asking for <code>OPENGL</code> on macOS throws
+<code>IllegalStateException</code> from the setter and leaves the option as it was.</li>
+<li>Setting the API a window already uses does nothing.</li>
+</ul>
+<h2 id="fullscreen">Fullscreen</h2>
+<p>A window with a title bar can go borderless fullscreen and get its title bar back when it leaves. The usual display
+setting of a game is three choices:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">switch (choice) {
+    case WINDOWED -&gt; window.setFullscreen(false);
+    case BORDERLESS -&gt; { window.setFullscreenMode(FullscreenMode.BORDERLESS); window.setFullscreen(true); }
+    case EXCLUSIVE -&gt; { window.setFullscreenMode(FullscreenMode.EXCLUSIVE); window.setFullscreen(true); }
+}</code></pre></div>
+<p>Fullscreen covers the monitor the window overlaps most, so a window on a second screen stays there. A minimized
+window, or one on a system that does not report window positions (Wayland), goes to the primary monitor. Changing
+the mode of a fullscreen window switches it on the same monitor and keeps the windowed bounds it returns to. A
+<code>setStyle</code> while fullscreen applies when fullscreen ends.</p>
+<h2 id="window-styles-at-runtime">Window styles at runtime</h2>
+<p><code>WindowStyle</code> is <code>STANDARD</code> (normal OS frame) or <code>BORDERLESS</code> (no title bar, title or window controls). These <code>Window</code> methods work while the app is running, from any thread. The ones that match a <code>WindowOptions</code> setter are
+the same call by another name:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setStyle(WindowStyle)</code></td>
+<td>Adds or removes the OS frame of the live window</td>
+</tr>
+<tr>
+<td><code>setSize(width, height)</code></td>
+<td>Resizes the window; the UI follows</td>
+</tr>
+<tr>
+<td><code>center()</code></td>
+<td>Centers on the primary monitor</td>
+</tr>
+<tr>
+<td><code>setTitle(String)</code></td>
+<td>Changes the OS title</td>
+</tr>
+<tr>
+<td><code>setAlwaysOnTop(boolean)</code></td>
+<td>Floats above other windows</td>
+</tr>
+<tr>
+<td><code>setIcon(Image)</code></td>
+<td>Changes the icon (Dock icon on macOS)</td>
+</tr>
+<tr>
+<td><code>setResizable(boolean)</code></td>
+<td>Allows or forbids user resizing; <code>setSize</code> still works</td>
+</tr>
+<tr>
+<td><code>setFullscreen(boolean)</code></td>
+<td>Enters or leaves fullscreen and remembers the windowed bounds</td>
+</tr>
+<tr>
+<td><code>setFullscreenMode(FullscreenMode)</code></td>
+<td>Borderless or exclusive fullscreen, apart from the frame. See <a href="#fullscreen">Fullscreen</a></td>
+</tr>
+<tr>
+<td><code>setPosition(x, y)</code></td>
+<td>Moves the top-left corner, in screen coordinates</td>
+</tr>
+<tr>
+<td><code>setSizeLimits(minW, minH, maxW, maxH)</code></td>
+<td>Limits user resizing. A negative value means no limit on that side</td>
+</tr>
+<tr>
+<td><code>setOpacity(float)</code></td>
+<td>0 to 1 for the whole window. Not supported everywhere</td>
+</tr>
+<tr>
+<td><code>setCursorVisible(boolean)</code></td>
+<td>Shows or hides the OS cursor over the window</td>
+</tr>
+<tr>
+<td><code>setCursorLocked(boolean)</code>, <code>isCursorLocked()</code></td>
+<td>Locks the mouse to the window: the OS cursor is hidden and can't leave, and <code>Input</code> reports only how far the mouse moves. See <a href="../input/game-input.html#locking-the-mouse">locking the mouse</a></td>
+</tr>
+<tr>
+<td><code>setCursorPosition(x, y)</code></td>
+<td>Moves the OS cursor, in window points. Only while the window has focus</td>
+</tr>
+<tr>
+<td><code>isFocused()</code></td>
+<td>Whether the window has the OS focus</td>
+</tr>
+<tr>
+<td><code>setVsync(boolean)</code>, <code>setMaxFPS(int)</code></td>
+<td>Same as the options, picked up next frame</td>
+</tr>
+<tr>
+<td><code>setMinimized(boolean)</code>, <code>setMaximized(boolean)</code></td>
+<td>Set the state directly, so you can pass a flag instead of picking between <code>minimize()</code> / <code>maximize()</code> / <code>restore()</code>. A no-op if already in that state. <code>setMaximized</code> is the same as <code>getWindowOptions().setMaximized(...)</code></td>
+</tr>
+<tr>
+<td><code>minimize()</code>, <code>maximize()</code>, <code>restore()</code>, <code>focus()</code></td>
+<td>The usual window actions</td>
+</tr>
+<tr>
+<td><code>hide()</code>, <code>show()</code>, <code>isHidden()</code></td>
+<td>Hide the window while the app keeps running (see below)</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Closes the window, like clicking its close button. Closing the first window ends the engine</td>
+</tr>
+<tr>
+<td><code>open()</code></td>
+<td>Opens the window beside the running engine's others, or again after it was closed. See <a href="engine.html#several-windows">Several windows</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>(The engine plays a <a href="engine.html#the-splash-screen">splash</a>, the RenGL one unless you set your own or switch it off, over
+the first window before any of this appears; the code below is for an application's own loading screen after that.)</p>
+<p>A loading screen that becomes the main window, all in one OS window:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">Window window = new Window(new WindowOptions(&quot;My App&quot;)
+        .setDimensions(480, 270)
+        .setStyle(WindowStyle.BORDERLESS)
+        .setResizable(false));
+// ... add the splash container, then Engine.start(window) ...
+
+// later, when loading finishes (any thread):
+window.setStyle(WindowStyle.STANDARD);
+window.setSize(1280, 720);
+window.center();
+window.removeContainer(splash);
+window.addContainer(mainUi);</code></pre></div>
+<p>The engine drives one OS window, so &quot;replacing a window&quot; means changing this one in place as above. The window is not recreated and a <code>Window</code> object cannot be swapped out for another while running.</p>
+<h2 id="frame-rate">Frame rate</h2>
+<p>The engine measures its own frame rate. These getters are safe from any thread:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getFps()</code></td>
+<td>Frames per second, averaged over half a second and updated that often. <code>0</code> until the engine has run for half a second</td>
+</tr>
+<tr>
+<td><code>getFrameTime()</code></td>
+<td>The last frame's length in milliseconds, including any wait for vsync or <code>maxFPS</code>. Unlike the update <code>delta</code>, it is not capped at 0.25 s, so a stall shows in full</td>
+</tr>
+<tr>
+<td><code>getFrameCount()</code></td>
+<td>Frames started since the engine began</td>
+</tr>
+</tbody>
+</table></div>
+<p>An FPS label that refreshes itself:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">TextOverlay fps = new TextOverlay(&quot;&quot;, 13f, Color.WHITE);
+fps.setPosition(8, 8);
+fps.onUpdate(event -&gt; fps.setText(Math.round(window.getFps()) + &quot; FPS&quot;));
+root.addElement(fps);</code></pre></div>
+<p>With vsync on, the rate follows the display, so it measures whether frames keep up rather than how fast they
+could go.</p>
+<h2 id="minimize-and-maximize-events">Minimize and maximize events</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">window.onMinimize(() -&gt; pauseMusic());
+window.onMaximize(() -&gt; log.info(&quot;maximized&quot;));
+window.onRestore(() -&gt; resumeMusic()); // back to normal size from either state</code></pre></div>
+<p>They fire whether the user clicked the title bar button or your code called <code>minimize()</code> / <code>maximize()</code>, and run on the render thread like other callbacks. <code>isMinimized()</code> and <code>isMaximized()</code> give the current state. Un-minimizing a window that was maximized before returns it to maximized, and fires <code>onRestore</code> only, not <code>onMaximize</code>. Each listener is a single slot: setting one replaces the previous. Pass <code>null</code> to remove one.</p>
+<h2 id="dragging-files-to-and-from-the-window">Dragging files to and from the window</h2>
+<h3 id="files-dropped-on-the-window">Files dropped on the window</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">window.onFileDrop(paths -&gt; {
+    for (Path path : paths) archive.add(path);
+});</code></pre></div>
+<p>Fires when the user drops files or folders on the window from Finder / Explorer, with their paths in the order the OS
+gave them. It runs on the render thread, is a single slot, and <code>null</code> removes it; with no listener a drop does nothing.
+The paths are only names: nothing is read, and a folder is not expanded into its files.
+<code>me.piitex.examples.demo.TableDemo</code> lists the folder that is dropped on it.</p>
+<p>To know <strong>what</strong> the files landed on, use <code>onFileDropAt</code>, which also carries the pointer in window coordinates:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">window.onFileDropAt(drop -&gt; {
+    Folder target = folderAt(drop.x(), drop.y());      // the row, panel or folder under the pointer
+    archive.add(drop.files(), target);
+});</code></pre></div>
+<p>Both listeners run for a drop if both are set.</p>
+<h3 id="hover-feedback-windows">Hover feedback (Windows)</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">window.onFileDragOver(hover -&gt; highlight(folderAt(hover.x(), hover.y())));
+window.onFileDragLeave(() -&gt; highlight(null));
+window.onFileDropAt(drop -&gt; { highlight(null); archive.add(drop.files(), folderAt(drop.x(), drop.y())); });</code></pre></div>
+<p><code>onFileDragOver</code> runs while files are being dragged over the window, with where they are and which files they are, so
+the folder or panel a drop would land on can light up. A fast pointer reaches it as the newest position, not every step.
+<code>onFileDragLeave</code> runs when the files leave or the drag is cancelled. <strong>A drop does not call it</strong>, so clear the
+highlight in the drop listener as well. The pointer shows the &quot;not allowed&quot; sign over a window with no drop listener.</p>
+<p>On Windows these are delivered by an OLE drop target the window registers for itself. <strong>Elsewhere GLFW reports a drop
+only when it happens</strong>: <code>onFileDragOver</code> and <code>onFileDragLeave</code> never run, and <code>onFileDropAt</code> still gives the position
+of the drop. Show a standing &quot;Drop files here&quot; hint if the application must work there.</p>
+<p>Only files that exist on disk arrive. A drag of something that is not a list of files (text, a picture), or of files
+that only exist inside another program such as the contents of a zip folder opened in Explorer, is not taken.</p>
+<h3 id="dragging-files-out-of-the-window-windows">Dragging files out of the window (Windows)</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">window.startFileDrag(() -&gt; {
+    Path folder = Files.createTempDirectory(&quot;zip-drag&quot;);
+    archive.extractTo(entry, folder);
+    return List.of(folder.resolve(entry.name()));
+}, outcome -&gt; log.info(&quot;drag ended: {}&quot;, outcome));</code></pre></div>
+<p>Call it from the press or move that begins the drag, while the left button is held: the user then carries the files
+with the pointer and lets go over an Explorer window or the desktop, which copy them. Called with the button already
+up, it does nothing and reports <code>CANCELLED</code>. A list of existing paths works too: <code>window.startFileDrag(paths, done)</code>.</p>
+<p>The first argument is a <code>FileDrag.Source</code>, asked for the files <strong>only when the user lets go</strong> over something that
+takes them. It is the right place for extracting from an archive: a drag that is cancelled or dropped nowhere
+extracts nothing. It runs on the engine's main thread, in the middle of Explorer's request, so it must not touch the
+UI, and Explorer waits for it. It is asked once; if it throws, the drop fails and <code>done</code> gets <code>FAILED</code>. The paths it
+returns must go on existing after the drop, because the receiver may still be copying them: put them in a temporary
+folder and delete it when the application exits.</p>
+<p>The second argument, which may be null, is told how it ended, on the render thread: <code>DROPPED</code>, <code>CANCELLED</code> (Escape, or
+let go over something that refused), <code>UNSUPPORTED</code> (this platform cannot do it) or <code>FAILED</code>. The files are copied,
+never moved. While the drag lasts the window keeps drawing and updating; only the engine's main thread, which handles
+the operating system's window events, is held by it. Dropping the files back onto the window that started the drag is
+ignored, so an application does not add its own extraction to itself.</p>
+<p><code>FileDrag.isSupported()</code> says whether the platform can do this.
+<a href="../containers/tree-view.html#dragging-rows-out-of-the-window"><code>TreeView.setFileDragSource</code></a> starts one for you when a
+row is dragged past the edge of the window. Another element can do the same by implementing <code>FileDraggable</code> next to
+<code>Draggable</code>: when the pointer leaves the window in the middle of its drag, <code>fileDragOut()</code> is asked for a source, and
+its own drag is cancelled with <code>onDragCancel()</code> if it gives one.</p>
+<p>The drag shows the system's standard cursor, with no picture of the files under it.</p>
+<h2 id="resize-event">Resize event</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">window.onResize((width, height) -&gt; {
+    sidebar.setHeight(height);
+    content.setBounds(240, 0, width - 240, height);
+});</code></pre></div>
+<p>Fires with the new size whenever the window's logical size changes, whether the user dragged the border or
+your code called <code>setSize</code>. <code>WindowOptions.getWidth()</code>/<code>getHeight()</code> already hold the new size when it runs.
+It also fires once when the window opens at a different size than you asked for (maximized, or shrunk to fit the
+screen); <code>getDesignWidth()</code>/<code>getDesignHeight()</code> on the options still hold the size you asked for. It does not fire
+for a DPI or monitor change that leaves the logical size the same. It runs on the render
+thread, is a single slot, and <code>null</code> removes it. <a href="../containers/resizable-container.html"><code>ResizableContainer</code></a>
+follows the window on its own, so you only need this for layouts you size by hand.</p>
+<h2 id="close-event">Close event</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">window.onClose(() -&gt; {
+    saveSettings();
+    database.close();
+});</code></pre></div>
+<p>Fires once however the window closes: the user's close button, <code>window.close()</code>, or the engine stopping. It runs after the last frame has rendered and before <code>Engine.start</code> returns, so it is before the JVM exits when <code>start</code> is the last call in <code>main</code>. It runs on the main thread with the window already hidden, and exit waits for it to return.</p>
+<p><code>Scheduler</code> tasks no longer run at that point, so do the cleanup directly instead of through <code>runLater</code> or <code>async</code>. An exception is logged and shutdown continues. It does not run if the process is killed or something calls <code>System.exit</code>.</p>
+<h3 id="asking-before-closing">Asking before closing</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">window.onCloseRequest(() -&gt; {
+    if (!hasUnsavedChanges()) window.close();
+    else askToSave(window::close); // a dialog that closes the window once the user has chosen
+});</code></pre></div>
+<p>With a listener set, the close button (and Quit on macOS) no longer closes the window. The listener runs on the render
+thread instead, and closes the window with <code>window.close()</code> when it is ready. <code>close()</code> itself, and the engine
+stopping, still close at once. Null gives the close button back.</p>
+<h2 id="hiding-the-window">Hiding the window</h2>
+<p><code>hide()</code> removes the window from the screen without stopping the app. The engine, <a href="scheduler.html"><code>Scheduler</code></a> timers and background tasks keep running, so a hidden window can bring itself back:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c16">Copy</button></div><pre><code id="c16" class="language-java">window.hide();
+Scheduler.after(5f, window::show);</code></pre></div>
+<p>Nothing else can bring a hidden window back: there is no tray icon support, and on macOS clicking the Dock icon does not reopen it. Make sure a timer, a background task or a <a href="../input/input-and-focus.html">native menu</a> item calls <code>show()</code>. Calling <code>hide()</code> before <code>Engine.start</code> makes the window open hidden.</p>
+<h2 id="icons">Icons</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c17">Copy</button></div><pre><code id="c17" class="language-java">Image icon = ImageLoader.load(&quot;src/main/resources/icon.png&quot;);
+new WindowOptions(&quot;My App&quot;).setIcon(icon); // at startup
+window.getWindowOptions().setIcon(otherIcon); // at runtime, same as window.setIcon(otherIcon)</code></pre></div>
+<p>Windows and Linux set a real window icon. macOS windows have no icon of their own, so the image becomes the Dock and app-switcher icon instead. Use a square PNG, 256x256 or larger.</p>
+<h2 id="top-level-containers">Top-level containers</h2>
+<p>A window holds its containers in a sorted map keyed by an <code>int</code> index. <strong>Lower indexes draw first;
+higher indexes draw on top and win hit-testing.</strong></p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c18">Copy</button></div><pre><code id="c18" class="language-java">Container background = new Container(1280, 720);
+Container hud = new Container(1280, 720);
+
+window.addContainer(background); // index 0
+window.addContainer(hud); // index 1 (last index + 1)
+window.addContainer(new Container(1280, 720), 100); // pick an explicit index</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addContainer(Container)</code></td>
+<td>Appends at <code>lastIndex + 1</code>, never below <code>0</code> (<code>0</code> if empty)</td>
+</tr>
+<tr>
+<td><code>addContainers(Container...)</code> / <code>addContainers(Collection)</code></td>
+<td>Appends several in order, each at <code>lastIndex + 1</code>. Null entries are skipped</td>
+</tr>
+<tr>
+<td><code>addContainer(Container, int index)</code></td>
+<td>Puts it at <code>index</code>, replacing whatever was there</td>
+</tr>
+<tr>
+<td><code>removeContainer(int index)</code></td>
+<td>Removes by index; returns whether something was removed</td>
+</tr>
+<tr>
+<td><code>removeContainer(Container)</code></td>
+<td>Removes every index that holds that container</td>
+</tr>
+<tr>
+<td><code>removeContainer(int index, Container)</code></td>
+<td>Removes only if that container is at that index</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>Removes every top-level container</td>
+</tr>
+<tr>
+<td><code>getContainers()</code></td>
+<td>The live <code>ConcurrentSkipListMap&lt;Integer, Container&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding a container to a window calls <code>container.setWindow(window)</code>. That is how a nested element later finds its
+window (<code>element.getWindow()</code>), which widgets such as the dropdown need to open popups.</p>
+<p>The map is concurrent, so adding or removing a container from another thread will not throw. The frame
+loop can still observe the change mid-frame.</p>
+<p><a href="../game/scenes.html">Scenes</a> from <code>window.getSceneManager()</code> put their containers in this map too, at large negative
+indexes, so they draw below every container you add and appear in <code>getContainers()</code>. <code>clear()</code> takes them off the
+window as well; use the scene manager's <code>clear()</code> to remove scenes.</p>
+<h2 id="background">Background</h2>
+<p>The window background is what the canvas is cleared to before any container draws.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c19">Copy</button></div><pre><code id="c19" class="language-java">window.setBackgroundColor(Color.BLACK); // solid color (cheap)
+window.setBackgroundColor(new LinearGradient(Color.BLUE, Color.BLACK)); // static gradient
+window.setBackgroundColor(new ScrollingGradient(Color.BLUE, Color.BLACK, 500f)); // animated
+window.setBackgroundColor(new RainbowColor(20f, 0.6f, 0.15f, 1f)); // slow, dark RGB cycle</code></pre></div>
+<ul>
+<li>A plain <a href="../styling/colors-and-paints.html#color"><code>Color</code></a>, including a <a href="../styling/colors-and-paints.html#rainbowcolor-rgb-cycling"><code>RainbowColor</code></a>, is cleared directly. A gradient is drawn as a full-window quad every frame.</li>
+<li><code>null</code> resets to white.</li>
+<li><code>Window</code> is <a href="../styling/theming.html"><code>Themeable</code></a> and registers itself, so by default the background follows
+<code>Theme.getWindowBackground()</code> on every <code>ThemeManager.setCurrent(...)</code>. Calling <code>setBackgroundColor</code>
+yourself <strong>pins</strong> it, exactly like every other themed property, so it survives later theme switches.
+<code>followThemeBackground()</code> unpins it and applies the current theme's color right away.</li>
+<li><strong>A root container only covers the window background if you give it one.</strong> <a href="element.html"><code>Element</code></a> defaults to
+a transparent fill, so a plain full-window <code>Container</code> lets the window background show through. A container
+that has opted into the theme (<code>useTheme()</code>), or that you gave a background color, paints over it.</li>
+</ul>
+<h3 id="background-effects">Background effects</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c20">Copy</button></div><pre><code id="c20" class="language-java">window.setBackground(new ConstellationBackground());
+window.setBackground(null); // remove it</code></pre></div>
+<p><code>setBackground</code> attaches one of the animated <a href="../styling/backgrounds.html">background effects</a> to the whole
+window. It draws over the flat <code>setBackgroundColor</code> fill and behind every container, at the window's size.</p>
+<p>It is themed like the color: a theme can ask for an effect (<code>Theme.getWindowEffect()</code>), which the window makes for itself
+and keeps up to date, until you call <code>setBackground</code>, which <strong>pins</strong> it, <code>null</code> included. <code>followThemeBackground()</code> unpins
+both the color and the effect.</p>
+<p>A window holds <strong>one</strong> background effect, so <code>setBackground</code> replaces the previous one. The same hook takes a
+<a href="../3d/background-3d.html"><code>Background3D</code></a>, which puts a live 3D scene behind the whole window with the UI drawn over it:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c21">Copy</button></div><pre><code id="c21" class="language-java">window.setBackground(new Background3D(window, scene)); // needs a window on OpenGL or Vulkan</code></pre></div>
+<h2 id="focus">Focus</h2>
+<p>At most one element has keyboard focus. Only <a href="../input/input-and-focus.html#keyboard-focus"><code>Focusable</code></a>
+elements can hold it.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c22">Copy</button></div><pre><code id="c22" class="language-java">Element focused = window.getFocusedElement(); // or null
+window.requestFocus(field); // gives focus, firing onFocusLost/onFocusGained
+window.requestFocus(null); // clears focus
+window.focusNext(); // Tab
+window.focusPrevious(); // Shift+Tab</code></pre></div>
+<p>The engine already handles clicks (focus goes to the clicked <a href="../input/input-and-focus.html#keyboard-focus"><code>Focusable</code></a>, or is cleared) and Tab.
+Tab order is described in <a href="../input/input-and-focus.html#tab-order">Input and focus</a>.</p>
+<h2 id="popups">Popups</h2>
+<p>A popup is a single floating container above everything else. The dropdown list and the spell-check
+suggestion list are popups. Use it for context menus and similar transient UI.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c23">Copy</button></div><pre><code id="c23" class="language-java">// A layout positions its own children, so the menu items need no manual x/y.
+VerticalLayout menu = new VerticalLayout(100, 100, 140, 60); // x, y, width, height in window space
+menu.setPadding(8);
+menu.setSpacing(6);
+menu.useTheme();
+
+TextOverlay copy = new TextOverlay(&quot;Copy&quot;, 14f, Color.BLACK);
+copy.setCursorMode(CursorMode.POINTER);
+copy.onMouseClick(e -&gt; {
+    System.out.println(&quot;copy chosen&quot;);
+    window.closePopup();
+});
+menu.addElement(copy);
+menu.addElement(new TextOverlay(&quot;Paste&quot;, 14f, Color.BLACK));
+
+window.showPopup(menu, () -&gt; System.out.println(&quot;menu closed&quot;));</code></pre></div>
+<ul>
+<li><code>showPopup(container, onDismiss)</code> closes any existing popup first, then adds <code>container</code>. Only one popup
+is open at a time.</li>
+<li>The popup closes on a mouse press <strong>outside</strong> it or on <strong>Escape</strong>. The outside press is consumed, so it
+does not also click whatever is underneath.</li>
+<li><code>onDismiss</code> runs however the popup closes (outside click, Escape, <code>closePopup()</code>, or another popup
+replacing it). Use it to reset your own state.</li>
+<li><code>closePopup()</code> closes it programmatically. <code>getPopup()</code> returns the current one or <code>null</code>.</li>
+<li>Popups are not clipped by parent containers such as a <a href="../containers/scroll-container.html"><code>ScrollContainer</code></a>.</li>
+<li>A <code>Window</code> is a <code>PopupHost</code>, the interface the built-in dropdown, menus and pickers open through, so they work in the same
+way on a <a href="../3d/scenes.html#dragging-and-popups">screen in a 3D scene</a>. Elements find theirs with <code>getPopupHost()</code>.</li>
+</ul>
+<h3 id="following-an-element">Following an element</h3>
+<p>A popup stays where you placed it. To keep it with the element that opened it, pass that element as the anchor:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c24">Copy</button></div><pre><code id="c24" class="language-java">menu.setPosition(button.getAbsoluteX(), button.getAbsoluteY() + button.getHeight()); // place it first
+window.showPopup(menu, button, () -&gt; System.out.println(&quot;menu closed&quot;));</code></pre></div>
+<ul>
+<li>The popup keeps the offset from the anchor it had when shown, so it moves along when the anchor is dragged, scrolled
+or re-laid out.</li>
+<li>It stays inside the window, including when the window shrinks. A popup shown below its anchor flips above it when
+there is no room below (and there is above), and one shown above flips below the same way. Otherwise it is pushed
+back inside the edge. It returns to its normal place once there is room again.</li>
+<li>It closes on its own once the anchor is removed, disabled, or clipped entirely out of view (scrolled out of its
+scroll container, say). <code>onDismiss</code> runs as usual.</li>
+<li><code>getPopupAnchor()</code> returns the anchor, or <code>null</code>.</li>
+</ul>
+<p>The built-in popups (dropdown lists, pickers, context menus, menu bar menus, spelling suggestions) all follow the
+element that opened them.</p>
+<h2 id="modals">Modals</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c25">Copy</button></div><pre><code id="c25" class="language-java">ModalContainer modal = new ModalContainer(320, 160);
+modal.show(window); // calls window.showModal(modal)
+modal.close(); // plays the modal&#x27;s close animation, if any, then calls window.closeModal()</code></pre></div>
+<p><code>showModal</code>/<code>closeModal</code>/<code>getModal</code> exist on <code>Window</code>, but you normally use the <a href="../containers/modal-container.html"><code>ModalContainer</code></a> methods.
+<code>window.closeModal()</code> removes the top modal at once and skips its close animation; <code>closeModal(modal)</code> removes
+a particular one, wherever it is in the stack.
+Modals stack: showing one closes any popup and clears focus, but leaves the modals already open beneath it.
+<code>getModal()</code> is the topmost, <code>getModals()</code> all of them bottom to top. See
+<a href="../containers/modal-container.html">ModalContainer</a>.</p>
+<h2 id="input-manager">Input manager</h2>
+<p><code>window.getInputManager()</code> returns the <a href="../input/input-and-focus.html#reference-the-input-types"><code>InputManager</code></a> that GLFW callbacks feed. You rarely need it.
+The <a href="../input/input-and-focus.html#reference-the-input-types"><code>InputProcessor</code></a> drains its event queue every frame. See
+<a href="../input/input-and-focus.html">Input and focus</a>.</p>
+<p><code>window.getInput()</code> returns the window's <a href="../input/game-input.html"><code>Input</code></a>: the keyboard and mouse state a game polls
+each frame, and the input contexts that are always active.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="engine.html"><small>← Previous</small>Engine</a><a class="next" href="element.html"><small>Next →</small>Element</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/core/window.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#windowoptions">WindowOptions</a></li><li class="l2"><a href="#switching-the-renderer">Switching the renderer</a></li><li class="l2"><a href="#fullscreen">Fullscreen</a></li><li class="l2"><a href="#window-styles-at-runtime">Window styles at runtime</a></li><li class="l2"><a href="#frame-rate">Frame rate</a></li><li class="l2"><a href="#minimize-and-maximize-events">Minimize and maximize events</a></li><li class="l2"><a href="#dragging-files-to-and-from-the-window">Dragging files to and from the window</a></li><li class="l3"><a href="#files-dropped-on-the-window">Files dropped on the window</a></li><li class="l3"><a href="#hover-feedback-windows">Hover feedback (Windows)</a></li><li class="l3"><a href="#dragging-files-out-of-the-window-windows">Dragging files out of the window (Windows)</a></li><li class="l2"><a href="#resize-event">Resize event</a></li><li class="l2"><a href="#close-event">Close event</a></li><li class="l3"><a href="#asking-before-closing">Asking before closing</a></li><li class="l2"><a href="#hiding-the-window">Hiding the window</a></li><li class="l2"><a href="#icons">Icons</a></li><li class="l2"><a href="#top-level-containers">Top-level containers</a></li><li class="l2"><a href="#background">Background</a></li><li class="l3"><a href="#background-effects">Background effects</a></li><li class="l2"><a href="#focus">Focus</a></li><li class="l2"><a href="#popups">Popups</a></li><li class="l3"><a href="#following-an-element">Following an element</a></li><li class="l2"><a href="#modals">Modals</a></li><li class="l2"><a href="#input-manager">Input manager</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web views – RenGL docs</title>
+  <meta name="description" content="Needs the rengl-webview module. Runs on Windows (WebView2) and, through an installed Chrome, Edge, Chromium or Brave, on Windows, macOS and Linux. Engines…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec" open><summary>Web views</summary><ul><li><a href="index.html" aria-current="page">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Web views</a><i aria-hidden="true">›</i><span>Overview</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#engines">Engines</a></li><li class="l3"><a href="#wkwebview-and-webkitgtk">WKWebView and WebKitGTK</a></li><li class="l2"><a href="#two-ways-to-draw">Two ways to draw</a></li><li class="l2"><a href="#a-login-portal">A login portal</a></li><li class="l2"><a href="#talking-to-the-page">Talking to the page</a></li><li class="l2"><a href="#lifetime">Lifetime</a></li><li class="l2"><a href="#input-for-your-own-elements">Input for your own elements</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#troubleshooting">Troubleshooting</a></li></ul></details>
+      <article class="prose">
+<h1 id="web-views">Web views</h1>
+<blockquote>
+<p>Needs the <code>rengl-webview</code> <a href="../modules.html">module</a>. Runs on <strong>Windows</strong> (WebView2) and, through an installed Chrome,
+Edge, Chromium or Brave, on <strong>Windows, macOS and Linux</strong>. Engines that need no installed browser, <strong>WKWebView</strong> (macOS)
+and <strong>WebKitGTK</strong> (Linux), are written but <strong>have never been run</strong>, so they are opt-in. See <a href="#engines">Engines</a>.</p>
+</blockquote>
+<p>A <code>WebViewOverlay</code> shows a web page inside the element's bounds. Put it in a container like any other element. It is
+meant for two jobs: a <strong>login portal</strong> inside your own UI, where an account service's page has to hand your program a
+result, and an <strong>embedded browser</strong> pane.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">WebViewOverlay web = new WebViewOverlay(&quot;https://example.com&quot;, 900, 600);
+container.addElement(web);</code></pre></div>
+<p>Clicking it gives it the keyboard. After that typing, the mouse (hover, every button, drags), the wheel and an input
+method (Chinese, Japanese, Korean) all reach the page, and it can show the cursor the page asks for. Tab moves between
+the page's own fields; click outside it to leave. The <code>WebViewDemo</code> in <code>rengl-examples</code> shows both jobs side by side.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WebViewOverlay</code></td>
+<td>The element. Navigation, script, listeners, <code>dispose()</code></td>
+</tr>
+<tr>
+<td><code>WebViewOptions</code></td>
+<td>How a view starts: drawing mode, picture quality, profile folder, allowed hosts, permissions, the script bridge</td>
+</tr>
+<tr>
+<td><code>LoginFlow</code></td>
+<td>Reading a sign-in redirect, <code>state</code> and PKCE helpers</td>
+</tr>
+<tr>
+<td><code>SystemBrowserLogin</code></td>
+<td>Sign-in through the user's own browser, for providers that refuse embedded ones</td>
+</tr>
+<tr>
+<td><code>WebViews</code></td>
+<td><code>isAvailable()</code>, <code>describe()</code> and <code>resolve()</code>: whether this machine can show pages, which engine, and why not</td>
+</tr>
+<tr>
+<td><code>WebViewBackend</code></td>
+<td>One browser engine as the overlay uses it. Implement it for another engine</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="engines">Engines</h2>
+<p>Four engines are built in, chosen with <code>WebViewOptions.setEngine</code>. The default, <code>AUTO</code>, uses WebView2 where it is
+available and an installed browser otherwise. <strong><code>AUTO</code> never picks <code>WKWEBVIEW</code> or <code>WEBKITGTK</code></strong>: they have not been run
+on a real machine, so a program asks for them by name until someone has.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>WEBVIEW2</code></th>
+<th><code>CHROMIUM</code></th>
+<th><code>WKWEBVIEW</code></th>
+<th><code>WEBKITGTK</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Systems</td>
+<td>Windows 10 and 11</td>
+<td>Windows, macOS, Linux</td>
+<td>macOS</td>
+<td>Linux (X11 or Wayland)</td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>The Evergreen WebView2 runtime, which Windows 11 and current Windows 10 have and Edge keeps up to date</td>
+<td>Google Chrome, Microsoft Edge, Chromium, Brave or Vivaldi, a current version (run against Edge 156; the headless mode and the DevTools calls it uses are recent)</td>
+<td>Nothing: WebKit is part of macOS (10.13 or newer for snapshots)</td>
+<td>WebKitGTK 4.1 or 4.0 (GTK 3) from the distribution, and a graphical session</td>
+</tr>
+<tr>
+<td>How</td>
+<td>The runtime's library, called through Java's foreign-function API</td>
+<td>The browser is started headless and driven over its DevTools protocol; no native code of ours</td>
+<td>The Objective-C runtime and AppKit, called through the foreign-function API</td>
+<td>GTK, GLib, Cairo and WebKitGTK, called through the foreign-function API</td>
+</tr>
+<tr>
+<td><code>NATIVE</code> mode</td>
+<td>Yes</td>
+<td>No: a request for it is drawn as <code>PIXELS</code></td>
+<td>No: drawn as <code>PIXELS</code></td>
+<td>No: drawn as <code>PIXELS</code></td>
+</tr>
+<tr>
+<td>Downloads</td>
+<td>The runtime's default</td>
+<td>Refused</td>
+<td>Refused</td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>Run on a real machine</td>
+<td>Windows</td>
+<td>Windows (Edge 156)</td>
+<td><strong>No</strong></td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>On a machine with neither, <code>WebViews.isAvailable()</code> is false, <code>WebViews.describe()</code> says why and what to install, and an
+overlay goes to <code>State.FAILED</code> and calls its <code>onFailed</code> listener instead of throwing. <code>WebViews.resolve(options)</code> says
+which engine would run.</p>
+<p>The <code>CHROMIUM</code> engine looks for a browser in the usual places (<code>Program Files</code> on Windows, <code>/Applications</code> on macOS,
+the <code>PATH</code> and <code>/usr/bin</code> on Linux). To name one, use <code>WebViewOptions.setBrowserPath</code> or the <code>RENGL_BROWSER</code>
+environment variable. It runs the browser with a temporary profile that is deleted on close, so it never touches the
+user's own browser or their signed-in sessions.</p>
+<p>A machine with none of these (a Linux box without WebKitGTK or a Chromium-based browser) can still use
+<code>SystemBrowserLogin</code> for sign-in, which needs nothing, and for the rest tell the user what to install (<code>describe()</code>).</p>
+<p>Run with <code>--enable-native-access=ALL-UNNAMED</code> when WebView2, WKWebView or WebKitGTK is used, like the other modules that
+use the foreign-function API.</p>
+<h3 id="wkwebview-and-webkitgtk">WKWebView and WebKitGTK</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">WebViewOptions options = new WebViewOptions().setEngine(WebViewOptions.Engine.WKWEBVIEW);   // macOS
+WebViewOptions options = new WebViewOptions().setEngine(WebViewOptions.Engine.WEBKITGTK);   // Linux</code></pre></div>
+<p>Both are the system's own WebKit, so an application ships nothing and needs no browser on the machine. Both draw
+<code>PIXELS</code> only. They share their logic (<code>webkit.WebKitBackend</code>: navigation rules, picture pacing, the page's address and
+title, the cursor, how keys and text reach the page) and differ only in the calls into the toolkit, so most of what is
+said about the other engines above holds for them too: <code>allowHost</code>, <code>onRedirect</code>, the script bridge, permissions all
+refused by default, a fresh profile that keeps nothing.</p>
+<p>What is different:</p>
+<ul>
+<li><strong>Pictures are lossless snapshots</strong>, so <code>Quality</code> makes no difference. On a Retina display the picture has twice the
+pixels of the element and is scaled down to it, which makes the page sharper.</li>
+<li><strong>A page's own <code>&lt;select&gt;</code> lists, dialogs and context menus</strong> are not shown (a script dialog is dismissed: an alert is
+closed, a confirm answers no, leaving a page is allowed).</li>
+<li><strong>Typed characters arrive as key presses carrying the character</strong> (so the page sees <code>keydown</code> and the text goes in
+through the system's own input path, whatever the keyboard layout), and keys that type nothing (Enter, arrows,
+Backspace) as key events. Ctrl or Cmd with A, C, X, V, Z or Y runs that editing command on the page directly.</li>
+<li><strong>Subframes follow <code>allowHost</code> too.</strong> A page that embeds a frame from another host (a captcha) has that frame refused.</li>
+<li><strong>Only <code>http</code>, <code>https</code>, <code>about:blank</code>, <code>data:</code> and <code>blob:</code> addresses load</strong>; <code>mailto:</code> and an app's own scheme never
+do (the application's <code>onRedirect</code> still sees them first).</li>
+<li><strong>macOS:</strong> a profile folder cannot be named. A view with no profile keeps nothing (a non-persistent store); with
+<code>setProfile</code> it gets a store keyed by the folder's path on macOS 14 and newer, and the app's shared default store
+before that. The work is queued onto the <strong>main thread</strong>, so the main thread's run loop has to be running, which a
+program with a window has (GLFW's event polling is it, with <code>-XstartOnFirstThread</code>); see <a href="#lifetime">Lifetime</a>.</li>
+<li><strong>Linux:</strong> one thread runs GTK for every view in the process. Input method pre-edit text cannot be fed to WebKitGTK, so
+<code>composition</code> does nothing there; committed text arrives as typed characters. Accelerated compositing is switched off
+for the process (<code>WEBKIT_DISABLE_COMPOSITING_MODE</code>), since pictures are painted by the web process and no window shows them.
+GTK 4 builds (<code>webkitgtk-6.0</code>) and WPE are not supported.</li>
+</ul>
+<h4 id="written-blind-what-has-not-been-checked">Written blind: what has not been checked</h4>
+<p>These two engines were written without a Mac or a Linux desktop, from the platforms' documentation and WebKit's source,
+the same way the Linux video decoder was. <strong>No line of the code that calls AppKit, GTK or WebKit has run.</strong> What <em>has</em>
+been checked, on Windows:</p>
+<ul>
+<li>It compiles, and the shared logic (<code>webkit/</code>) runs under 33 tests against a fake toolkit: navigation rules, picture
+pacing, address/title/history reporting, key routing, the bridge, closing.</li>
+<li>The key and mouse tables (<code>MacKeys</code>, <code>GdkKeys</code>, <code>UsLayout</code>, <code>KeyRouting</code>) are unit tested.</li>
+<li>The Objective-C classes and the GTK callbacks are Java methods behind C function pointers, and the foreign-function API
+checks each against its descriptor when the pointer is made: that is tested, with the selectors' argument counts and
+type encodings.</li>
+<li>The scripts the two engines inject (JSON wrapper, <code>chrome.webview</code> bridge) are plain JavaScript and run in Edge under test.</li>
+<li>The self-check program (below) runs all of its 19 steps green against the Chromium and WebView2 engines, which proves
+the check itself (it found three mistakes of its own that way).</li>
+</ul>
+<p>What is <strong>untested</strong>, in the order to look at it if a step fails on a real machine:</p>
+<p><em>macOS</em></p>
+<ol>
+<li><strong>Loading and the main thread.</strong> The framework paths, <code>dispatch_async_f</code> with <code>_dispatch_main_q</code>, and whether anything
+runs the main thread's loop. Nothing happens, and the view never becomes <code>READY</code>, if the main thread is not pumped.</li>
+<li><strong>The classes defined at run time</strong> (<code>RenGLWebViewDelegate</code>, <code>RenGLWebViewWindow</code>) and the <strong>block ABI</strong> (a &quot;global&quot;
+block built by hand: its flags, its descriptor size 32, the pointer to <code>_NSConcreteGlobalBlock</code>). A wrong block would
+crash in WebKit the first time it calls a completion handler.</li>
+<li><strong>Whether the view paints at all.</strong> It sits in a borderless, fully transparent, click-through window ordered behind
+everything at the screen's bottom-left corner. If WebKit decides an invisible window is occluded, snapshots come back
+blank or never come; the fallbacks to try are a window at a visible position, or alpha 0.01.</li>
+<li><strong>The snapshot to pixels path</strong>: <code>takeSnapshotWithConfiguration:</code>, <code>NSImage</code> to <code>CGImage</code> to a BGRA bitmap (colour space,
+<code>kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little</code>).</li>
+<li><strong>Input.</strong> Events are handed straight to the view (<code>mouseDown:</code>, <code>keyDown:</code> ...) and it is assumed <code>WKWebView</code>
+implements those; if clicks do nothing, deliver through <code>[window sendEvent:]</code> instead. Scroll goes through a
+CoreGraphics event and relies on the window's corner being the screen's corner so that its position is read right;
+the sign of horizontal scrolling is a guess. <code>insertText:</code> and <code>setMarkedText:</code> are assumed to exist on the view.</li>
+<li><strong>Focus.</strong> The window answers <code>isKeyWindow</code> itself and posts the key notifications so the page believes it has the
+keyboard while the engine's own window really has it. If the page shows no caret or <code>:focus</code> style, this is why.</li>
+<li>Navigation callbacks (redirects, <code>window.open</code>, a link with a target), the <code>WKUserScript</code> bridge and its
+<code>frameInfo.request</code> source check, camera/microphone refusal (macOS 12 and newer), the macOS 14 persistent store.</li>
+</ol>
+<p><em>Linux</em></p>
+<ol>
+<li><strong>Library names.</strong> <code>libwebkit2gtk-4.1.so.0</code>, then <code>libwebkit2gtk-4.0.so.37</code>, with GTK 3. A distribution that ships
+only GTK 4 WebKit has no engine here.</li>
+<li><strong>GTK on its own thread</strong> with a display (<code>gtk_init_check</code>), and sharing the process with GLFW's own connection. A
+program that also uses GTK itself (some file dialogs) would fight over the default main context.</li>
+<li><strong>The web process.</strong> WebKitGTK sandboxes it with bubblewrap, which fails in a container without user namespaces;
+<code>WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1</code> turns the sandbox off and is deliberately not set for you.</li>
+<li><strong>Snapshots</strong> of a view in a <code>GtkOffscreenWindow</code>, and the Cairo surface format (ARGB32 and RGB24 are both handled).</li>
+<li><strong>The <code>GdkEvent</code> structures</strong>, whose field offsets are written out by hand (public ABI, 64-bit only), the references
+the events hold on their window and device, <code>gtk_widget_event</code> as the way in, smooth-scroll delta signs, click
+counting (left to WebKit) and the focus event.</li>
+<li>The shapes of the signal handlers (<code>decide-policy</code>, <code>create</code>, <code>context-menu</code> with its event argument,
+<code>permission-request</code>, <code>script-dialog</code>), the variadic call that makes a persistent data manager, and
+<code>webkit_web_view_evaluate_javascript</code> (2.40) against the older <code>run_javascript</code>.</li>
+</ol>
+<h4 id="running-the-check">Running the check</h4>
+<p>A person with a Mac or a Linux desktop can find out in a minute. Nothing touches the real mouse or keyboard; input is
+handed to the engine directly, and a picture of what it drew is saved.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-bash">./mvnw -pl rengl-webview -am install -DskipTests
+./mvnw -pl rengl-webview dependency:build-classpath -Dmdep.outputFile=webview-cp.txt</code></pre></div>
+<div class="code"><div class="code-bar"><span>bash</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-bash">java --enable-native-access=ALL-UNNAMED -cp &quot;rengl-webview/target/classes:$(cat webview-cp.txt)&quot; me.piitex.engine.webview.WebViewSelfCheck</code></pre></div>
+<p>It picks <code>WKWEBVIEW</code> on a Mac and <code>WEBKITGTK</code> on Linux (<code>--engine chromium|webview2|auto</code> for the others; <code>--online</code>
+also loads <code>https://example.com/</code>; <code>--out folder</code> for the pictures). It prints one <code>PASS</code>/<code>FAIL</code> line per step: start,
+page and title, a lossless picture with the right colours, script results, click, typing, Backspace/arrows/select-all,
+shifted characters, hover cursor, wheel, right button, double click, the bridge both ways, a resize, a second view at the
+same time, <code>window.open</code>, the picture rate on an animated page, an idle page going quiet, and closing. Exit code 0 means
+all passed, 1 some failed, 2 the engine is not available. Send the output and the <code>.png</code> files back.</p>
+<p>The same contract the other engines pass is a test class for each (<code>WKWebViewBackendTest</code>, <code>WebKitGtkBackendTest</code>), run
+by <code>./mvnw -pl rengl-webview -am test</code> and skipped where the engine is absent (on a Mac the test JVM runs with
+<code>-XstartOnFirstThread</code> and the test lends the main thread to the engine while it waits). <code>WebViewDemo --wkwebview</code> and
+<code>--webkitgtk</code> try them in a real window.</p>
+<p>Once a step list passes on a real machine, the engine can be made the answer of <code>AUTO</code> on that system.</p>
+<h2 id="two-ways-to-draw">Two ways to draw</h2>
+<p>Chosen with <code>WebViewOptions.setMode</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>PIXELS</code> (default)</th>
+<th><code>NATIVE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How</td>
+<td>The browser draws off screen; the engine draws its pictures like an image</td>
+<td>The browser draws itself in a child window over yours</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>10 to 25 pictures a second: fine for forms and pages, not smooth for scrolling, poor for video or animation</td>
+<td>The screen's own speed</td>
+</tr>
+<tr>
+<td>Layering</td>
+<td>An ordinary element: under a menu, clipped by a scroll container, faded, rounded corners</td>
+<td>Always on top of everything the engine draws, square, no clipping or fading</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td><strong>Login portals</strong>, dialogs, anything that overlaps your UI</td>
+<td><strong>A browser pane</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pixel mode takes a picture with <code>CapturePreview</code>, which costs 40 ms or more whatever the size, so it only takes them
+while something is changing: back to back while the page moves (lossy, JPEG), once more losslessly (PNG) when it
+settles, then a cheap check a couple of times a second. <code>Quality.CRISP</code> makes every picture lossless and <code>Quality.SMOOTH</code>
+every picture lossy. A page that is not drawn (removed from its container, or its container hidden) stops costing
+anything.</p>
+<p>Native mode needs the window's handle (<code>Window.getNativeHandle()</code>), so the element has to be in an open window. Hiding
+it hides the child window. It cannot be partly covered by an element of yours. Only WebView2 can draw it; with the
+other engine (<code>CHROMIUM</code>, <code>WKWEBVIEW</code>, <code>WEBKITGTK</code>) a native view is drawn as <code>PIXELS</code> and a line in the log says so.</p>
+<h2 id="a-login-portal">A login portal</h2>
+<p>A portal is a page you do not control that has to give your program a result. Sign-in with OAuth 2.0 / OpenID Connect
+or SAML always ends the same way: the provider redirects to an address you chose, with a code or token in it. A web view
+can <strong>stop at that address without loading it</strong>, so no web server is needed.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">String state = LoginFlow.randomState();
+String verifier = LoginFlow.pkceVerifier();
+
+WebViewOverlay login = new WebViewOverlay(new WebViewOptions().allowHost(&quot;login.example.com&quot;), 420, 560);
+LoginFlow.embedded(login, &quot;mygame://signed-in&quot;, authorizeUrl(state, LoginFlow.pkceChallenge(verifier)), result -&gt; {
+    if (result.isError() || !result.stateMatches(state)) return;
+    exchangeForToken(result.get(&quot;code&quot;), verifier);   // your call to the provider&#x27;s token endpoint
+    login.dispose();
+});
+container.addElement(login);</code></pre></div>
+<p>What makes it safe, and what is yours to do:</p>
+<ul>
+<li><strong>The defaults are the safe ones.</strong> A view keeps nothing once it closes (a fresh profile folder, deleted afterwards),
+asks the user for nothing (every permission request is refused unless <code>allow(...)</code> names it), shows no browser menu, no
+developer tools and no script dialogs, and the page cannot call into your code (the script bridge is off).</li>
+<li><strong>Restrict where it can go</strong> with <code>allowHost</code>. A navigation to any other host is refused and reported to <code>onBlocked</code>.
+Matching is by host name (<code>example.com</code> allows <code>login.example.com</code>, not <code>evilexample.com</code>; text before an <code>@</code> is not the
+host), and <code>file:</code> pages are never shown. Your own redirect address (<code>onRedirect</code>) is checked first, so it needs no
+allowance.</li>
+<li><strong>Show the user the real host</strong> (<code>getUrl()</code>, <code>onUrlChanged</code>), so they can tell the portal is genuine. A web view has no
+address bar of its own.</li>
+<li><strong>Use the code flow with PKCE and check <code>state</code>.</strong> <code>LoginFlow</code> makes both and compares in constant time. Do not use
+the implicit flow.</li>
+<li><strong>A new window does not open.</strong> <code>window.open</code> and links meant for a new tab load in the same view (or nowhere, with
+<code>setNewWindows(BLOCK)</code>), and <code>onNewWindow</code> hears of them. A sign-in that depends on a popup talking to the page that
+opened it will not work; use the redirect form.</li>
+<li><strong>Some providers refuse embedded browsers</strong>, Google among them, and block the sign-in. For those use
+<code>SystemBrowserLogin</code>: it opens the user's own browser, listens on a loopback address for the redirect, and completes
+<code>result()</code>. It needs the code flow, because a fragment never reaches a server.</li>
+<li><strong>Downloads are not intercepted yet.</strong> WebView2's own default behaviour applies to a page that starts one. Allow only
+hosts you trust.</li>
+</ul>
+<p>To keep a user signed in between runs, <code>setProfile(folder)</code>. Views that share a folder share their cookies and logins.</p>
+<h2 id="talking-to-the-page">Talking to the page</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">web.evaluate(&quot;document.title&quot;, json -&gt; ...);     // the result is JSON; a string comes back quoted
+web.loadHtml(&quot;&lt;h1&gt;Hello&lt;/h1&gt;&quot;);                   // a page of your own
+web.onUrlChanged(url -&gt; ...);  web.onTitleChanged(...);  web.onLoading(busy -&gt; ...);
+web.setNavigationFilter(url -&gt; !url.contains(&quot;logout&quot;));   // runs on the browser&#x27;s thread: keep it quick</code></pre></div>
+<p>With <code>setScriptBridge(true)</code> the page can send messages (<code>chrome.webview.postMessage(obj)</code>, received by
+<code>onMessage</code> as JSON) and receive them (<code>web.postMessage(json)</code>, heard with
+<code>chrome.webview.addEventListener('message', ...)</code>). Messages from a host <code>allowHost</code> does not allow are dropped. Leave it
+off for a page you do not own.</p>
+<p>All listeners run on the render thread, in the frame after the event; only <code>setNavigationFilter</code> runs on the browser's
+own thread.</p>
+<h2 id="lifetime">Lifetime</h2>
+<p>The browser starts at the first update after the element is in a window, with a thread and a browser process of its own,
+and keeps them until <code>dispose()</code>. Removing the overlay from its container hides it and pauses pictures but keeps the
+page; letting it go without <code>dispose()</code> leaves the browser running until the program exits. Commands given before it is
+ready (<code>load</code>, ...) are carried out when it is.</p>
+<p>With <code>WKWEBVIEW</code> the browser's work is queued onto the macOS <strong>main thread</strong> and runs only while that thread's run loop
+runs. A game's window loop is that (GLFW, with <code>-XstartOnFirstThread</code>). A program with no loop, such as a unit test run
+under <code>-XstartOnFirstThread</code>, calls <code>WKWebViewBackend.pumpMainThread(millis)</code> from the main thread while it waits, or
+the view never starts. Without <code>-XstartOnFirstThread</code> the JVM's launcher already runs the loop.</p>
+<h2 id="input-for-your-own-elements">Input for your own elements</h2>
+<p>Showing someone else's interface needs more of the mouse than a click, so core has <code>PointerInput</code>
+(<a href="../input/input-and-focus.html#pointerinput">input and focus</a>): hover with no button held, every button, a drag that keeps
+going outside the element, and the wheel with its position and modifiers. <code>WebViewOverlay</code> is built on it, and so can
+your own element (a remote desktop, an emulator).</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The engines that need no installed browser, WKWebView and WebKitGTK, exist but have never been run (see
+<a href="#written-blind-what-has-not-been-checked">Engines</a>), so <code>AUTO</code> on macOS and Linux still needs an installed
+Chromium-based browser. The engines are behind <code>WebViewBackend</code>, so another can be added without changing the overlay.</li>
+<li>Pixel mode with WebView2 is 10 to 25 pictures a second (see above); with the <code>CHROMIUM</code> engine the browser sends a
+picture each time the page changes (its frame rate has not been measured). Pictures are of the visible part of the
+page at the element's size.</li>
+<li><code>CHROMIUM</code> keeps the browser's debugging port open on the loopback address while a view lives. Another program on the
+same machine that finds the port can drive the browser, and so read what a signed-in page holds. A sign-in that has to
+withstand a hostile program on the user's machine should use <code>SystemBrowserLogin</code>.</li>
+<li><code>CHROMIUM</code> on Linux: a browser installed as a snap cannot read the temporary profile folder, so the plain package is
+preferred and a snap is the last choice. Run as root (a container), the browser's sandbox is turned off.</li>
+<li><code>CHROMIUM</code>: the page's own <code>&lt;select&gt;</code> lists and date pickers draw as part of the picture; the browser's context menu
+does not exist; file pickers and downloads are refused.</li>
+<li>The input method's candidate window opens at the bottom left of the element, not at the page's caret.</li>
+<li>Pixel mode may not show the browser's own popup windows (a <code>&lt;select&gt;</code> list, a date picker), and shows no context menu.</li>
+<li>On a display scaled above 100% the page is told its pixel ratio is 1, so it is laid out at the element's pixel size
+rather than sharper. (Written from the specification; not run on a scaled display.)</li>
+<li>Native mode: after a click in the page, the engine is told the element has the keyboard through WebView2's focus
+events, and clicking another element hands the keyboard back. (Not driven with a real mouse.)</li>
+<li>The runtime's <code>CreateWebViewEnvironmentWithOptionsInternal</code> export is what Microsoft's loader calls, but it is not a
+documented interface. If a future runtime changes it, <code>WebViews.isAvailable()</code> stays true and the view fails to start
+with a message; the answer is a loader-based start.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Seen</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>State.FAILED</code> with &quot;runtime is not installed&quot;</td>
+<td>Install the Evergreen WebView2 runtime</td>
+</tr>
+<tr>
+<td><code>State.FAILED</code> with &quot;No Chrome, Edge, Chromium or Brave browser was found&quot;</td>
+<td>Install one, or name it with <code>setBrowserPath</code> / <code>RENGL_BROWSER</code></td>
+</tr>
+<tr>
+<td><code>State.FAILED</code> with &quot;The browser exited at start&quot;</td>
+<td>The browser refused its command line: an old version, or on Linux a snap or a missing library</td>
+</tr>
+<tr>
+<td><code>State.FAILED</code> with &quot;did not open its debugging port&quot;</td>
+<td>The browser started but did not answer within 25 seconds; try it by hand with <code>--headless=new --remote-debugging-port=0</code></td>
+</tr>
+<tr>
+<td><code>State.FAILED</code> with a COM error code</td>
+<td>The runtime would not start; <code>getFailure()</code> has the code</td>
+</tr>
+<tr>
+<td><code>WKWEBVIEW</code>: the view stays in <code>State.STARTING</code> forever</td>
+<td>The main thread's run loop is not running (see <a href="#lifetime">Lifetime</a>)</td>
+</tr>
+<tr>
+<td><code>WKWEBVIEW</code>: <code>READY</code>, but every picture is blank, or none comes</td>
+<td>WebKit treats the invisible window as hidden; see the list of what is untested</td>
+</tr>
+<tr>
+<td><code>WEBKITGTK</code>: &quot;WebKitGTK ... is not installed&quot;</td>
+<td>Install <code>libwebkit2gtk-4.1-0</code> (Debian, Ubuntu) or <code>webkit2gtk4.1</code> (Fedora); the GTK 4 build is not used</td>
+</tr>
+<tr>
+<td><code>WEBKITGTK</code>: &quot;There is no graphical session&quot;</td>
+<td><code>DISPLAY</code> and <code>WAYLAND_DISPLAY</code> are both unset; a headless server needs a virtual display such as <code>xvfb-run</code></td>
+</tr>
+<tr>
+<td><code>WEBKITGTK</code>: <code>READY</code> but the page never loads, or &quot;web process&quot; errors in the console</td>
+<td>The web process sandbox cannot start (a container without user namespaces); see the list of what is untested</td>
+</tr>
+<tr>
+<td>A blank element in <code>NATIVE</code> mode</td>
+<td>The element is not in an open window yet, or its page has not loaded: check <code>getState()</code></td>
+</tr>
+<tr>
+<td>A sign-in page that says &quot;this browser is not secure&quot;</td>
+<td>The provider refuses embedded browsers; use <code>SystemBrowserLogin</code></td>
+</tr>
+<tr>
+<td>Pages look soft while scrolling</td>
+<td>Expected in <code>AUTO</code> quality; they sharpen when the page settles</td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../video/index.html"><small>← Previous</small>Video</a><a class="next" href="../styling/index.html"><small>Next →</small>Styling</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/webview/README.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#engines">Engines</a></li><li class="l3"><a href="#wkwebview-and-webkitgtk">WKWebView and WebKitGTK</a></li><li class="l2"><a href="#two-ways-to-draw">Two ways to draw</a></li><li class="l2"><a href="#a-login-portal">A login portal</a></li><li class="l2"><a href="#talking-to-the-page">Talking to the page</a></li><li class="l2"><a href="#lifetime">Lifetime</a></li><li class="l2"><a href="#input-for-your-own-elements">Input for your own elements</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

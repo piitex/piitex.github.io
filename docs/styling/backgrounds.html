@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backgrounds – RenGL docs</title>
+  <meta name="description" content="A Background is a decorative, optionally animated effect painted behind an element&#x27;s own content. Attach one with Element.setBackground:…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec" open><summary>Styling</summary><ul><li><a href="index.html">Overview</a></li><li><a href="colors-and-paints.html">Colors and paints</a></li><li><a href="styling.html">Styling</a></li><li><a href="theming.html">Theming</a></li><li><a href="backgrounds.html" aria-current="page">Backgrounds</a></li><li><a href="fonts.html">Fonts</a></li><li><a href="images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Styling</a><i aria-hidden="true">›</i><span>Backgrounds</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#3d-behind-the-window">3D behind the window</a></li><li class="l2"><a href="#why-it-is-not-a-child-element">Why it is not a child element</a></li><li class="l2"><a href="#draw-order">Draw order</a></li><li class="l2"><a href="#built-in-backgrounds">Built-in backgrounds</a></li><li class="l3"><a href="#dotgridbackground">DotGridBackground</a></li><li class="l3"><a href="#animateddotbackground">AnimatedDotBackground</a></li><li class="l3"><a href="#constellationbackground">ConstellationBackground</a></li><li class="l3"><a href="#electricnodebackground">ElectricNodeBackground</a></li><li class="l3"><a href="#imagebackground">ImageBackground</a></li><li class="l3"><a href="#fading-a-background">Fading a background</a></li><li class="l2"><a href="#backgrounds-in-files">Backgrounds in files</a></li><li class="l2"><a href="#writing-your-own-background">Writing your own background</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></details>
+      <article class="prose">
+<h1 id="backgrounds">Backgrounds</h1>
+<p>A <strong><code>Background</code></strong> is a decorative, optionally animated effect painted <strong>behind an element's own content</strong>. Attach
+one with <code>Element.setBackground</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">mainContainer.setBackground(new ConstellationBackground());
+formPanel.setBackground(new DotGridBackground());
+root.setBackground(new AnimatedDotBackground());
+root.setBackground(new ElectricNodeBackground());</code></pre></div>
+<p>The same effects work behind the whole window with <code>Window.setBackground</code>. There the effect is drawn over the
+window's flat background color, behind every container, at the window's size:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">window.setBackground(new ConstellationBackground());</code></pre></div>
+<h2 id="3d-behind-the-window">3D behind the window</h2>
+<p><code>Window.setBackground</code> takes any <code>Background</code>, so a live 3D scene can sit behind the whole window, with every container drawn
+over it. <a href="../3d/background-3d.html"><code>Background3D</code></a> is that background:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">window.setBackground(new Background3D(window, scene));</code></pre></div>
+<p>It needs a window on OpenGL or Vulkan and is optional like the rest of the <a href="../3d/index.html">3D layer</a>.</p>
+<h2 id="why-it-is-not-a-child-element">Why it is not a child element</h2>
+<p>A <a href="../layouts/index.html"><code>Layout</code></a> positions every child it has. A full-size decorative effect added as a real child would be caught up in
+that positioning like any other child, which is almost never what you want. <code>setBackground</code> is <strong>not</strong> a
+child, so a layout never touches it. The effect paints behind the layout's real children without disturbing the
+layout at all.</p>
+<h2 id="draw-order">Draw order</h2>
+<p>For each element: flat fill (background color) → attached <code>Background</code> → border → your <code>onRender</code> hook →
+widget content and children. Each frame the background is handed the element's current bounds to draw within.</p>
+<h2 id="built-in-backgrounds">Built-in backgrounds</h2>
+<p>All in <code>me.piitex.engine.ui.background</code>.</p>
+<h3 id="dotgridbackground">DotGridBackground</h3>
+<p>A tiled grid of small dots, the &quot;infinite canvas&quot; look of node editors and whiteboards. Static unless its paint is animated.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">DotGridBackground grid = new DotGridBackground();
+grid.setSpacing(24f); // distance between dots (default 24)
+grid.setDotRadius(1.5f); // default 1.5
+grid.setDotColor(new Color(0.5f, 0.5f, 0.5f, 0.35f)); // default; any paint
+panel.setBackground(grid);</code></pre></div>
+<h3 id="animateddotbackground">AnimatedDotBackground</h3>
+<p>A grid of dots that pulse, ripple and cycle through the colour wheel: the animated sibling of
+<code>DotGridBackground</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">AnimatedDotBackground dots = new AnimatedDotBackground();
+dots.setHueSpan(0.15f); // calmer: one colour family instead of the full rainbow
+dots.setSpeed(0.5f); // half speed
+root.setBackground(dots);</code></pre></div>
+<p>Every frame each dot's radius and hue are computed from its position and a running clock. Nothing is stored per
+dot, so resizing or moving the owner just works. Three waves are summed into one value that drives both size and hue:</p>
+<ul>
+<li>a <strong>ripple</strong> travelling outward from the centre,</li>
+<li>a <strong>diagonal wave</strong> sweeping across the grid,</li>
+<li>a <strong>swirl</strong>, a wave keyed to the angle around the centre so it appears to rotate.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setSpacing(float)</code></td>
+<td>26</td>
+<td>Distance between dots, in points (minimum 4).</td>
+</tr>
+<tr>
+<td><code>setMinRadius(float)</code></td>
+<td>1</td>
+<td>Dot radius at the trough of a wave.</td>
+</tr>
+<tr>
+<td><code>setMaxRadius(float)</code></td>
+<td>7</td>
+<td>Dot radius at the crest. Keep at or below half the spacing to avoid overlap.</td>
+</tr>
+<tr>
+<td><code>setSpeed(float)</code></td>
+<td>1</td>
+<td>Animation speed multiplier. Negative runs the waves backwards.</td>
+</tr>
+<tr>
+<td><code>setIntensity(float)</code></td>
+<td>1</td>
+<td>How strongly the waves drive size and hue, clamped to [0, 2].</td>
+</tr>
+<tr>
+<td><code>setHueSpan(float)</code></td>
+<td>1</td>
+<td>Fraction of the colour wheel swept, [0, 1]. 1 is the full rainbow.</td>
+</tr>
+<tr>
+<td><code>setWaveLength(float)</code></td>
+<td>260</td>
+<td>Distance between wave crests. Smaller is busier, larger is slow and rolling.</td>
+</tr>
+<tr>
+<td><code>setSaturation(float)</code></td>
+<td>0.85</td>
+<td>Colour saturation, [0, 1].</td>
+</tr>
+<tr>
+<td><code>setBrightness(float)</code></td>
+<td>1</td>
+<td>Colour brightness, [0, 1].</td>
+</tr>
+<tr>
+<td><code>setAlpha(float)</code></td>
+<td>0.85</td>
+<td>Dot opacity, [0, 1].</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each setter has a matching getter. Cost is one circle draw per dot, the same as <code>DotGridBackground</code>. The dots are
+translucent, so a dark base color on the element (for example a dark theme) shows them off best.</p>
+<h3 id="constellationbackground">ConstellationBackground</h3>
+<p>Drifting dots that draw a fading line between any two that are closer than a link distance. The classic
+particle-network effect.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">ConstellationBackground stars = new ConstellationBackground();
+stars.setParticleCount(80); // default 80
+stars.setSpeedRange(10f, 40f); // points/second (defaults 10..40)
+stars.setParticleRadius(2f); // default 2
+stars.setLinkDistance(120f); // default 120
+stars.setLineThickness(1f); // default 1
+stars.setParticleColor(new Color(1f, 1f, 1f, 0.8f));
+stars.setLineColor(new Color(1f, 1f, 1f, 0.35f)); // alpha = opacity at zero distance
+
+// RGB: the whole field cycles through the colour wheel. Same cycle length keeps dots and lines in sync.
+stars.setParticleColor(new RainbowColor(6f, 0.8f, 1f, 0.9f));
+stars.setLineColor(new RainbowColor(6f, 0.8f, 1f, 0.45f));
+
+root.setBackground(stars);</code></pre></div>
+<p>Behavior:</p>
+<ul>
+<li>Particles <strong>bounce</strong> off the element's bounds (they do not wrap), and drawing is clipped to those bounds.</li>
+<li>Bounds are read live each frame, so resizing or moving the owner just works.</li>
+<li>Particles are seeded on the first update, once real bounds are known. <code>setParticleCount</code> and <code>setSpeedRange</code>
+invalidate them and reseed.</li>
+<li>Cost is <strong>O(n²) per frame</strong>, fine at the default 80 and up to a few hundred particles.</li>
+</ul>
+<h4 id="mouse-interaction">Mouse interaction</h4>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">stars.setMouseInteractionEnabled(true); // particles are pushed away from the cursor (default off)
+stars.setRepelRadius(120f); // default 120
+stars.setRepelStrength(600f); // points/second at zero distance; default 600</code></pre></div>
+<h4 id="obstacles">Obstacles</h4>
+<p>Particles can be nudged out of the way of containers, for example a draggable panel:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">stars.addObstacle(formPanel); // particles push out of the way as the panel moves
+stars.removeObstacle(formPanel);
+stars.clearObstacles();
+List&lt;Container&gt; obstacles = stars.getObstacles(); // live list
+
+stars.setObstacleRepelRadius(16f); // default 16, tight, so only the box&#x27;s edge nudges them
+stars.setObstacleRepelStrength(600f);</code></pre></div>
+<h3 id="electricnodebackground">ElectricNodeBackground</h3>
+<p>Glowing energy orbs that bounce around the element and shoot out crackling, forking arcs of lightning.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">ElectricNodeBackground electric = new ElectricNodeBackground();
+electric.setNodeCount(3); // default 1
+electric.setArcRate(5f); // average arcs per second, per node
+root.setBackground(electric);</code></pre></div>
+<p>Where each arc goes depends on what is nearby:</p>
+<ul>
+<li><strong>Mouse</strong>: with mouse interaction on and the cursor within the strike radius of a node, most arcs reach for
+the cursor.</li>
+<li><strong>Other nodes</strong>: nodes within the link distance of each other often arc between the two.</li>
+<li><strong>Walls</strong>: otherwise an arc shoots off in a random direction. An arc long enough to reach the edge strikes it, stays pinned
+there while the node moves, and throws a shower of sparks.</li>
+</ul>
+<p>While an arc is alive it re-jitters its shape every ~45 ms and flickers, so it crackles instead of sitting there
+as a static zig-zag. Nodes flash and swell when they fire or are struck.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-java">electric.setMouseInteractionEnabled(true); // default off
+electric.setStrikeRadius(220f);
+
+electric.discharge(); // fire a burst from every node at once, e.g. on a hit or a button press</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setNodeCount(int)</code></td>
+<td>1</td>
+<td>Number of bouncing nodes. Reseeds.</td>
+</tr>
+<tr>
+<td><code>setNodeRadius(float)</code></td>
+<td>9</td>
+<td>Radius of a node's bright core; the glow reaches about 5x this.</td>
+</tr>
+<tr>
+<td><code>setSpeedRange(float, float)</code></td>
+<td>60, 140</td>
+<td>Node travel speed range, points/second. Reseeds.</td>
+</tr>
+<tr>
+<td><code>setArcRate(float)</code></td>
+<td>5</td>
+<td>Average arcs per second, per node, at random intervals. 0 leaves only <code>discharge()</code>.</td>
+</tr>
+<tr>
+<td><code>setArcLengthRange(float, float)</code></td>
+<td>70, 260</td>
+<td>Length range of free-direction arcs.</td>
+</tr>
+<tr>
+<td><code>setArcLifetime(float)</code></td>
+<td>0.28</td>
+<td>Average seconds an arc is visible (each varies ±40%).</td>
+</tr>
+<tr>
+<td><code>setJaggedness(float)</code></td>
+<td>1</td>
+<td>Zig-zag strength, [0, 3]. 0 draws straight beams.</td>
+</tr>
+<tr>
+<td><code>setBranchChance(float)</code></td>
+<td>0.6</td>
+<td>Chance an arc forks into 1-3 thinner branches.</td>
+</tr>
+<tr>
+<td><code>setBoltThickness(float)</code></td>
+<td>2</td>
+<td>Width of a bolt's bright core; the glow scales with it.</td>
+</tr>
+<tr>
+<td><code>setNodeLinkDistance(float)</code></td>
+<td>260</td>
+<td>Nodes closer than this arc between each other. 0 disables.</td>
+</tr>
+<tr>
+<td><code>setGlowColor(Paint)</code></td>
+<td>light blue</td>
+<td>Outer glow of bolts and nodes. Its alpha scales the whole glow.</td>
+</tr>
+<tr>
+<td><code>setCoreColor(Paint)</code></td>
+<td>near-white</td>
+<td>Bright centre of bolts, nodes and sparks.</td>
+</tr>
+<tr>
+<td><code>setSparksEnabled(boolean)</code></td>
+<td>true</td>
+<td>Sparks where an arc strikes a wall, node or the cursor.</td>
+</tr>
+<tr>
+<td><code>setMouseInteractionEnabled(boolean)</code></td>
+<td>false</td>
+<td>Nodes arc toward the cursor when it is inside the element.</td>
+</tr>
+<tr>
+<td><code>setStrikeRadius(float)</code></td>
+<td>220</td>
+<td>How close the cursor must be to a node to draw its arcs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each setter has a matching getter. For a different mood, change the two colors, or pass a
+<a href="colors-and-paints.html#rainbowcolor-rgb-cycling"><code>RainbowColor</code></a> for a cycling RGB glow. A gradient runs along each bolt
+from where it starts to where it ends. For example, a purple glow
+<code>new Color(0.7f, 0.35f, 1f, 1f)</code> with a pale pink core, or a red glow with a yellow-white core. The renderer has no blur, so
+the glow is made of layered strokes (drawn with <code>Renderer.drawPolyline</code>) and stacked translucent circles. Cost is a
+few polylines and circles per node per frame, independent of element size. A dark base color shows it off best.</p>
+<h3 id="imagebackground">ImageBackground</h3>
+<p>A picture behind an element or the window: the static background.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">ImageBackground sky = new ImageBackground(new File(&quot;assets/sky.png&quot;));
+sky.setFit(ImageBackground.Fit.COVER);
+window.setBackground(sky);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Fit</th>
+<th>The picture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COVER</code> (default)</td>
+<td>Fills the space, keeping its proportions and cutting off what doesn't fit</td>
+</tr>
+<tr>
+<td><code>CONTAIN</code></td>
+<td>Shows all of it, keeping its proportions, with the leftover space on two sides empty</td>
+</tr>
+<tr>
+<td><code>STRETCH</code></td>
+<td>Fills the space and shows all of it, squeezed or stretched to fit</td>
+</tr>
+<tr>
+<td><code>TILE</code></td>
+<td>Repeats at its own size from the top-left</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>setPath(String)</code> names a picture without reading it and <code>resolveFrom(Path base)</code> reads it from a folder. If it can't be
+read the background draws nothing, <code>isMissing()</code> is true and the path is kept. Opacity and fades work as for the others.</p>
+<h3 id="fading-a-background">Fading a background</h3>
+<p>All built-in backgrounds extend <code>AbstractBackground</code>, which gives them their own enabled and opacity state, independent of the element
+they are attached to:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">stars.fadeOut(1f); // fades the background only
+stars.fadeIn(1f, () -&gt; System.out.println(&quot;visible&quot;));
+stars.setOpacity(0.5f); // cancels any running fade
+stars.setEnabled(false); // stop rendering and updating entirely</code></pre></div>
+<p><code>fadeOut</code> leaves the background enabled (particles keep simulating while invisible). Use <code>setEnabled(false)</code>
+to stop the work.</p>
+<h2 id="backgrounds-in-files">Backgrounds in files</h2>
+<p>A layout file or a theme file can name a background and its settings, so an effect is data an editor changes. The
+kinds and their ids are in <code>BackgroundKinds</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dotgrid</code></td>
+<td><code>DotGridBackground</code></td>
+</tr>
+<tr>
+<td><code>animateddots</code></td>
+<td><code>AnimatedDotBackground</code></td>
+</tr>
+<tr>
+<td><code>constellation</code></td>
+<td><code>ConstellationBackground</code></td>
+</tr>
+<tr>
+<td><code>electric</code></td>
+<td><code>ElectricNodeBackground</code></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td><code>ImageBackground</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>json</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-json">{ &quot;type&quot;: &quot;constellation&quot;, &quot;particleCount&quot;: 120, &quot;linkDistance&quot;: 90, &quot;particleColor&quot;: &quot;#FFFFFFCC&quot; }
+{ &quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;assets/sky.png&quot;, &quot;fit&quot;: &quot;COVER&quot;, &quot;opacity&quot;: 0.8 }</code></pre></div>
+<p>Each setting is named as the setter is, without <code>set</code>, except where noted in <code>BackgroundKinds.get(id).getSettings()</code>,
+which lists every setting of a kind with its label, type and range, so a tool can build a field for each. A setting
+the file leaves out starts as it always does. A color setting is any <a href="colors-and-paints.html#paints-in-files">paint</a>: a color, a gradient
+or a <a href="colors-and-paints.html#rainbowcolor-rgb-cycling"><code>RainbowColor</code></a> written as <code>{ &quot;type&quot;: &quot;rainbow&quot;, ... }</code>. A picture's path is read from the project's folder.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c14">Copy</button></div><pre><code id="c14" class="language-java">Background made = BackgroundKinds.read(json, projectFolder);   // json: the parsed object
+Map&lt;String, Object&gt; settings = BackgroundKinds.write(made);    // null for a background of your own class
+Background same = BackgroundKinds.apply(made, settings, projectFolder); // changes only what differs</code></pre></div>
+<p><code>apply</code> is for a tool that shows an effect while it is edited: it changes the settings that differ on the background
+that is there, so changing a color doesn't start a particle field over.</p>
+<p>In a layout file the element's <code>effect</code> property holds these settings, and in a theme file <code>windowEffect</code> and
+<code>containerEffect</code> do. A background of another class, such as one you wrote, is left out of a file.</p>
+<h2 id="writing-your-own-background">Writing your own background</h2>
+<p>Implement <code>Background</code> directly for a simple effect, or extend <code>AbstractBackground</code> to get enable/opacity/fade for
+free.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c15">Copy</button></div><pre><code id="c15" class="language-java">public class StripesBackground extends AbstractBackground {
+    private float offset;
+
+    @Override
+    protected void updateEffect(float delta, float x, float y, float width, float height) {
+        offset = (offset + 30f * delta) % 20f; // slide 30 points per second
+    }
+
+    @Override
+    protected void renderEffect(Renderer renderer, float x, float y, float width, float height) {
+        Color stripe = new Color(1f, 1f, 1f, 0.06f);
+        for (float sx = x - 20f + offset; sx &lt; x + width; sx += 20f) {
+            renderer.drawLine(sx, y, sx + 40f, y + height, stripe, 6f);
+        }
+    }
+}</code></pre></div>
+<p><code>AbstractBackground.render</code> and <code>update</code> are <code>final</code>. They do the enable/opacity/fade bookkeeping and then call
+your <code>renderEffect</code> / <code>updateEffect</code>. Bounds arrive as parameters on every call, so one instance can be reused on any
+element.</p>
+<p>The plain <code>Background</code> interface has <code>render(renderer, x, y, width, height)</code> and a default no-op
+<code>update(delta, x, y, width, height)</code>. In <code>render</code>, x/y are the owner's position in the space it is being drawn in (relative
+to its container). In <code>update</code> they are its position <strong>in the window</strong>, for effects that compare against window-space
+things such as the mouse.</p>
+<h2 id="method-reference">Method reference</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Background</code></td>
+<td><code>render(...)</code>, <code>update(...)</code> (default no-op)</td>
+</tr>
+<tr>
+<td><code>AbstractBackground</code></td>
+<td><code>isEnabled/setEnabled</code>, <code>getOpacity/setOpacity</code>, <code>fadeIn</code>, <code>fadeOut</code> (each with an optional <code>Runnable</code> callback), <code>renderEffect</code> and <code>updateEffect</code> (to implement)</td>
+</tr>
+<tr>
+<td><code>DotGridBackground</code></td>
+<td><code>getSpacing/setSpacing</code>, <code>getDotRadius/setDotRadius</code>, <code>getDotColor/setDotColor</code></td>
+</tr>
+<tr>
+<td><code>AnimatedDotBackground</code></td>
+<td>spacing, min/max radius, speed, intensity, hue span, wave length, saturation, brightness, alpha (all listed above)</td>
+</tr>
+<tr>
+<td><code>ElectricNodeBackground</code></td>
+<td>node count, radius, speed range, arc rate, arc length range, arc lifetime, jaggedness, branch chance, bolt thickness, node link distance, glow/core colors, sparks, mouse strike, <code>discharge()</code> (all listed above)</td>
+</tr>
+<tr>
+<td><code>ConstellationBackground</code></td>
+<td>particle count, speed range, radius, link distance, line thickness, colors, mouse repel, obstacles (all listed above)</td>
+</tr>
+<tr>
+<td><code>ImageBackground</code></td>
+<td><code>getPath/setPath</code>, <code>resolveFrom(Path)</code>, <code>getImage/setImage</code>, <code>isMissing</code>, <code>getFit/setFit</code></td>
+</tr>
+<tr>
+<td><code>BackgroundKinds</code></td>
+<td><code>all()</code>, <code>get(id)</code>, <code>of(background)</code>, <code>read(json, base)</code>, <code>write(background)</code>, <code>apply(existing, json, base)</code>, <code>resolve(background, base)</code></td>
+</tr>
+<tr>
+<td><a href="../core/element.html"><code>Element</code></a></td>
+<td><code>getBackground()</code>, <code>setBackground(Background)</code>, <code>isBackgroundSet()</code>, <code>resetBackground()</code>, <code>applyThemeBackground(Background)</code>, <code>applyThemeEffect(Map, Path)</code></td>
+</tr>
+<tr>
+<td><a href="../core/window.html#background-effects"><code>Window</code></a></td>
+<td><code>getBackground()</code>, <code>setBackground(Background)</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="theming.html"><small>← Previous</small>Theming</a><a class="next" href="fonts.html"><small>Next →</small>Fonts</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/styling/backgrounds.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#3d-behind-the-window">3D behind the window</a></li><li class="l2"><a href="#why-it-is-not-a-child-element">Why it is not a child element</a></li><li class="l2"><a href="#draw-order">Draw order</a></li><li class="l2"><a href="#built-in-backgrounds">Built-in backgrounds</a></li><li class="l3"><a href="#dotgridbackground">DotGridBackground</a></li><li class="l3"><a href="#animateddotbackground">AnimatedDotBackground</a></li><li class="l3"><a href="#constellationbackground">ConstellationBackground</a></li><li class="l3"><a href="#electricnodebackground">ElectricNodeBackground</a></li><li class="l3"><a href="#imagebackground">ImageBackground</a></li><li class="l3"><a href="#fading-a-background">Fading a background</a></li><li class="l2"><a href="#backgrounds-in-files">Backgrounds in files</a></li><li class="l2"><a href="#writing-your-own-background">Writing your own background</a></li><li class="l2"><a href="#method-reference">Method reference</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

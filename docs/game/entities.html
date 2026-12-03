@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entities and scene files – RenGL docs</title>
+  <meta name="description" content="Needs the rengl-entity module. An EntityScene (me.piitex.engine.entity) is a scene made of entities with components, which can be saved to a JSON file and…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec" open><summary>Game</summary><ul><li><a href="index.html">Overview</a></li><li><a href="scenes.html">Scenes</a></li><li><a href="pointer.html">The pointer in the world</a></li><li><a href="entities.html" aria-current="page">Entities and scene files</a></li><li><a href="game-time.html">Game time</a></li><li><a href="transitions.html">Scene transitions</a></li><li><a href="geometry.html">Geometry and raycasts</a></li><li><a href="spatial-grid.html">Spatial grid</a></li><li><a href="random.html">Random numbers</a></li><li><a href="events.html">Events</a></li><li><a href="pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Game</a><i aria-hidden="true">›</i><span>Entities and scene files</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#entities">Entities</a></li><li class="l2"><a href="#components">Components</a></li><li class="l3"><a href="#built-in-components">Built-in components</a></li><li class="l3"><a href="#drawing-in-the-editor">Drawing in the editor</a></li><li class="l2"><a href="#properties">Properties</a></li><li class="l2"><a href="#the-scene-file">The scene file</a></li><li class="l2"><a href="#extending-entityscene">Extending EntityScene</a></li><li class="l2"><a href="#example">Example</a></li></ul></details>
+      <article class="prose">
+<h1 id="entities-and-scene-files">Entities and scene files</h1>
+<blockquote>
+<p>Needs the <code>rengl-entity</code> <a href="../modules.html">module</a>.</p>
+</blockquote>
+<p>An <code>EntityScene</code> (<code>me.piitex.engine.entity</code>) is a <a href="scenes.html">scene</a> made of entities with components, which can be
+saved to a JSON file and loaded from one. A game written this way describes its levels as data: the file says what
+is where, and the components, Java classes in the game, say what each thing does. This is what the RenGL editor will
+edit.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">window.getSceneManager().set(EntityScene.load(&quot;scenes/level1.json&quot;));</code></pre></div>
+<p>It is an ordinary <code>Scene</code>, so transitions, pausing, timers and the scene's container for buttons and text all work as
+before.</p>
+<h2 id="entities">Entities</h2>
+<p>An <code>Entity</code> is a name, a <code>Transform</code> (position, rotation in degrees clockwise, and scale) and a list of components.
+Entities form a tree: a child moves, turns and scales with its parent, and its transform is relative to the parent.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">EntityScene scene = new EntityScene();
+Entity player = scene.create(&quot;Player&quot;);
+player.getTransform().setPosition(100, 200);
+player.addComponent(new SpriteRenderer(TextureRef.of(&quot;assets/hero.png&quot;)));
+player.addComponent(new BoxCollider(24, 32));
+
+Entity sword = new Entity(&quot;Sword&quot;);
+sword.getTransform().setPosition(16, 0); // 16 units to the player&#x27;s right, turning with it
+player.addChild(sword);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scene.create(name)</code>, <code>scene.add(entity)</code></td>
+<td>Adds a top-level entity</td>
+</tr>
+<tr>
+<td><code>parent.addChild(child)</code>, <code>child.removeFromParent()</code></td>
+<td>Moves entities in the tree, keeping their local transform</td>
+</tr>
+<tr>
+<td><code>entity.destroy()</code></td>
+<td>Removes it and its children. Safe from inside a component's hooks</td>
+</tr>
+<tr>
+<td><code>scene.find(name)</code>, <code>scene.getEntity(id)</code>, <code>entity.find(name)</code></td>
+<td>Look entities up</td>
+</tr>
+<tr>
+<td><code>scene.forEachEntity(action)</code>, <code>scene.getComponents(type)</code></td>
+<td>Walk the whole tree</td>
+</tr>
+<tr>
+<td><code>entity.getWorldX()</code>, <code>getWorldRotation()</code>, <code>getWorldScaleX()</code> ...</td>
+<td>Where it ends up after its parents</td>
+</tr>
+<tr>
+<td><code>entity.setWorldPosition(x, y)</code>, <code>worldToLocal</code>, <code>localToWorld</code></td>
+<td>Convert between world and an entity's own space</td>
+</tr>
+<tr>
+<td><code>entity.setActive(false)</code></td>
+<td>Stops it and its children updating and drawing, without removing them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every entity in a scene has an <strong>id</strong>, unique in that scene and kept in the file, so saved references between entities
+survive saving and loading. The scene gives an entity an id when it is added if it has none, or if another entity
+already has it (as when pasting a copy).</p>
+<p>Entities are drawn in tree order: parents before children, earlier siblings before later ones, so later ones are on
+top.</p>
+<h2 id="components">Components</h2>
+<p>A component is a class extending <code>Component</code>. Fields marked <code>@Property</code> are saved with the scene and will be shown in
+the editor; other fields are runtime state.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">public class Spin extends Component {
+    @Property public float degreesPerSecond = 90f;
+
+    @Override
+    protected void update(float delta) {
+        getTransform().rotate(degreesPerSecond * delta);
+    }
+}</code></pre></div>
+<p>A component class needs a public no-argument constructor, so a file can create it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onStart()</code></td>
+<td>Once, when the component is in a scene on the stack: when the scene enters, or when it is added to a running scene. Every entity of the scene exists by then.</td>
+</tr>
+<tr>
+<td><code>fixedUpdate(step)</code></td>
+<td>At the fixed tick rate while the scene is running.</td>
+</tr>
+<tr>
+<td><code>update(delta)</code></td>
+<td>Once per frame while the scene is running.</td>
+</tr>
+<tr>
+<td><code>render(renderer, alpha)</code></td>
+<td>Every frame the scene is visible, in world coordinates under the scene's camera.</td>
+</tr>
+<tr>
+<td><code>onDestroy()</code></td>
+<td>Once after <code>onStart</code>, when the component is removed, its entity destroyed, or the scene leaves the stack.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hooks only run while the entity and all its parents are active. <code>getEntity()</code>, <code>getTransform()</code>,
+<code>getComponent(type)</code> and <code>getScene()</code> reach the rest of the scene.</p>
+<h3 id="built-in-components">Built-in components</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpriteRenderer</code></td>
+<td>Draws an image at its entity, turned and scaled with it. <code>pivotX</code>/<code>pivotY</code> pick the point of the image at the entity's position (the center by default), and <code>color</code> tints it.</td>
+</tr>
+<tr>
+<td><code>BoxCollider</code></td>
+<td>A rectangle hit area, <code>width</code> by <code>height</code>, around the entity plus <code>offsetX</code>/<code>offsetY</code>.</td>
+</tr>
+<tr>
+<td><code>CircleCollider</code></td>
+<td>A circle hit area of <code>radius</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SpriteRenderer</code> and the colliders are <code>Bounded</code>: <code>getBounds()</code> is the world area they cover, as an upright
+rectangle. The editor picks entities with the mouse by it, so a component of your own that draws something should
+implement <code>Bounded</code> too; an entity without one is picked by its position alone.</p>
+<p>Colliders only answer questions: <code>collider.getShape()</code> is the area in world coordinates as a
+<a href="geometry.html">shape</a>, <code>overlaps(other)</code> tests two, and <code>getOverlapping()</code> finds every other collider touching this one.
+What a hit means is up to the game. <code>scene.setShowColliders(true)</code> outlines them all.</p>
+<h3 id="drawing-in-the-editor">Drawing in the editor</h3>
+<p>The editor never runs a scene's components while it is being edited, so nothing moves or reacts there. A component
+that draws something can still show in the editor's view: mark its class <code>@DrawInEditor</code>, and the editor calls its
+<code>render</code> (only that hook) with nothing started. Such a <code>render</code> must work from the component's properties and its
+entity alone, without anything <code>onStart</code> would set up.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">@DrawInEditor
+public class Quad extends Component {
+    @Property public float width = 32f, height = 32f;
+    @Property public Color color = Color.WHITE;
+
+    @Override
+    protected void render(Renderer renderer, float alpha) {
+        Entity e = getEntity();
+        renderer.pushTransform(e.getWorldX(), e.getWorldY(), e.getWorldRotation(), e.getWorldScaleX(), e.getWorldScaleY(), 0f, 0f);
+        renderer.drawQuad(-width / 2f, -height / 2f, width, height, color, 0f);
+        renderer.popTransform();
+    }
+}</code></pre></div>
+<p><code>SpriteRenderer</code> is marked. <code>scene.renderInEditor(renderer, camera)</code> is what draws a scene this way: through the
+given camera, with only the marked components and the colliders if they are shown. It leaves out the background, so
+the editor can draw its grid over the background and under the scene.</p>
+<h2 id="properties">Properties</h2>
+<p><code>@Property</code> works on any class, not only components; <code>TypeInfo.of(type)</code> lists a class's properties and reads and
+writes them as JSON. Saving, loading and the editor's inspector all work from it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property type</th>
+<th>Saved as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numbers, <code>boolean</code>, <code>char</code>, <code>String</code></td>
+<td>the JSON value</td>
+</tr>
+<tr>
+<td>enums</td>
+<td>the constant's name</td>
+</tr>
+<tr>
+<td><code>Color</code></td>
+<td><code>[r, g, b, a]</code>, each 0 to 1. <code>&quot;#RRGGBB&quot;</code> and <code>&quot;#RRGGBBAA&quot;</code> are also read</td>
+</tr>
+<tr>
+<td><code>Vec2</code></td>
+<td><code>[x, y]</code></td>
+</tr>
+<tr>
+<td><code>TextureRef</code></td>
+<td>the image's path</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>TextureRef</code> path that is not absolute is relative to the working directory, as the game runs from its project
+folder. An editor points <code>TextureRef.setBaseDirectory(path)</code> at the project it has open so the same paths work there.</p>
+<p><code>@Property(name = &quot;hp&quot;)</code> saves a field under another name, so the field can be renamed without breaking files, and
+<code>min</code>, <code>max</code> and <code>tooltip</code> are hints for the editor. <code>PropertyTypes.register(type, codec)</code> adds other types.</p>
+<h2 id="the-scene-file">The scene file</h2>
+<div class="code"><div class="code-bar"><span>json</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;camera&quot;: { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;zoom&quot;: 1 },
+  &quot;background&quot;: [0.06, 0.07, 0.1, 1],
+  &quot;entities&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Sun&quot;,
+      &quot;transform&quot;: { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;rotation&quot;: 0, &quot;scaleX&quot;: 1, &quot;scaleY&quot;: 1 },
+      &quot;components&quot;: [
+        { &quot;type&quot;: &quot;me.piitex.examples.entities.Spin&quot;, &quot;degreesPerSecond&quot;: 30 }
+      ],
+      &quot;children&quot;: [ ... ]
+    }
+  ]
+}</code></pre></div>
+<ul>
+<li>Each component is its class's full name under <code>&quot;type&quot;</code>, followed by its properties. A component therefore can't
+have a property named &quot;type&quot;.</li>
+<li>Anything left out takes its default: a missing transform is (0, 0), unrotated, at scale 1, and a missing property
+keeps what the component's constructor set. Keys that match no property are ignored.</li>
+<li>A component whose class can't be found (renamed, say) loads as a <code>MissingComponent</code> with a warning in the log. It
+does nothing, but is written back unchanged on save, so no data is lost.</li>
+<li>The camera's position is the world point in the middle of the window, so (0, 0) is the window's center by default.</li>
+</ul>
+<p><code>scene.save(path)</code> writes a scene. It goes to a temporary file first and is then moved into place, so a crash while
+saving leaves the old file whole. <code>SceneFile</code> has the rest: loading into your own subclass of <code>EntityScene</code>,
+loading component classes through a given class loader (as the editor does), and turning single entities into JSON
+and back for copy and paste.</p>
+<h2 id="extending-entityscene">Extending EntityScene</h2>
+<p>A game can extend <code>EntityScene</code> for scene-wide logic. Call <code>super</code> in any of <code>onEnter</code>, <code>onExit</code>, <code>fixedUpdate</code>,
+<code>update</code>, <code>render</code> and <code>onResize</code> you override, or the entities stop running. Load a file into it with
+<code>SceneFile.read(myScene, path)</code>.</p>
+<h2 id="example">Example</h2>
+<p><code>me.piitex.examples.entities.EntityDemo</code> loads <code>demo/entities.json</code>: a sun with an orbiting planet and moon, a
+bobbing image and a turning crate with its collider outlined. The code places nothing; all of it is in the file.</p>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="pointer.html"><small>← Previous</small>The pointer in the world</a><a class="next" href="game-time.html"><small>Next →</small>Game time</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/game/entities.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#entities">Entities</a></li><li class="l2"><a href="#components">Components</a></li><li class="l3"><a href="#built-in-components">Built-in components</a></li><li class="l3"><a href="#drawing-in-the-editor">Drawing in the editor</a></li><li class="l2"><a href="#properties">Properties</a></li><li class="l2"><a href="#the-scene-file">The scene file</a></li><li class="l2"><a href="#extending-entityscene">Extending EntityScene</a></li><li class="l2"><a href="#example">Example</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

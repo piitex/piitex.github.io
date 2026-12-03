@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utilities – RenGL docs</title>
+  <meta name="description" content="Small supporting classes in me.piitex.engine.utils, me.piitex.engine.io and related packages. Pool and Poolable, also in me.piitex.engine.utils, have…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Styling</summary><ul><li><a href="../styling/index.html">Overview</a></li><li><a href="../styling/colors-and-paints.html">Colors and paints</a></li><li><a href="../styling/styling.html">Styling</a></li><li><a href="../styling/theming.html">Theming</a></li><li><a href="../styling/backgrounds.html">Backgrounds</a></li><li><a href="../styling/fonts.html">Fonts</a></li><li><a href="../styling/images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec" open><summary>Reference</summary><ul><li><a href="index.html">Overview</a></li><li><a href="custom-elements.html">Writing custom elements</a></li><li><a href="utilities.html" aria-current="page">Utilities</a></li><li><a href="browser.html">Browser</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="app-environment.html">AppEnvironment</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="config.html">Config</a></li><li><a href="known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Reference</a><i aria-hidden="true">›</i><span>Utilities</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#formid">FormID</a></li><li class="l3"><a href="#formidregistry-and-namespace">FormIDRegistry and Namespace</a></li><li class="l3"><a href="#saving-formids">Saving FormIDs</a></li><li class="l2"><a href="#assetmanager">AssetManager</a></li><li class="l2"><a href="#fileutil-and-platform">FileUtil and Platform</a></li><li class="l2"><a href="#processutil">ProcessUtil</a></li><li class="l2"><a href="#ai-disclosure-annotations">AI-disclosure annotations</a></li><li class="l2"><a href="#systeminfo">SystemInfo</a></li><li class="l2"><a href="#static-bridges-used-by-the-engine">Static bridges used by the engine</a></li></ul></details>
+      <article class="prose">
+<h1 id="utilities">Utilities</h1>
+<p>Small supporting classes in <code>me.piitex.engine.utils</code>, <code>me.piitex.engine.io</code> and related packages.</p>
+<p><code>Pool</code> and <code>Poolable</code>, also in <code>me.piitex.engine.utils</code>, have their own page: <a href="../game/pooling.html">Object pools</a>.</p>
+<h2 id="formid">FormID</h2>
+<p>Every <a href="../core/element.html"><code>Element</code></a> gets a unique <strong><code>FormID</code></strong> at construction, keyed by its concrete class.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-java">TextOverlay a = new TextOverlay(&quot;a&quot;);
+TextOverlay b = new TextOverlay(&quot;b&quot;);
+
+FormID id = a.getId();
+System.out.println(id); // e.g. &quot;ELEMENT:TextOverlay#1&quot; (toString = getLabel())
+System.out.println(id.getLabel()); // human-readable
+System.out.println(id.toHexString()); // e.g. &quot;0x0065301D00000001&quot;, the packed numeric value
+System.out.println(id.equals(b.getId())); // false</code></pre></div>
+<p>A <code>FormID</code> has two faces:</p>
+<ul>
+<li>A <strong>packed 64-bit value</strong> for equality, hashing and save files: namespace (bits 56-63), category (bits 32-55),
+local id (bits 0-31).</li>
+<li>A <strong>label</strong> such as <code>ELEMENT:TextOverlay#1</code>, using the class's simple name, for logs and debuggers.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getLabel()</code></td>
+<td>Human-readable label</td>
+</tr>
+<tr>
+<td><code>toHexString()</code></td>
+<td>Zero-padded hex of the packed value</td>
+</tr>
+<tr>
+<td><code>rawValue()</code></td>
+<td>The packed <code>long</code></td>
+</tr>
+<tr>
+<td><code>getNamespace()</code>, <code>getCategory()</code>, <code>getLocalId()</code></td>
+<td>The three fields</td>
+</tr>
+<tr>
+<td><code>equals</code> / <code>hashCode</code></td>
+<td>Based on the packed value</td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td>Same as <code>getLabel()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Limits: local ids run from 1 to 2,147,483,647 per category; category codes are 24 bits.</p>
+<p>The category code is a hash of the category key (the fully qualified class name), so a class gets the same code on
+every run. The local id counts up from 1 per category, so a generated id only repeats on the next run if objects are
+made in the same order. To save ids, see <a href="#saving-formids">Saving FormIDs</a>. Never save the label: two classes with
+the same simple name share one.</p>
+<p>You do not construct a <code>FormID</code>. Only <code>FormIDRegistry</code> mints them.</p>
+<h3 id="formidregistry-and-namespace">FormIDRegistry and Namespace</h3>
+<p><code>FormIDRegistry</code> mints unique ids for one <code>Namespace</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">record Goblin() {}
+
+FormIDRegistry registry = new FormIDRegistry(Namespace.GAME_LOGIC);
+FormID enemy1 = registry.generate(Goblin.class); // fully-qualified name is the key, simple name the label
+FormID enemy2 = registry.generate(&quot;Goblin&quot;); // or by a plain string key</code></pre></div>
+<p>Use one registry per namespace for the whole game (a <code>static final</code> field, like <code>Element.ENGINE_REGISTRY</code>). Each
+registry counts on its own, so a new registry per object gives every object the same id.</p>
+<p><code>Namespace</code> is an enum, the single source of truth for top-level id namespaces: <code>ELEMENT</code>, <code>OVERLAY</code>,
+<code>GAME_LOGIC</code>. Each is one byte, and duplicates are rejected when the class loads. Add a constant to
+<code>Namespace</code> when you introduce a new kind of id-bearing object. <code>Element.ENGINE_REGISTRY</code> is the registry the UI
+uses.</p>
+<h3 id="saving-formids">Saving FormIDs</h3>
+<p>Write <code>rawValue()</code> (or <code>toHexString()</code>) to the save, and when loading, rebuild each id with <code>restore</code> instead of
+<code>generate</code>:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">static final FormIDRegistry IDS = new FormIDRegistry(Namespace.GAME_LOGIC);
+
+// saving
+out.writeLong(goblin.getId().rawValue());
+
+// loading
+IDS.reset();                     // only if this run already made or loaded ids
+IDS.register(Goblin.class);      // optional: restored ids get the &quot;Goblin&quot; label instead of the hex code
+FormID id = IDS.restore(in.readLong());
+Goblin goblin = new Goblin(id);  // give the object a constructor that takes its id</code></pre></div>
+<p>A restored id is reserved: <code>generate</code> skips it, so objects made after loading never collide with loaded ones.
+Restoring an id this run already handed out throws, and so does an id from another namespace.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>restore(long)</code></td>
+<td>Rebuild a saved id and reserve it</td>
+</tr>
+<tr>
+<td><code>claim(type, localId)</code></td>
+<td>Mint an exact local id, for games that number objects themselves</td>
+</tr>
+<tr>
+<td><code>register(type)</code></td>
+<td>Make a class's category known before its first <code>generate</code>, for readable labels on restored ids</td>
+</tr>
+<tr>
+<td><code>pinCategory(type, code)</code></td>
+<td>Fix a category code by hand, so ids survive renaming or moving the class</td>
+</tr>
+<tr>
+<td><code>reset()</code></td>
+<td>Forget all handed-out ids, numbering starts at 1 again; categories and pins stay</td>
+</tr>
+</tbody>
+</table></div>
+<p>Renaming or moving a class changes its fully qualified name and so its category code. Pin the code before you
+ship saves if the class might move. If two keys in one registry hash to the same code, the second one throws on
+first use and names both; pin one of them to fix it.</p>
+<h2 id="assetmanager">AssetManager</h2>
+<p><code>me.piitex.engine.io.AssetManager</code> loads asset files from <strong>mounted <code>.pak</code> (zip) files first, then from a loose
+directory</strong>. That gives release builds packed assets and development builds plain files, with the same lookup code.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">AssetManager assets = new AssetManager(&quot;src/main/resources&quot;); // fallback directory for loose files
+
+FileSystem pack = assets.mountPack(&quot;build/assets.pak&quot;); // optional; a .pak is a zip file
+String shader = assets.loadAssetAsString(&quot;shaders/fill.glsl&quot;);
+ByteBuffer data = assets.loadAssetAsBuffer(&quot;models/ship.obj&quot;); // direct buffer, for LWJGL native calls
+
+assets.unmountPack(pack);
+assets.unmountAll();
+assets.cleanup();</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssetManager(String fallbackDirectory)</code></td>
+<td>Directory for loose assets</td>
+</tr>
+<tr>
+<td><code>mountPack(String path)</code></td>
+<td>Mounts a <code>.pak</code> and returns its <code>FileSystem</code>. Throws <code>IOException</code></td>
+</tr>
+<tr>
+<td><code>unmountPack(FileSystem)</code></td>
+<td>Unmounts one pack</td>
+</tr>
+<tr>
+<td><code>unmountAll()</code></td>
+<td>Unmounts every pack</td>
+</tr>
+<tr>
+<td><code>loadAssetAsString(String name)</code></td>
+<td>Reads an asset as text (for example shader source)</td>
+</tr>
+<tr>
+<td><code>loadAssetAsBuffer(String name)</code></td>
+<td>Reads into a <strong>direct</strong> <code>ByteBuffer</code> (one extra byte of capacity, flipped to the data length)</td>
+</tr>
+<tr>
+<td><code>loadConfig(String name)</code></td>
+<td>Loads a <a href="config.html"><code>Config</code></a>. Checks the loose file <strong>first</strong>, then packs (see below)</td>
+</tr>
+<tr>
+<td><code>loadConfigOrEmpty(String name)</code></td>
+<td>Same, but an empty <code>Config</code> when the file does not exist yet</td>
+</tr>
+<tr>
+<td><code>saveConfig(String name, Config)</code></td>
+<td>Writes the config as a loose file under the fallback directory</td>
+</tr>
+<tr>
+<td><code>cleanup()</code></td>
+<td>Closes all mounted packs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lookup rules:</p>
+<ul>
+<li>A leading <code>/</code> or <code>\</code> in the asset name is stripped.</li>
+<li><strong>Mounted packs are searched first</strong>, in mount order, then the fallback directory.</li>
+<li>A missing asset throws <code>RuntimeException(&quot;Could not load asset: ...&quot;)</code> caused by a <code>FileNotFoundException</code> that
+names both places searched.</li>
+</ul>
+<p>Configs are the one exception to that order. A pack is read-only, so <code>saveConfig</code> always writes to the fallback
+directory, and <code>loadConfig</code> checks that directory <strong>before</strong> the packs so a saved copy overrides the pack's defaults.
+A config name that escapes the fallback directory (<code>../x.cfg</code>) is rejected with <code>IllegalArgumentException</code>.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Config cfg = assets.loadConfigOrEmpty(&quot;config/engine.cfg&quot;); // pack defaults, or the user&#x27;s saved copy
+cfg.setDefault(&quot;engine-vsync&quot;, true);
+assets.saveConfig(&quot;config/engine.cfg&quot;, cfg);</code></pre></div>
+<p>The UI widgets (<a href="../overlays/image-overlay.html"><code>ImageOverlay</code></a>, <a href="../styling/fonts.html"><code>Font</code></a>, ...) take plain file paths and do not go through <code>AssetManager</code>.
+Use <code>AssetManager</code> for your own data.</p>
+<h2 id="fileutil-and-platform">FileUtil and Platform</h2>
+<p><code>me.piitex.engine.utils.FileUtil</code> returns the directories an application usually needs, the same way on every OS.
+All results are absolute <code>Path</code>s.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">Path home = FileUtil.getHome(); // /Users/you, C:\Users\you, /home/you
+Path cwd = FileUtil.getWorkingDirectory(); // where the process was started
+Path app = FileUtil.getApplicationDirectory(); // where the jar (or target/classes) lives
+
+Path settings = FileUtil.getAppData(&quot;MyGame&quot;); // created if missing
+Path saves = FileUtil.getLocalAppData(&quot;MyGame&quot;);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getHome()</code></td>
+<td>The user's home directory</td>
+</tr>
+<tr>
+<td><code>getWorkingDirectory()</code></td>
+<td>The directory the process was started from (<code>user.dir</code>)</td>
+</tr>
+<tr>
+<td><code>getApplicationDirectory()</code></td>
+<td>The folder holding the jar, or <code>target/classes</code> when run from an IDE or <code>mvn</code>. Falls back to the working directory if it cannot be found</td>
+</tr>
+<tr>
+<td><code>getAppData()</code> / <code>getAppData(name)</code></td>
+<td>Per-user roaming settings folder. The <code>name</code> form appends and creates a subfolder</td>
+</tr>
+<tr>
+<td><code>getLocalAppData()</code> / <code>getLocalAppData(name)</code></td>
+<td>Per-user machine-local data folder (caches, large saves)</td>
+</tr>
+<tr>
+<td><code>getTempDirectory()</code></td>
+<td>The system temp directory</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>getAppData</code></th>
+<th><code>getLocalAppData</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%</code> (falls back to <code>~/AppData/Roaming</code>)</td>
+<td><code>%LOCALAPPDATA%</code> (falls back to <code>~/AppData/Local</code>)</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>$XDG_CONFIG_HOME</code>, else <code>~/.config</code></td>
+<td><code>$XDG_DATA_HOME</code>, else <code>~/.local/share</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The working directory and the application directory are often different: a game launched from a shortcut can have
+any working directory. Use the application directory to find files installed next to the jar. The plain getters
+never touch the disk. The <code>name</code> overloads throw <code>IOException</code> if the folder cannot be created, and
+<code>IllegalArgumentException</code> if the name is blank or contains a path separator or <code>..</code>.</p>
+<p><code>Platform.getCurrent()</code> returns <code>WINDOWS</code>, <code>MACOS</code>, <code>LINUX</code> or <code>OTHER</code> if you need to branch on the OS yourself.</p>
+<h2 id="processutil">ProcessUtil</h2>
+<p><code>me.piitex.engine.utils.ProcessUtil</code> ends other processes the same way on Windows, macOS and Linux, through Java's
+<code>ProcessHandle</code> rather than shelling out to <code>taskkill</code> or <code>kill</code>. It is meant for things like closing a helper
+program your app launched.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">ProcessUtil.Result result = ProcessUtil.kill(pid, &quot;helper&quot;); // graceful only
+ProcessUtil.Result forced = ProcessUtil.kill(pid, &quot;helper&quot;, true); // escalate to a forced kill if needed
+
+int killed = ProcessUtil.killByName(&quot;helper&quot;, true); // every matching process
+List&lt;ProcessHandle&gt; running = ProcessUtil.findByName(&quot;helper&quot;);
+boolean alive = ProcessUtil.isRunning(pid, &quot;helper&quot;);</code></pre></div>
+<ul>
+<li><strong>The PID call always checks the name first.</strong> PIDs get reused by the OS, so a stale PID could point at an
+unrelated process. If the executable's name does not match, or cannot be read (a process owned by another user),
+nothing is killed.</li>
+<li>Names are the executable's <strong>file name</strong>, not the full command line. On Windows the match ignores case and the
+<code>.exe</code> is optional. Interpreted programs report their interpreter (<code>java</code>, <code>python3</code>).</li>
+<li>It asks the process to exit first and waits up to 3 seconds. With <code>force</code>, a process that is still running is
+then killed forcibly (<code>SIGKILL</code> / <code>TerminateProcess</code>).</li>
+<li>It never kills the running JVM or the PIDs the OS reserves (0 and 1).</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>Result</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TERMINATED</code></td>
+<td>Found, matched, and no longer running</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>No process with that PID</td>
+</tr>
+<tr>
+<td><code>NAME_MISMATCH</code></td>
+<td>The PID exists but its name differs, or could not be read</td>
+</tr>
+<tr>
+<td><code>REFUSED</code></td>
+<td>The target is this JVM or a reserved PID</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>It matched but survived (no permission, or <code>force</code> was not requested)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>killByName</code> returns how many processes it terminated.</p>
+<h2 id="ai-disclosure-annotations">AI-disclosure annotations</h2>
+<p>The project documents AI-assisted code in the source with four source-retention annotations in
+<code>me.piitex.engine.utils.flags</code>. They have <strong>no runtime effect</strong> and are not present in compiled classes. Maintainers
+are expected to use them for any AI-generated code they contribute (see the project README).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Annotation</th>
+<th>Target</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@GeneratedClass</code></td>
+<td>class</td>
+<td><code>prompter</code>, <code>model</code>, <code>reviewed</code></td>
+</tr>
+<tr>
+<td><code>@GeneratedFragments</code></td>
+<td>class</td>
+<td><code>prompter</code>, <code>model</code>, <code>reviewed</code> (AI used for fixes or assistance, not a whole class)</td>
+</tr>
+<tr>
+<td><code>@GeneratedFunction</code></td>
+<td>method</td>
+<td><code>prompter</code>, <code>model</code>, <code>reviewed</code></td>
+</tr>
+<tr>
+<td><code>@Verified</code></td>
+<td>class</td>
+<td><code>reviewer</code>, <code>accepted</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">@GeneratedClass(prompter = &quot;your name&quot;, model = &quot;model you used&quot;, reviewed = true)
+@Verified(reviewer = &quot;Reviewed by...&quot;, accepted = true)
+public class AIGeneratedClass {
+
+    @GeneratedFunction(prompter = &quot;your name&quot;, model = &quot;model you used&quot;, reviewed = true)
+    public void aiGeneratedCode() {
+    }
+}</code></pre></div>
+<p><code>@Verified</code> is declared for classes, so place it on the class when marking one verified. Generated code must be
+reviewed and verified before it is merged.</p>
+<h2 id="systeminfo">SystemInfo</h2>
+<p><code>SystemInfo</code> collects OS, CPU, GPU, memory and disk details, and the engine logs a summary at startup. It has public
+final fields (<code>osName</code>, <code>cpuModel</code>, <code>gpuRenderer</code>, <code>totalMemoryMB</code>, ...) and <code>log()</code>. It is used internally by
+<a href="../core/engine.html"><code>Engine</code></a>. You would only use it to print your own diagnostics:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">SystemInfo info = SystemInfo.collect(&quot;Unknown GPU&quot;); // pass the GPU string if you know it
+info.log();</code></pre></div>
+<h2 id="static-bridges-used-by-the-engine">Static bridges used by the engine</h2>
+<p>These are internal plumbing, listed so you know what they are when you see them in a stack trace:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../input/input-and-focus.html#clipboard"><code>Clipboard</code></a></td>
+<td>Bridges the OS clipboard between the render thread and the GLFW main thread. See <a href="../input/input-and-focus.html#clipboard">Input</a></td>
+</tr>
+<tr>
+<td><code>CursorManager</code></td>
+<td>Bridges the OS mouse cursor shape the same way</td>
+</tr>
+<tr>
+<td><a href="../input/input-and-focus.html#reading-the-mouse-directly"><code>MouseTracker</code></a></td>
+<td>Last known mouse position</td>
+</tr>
+<tr>
+<td><a href="../input/tooltips.html"><code>TooltipManager</code></a></td>
+<td>Draws tooltips. See <a href="../input/tooltips.html">Tooltips</a></td>
+</tr>
+<tr>
+<td><a href="../styling/theming.html"><code>ThemeManager</code></a></td>
+<td>Theme registry. See <a href="../styling/theming.html">Theming</a></td>
+</tr>
+<tr>
+<td><a href="../styling/fonts.html"><code>Font</code></a>, <a href="../styling/images-and-icons.html#imageloader"><code>ImageLoader</code></a>, <a href="../styling/images-and-icons.html#iconcache"><code>IconCache</code></a></td>
+<td>Shared resource caches</td>
+</tr>
+</tbody>
+</table></div>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="custom-elements.html"><small>← Previous</small>Writing custom elements</a><a class="next" href="browser.html"><small>Next →</small>Browser</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/reference/utilities.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#formid">FormID</a></li><li class="l3"><a href="#formidregistry-and-namespace">FormIDRegistry and Namespace</a></li><li class="l3"><a href="#saving-formids">Saving FormIDs</a></li><li class="l2"><a href="#assetmanager">AssetManager</a></li><li class="l2"><a href="#fileutil-and-platform">FileUtil and Platform</a></li><li class="l2"><a href="#processutil">ProcessUtil</a></li><li class="l2"><a href="#ai-disclosure-annotations">AI-disclosure annotations</a></li><li class="l2"><a href="#systeminfo">SystemInfo</a></li><li class="l2"><a href="#static-bridges-used-by-the-engine">Static bridges used by the engine</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>

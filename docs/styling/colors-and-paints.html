@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colors and paints – RenGL docs</title>
+  <meta name="description" content="Anywhere the API draws a fill, it accepts a Paint. Paint is a marker interface with three families of implementations: Paint ├─ Color a solid RGBA color │…">
+  <meta name="theme-color" content="#0b0a16">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body class="docs" data-docs-root="../">
+  <script src="../../js/layout.js" data-root="../../"></script>
+  <noscript><nav class="wrap noscript-nav"><a href="../../index.html">Home</a><a href="../index.html">Docs</a></nav></noscript>
+
+  <div class="docs-bar">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">☰ Contents</button>
+    <button class="search-open" type="button">Search docs</button>
+  </div>
+
+  <div class="docs-shell">
+    <aside class="docs-side" id="docs-side">
+      <button class="search-open" type="button"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <p class="docs-version">RenGL 0.2.0</p>
+      <nav aria-label="Documentation"><details class="nav-sec" open><summary>Introduction</summary><ul><li><a href="../index.html">Overview</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../modules.html">Modules</a></li><li><a href="../3d-status.html">Vulkan and 3D status</a></li></ul></details><details class="nav-sec"><summary>Core</summary><ul><li><a href="../core/index.html">Overview</a></li><li><a href="../core/engine.html">Engine</a></li><li><a href="../core/window.html">Window</a></li><li><a href="../core/element.html">Element</a></li><li><a href="../core/overlay.html">Overlay</a></li><li><a href="../core/snapshots.html">Snapshots</a></li><li><a href="../core/rendering-apis.html">Rendering APIs</a></li><li><a href="../core/scheduler.html">Scheduler</a></li><li><a href="../core/loading.html">Loading</a></li></ul></details><details class="nav-sec"><summary>Containers</summary><ul><li><a href="../containers/index.html">Overview</a></li><li><a href="../containers/container.html">Container</a></li><li><a href="../containers/scroll-container.html">ScrollContainer</a></li><li><a href="../containers/resizable-container.html">ResizableContainer</a></li><li><a href="../containers/modal-container.html">ModalContainer</a></li><li><a href="../containers/reorderable-grid.html">ReorderableGrid</a></li><li><a href="../containers/tree-view.html">TreeView</a></li><li><a href="../containers/table-view.html">TableView</a></li><li><a href="../containers/list-box.html">ListBox</a></li><li><a href="../containers/accordion-container.html">AccordionContainer</a></li><li><a href="../containers/toast-manager.html">ToastManager</a></li><li><a href="../containers/message-box.html">MessageBox</a></li><li><a href="../containers/tool-bar.html">ToolBar</a></li><li><a href="../containers/status-bar.html">StatusBar</a></li><li><a href="../containers/console-log.html">ConsoleLog</a></li></ul></details><details class="nav-sec"><summary>Layouts</summary><ul><li><a href="../layouts/index.html">Overview</a></li><li><a href="../containers/layout-files.html">Layout files</a></li><li><a href="../layouts/vertical-layout.html">VerticalLayout</a></li><li><a href="../layouts/horizontal-layout.html">HorizontalLayout</a></li><li><a href="../layouts/grid-layout.html">GridLayout</a></li><li><a href="../layouts/stack-layout.html">StackLayout</a></li><li><a href="../layouts/flow-layout.html">FlowLayout</a></li><li><a href="../layouts/dock-layout.html">DockLayout</a></li><li><a href="../containers/split-container.html">SplitContainer</a></li><li><a href="../containers/tab-container.html">TabContainer</a></li></ul></details><details class="nav-sec"><summary>Overlays</summary><ul><li><a href="../overlays/index.html">Overview</a></li></ul><p class="nav-group">Text</p><ul><li><a href="../overlays/text-overlay.html">TextOverlay</a></li><li><a href="../overlays/text-flow-overlay.html">TextFlowOverlay</a></li><li><a href="../overlays/text-field-overlay.html">TextFieldOverlay</a></li><li><a href="../overlays/text-area-overlay.html">TextAreaOverlay</a></li><li><a href="../overlays/rich-text-area-overlay.html">RichTextAreaOverlay</a></li><li><a href="../overlays/formatted-text-overlay.html">FormattedTextOverlay</a></li></ul><p class="nav-group">Controls</p><ul><li><a href="../overlays/button-overlay.html">ButtonOverlay</a></li><li><a href="../overlays/link-overlay.html">LinkOverlay</a></li><li><a href="../overlays/checkbox-overlay.html">CheckBoxOverlay</a></li><li><a href="../overlays/radio-button-overlay.html">RadioButtonOverlay</a></li><li><a href="../overlays/dropdown-overlay.html">DropdownOverlay</a></li><li><a href="../overlays/slider-overlay.html">SliderOverlay</a></li><li><a href="../overlays/range-slider-overlay.html">RangeSliderOverlay</a></li><li><a href="../overlays/combo-box-overlay.html">ComboBoxOverlay</a></li><li><a href="../overlays/spinner-overlay.html">SpinnerOverlay</a></li><li><a href="../overlays/toggle-switch-overlay.html">ToggleSwitchOverlay</a></li><li><a href="../overlays/color-picker-overlay.html">ColorPickerOverlay</a></li><li><a href="../overlays/date-time-picker-overlay.html">DateTimePickerOverlay</a></li></ul><p class="nav-group">Feedback</p><ul><li><a href="../overlays/progress-bar-overlay.html">ProgressBarOverlay</a></li><li><a href="../overlays/loading-spinner-overlay.html">LoadingSpinnerOverlay</a></li><li><a href="../overlays/separator-overlay.html">SeparatorOverlay</a></li><li><a href="../overlays/spacer-overlay.html">SpacerOverlay</a></li></ul><p class="nav-group">Game</p><ul><li><a href="../overlays/knob-overlay.html">KnobOverlay</a></li><li><a href="../overlays/gauge-overlay.html">GaugeOverlay</a></li><li><a href="../overlays/joystick-overlay.html">JoystickOverlay</a></li><li><a href="../overlays/minimap-overlay.html">MinimapOverlay</a></li><li><a href="../overlays/hotkey-overlay.html">HotkeyOverlay</a></li><li><a href="../overlays/inventory-grid-overlay.html">InventoryGridOverlay</a></li></ul><p class="nav-group">Images</p><ul><li><a href="../overlays/image-overlay.html">ImageOverlay</a></li><li><a href="../overlays/icon-overlay.html">IconOverlay</a></li></ul></details><details class="nav-sec"><summary>Charts</summary><ul><li><a href="../charts/index.html">Overview</a></li><li><a href="../charts/line-chart.html">Line chart</a></li><li><a href="../charts/bar-chart.html">Bar chart</a></li><li><a href="../charts/scatter-chart.html">Scatter chart</a></li><li><a href="../charts/pie-chart.html">Pie chart</a></li></ul></details><details class="nav-sec"><summary>Game</summary><ul><li><a href="../game/index.html">Overview</a></li><li><a href="../game/scenes.html">Scenes</a></li><li><a href="../game/pointer.html">The pointer in the world</a></li><li><a href="../game/entities.html">Entities and scene files</a></li><li><a href="../game/game-time.html">Game time</a></li><li><a href="../game/transitions.html">Scene transitions</a></li><li><a href="../game/geometry.html">Geometry and raycasts</a></li><li><a href="../game/spatial-grid.html">Spatial grid</a></li><li><a href="../game/random.html">Random numbers</a></li><li><a href="../game/events.html">Events</a></li><li><a href="../game/pooling.html">Object pools</a></li></ul></details><details class="nav-sec"><summary>Graphics</summary><ul><li><a href="../graphics/index.html">Overview</a></li><li><a href="../graphics/camera.html">Camera</a></li><li><a href="../graphics/sprites.html">Sprites</a></li><li><a href="../graphics/atlases.html">Texture atlases</a></li><li><a href="../graphics/tile-maps.html">Tile maps</a></li><li><a href="../graphics/sprite-animation.html">Sprite animation</a></li><li><a href="../graphics/particles.html">Particles</a></li><li><a href="../graphics/shaders.html">Shaders and post effects</a></li><li><a href="../graphics/debug-drawing.html">Debug drawing</a></li></ul></details><details class="nav-sec"><summary>3D</summary><ul><li><a href="../3d/index.html">Overview</a></li><li><a href="../3d/viewport-3d.html">Viewport3D</a></li><li><a href="../3d/background-3d.html">Background3D</a></li><li><a href="../3d/scenes.html">Scenes</a></li><li><a href="../3d/scene-files.html">Scene files</a></li><li><a href="../3d/lighting.html">Lighting</a></li><li><a href="../3d/models.html">Models</a></li><li><a href="../3d/animation.html">Animation</a></li><li><a href="../3d/physics.html">Physics</a></li><li><a href="../3d/instancing.html">Instancing</a></li><li><a href="../3d/custom-rendering.html">Custom rendering</a></li><li><a href="../3d/lod.html">Levels of detail</a></li><li><a href="../3d/physx.html">PhysX</a></li><li><a href="../3d/ray-tracing.html">Ray tracing</a></li><li><a href="../3d/upscaling.html">Upscaling</a></li></ul></details><details class="nav-sec"><summary>Audio</summary><ul><li><a href="../audio/index.html">Overview</a></li><li><a href="../audio/sound.html">Sound</a></li><li><a href="../audio/music.html">Music</a></li><li><a href="../audio/playback.html">Playback</a></li><li><a href="../audio/spatial-audio.html">3D audio</a></li></ul></details><details class="nav-sec"><summary>Video</summary><ul><li><a href="../video/index.html">Overview</a></li></ul></details><details class="nav-sec"><summary>Web views</summary><ul><li><a href="../webview/index.html">Overview</a></li></ul></details><details class="nav-sec" open><summary>Styling</summary><ul><li><a href="index.html">Overview</a></li><li><a href="colors-and-paints.html" aria-current="page">Colors and paints</a></li><li><a href="styling.html">Styling</a></li><li><a href="theming.html">Theming</a></li><li><a href="backgrounds.html">Backgrounds</a></li><li><a href="fonts.html">Fonts</a></li><li><a href="images-and-icons.html">Images and icons</a></li></ul></details><details class="nav-sec"><summary>Animation</summary><ul><li><a href="../animation/transitions.html">Animation and transitions</a></li><li><a href="../animation/tweens-and-sequences.html">Tweens and sequences</a></li></ul></details><details class="nav-sec"><summary>Input</summary><ul><li><a href="../input/index.html">Overview</a></li><li><a href="../input/input-and-focus.html">Input and focus</a></li><li><a href="../input/game-input.html">Game input</a></li><li><a href="../input/accessibility.html">Accessibility</a></li><li><a href="../input/gamepad.html">Gamepads</a></li><li><a href="../input/tooltips.html">Tooltips</a></li><li><a href="../input/file-dialogs.html">File dialogs</a></li><li><a href="../input/menus.html">Menus</a></li><li><a href="../input/radial-menu.html">RadialMenu</a></li></ul></details><details class="nav-sec"><summary>Text editing</summary><ul><li><a href="../text/index.html">Overview</a></li><li><a href="../text/text-editing-options.html">TextEditingOptions</a></li><li><a href="../text/spell-checking.html">Spell checking</a></li><li><a href="../text/international-text.html">International text and input methods</a></li></ul></details><details class="nav-sec"><summary>Reference</summary><ul><li><a href="../reference/index.html">Overview</a></li><li><a href="../reference/custom-elements.html">Writing custom elements</a></li><li><a href="../reference/utilities.html">Utilities</a></li><li><a href="../reference/browser.html">Browser</a></li><li><a href="../reference/packaging.html">Packaging</a></li><li><a href="../reference/app-environment.html">AppEnvironment</a></li><li><a href="../reference/downloads.html">Downloads</a></li><li><a href="../reference/config.html">Config</a></li><li><a href="../reference/known-limitations.html">Known limitations</a></li></ul></details></nav>
+    </aside>
+
+    <main class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs</a><i aria-hidden="true">›</i><a href="index.html">Styling</a><i aria-hidden="true">›</i><span>Colors and paints</span></nav>
+      <details class="toc-inline"><summary>On this page</summary><ul><li class="l2"><a href="#color">Color</a></li><li class="l3"><a href="#named-colors">Named colors</a></li><li class="l3"><a href="#rainbowcolor-rgb-cycling">RainbowColor (RGB cycling)</a></li><li class="l2"><a href="#gradients">Gradients</a></li><li class="l3"><a href="#scrolling-animated-gradients">Scrolling (animated) gradients</a></li><li class="l3"><a href="#paints-in-files">Paints in files</a></li><li class="l2"><a href="#animatedpaint">AnimatedPaint</a></li><li class="l2"><a href="#paint-vs-color-in-the-api">Paint vs. Color in the API</a></li></ul></details>
+      <article class="prose">
+<h1 id="colors-and-paints">Colors and paints</h1>
+<p>Anywhere the API draws a fill, it accepts a <strong><code>Paint</code></strong>. <code>Paint</code> is a marker interface with three families of
+implementations:</p>
+<div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button" data-copy="#c1">Copy</button></div><pre><code id="c1" class="language-text">Paint
+ ├─ Color                       a solid RGBA color
+ │   └─ RainbowColor            a Color that cycles through the colour wheel (&quot;RGB&quot;)
+ ├─ LinearGradient              two colors blended across the element
+ │   └─ ScrollingGradient       a gradient that slides over time (also an AnimatedPaint)
+ └─ AnimatedPaint               a Paint with per-frame state (interface)</code></pre></div>
+<h2 id="color">Color</h2>
+<p><code>me.piitex.engine.ui.color.Color</code> is an immutable RGBA color with float components in <code>[0, 1]</code> (except the
+<a href="#rainbowcolor-rgb-cycling"><code>RainbowColor</code></a> subclass, which changes over time).</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c2">Copy</button></div><pre><code id="c2" class="language-java">Color red = new Color(1f, 0f, 0f, 1f); // r, g, b, a
+Color translucent = new Color(0f, 0f, 0f, 0.5f); // 50% black
+Color gray = new Color(0.5f); // see the note below</code></pre></div>
+<blockquote>
+<p><strong><code>new Color(float v)</code> sets all four channels, alpha included, to <code>v</code>.</strong> <code>new Color(1f)</code> is opaque white,
+but <code>new Color(0.5f)</code> is mid-gray at <strong>50% opacity</strong>. Use the four-argument constructor when you want an opaque gray.</p>
+</blockquote>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c3">Copy</button></div><pre><code id="c3" class="language-java">Color red = new Color(1f, 0f, 0f, 1f);
+float r = red.getR(); // getG(), getB(), getA()
+int argb = red.toARGB();</code></pre></div>
+<p>From hue, saturation and brightness (hue is in turns and wraps: 0 red, 1/3 green, 2/3 blue):</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c4">Copy</button></div><pre><code id="c4" class="language-java">Color orange = Color.fromHSV(0.08f, 1f, 1f, 1f);</code></pre></div>
+<p>The same color, more or less see-through:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c5">Copy</button></div><pre><code id="c5" class="language-java">Color half = orange.withAlpha(0.5f);      // alpha set to 0.5
+Color fading = half.withOpacity(0.5f);    // alpha multiplied by 0.5, so 0.25 here</code></pre></div>
+<p><code>withOpacity</code> is for fading something in or out while keeping how see-through it already was. To fade everything
+drawn for a while, <a href="../reference/custom-elements.html#the-renderer"><code>Renderer.pushAlpha</code></a> saves passing the opacity to
+every color.</p>
+<p>There is no hex-string constructor. Convert hex values yourself:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c6">Copy</button></div><pre><code id="c6" class="language-java">static Color hex(int rgb) {
+    return new Color(((rgb &gt;&gt; 16) &amp; 0xFF) / 255f, ((rgb &gt;&gt; 8) &amp; 0xFF) / 255f, (rgb &amp; 0xFF) / 255f, 1f);
+}
+Color brand = hex(0x3B82F6);</code></pre></div>
+<h3 id="named-colors">Named colors</h3>
+<p><code>Color</code> defines the standard CSS/X11 color keywords as constants (<code>Color.CORNFLOWER_BLUE</code>,
+<code>Color.DARK_SLATE_GRAY</code>, <code>Color.DEEP_SKY_BLUE</code>, ...), plus <code>Color.BLACK</code>, <code>Color.WHITE</code>, <code>Color.RED</code>, <code>Color.BLUE</code>
+and <code>Color.TRANSPARENT</code>.</p>
+<p>Three older names <strong>do not match the CSS values</strong> and were left alone so existing code does not change:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Actual value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Color.GREEN</code></td>
+<td>Pure bright green (<code>0, 1, 0</code>). The CSS &quot;green&quot; shade is <code>Color.LIME</code> here</td>
+</tr>
+<tr>
+<td><code>Color.LIGHT_GRAY</code></td>
+<td>An engine-specific light gray</td>
+</tr>
+<tr>
+<td><code>Color.DARK_GRAY</code></td>
+<td><code>0.3, 0.3, 0.3</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rainbowcolor-rgb-cycling">RainbowColor (RGB cycling)</h3>
+<p><code>RainbowColor</code> is a <code>Color</code> subclass whose hue cycles around the colour wheel by itself. Because it <strong>is</strong> a <code>Color</code>,
+it works everywhere a color is accepted. That includes backgrounds, borders, text, the parts in the table
+below, background effects, and direct <code>Renderer</code> calls:</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c7">Copy</button></div><pre><code id="c7" class="language-java">RainbowColor rgb = new RainbowColor(); // full cycle every 6 seconds
+title.setTextColor(rgb);
+panel.getStyling().setBorderColor(rgb);
+
+ElectricNodeBackground electric = new ElectricNodeBackground();
+electric.setGlowColor(rgb);
+electric.setCoreColor(new RainbowColor(6f, 0.15f, 1f, 1f)); // pale version, same hue</code></pre></div>
+<p>Share one instance freely. Unlike <code>ScrollingGradient</code>, it is driven by a clock rather than <code>advance()</code>, so using it
+on many elements does not make it cycle faster. All <code>RainbowColor</code>s run off the same start time, so two with the
+same cycle duration and hue offset always show the same colour, even if they were created at different times.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Constructor / setter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new RainbowColor()</code></td>
+<td></td>
+<td>Full saturation and brightness, opaque, 6 s cycle</td>
+</tr>
+<tr>
+<td><code>new RainbowColor(cycleSeconds)</code></td>
+<td></td>
+<td>Same, with your own cycle length</td>
+</tr>
+<tr>
+<td><code>new RainbowColor(cycleSeconds, saturation, brightness, alpha)</code></td>
+<td></td>
+<td>Everything at once</td>
+</tr>
+<tr>
+<td><code>setCycleDuration(float)</code></td>
+<td>6</td>
+<td>Seconds per trip around the wheel. Negative runs backwards, 0 freezes. Changing it never jumps</td>
+</tr>
+<tr>
+<td><code>setSaturation(float)</code></td>
+<td>1</td>
+<td>[0, 1]. Lower is pastel</td>
+</tr>
+<tr>
+<td><code>setBrightness(float)</code></td>
+<td>1</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td><code>setAlpha(float)</code></td>
+<td>1</td>
+<td>[0, 1]; what <code>getA()</code> returns</td>
+</tr>
+<tr>
+<td><code>setHueOffset(float)</code></td>
+<td>0</td>
+<td>Fixed shift in turns: 0.5 is the complementary colour, 1/3 a triad</td>
+</tr>
+<tr>
+<td><code>getHue()</code></td>
+<td></td>
+<td>Current hue in turns, [0, 1)</td>
+</tr>
+<tr>
+<td><code>snapshot()</code></td>
+<td></td>
+<td>A plain, frozen <code>Color</code> of the current value</td>
+</tr>
+</tbody>
+</table></div>
+<p>Code that copies the channels once, for example <code>new Color(rgb.getR(), ...)</code> at setup time, gets a fixed colour.
+Pass the <code>RainbowColor</code> itself wherever you want it to keep cycling.</p>
+<h2 id="gradients">Gradients</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c8">Copy</button></div><pre><code id="c8" class="language-java">LinearGradient gradient = new LinearGradient(Color.BLUE, Color.GREEN);
+LinearGradient down = new LinearGradient(Color.BLUE, Color.GREEN, 90f); // top to bottom
+LinearGradient three = new LinearGradient(List.of(Color.RED, Color.YELLOW, Color.GREEN), 0f); // left to right</code></pre></div>
+<p>A <code>LinearGradient</code> blends from its first color to its last, through any others spaced evenly, along a line.</p>
+<ul>
+<li><strong>No angle</strong> (<code>new LinearGradient(start, end)</code>) runs corner to corner, from the top-left to the bottom-right of a
+box, and across the text's own bounds for text. This is how a gradient has always drawn.</li>
+<li><strong>An angle</strong>, in degrees, sets the direction: 0 is left to right, 90 top to bottom, 180 right to left and 270 bottom
+to top. The line goes through the middle of the box and is as long as the box is in that direction, so the first color
+is exactly at one edge or corner and the last at the opposite one, whatever the box's shape.
+<code>getAngle()</code> is <code>Float.NaN</code> for none, and <code>hasAngle()</code> tells them apart.</li>
+</ul>
+<p>Where a gradient works:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Works?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Element background and hover color (<code>styling.setBackgroundColor(gradient)</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Text color (<code>TextOverlay.setTextColor</code>, and other text widgets)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Window background (<code>window.setBackgroundColor</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Border color (<code>styling.setBorderColor(gradient)</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Caret and selection colors, scrollbar colors, slider, progress bar, checkbox, radio and loading spinner parts</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Tooltip background, border and text (theme tokens)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Toggle switch, tab strip, popup menu and menu bar, dropdown, date and color picker text, tree view, separator, modal backdrop, download bar</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Dot, constellation and electric-arc backgrounds</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scrolling-animated-gradients">Scrolling (animated) gradients</h3>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c9">Copy</button></div><pre><code id="c9" class="language-java">ScrollingGradient flow = new ScrollingGradient(Color.BLUE, Color.GREEN, 50f); // speed in px/second along the gradient axis
+ScrollingGradient sideways = new ScrollingGradient(Color.BLUE, Color.GREEN, 0f, 50f); // angle 0, then the speed
+ScrollingGradient rainbow = new ScrollingGradient(List.of(Color.RED, Color.GREEN, Color.BLUE), 45f, 80f);
+
+title.setTextColor(flow);
+window.setBackgroundColor(new ScrollingGradient(Color.BLUE, Color.BLACK, 500f));</code></pre></div>
+<p>The speed is along the gradient's own line, which its angle sets, and a negative speed goes the other way.
+The scroll offset is mutable per-instance state, advanced once per frame by the element that owns it. <strong>Give each
+element its own instance.</strong> Sharing one instance between two elements makes them scroll in lockstep and advance
+the offset twice per frame.</p>
+<h3 id="paints-in-files">Paints in files</h3>
+<p><a href="../containers/layout-files.html">Layout files</a> and <a href="theming.html#theme-files">theme files</a> save a paint with
+<code>PaintCodec</code>, in these shapes. A solid color is written as a color always was, so older files still read.</p>
+<div class="code"><div class="code-bar"><span>json</span><button class="copy" type="button" data-copy="#c10">Copy</button></div><pre><code id="c10" class="language-json">&quot;background&quot;: &quot;#9E1221&quot;
+&quot;background&quot;: { &quot;type&quot;: &quot;gradient&quot;, &quot;colors&quot;: [&quot;#9E1221&quot;, &quot;#2A0A10&quot;], &quot;angle&quot;: 90 }
+&quot;background&quot;: { &quot;type&quot;: &quot;gradient&quot;, &quot;colors&quot;: [&quot;#101020&quot;, &quot;#2A1040&quot;, &quot;#101020&quot;], &quot;angle&quot;: 0, &quot;scroll&quot;: 60 }
+&quot;background&quot;: { &quot;type&quot;: &quot;rainbow&quot;, &quot;seconds&quot;: 6, &quot;saturation&quot;: 0.8, &quot;brightness&quot;: 1, &quot;alpha&quot;: 1 }</code></pre></div>
+<p><code>angle</code> is left out for a corner-to-corner gradient, and <code>scroll</code> is the speed of one that moves. A paint of another
+kind, such as your own <code>AnimatedPaint</code>, can't be written and is left out of a file.</p>
+<h2 id="animatedpaint">AnimatedPaint</h2>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c11">Copy</button></div><pre><code id="c11" class="language-java">public interface AnimatedPaint extends Paint {
+    void advance(float deltaSeconds);
+    default Paint current() { return this; }
+}</code></pre></div>
+<p>An <code>AnimatedPaint</code> is a paint with per-frame state. The engine calls <code>advance(delta)</code> once per frame on any
+<code>AnimatedPaint</code> it finds in an element's styling colors, a text color, or the window background. <code>ScrollingGradient</code>
+is the built-in one.</p>
+<p>The engine advances an <code>AnimatedPaint</code> once per element that uses it, so an instance shared by several elements
+advances several times per frame. That is why <code>ScrollingGradient</code> should not be shared. <code>RainbowColor</code> is not an
+<code>AnimatedPaint</code>: it reads a clock, so sharing it is fine.</p>
+<p>The renderer only knows how to draw a <code>Color</code> and a <code>LinearGradient</code>, so a custom <code>AnimatedPaint</code> says which one it
+is right now by overriding <code>current()</code>. Every fill that takes a paint calls it each time it draws: backgrounds,
+borders, text, the window background and the parts of the widgets. The default returns the paint itself, which is
+drawn only if it already is a <code>Color</code> or a gradient, as a <code>ScrollingGradient</code> is.</p>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c12">Copy</button></div><pre><code id="c12" class="language-java">public class Pulse implements AnimatedPaint {
+    private float time;
+
+    @Override
+    public void advance(float deltaSeconds) {
+        time += deltaSeconds;
+    }
+
+    @Override
+    public Paint current() {
+        float a = 0.5f + 0.5f * (float) Math.sin(time * 3);
+        return new Color(1f, 0.3f, 0.3f, a);
+    }
+}</code></pre></div>
+<div class="code"><div class="code-bar"><span>java</span><button class="copy" type="button" data-copy="#c13">Copy</button></div><pre><code id="c13" class="language-java">element.getStyling().setBackgroundColor(new Pulse()); // advanced and drawn by the engine</code></pre></div>
+<p>Keep <code>advance</code> and <code>current</code> cheap. They run every frame for every element that uses the paint. <code>current()</code> may
+return a new object each time, and may return null to draw nothing. <code>AnimatedPaint.resolve(paint)</code> does the same
+lookup in your own <code>onRender</code> code.</p>
+<h2 id="paint-vs-color-in-the-api">Paint vs. Color in the API</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Takes</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Paint</code></td>
+<td>Styling background/hover/border colors, text colors, placeholder color, window background, caret and selection colors, scrollbar colors, slider, progress bar, checkbox, radio, toggle switch and loading spinner parts, tab strip colors, popup menu and menu bar colors, dropdown, date picker, color picker and tree view text and selection, modal backdrop, separator, download bar fills, the dot, constellation and electric-arc backgrounds, tooltip theme tokens, and the <code>Paint</code> overloads of <code>Renderer.drawQuad/drawBorder/drawLine/drawCircle/drawPolyline</code></td>
+</tr>
+<tr>
+<td><code>Color</code> only</td>
+<td>Things that are a color by nature or are tinted, not filled: the value of a <code>ColorPickerOverlay</code>, an image or icon <code>tint</code>, spelling and grammar underlines, line-number text, progress bar stripes, and 3D materials and lights</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a setter's parameter type is <code>Color</code>, a gradient is not accepted there. A <code>RainbowColor</code> is, since it is a <code>Color</code>.</p>
+<p>How a gradient lies on the parts that take one:</p>
+<ul>
+<li><strong>A box</strong> (a scrollbar's track and thumb, a slider's track, fill and thumb, a progress bar's fill, a caret, a
+selection) is filled as that box on its own, so the gradient runs across the part, not across the whole control.
+The same goes for the slider's round thumb and a radio's dot, which fill their own square.</li>
+<li><strong>A line</strong> (the slider's ticks, the check mark) runs along the stroke, from its first end to its second, whatever
+its direction. The gradient's own angle is not used.</li>
+<li><strong>The loading spinner</strong> runs the gradient across the whole spinner, and each dot takes the color at its place.
+A <code>ScrollingGradient</code> is sampled where it starts, so it doesn't move there.</li>
+<li><strong>A <code>ScrollingGradient</code></strong> on any other of these parts scrolls, advanced every frame by the control that owns it, so
+give each control its own instance.</li>
+<li><strong>A toggle switch's track</strong> blends its off and on colors as the knob slides. Two plain colors are mixed channel by
+channel. With a gradient, the on paint is drawn over the off paint at the opacity the knob has travelled.</li>
+<li><strong>A row highlight</strong> (a tree view's hover and selection, a date picker's hover) is the paint drawn at part of its
+strength, so a gradient fades as a whole.</li>
+<li><strong>A background effect's dots and lines</strong> each take the paint on their own: a gradient in a dot fills that dot's
+square, along a line it runs from end to end. A bolt in an electric-arc background takes a gradient along its whole
+length.</li>
+</ul>
+
+      </article>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>← Previous</small>Styling</a><a class="next" href="styling.html"><small>Next →</small>Styling</a></nav>
+      <p class="edit"><a href="https://github.com/piitex/RenGL/blob/v0.2.0/docs/styling/colors-and-paints.md" target="_blank" rel="noopener">View this page on GitHub ↗</a></p>
+    </main>
+
+    <aside class="docs-toc"><p>On this page</p><ul><li class="l2"><a href="#color">Color</a></li><li class="l3"><a href="#named-colors">Named colors</a></li><li class="l3"><a href="#rainbowcolor-rgb-cycling">RainbowColor (RGB cycling)</a></li><li class="l2"><a href="#gradients">Gradients</a></li><li class="l3"><a href="#scrolling-animated-gradients">Scrolling (animated) gradients</a></li><li class="l3"><a href="#paints-in-files">Paints in files</a></li><li class="l2"><a href="#animatedpaint">AnimatedPaint</a></li><li class="l2"><a href="#paint-vs-color-in-the-api">Paint vs. Color in the API</a></li></ul></aside>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/docs.js"></script>
+</body>
+</html>
