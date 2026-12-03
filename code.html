@@ -97,12 +97,12 @@ public class Hello {
 <pre><code id="hello_pom">&lt;dependency&gt;
     &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
     &lt;artifactId&gt;RenGL&lt;/artifactId&gt;
-    &lt;version&gt;0.1.1&lt;/version&gt;
+    &lt;version&gt;0.2.0&lt;/version&gt;
 &lt;/dependency&gt;
 &lt;dependency&gt;
     &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
     &lt;artifactId&gt;rengl-natives-windows&lt;/artifactId&gt;
-    &lt;version&gt;0.1.1&lt;/version&gt;
+    &lt;version&gt;0.2.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
           </div>
         </div>
@@ -264,6 +264,31 @@ toasts.success("Game saved");
 toasts.show(new ToastManager.Toast("Item removed")
         .setDuration(6f)
         .setAction("Undo", () -&gt; restore(item)));</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>A tree table with live controls</h3>
+          <p class="ex-desc">A <code>TreeTableView</code> is a table whose rows form a tree. A cell can hold a real control: one function makes it and another binds it to a row's item. Only the rows on screen have controls, so bind everything that depends on the item. The table reports a dragged row through <code>onDrop</code>; your own data makes the move. <code>TableView</code> takes cell widgets the same way.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Outline.java</span><button class="copy" type="button" data-copy="#ui_tree">Copy</button></div>
+<pre><code id="ui_tree" class="language-java">TreeTableView&lt;Part&gt; tree = new TreeTableView&lt;&gt;(600, 400, Part::children);
+tree.setRowHeight(32);                                      // room for the controls
+tree.addColumn("Name", Part::name).setWidth(260);           // the first column is the tree
+tree.addColumn("Visible", part -&gt; part.visible() ? "Yes" : "No") // the text is used to sort and to speak
+        .setCellWidgetFill(false, false)
+        .setCellWidget(() -&gt; new ToggleSwitchOverlay(40, 22), (toggle, part) -&gt; {
+            toggle.setOn(part.visible());                   // bind all that depends on the row:
+            toggle.onToggle(part::setVisible);              // controls are reused as rows scroll
+        });
+tree.setRoots(parts);
+tree.expand(parts.getFirst());
+
+tree.setDragEnabled(true);                                  // rows can be reordered and reparented
+tree.onDrop(drop -&gt; {
+    model.move(drop.items(), drop.parent(), drop.index());  // your data makes the move
+    tree.refresh();
+});
+root.addElement(tree);</code></pre>
           </div>
         </div>
       </section>
@@ -665,6 +690,55 @@ title.fadeIn(2f).lock().skippable();</code></pre>
         camera.begin(renderer);
         batch.draw(renderer, camera.getVisibleBounds());  // one call for every sprite on the same texture
         camera.end(renderer);
+    }
+}</code></pre>
+          </div>
+        </div>
+        <div class="example">
+          <h3>The mouse in your world</h3>
+          <p class="ex-desc">A scene gets the presses, drags and wheel turns the interface leaves, with the world point under the pointer. Its pick layer does the hit testing for hover, clicks and drags. Anything added to <code>getWorldContainer()</code> is placed in world units, pans and zooms with the camera, and works under the mouse.</p>
+          <div class="code reveal">
+            <div class="code-bar"><span>Board.java</span><button class="copy" type="button" data-copy="#game_pointer">Copy</button></div>
+<pre><code id="game_pointer" class="language-java">public class Board extends Scene {
+    private final Rect house = new Rect(100, 100, 120, 80);
+
+    public Board() {
+        setCamera(new Camera());                     // the viewport follows the window from now on
+    }
+
+    @Override
+    protected void onEnter() {
+        getPickLayer().add(Pickable.of(house)        // hit tested in world coordinates
+                .setCursor(CursorMode.POINTER)
+                .onClick(e -&gt; System.out.println("House clicked")));
+
+        // A button placed in the world: it pans and zooms with the map, and still clicks.
+        ButtonOverlay upgrade = new ButtonOverlay("Upgrade", 120, 32);
+        upgrade.setPosition(100, 192);
+        getWorldContainer().addElement(upgrade);
+    }
+
+    @Override
+    protected boolean onPointerPress(PointerEvent e) {
+        return e.isLeft();                           // take presses on empty ground
+    }
+
+    @Override
+    protected void onPointerDrag(PointerEvent e) {
+        getCamera().pan(e.deltaX(), e.deltaY());     // drag the view
+    }
+
+    @Override
+    protected boolean onPointerScroll(PointerEvent e) {
+        getCamera().zoomAt(e.screenX(), e.screenY(), e.scrollY() &gt; 0 ? 1.1f : 1 / 1.1f, 0.25f, 4f);
+        return true;                                 // zoom about the mouse
+    }
+
+    @Override
+    protected void render(Renderer renderer, float alpha) {
+        getCamera().begin(renderer);
+        renderer.drawQuad(house.x(), house.y(), house.width(), house.height(), Color.GREEN, 8f);
+        getCamera().end(renderer);
     }
 }</code></pre>
           </div>
@@ -1133,12 +1207,14 @@ scene.setRayReconstruction(true);           // DLSS cleans up the noise</code></
         </div>
         <div class="example">
           <h3>Levels of detail and PhysX</h3>
-          <p class="ex-desc">Levels of detail are generated for a mesh and picked for every node each frame, by how many pixels of error a simpler level would cause (<em>next release</em>). The physics world can be stepped by NVIDIA PhysX 5 instead of the built-in solver: add <code>rengl-physx</code> and the <code>physx-jni</code> natives for each platform, and the bodies, joints and characters you already wrote keep working.</p>
+          <p class="ex-desc">Levels of detail are generated for a mesh and picked for every node each frame, by how many pixels of error a simpler level would cause. On Vulkan, a dense mesh can also be split into clusters that the GPU picks from, part by part. The physics world can be stepped by NVIDIA PhysX 5 instead of the built-in solver: add <code>rengl-physx</code> and the <code>physx-jni</code> natives for each platform, and the bodies, joints and characters you already wrote keep working.</p>
           <div class="code reveal">
             <div class="code-bar"><span>Detail.java</span><button class="copy" type="button" data-copy="#threed_lod">Copy</button></div>
 <pre><code id="threed_lod" class="language-java">tree.generateLods();                        // simpler levels, made with meshoptimizer
 tree.setImpostor(true);                     // and a picture card for the far distance
 scene.setLodPixelError(2);                  // 1 by default; 2 to 4 draws far fewer triangles
+rock.buildClusters();                       // Vulkan: virtual geometry, picked on the GPU
+scene.setVirtualGeometry(true);             // elsewhere the classic levels are drawn
 
 // The same physics world, stepped by NVIDIA PhysX 5.
 if (PhysX.isAvailable()) PhysX.install();   // once, at startup
@@ -1330,7 +1406,7 @@ if (controls.isJustPressed("jump")) jump();</code></pre>
         </div>
         <div class="example">
           <h3>Speech and screen readers</h3>
-          <p class="ex-desc">Buttons, check boxes, sliders and links are Tab stops, and every element can name itself. With the <code>rengl-accessibility</code> module the window speaks each control as Tab lands on it, through SAPI on Windows, <code>say</code> on macOS and <code>spd-say</code> or <code>espeak-ng</code> on Linux. On Windows, NVDA, JAWS and Narrator also read the window through UI Automation; there is no screen reader connection on macOS or Linux yet. This is on <code>main</code> and arrives in the next release.</p>
+          <p class="ex-desc">Buttons, check boxes, switches, sliders and links are Tab stops, and every element can name itself. With the <code>rengl-accessibility</code> module the window speaks each control as Tab lands on it, through SAPI on Windows, <code>say</code> on macOS and <code>spd-say</code> or <code>espeak-ng</code> on Linux. On Windows, screen readers also connect through UI Automation; this has been checked with UI Automation client code, not yet with NVDA, JAWS or Narrator, and the rows of lists, trees and tables are not described yet. macOS and Linux have no screen reader connection.</p>
           <div class="code reveal">
             <div class="code-bar"><span>Speech.java</span><button class="copy" type="button" data-copy="#app_access">Copy</button></div>
 <pre><code id="app_access" class="language-java">SpeechHost speech = Accessibility.enable(window);   // Tab now reads each control aloud
@@ -1344,7 +1420,7 @@ root.addElement(play);</code></pre>
         </div>
         <div class="example">
           <h3>A web page, and the splash screen</h3>
-          <p class="ex-desc">A <code>WebViewOverlay</code> shows a page inside its bounds, for a login portal or an embedded browser. It uses WebView2 on Windows and an installed Chrome, Edge, Chromium or Brave elsewhere. Every application opens with an animated RenGL splash; switch it off or give it your own. <code>setCentered</code> opens the window in the middle of the primary monitor (next release).</p>
+          <p class="ex-desc">A <code>WebViewOverlay</code> shows a page inside its bounds, for a login portal or an embedded browser. It uses WebView2 on Windows and an installed Chrome, Edge, Chromium or Brave elsewhere. Every application opens with an animated RenGL splash; switch it off or give it your own. Windows open centered on the primary monitor, and <code>setFullscreenMode</code> picks borderless or exclusive fullscreen.</p>
           <div class="code reveal">
             <div class="code-bar"><span>WebAndSplash.java</span><button class="copy" type="button" data-copy="#app_web">Copy</button></div>
 <pre><code id="app_web" class="language-java">WebViewOverlay web = new WebViewOverlay("https://example.com", 900, 600);
@@ -1352,7 +1428,7 @@ root.addElement(web);
 
 WindowOptions options = new WindowOptions("My App")
         .setDimensions(1280, 720)
-        .setCentered(true)                  // open in the middle of the primary monitor
+        .setFullscreenMode(FullscreenMode.BORDERLESS) // what going fullscreen will use
         .setSplashEnabled(false);           // skip the RenGL splash screen</code></pre>
           </div>
         </div>
@@ -1379,6 +1455,12 @@ WindowOptions options = new WindowOptions("My App")
 .\mvnw.cmd install -DskipTests
 powershell -ExecutionPolicy Bypass -File rengl-packager\install-natives.ps1</code></pre>
           </div>
+          <div class="code reveal">
+            <div class="code-bar"><span>macOS and Linux, in the RenGL folder</span><button class="copy" type="button" data-copy="#pkg_install_sh">Copy</button></div>
+<pre><code id="pkg_install_sh">cd /path/to/RenGL
+./mvnw install -DskipTests
+sh rengl-packager/install-natives.sh</code></pre>
+          </div>
         </div>
         <div class="example">
           <h3>Once per project: write its settings</h3>
@@ -1387,6 +1469,11 @@ powershell -ExecutionPolicy Bypass -File rengl-packager\install-natives.ps1</cod
             <div class="code-bar"><span>PowerShell, in your project</span><button class="copy" type="button" data-copy="#pkg_init">Copy</button></div>
 <pre><code id="pkg_init">cd C:\Path\To\MyApp
 powershell -ExecutionPolicy Bypass -File C:\Path\To\RenGL\rengl-packager\package-app.ps1 -Init</code></pre>
+          </div>
+          <div class="code reveal">
+            <div class="code-bar"><span>macOS and Linux, in your project (writes package.sh)</span><button class="copy" type="button" data-copy="#pkg_init_sh">Copy</button></div>
+<pre><code id="pkg_init_sh">cd /path/to/MyApp
+sh /path/to/RenGL/rengl-packager/package-app.sh -Init</code></pre>
           </div>
           <div class="code reveal">
             <div class="code-bar"><span>rengl-package.properties</span><button class="copy" type="button" data-copy="#app_package">Copy</button></div>
@@ -1404,11 +1491,11 @@ installer=true
         </div>
         <div class="example">
           <h3>Build</h3>
-          <p class="ex-desc"><code>package.cmd</code> builds your project with Maven, collects the jars and natives, and runs the packager. Anything on the command line wins over the file for that run. The first build of another platform downloads that platform's Java modules once into <code>~/.rengl/jdks</code>. Keep the project's path short, because Windows fails on paths over about 260 characters.</p>
+          <p class="ex-desc"><code>package.cmd</code> (<code>./package.sh</code> on macOS and Linux, with the same parameters) builds your project with Maven, collects the jars and natives, and runs the packager. Anything on the command line wins over the file for that run. The first build of another platform downloads that platform's Java modules once into <code>~/.rengl/jdks</code>. Keep the project's path short, because Windows fails on paths over about 260 characters.</p>
           <div class="code reveal">
             <div class="code-bar"><span>PowerShell, in your project</span><button class="copy" type="button" data-copy="#pkg_build">Copy</button></div>
 <pre><code id="pkg_build">.\package.cmd
-.\package.cmd -Installer
+.\package.cmd -Installer true
 .\package.cmd -Platform all
 .\package.cmd -Platform linux-x64,macos-arm64
 
@@ -1432,7 +1519,7 @@ C:\Tools\MyApp\uninstall.exe /S</code></pre>
       </section>
 
       <div class="verified reveal">
-        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source, the examples added for ray tracing, upscaling, PhysX, levels of detail, widgets, gamepads, accessibility, web views and the splash in November 2026 against the current <code>main</code>. Items marked <em>next release</em> are not in the 0.1.1 jars on Maven Central. The packaging commands and settings come from the engine's packaging guide. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
+        <strong>About these examples.</strong> Each Java snippet was compiled against the engine's source, the examples added for ray tracing, upscaling, PhysX, levels of detail, widgets, gamepads, accessibility, web views and the splash in November 2026, and the tree table, world pointer, virtual geometry and fullscreen code in December 2026 against the 0.2.0 source. The packaging commands and settings come from the engine's packaging guide; the macOS and Linux scripts have not been run on a real Mac or Linux computer. RenGL's API can still change before 1.0, and the <a href="https://github.com/piitex/RenGL/tree/main/docs" target="_blank" rel="noopener" style="color:var(--cyan)">documentation</a> always has the current version. Asset paths such as <code>assets/hero.png</code> are placeholders for your own files.
       </div>
     </div>
 

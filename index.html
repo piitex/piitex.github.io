@@ -53,43 +53,43 @@
     <!-- WHAT'S NEW -->
     <section class="section wrap" id="new">
       <div class="section-head reveal">
-        <p class="eyebrow">Now public</p>
-        <h2>RenGL is open source, and it has grown.</h2>
-        <p class="sub">The engine is on <a href="https://github.com/piitex/RenGL" target="_blank" rel="noopener">GitHub</a> and on Maven Central. A lot has been added since the first demos.</p>
+        <p class="eyebrow">New in 0.2.0</p>
+        <h2>RenGL 0.2.0 is out.</h2>
+        <p class="sub">The first release under the Apache License 2.0, with closed-source and commercial use allowed. Get it from <a href="https://github.com/piitex/RenGL/releases/tag/v0.2.0" target="_blank" rel="noopener">GitHub</a> or Maven Central.</p>
       </div>
       <div class="grid features">
         <article class="card reveal">
-          <span class="ico">◈</span>
-          <h3>Ray and path tracing</h3>
-          <p>Exact shadows, reflections, ambient occlusion, global illumination and whole paths of light, each a single call. Hardware on Vulkan GPUs with ray queries, shader code everywhere else, a Mac included.</p>
-        </article>
-        <article class="card reveal">
-          <span class="ico">⤢</span>
-          <h3>Upscaling and frame generation</h3>
-          <p>Draw a fraction of the pixels and enlarge them. A built-in temporal upscaler works on every GPU. AMD FSR 3, NVIDIA DLSS and Apple MetalFX, plus DLSS and FSR frame generation, come from the optional <code>rengl-upscale</code> module.</p>
+          <span class="ico">◎</span>
+          <h3>Keyboard and accessibility</h3>
+          <p>Buttons and other controls are Tab stops, and every element has a role and a name. Add <code>rengl-accessibility</code> and the window speaks. On Windows, screen readers connect through UI Automation, not yet tried with NVDA, JAWS or Narrator.</p>
         </article>
         <article class="card reveal">
           <span class="ico">⬡</span>
-          <h3>Thousands of lights, and levels of detail</h3>
-          <p>About 2000 lights through a clustered grid, surfaces that glow onto their surroundings, occlusion culling, and generated levels of detail with a picture card for the far distance.</p>
-        </article>
-        <article class="card reveal">
-          <span class="ico">⚙</span>
-          <h3>PhysX, if you want it</h3>
-          <p>Step the same <code>PhysicsWorld</code> with NVIDIA PhysX 5 from <code>rengl-physx</code> in one line, or stay on the built-in pure-Java solver. Bodies, joints and characters stay as they are.</p>
-        </article>
-        <article class="card reveal">
-          <span class="ico">◎</span>
-          <h3>Keyboard and accessibility</h3>
-          <p>Every control has a role, a name and a Tab stop. Add <code>rengl-accessibility</code> and the window speaks, and on Windows NVDA, JAWS and Narrator can read it through UI Automation.</p>
+          <h3>Levels of detail</h3>
+          <p>Generated or hand-made simpler meshes for far-off things, with dithered fades and picture cards. On Vulkan, virtual geometry picks clusters of a dense mesh on the GPU.</p>
         </article>
         <article class="card reveal">
           <span class="ico">▤</span>
-          <h3>More to build with</h3>
-          <p>Web views, gamepads, knobs, gauges, joysticks, minimaps and a radial menu, list boxes, toasts and tool bars, scatter and bubble charts, isometric and hex tile maps, text in any script and files dragged in and out of the window.</p>
+          <h3>More from tables and lists</h3>
+          <p>Live sliders, switches and buttons in table cells and list rows, and a new <code>TreeTableView</code> whose rows can be dragged to reorder or reparent them.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico">◈</span>
+          <h3>The mouse in your world</h3>
+          <p>Scenes get presses, drags and wheel turns in world coordinates, with hit testing built in. Interface elements can live in the world and pan and zoom with the camera.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico">⤢</span>
+          <h3>Windows and snapshots</h3>
+          <p>Choose borderless or exclusive fullscreen, on whichever monitor the window is on. Windows open centered, and snapshots now include 3D on OpenGL and Vulkan.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico">⚙</span>
+          <h3>Package from any desktop</h3>
+          <p>New shell scripts package a project from macOS and Linux as well as Windows. They have not been run on a real Mac or Linux computer yet.</p>
         </article>
       </div>
-      <p class="media-note reveal">Accessibility, levels of detail and a few other additions are on <code>main</code> and arrive in the next release; Maven Central has 0.1.1.</p>
+      <p class="media-note reveal">Upgrading from 0.1.1? Check the <a href="https://github.com/piitex/RenGL/releases/tag/v0.2.0" target="_blank" rel="noopener">behavior changes in the release notes ↗</a>. Ray tracing, upscaling, PhysX and everything else are on the <a href="features.html">Features page</a>.</p>
     </section>
 
     <!-- SHOWCASE -->
@@ -217,7 +217,7 @@ save.fadeIn(0.3f);</code></pre>
         &lt;dependency&gt;
             &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
             &lt;artifactId&gt;rengl-bom&lt;/artifactId&gt;
-            &lt;version&gt;0.1.1&lt;/version&gt;
+            &lt;version&gt;0.2.0&lt;/version&gt;
             &lt;type&gt;pom&lt;/type&gt;
             &lt;scope&gt;import&lt;/scope&gt;
         &lt;/dependency&gt;
@@ -256,12 +256,12 @@ save.fadeIn(0.3f);</code></pre>
           <div class="cmd"><code id="cmd1">&lt;dependency&gt;
     &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
     &lt;artifactId&gt;RenGL&lt;/artifactId&gt;
-    &lt;version&gt;0.1.1&lt;/version&gt;
+    &lt;version&gt;0.2.0&lt;/version&gt;
 &lt;/dependency&gt;
 &lt;dependency&gt;
     &lt;groupId&gt;io.github.piitex&lt;/groupId&gt;
     &lt;artifactId&gt;rengl-natives-windows&lt;/artifactId&gt;
-    &lt;version&gt;0.1.1&lt;/version&gt;
+    &lt;version&gt;0.2.0&lt;/version&gt;
 &lt;/dependency&gt;</code><button class="copy" type="button" data-copy="#cmd1">Copy</button></div>
           <p><a href="https://github.com/piitex/RenGL/blob/main/docs/getting-started.md#setting-up-a-maven-project" target="_blank" rel="noopener">Setting up a Maven project ↗</a></p>
         </li>
@@ -279,11 +279,11 @@ cd RenGL
       </ol>
 
       <div class="notice reveal">
-        <strong>Status:</strong> RenGL is actively developed, and the API can still change before 1.0. Version 0.1.1 is on Maven Central. The demos have been run on macOS (Metal), Windows (OpenGL and Vulkan) and Linux. AMD and Intel GPUs on Windows, and arm64 Windows, have not been tried. A test suite of over 1,700 tests runs on a real GPU.
+        <strong>Status:</strong> RenGL is actively developed, and the API can still change before 1.0. Version 0.2.0 is on Maven Central. The demos have been run on macOS (Metal), Windows (OpenGL and Vulkan) and Linux. AMD and Intel GPUs on Windows, and arm64 Windows, have not been tried. A test suite of over 1,700 tests runs on a real GPU.
         <a href="https://github.com/piitex/RenGL/blob/main/docs/reference/known-limitations.md" target="_blank" rel="noopener">Known limitations ↗</a>
       </div>
       <div class="notice reveal">
-        <strong>License:</strong> open source under the Apache License 2.0. Use it in any game or app, open or closed source, commercial or not. Releases up to and including 0.1.1 were published under the earlier RenGL Open-Source-Game License 1.0 and stay under it; <code>main</code> and later releases are Apache-2.0.
+        <strong>License:</strong> open source under the Apache License 2.0. Use it in any game or app, open or closed source, commercial or not. Releases up to and including 0.1.1 were published under the earlier RenGL Open-Source-Game License 1.0 and stay under it; 0.2.0 and later are Apache-2.0.
         <a href="https://github.com/piitex/RenGL/blob/main/LICENSE" target="_blank" rel="noopener">Read the license ↗</a>
       </div>
     </section>

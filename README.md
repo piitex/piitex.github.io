@@ -40,9 +40,9 @@ then visit http://localhost:8080.
 - **Colors:** change the `--purple`, `--pink`, `--cyan` variables at the top of `css/style.css`.
 
 The Java examples on `code.html` were compiled against the engine's source when the page was written. If the engine's
-API changes, re-check them against its documentation. Features that are on the engine's `main` branch but not in the
-latest Maven Central release are marked "Next release" on the pages; remove the marks once that release is out, and
-update the `0.1.1` version numbers on `index.html` and `code.html`.
+API changes, re-check them against its documentation. Mark features that are on the engine's `main` branch but not in
+the latest Maven Central release as "Next release". For a new release, remove those marks, update the version numbers
+on `index.html` and `code.html`, and rewrite the "New in" section of `index.html`.
 
 ## Publishing
 
